@@ -1,8 +1,27 @@
 {
   "schema_version": 1,
-  "updated_at": null,
+  "updated_at": "2026-12-25T22:58:20.451137+00:00",
   "pause_all": false,
   "pause_reason": null,
   "pause_source": null,
-  "channels": {}
+  "channels": {
+    "neon-connect": {
+      "slug": "neon-connect",
+      "channel_id": "UC4LsIhm9hsXnGKDYVjJrfMg",
+      "status": "healthy",
+      "rate": 2,
+      "paused": null,
+      "last_checked_at": "2026-12-25T22:53:03.547087+00:00",
+      "last_incident": null
+    },
+    "tread-shred": {
+      "slug": "tread-shred",
+      "channel_id": "UCoGe6Tzeh6RRx-sGa2cIqIg",
+      "status": "healthy",
+      "rate": 3,
+      "paused": null,
+      "last_checked_at": "2026-12-25T22:58:20.451137+00:00",
+      "last_incident": null
+    }
+  }
 }

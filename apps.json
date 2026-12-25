@@ -84,6 +84,7 @@
       },
       "state_dir": "state/neon-connect",
       "youtube": {
+        "channel_id": "UC4LsIhm9hsXnGKDYVjJrfMg",
         "category_id": "20",
         "made_for_kids": false,
         "id_tag_prefix": "clip-"

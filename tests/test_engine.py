@@ -10,21 +10,21 @@ if str(ENGINE_ROOT) not in sys.path:
     sys.path.insert(0, str(ENGINE_ROOT))
 
 from engine.analytics import extract_youtube_video_id, score_post, select_next_post
-from engine.config import lint_game_pack, load_game_pack
+from engine.config import lint_app_pack, load_app_pack
+from engine.publish import _format_tiktok_title
 from engine.render import render_short
 
-TREAD_SHRED_ROOT = Path("/Users/craig/games/tread-shred")
 
-
-def write_temp_pack(root, config, posts, create_media=True):
-    marketing = root / "marketing"
+def write_temp_pack(root, config, posts, create_media=True, marketing_dir="marketing"):
+    marketing = root / marketing_dir
     marketing.mkdir(parents=True, exist_ok=True)
     if create_media:
-        for rel in (
-            config["brand"]["font"],
-            config["brand"]["music"],
-            config["sources"]["default"],
-        ):
+        media_paths = [config["sources"]["default"]]
+        if config.get("brand", {}).get("font"):
+            media_paths.append(config["brand"]["font"])
+        if config.get("brand", {}).get("music"):
+            media_paths.append(config["brand"]["music"])
+        for rel in media_paths:
             media_path = root / rel
             media_path.parent.mkdir(parents=True, exist_ok=True)
             media_path.write_bytes(b"stub")
@@ -35,19 +35,24 @@ def write_temp_pack(root, config, posts, create_media=True):
 
 def base_config():
     return {
-        "slug": "sample-game",
-        "name": "Sample Game",
+        "slug": "sample-app",
+        "name": "Sample App",
+        "youtube": {
+            "category_id": "28",
+        },
+        "tiktok": {
+            "hashtag": "#productivity",
+        },
         "brand": {
-            "title": "SAMPLE GAME",
-            "cta": "IOS APP STORE & GOOGLE PLAY",
-            "bg": "#04090C",
-            "primary": "#FFB847",
-            "accent": "#FF5C14",
+            "title": "SAMPLE APP",
+            "cta": "DOWNLOAD ON IOS & ANDROID",
+            "default_badge": "TRY FREE",
+            "bg": "#0B1020",
+            "primary": "#4FD1C5",
+            "accent": "#F6AD55",
             "text": "#FFFFFF",
-            "muted": "#C7DBE0",
-            "font": "assets/font.ttf",
-            "music": "assets/music.mp3",
-            "end_variants": ["PLAY NOW"],
+            "muted": "#CBD5E0",
+            "end_variants": ["BUILT FOR SPEED"],
         },
         "store_links": {
             "ios": "https://example.com/ios",
@@ -89,27 +94,33 @@ def base_post(post_id="post-1", persona="alpha", title="Clean Short Title"):
 
 
 class EngineTests(unittest.TestCase):
-    def test_lint_tread_shred_pack_zero_errors(self):
-        errors = lint_game_pack(TREAD_SHRED_ROOT)
-        self.assertEqual(errors, [])
+    def test_multi_app_custom_marketing_dir_and_non_game_options(self):
+        with tempfile.TemporaryDirectory(prefix="oe-multi-app-") as tmp:
+            root = Path(tmp)
+            cfg = base_config()
+            write_temp_pack(root, cfg, [base_post("p1", title="Focus Faster #Shorts")], marketing_dir="marketing/app-a")
+            errors = lint_app_pack(root, check_media=True, marketing_dir="marketing/app-a")
+            self.assertEqual(errors, [])
+            pack = load_app_pack(root, marketing_dir="marketing/app-a")
+            self.assertEqual(_format_tiktok_title(pack, pack["queue"]["posts"][0]), "Focus Faster #productivity")
 
     def test_lint_catches_bad_title_length_duplicate_ids_and_missing_sources(self):
         with tempfile.TemporaryDirectory(prefix="oe-lint-valid-") as tmp:
             root = Path(tmp)
             write_temp_pack(root, base_config(), [base_post("p1"), base_post("p2")])
-            self.assertEqual(lint_game_pack(root, check_media=True), [])
+            self.assertEqual(lint_app_pack(root, check_media=True), [])
 
         with tempfile.TemporaryDirectory(prefix="oe-lint-title-") as tmp:
             root = Path(tmp)
             long_title = "X" * 105
             write_temp_pack(root, base_config(), [base_post("p1", title=long_title)])
-            errors = lint_game_pack(root, check_media=True)
+            errors = lint_app_pack(root, check_media=True)
             self.assertTrue(len(errors) >= 1)
 
         with tempfile.TemporaryDirectory(prefix="oe-lint-dup-") as tmp:
             root = Path(tmp)
             write_temp_pack(root, base_config(), [base_post("dup-id"), base_post("dup-id")])
-            errors = lint_game_pack(root, check_media=True)
+            errors = lint_app_pack(root, check_media=True)
             self.assertTrue(len(errors) >= 1)
 
         with tempfile.TemporaryDirectory(prefix="oe-lint-missing-") as tmp:
@@ -117,7 +128,7 @@ class EngineTests(unittest.TestCase):
             cfg = base_config()
             write_temp_pack(root, cfg, [base_post("p1")], create_media=True)
             (root / cfg["sources"]["default"]).unlink()
-            errors = lint_game_pack(root, check_media=True)
+            errors = lint_app_pack(root, check_media=True)
             self.assertTrue(len(errors) >= 1)
 
     def test_extract_youtube_video_id(self):
@@ -258,12 +269,54 @@ class EngineTests(unittest.TestCase):
         self.assertGreaterEqual(counts["p_winner"], counts["p_loser"] * 2)
         self.assertGreater(counts["p_winner"], counts["p_loser"])
 
-    def test_render_short_from_tread_shred_pack(self):
-        pack = load_game_pack(TREAD_SHRED_ROOT)
-        recipe = pack["queue"]["posts"][0]
+    def test_render_short_from_synthetic_app_pack(self):
         with tempfile.TemporaryDirectory(prefix="oe-render-") as tmp:
-            out_path = Path(tmp) / "tread-shred-short.mp4"
-            rendered = Path(render_short(pack, recipe, out_path, cycle=0))
+            root = Path(tmp)
+            cfg = base_config()
+            clip_path = root / cfg["sources"]["default"]
+            clip_path.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-loglevel",
+                    "error",
+                    "-y",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "testsrc2=size=1280x720:rate=30:duration=4",
+                    "-c:v",
+                    "libx264",
+                    "-pix_fmt",
+                    "yuv420p",
+                    str(clip_path),
+                ],
+                check=True,
+            )
+            post = base_post("synth-1", title="Synthetic App Demo #Shorts")
+            post["segments"] = [
+                {
+                    "start": 0.2,
+                    "dur": 2.0,
+                    "mode": "zoom_center",
+                    "top": "FAST WORKFLOW",
+                    "bottom": "TRY IT FREE",
+                    "badge": "NO ADS",
+                },
+                {
+                    "start": 1.0,
+                    "dur": 1.5,
+                    "mode": "fill_vertical",
+                    "top": "BUILT FOR MOBILE",
+                    "bottom": "IOS & ANDROID",
+                    "badge": "DOWNLOAD",
+                },
+            ]
+            write_temp_pack(root, cfg, [post], create_media=False)
+            self.assertEqual(lint_app_pack(root, check_media=True), [])
+            pack = load_app_pack(root)
+            out_path = root / "rendered-short.mp4"
+            rendered = Path(render_short(pack, post, out_path, cycle=0))
             self.assertTrue(rendered.is_file())
             self.assertGreater(rendered.stat().st_size, 10000)
             proc = subprocess.run(
@@ -288,7 +341,7 @@ class EngineTests(unittest.TestCase):
             self.assertEqual(int(stream["width"]), 1080)
             self.assertEqual(int(stream["height"]), 1920)
             duration = float(probe["format"]["duration"])
-            self.assertGreater(duration, 8.0)
+            self.assertGreater(duration, 4.5)
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from engine.analytics import extract_youtube_video_id, score_post, select_next_post, sync_youtube_metrics
-from engine.config import lint_game_pack, load_game_pack, save_json
+from engine.config import lint_app_pack, load_app_pack, save_json
 
 try:
     from engine.render import render_short
@@ -77,7 +77,7 @@ def load_youtube_credentials(slug):
         pass
     raise SystemExit(
         "YouTube OAuth credentials not found. Set YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / "
-        f"YOUTUBE_REFRESH_TOKEN or run: python3 -m engine.publish --game-root . --auth-youtube"
+        f"YOUTUBE_REFRESH_TOKEN or run: python3 -m engine.publish --app-root . --auth-youtube"
     )
 
 
@@ -99,16 +99,24 @@ def request_youtube_access_token(creds):
     return data["access_token"]
 
 
-def upload_to_youtube(slug, post, video_path, privacy):
+def upload_to_youtube(pack, slug, post, video_path, privacy):
     creds = load_youtube_credentials(slug)
     access_token = request_youtube_access_token(creds)
     video_bytes = video_path.read_bytes()
+    config = pack.get("config") if isinstance(pack.get("config"), dict) else {}
+    yt_cfg = config.get("youtube") if isinstance(config.get("youtube"), dict) else {}
+    category_id = str(
+        post.get("youtube_category_id")
+        or yt_cfg.get("category_id")
+        or config.get("youtube_category_id")
+        or "20"
+    )
     metadata = json.dumps({
         "snippet": {
             "title": post["title"][:100],
             "description": post["description"],
             "tags": post.get("tags", []),
-            "categoryId": "20"
+            "categoryId": category_id
         },
         "status": {
             "privacyStatus": privacy,
@@ -195,7 +203,18 @@ def upload_to_instagram_reels(post, public_video_url):
     return f"https://www.instagram.com/reel/{media_id}/", media_id
 
 
-def upload_to_tiktok(post, video_path):
+def _format_tiktok_title(pack, post):
+    config = pack.get("config") if isinstance(pack.get("config"), dict) else {}
+    tt_cfg = config.get("tiktok") if isinstance(config.get("tiktok"), dict) else {}
+    replacement_tag = str(tt_cfg.get("hashtag") or "").strip()
+    if replacement_tag and not replacement_tag.startswith("#"):
+        replacement_tag = "#" + replacement_tag
+    raw = str(post.get("title") or "")
+    cleaned = re.sub(r"\s*#shorts\b", f" {replacement_tag}" if replacement_tag else "", raw, flags=re.IGNORECASE).strip()
+    return cleaned[:150]
+
+
+def upload_to_tiktok(pack, post, video_path):
     token = os.environ.get("TIKTOK_ACCESS_TOKEN")
     if not token:
         raise SystemExit("Set TIKTOK_ACCESS_TOKEN for TikTok publishing")
@@ -203,7 +222,7 @@ def upload_to_tiktok(post, video_path):
     size = len(video_bytes)
     init_payload = json.dumps({
         "post_info": {
-            "title": post["title"].replace("#Shorts", "#gaming")[:150],
+            "title": _format_tiktok_title(pack, post),
             "privacy_level": "PUBLIC_TO_EVERYONE",
             "disable_duet": False,
             "disable_comment": False,
@@ -532,7 +551,8 @@ def parse_non_negative_int(value):
 
 def main():
     parser = argparse.ArgumentParser(description="Automated multi-platform organic distribution runner")
-    parser.add_argument("--game-root", default=".")
+    parser.add_argument("--app-root", "--game-root", dest="app_root", default=".")
+    parser.add_argument("--marketing-dir", default="marketing")
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--lint", action="store_true")
@@ -551,9 +571,10 @@ def main():
     args = parser.parse_args()
 
     if args.lint:
-        errors = lint_game_pack(args.game_root)
+        errors = lint_app_pack(args.app_root, marketing_dir=args.marketing_dir)
         print(json.dumps({
-            "game_root": str(Path(args.game_root).resolve()),
+            "app_root": str(Path(args.app_root).resolve()),
+            "marketing_dir": args.marketing_dir,
             "ok": len(errors) == 0,
             "error_count": len(errors),
             "errors": errors
@@ -562,7 +583,7 @@ def main():
             sys.exit(1)
         return
 
-    pack = load_game_pack(args.game_root)
+    pack = load_app_pack(args.app_root, marketing_dir=args.marketing_dir)
     slug = pack["config"].get("slug") or pack["root"].name
 
     if args.auth_youtube:
@@ -654,7 +675,7 @@ def main():
             if max_daily_yt is not None and yt_today >= max_daily_yt:
                 print(f"Skipping YouTube: reached daily safety cap ({yt_today}/{max_daily_yt} UTC)")
             else:
-                youtube_url, video_id = upload_to_youtube(slug, post, video_path, args.privacy)
+                youtube_url, video_id = upload_to_youtube(pack, slug, post, video_path, args.privacy)
                 record_history(pack, post, "youtube", youtube_url, video_id, cycle)
                 print(f"Published YouTube Short: {youtube_url}", flush=True)
 
@@ -674,7 +695,7 @@ def main():
             if tt_cap is not None and tt_today >= tt_cap:
                 print(f"Skipping TikTok: reached daily safety cap ({tt_today}/{tt_cap} UTC)")
             else:
-                tt_url, publish_id = upload_to_tiktok(post, video_path)
+                tt_url, publish_id = upload_to_tiktok(pack, post, video_path)
                 record_history(pack, post, "tiktok", tt_url, publish_id, cycle)
                 print(f"Published TikTok video: {tt_url}", flush=True)
 

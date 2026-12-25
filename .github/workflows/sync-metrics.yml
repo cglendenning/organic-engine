@@ -3,12 +3,24 @@ name: Sync Organic Metrics
 on:
   workflow_call:
     inputs:
+      app_root:
+        description: Relative path to the app root inside the calling repository
+        required: false
+        type: string
+        default: '.'
+      marketing_dir:
+        description: Relative path to the marketing pack inside app_root
+        required: false
+        type: string
+        default: 'marketing'
       engine_ref:
         description: Git ref of cglendenning/organic-engine to check out
         required: false
         type: string
         default: 'main'
     secrets:
+      YOUTUBE_API_KEY:
+        required: false
       YOUTUBE_CLIENT_ID:
         required: false
       YOUTUBE_CLIENT_SECRET:
@@ -23,10 +35,10 @@ jobs:
   sync-metrics:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout calling game repository
+      - name: Checkout calling app repository
         uses: actions/checkout@v4
         with:
-          path: game
+          path: app
 
       - name: Checkout organic-engine
         uses: actions/checkout@v4
@@ -42,18 +54,25 @@ jobs:
 
       - name: Sync YouTube analytics metrics
         env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: PYTHONPATH=organic-engine python3 -m engine.publish --game-root game --sync-metrics
+          INPUT_APP_ROOT: ${{ inputs.app_root }}
+          INPUT_MARKETING_DIR: ${{ inputs.marketing_dir }}
+        run: PYTHONPATH=organic-engine python3 -m engine.publish --app-root "app/$INPUT_APP_ROOT" --marketing-dir "$INPUT_MARKETING_DIR" --sync-metrics
 
       - name: Commit updated metrics
-        working-directory: game
+        working-directory: app
+        env:
+          INPUT_APP_ROOT: ${{ inputs.app_root }}
+          INPUT_MARKETING_DIR: ${{ inputs.marketing_dir }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f marketing/metrics.json ]; then
-            git add marketing/metrics.json
+          metrics_path="${INPUT_APP_ROOT}/${INPUT_MARKETING_DIR}/metrics.json"
+          if [ -f "$metrics_path" ]; then
+            git add "$metrics_path"
           fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: sync organic YouTube metrics"

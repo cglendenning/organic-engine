@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-REQUIRED_CONFIG_KEYS = ("slug", "brand", "store_links", "sources", "cadence")
-VALID_SEGMENT_MODES = frozenset({"zoom_center", "zoom_left", "zoom_right", "punch_in", "fit_wide"})
+REQUIRED_CONFIG_KEYS = ("slug", "brand", "sources", "cadence")
+VALID_SEGMENT_MODES = frozenset({"zoom_center", "zoom_left", "zoom_right", "punch_in", "fit_wide", "fill_vertical"})
 BRAND_COLOR_KEYS = ("bg", "primary", "accent", "text", "muted")
 
 
@@ -51,23 +51,29 @@ def _resolve_under_root(root, rel_or_abs):
     return candidate.resolve()
 
 
-def load_game_pack(game_root):
-    root = Path(game_root).resolve()
-    marketing_dir = root / "marketing"
+def load_app_pack(app_root, marketing_dir="marketing"):
+    root = Path(app_root).resolve()
+    m_path = Path(marketing_dir)
+    resolved_marketing = m_path.resolve() if m_path.is_absolute() else (root / m_path).resolve()
     paths = {
-        "config": marketing_dir / "config.json",
-        "queue": marketing_dir / "queue.json",
-        "history": marketing_dir / "history.json",
-        "metrics": marketing_dir / "metrics.json",
+        "config": resolved_marketing / "config.json",
+        "queue": resolved_marketing / "queue.json",
+        "history": resolved_marketing / "history.json",
+        "metrics": resolved_marketing / "metrics.json",
     }
     return {
         "root": root,
+        "marketing_dir": resolved_marketing,
         "config": load_json(paths["config"], {}),
         "queue": load_json(paths["queue"], {}),
         "history": load_json(paths["history"], []),
         "metrics": load_json(paths["metrics"], {}),
         "paths": paths,
     }
+
+
+def load_game_pack(game_root, marketing_dir="marketing"):
+    return load_app_pack(game_root, marketing_dir=marketing_dir)
 
 
 def resolve_source(pack, recipe):
@@ -88,8 +94,8 @@ def resolve_source(pack, recipe):
     raise ValueError("No source specified in recipe and no default source configured")
 
 
-def lint_game_pack(game_root, check_media=True):
-    pack = load_game_pack(game_root)
+def lint_app_pack(app_root, check_media=True, marketing_dir="marketing"):
+    pack = load_app_pack(app_root, marketing_dir=marketing_dir)
     root = pack["root"]
     paths = pack["paths"]
     errors = []
@@ -101,7 +107,7 @@ def lint_game_pack(game_root, check_media=True):
 
     config = pack["config"]
     if not isinstance(config, dict):
-        errors.append("marketing/config.json must contain a JSON object")
+        errors.append("config.json must contain a JSON object")
         config = {}
 
     for key in REQUIRED_CONFIG_KEYS:
@@ -155,12 +161,12 @@ def lint_game_pack(game_root, check_media=True):
 
     queue = pack["queue"]
     if not isinstance(queue, dict):
-        errors.append("marketing/queue.json must contain a JSON object")
+        errors.append("queue.json must contain a JSON object")
         posts = []
     else:
         posts = queue.get("posts")
         if not isinstance(posts, list) or not posts:
-            errors.append("marketing/queue.json must contain a non-empty 'posts' list")
+            errors.append("queue.json must contain a non-empty 'posts' list")
             posts = []
 
     seen_ids = set()
@@ -243,3 +249,7 @@ def lint_game_pack(game_root, check_media=True):
                     errors.append(f"Post '{label}' segment {seg_idx} source error: {exc}")
 
     return errors
+
+
+def lint_game_pack(game_root, check_media=True, marketing_dir="marketing"):
+    return lint_app_pack(game_root, check_media=check_media, marketing_dir=marketing_dir)

@@ -1,0 +1,40 @@
+name: Organic Shorts Engine
+
+on:
+  schedule:
+    - cron: '0 2,16,21 * * *'
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: Optional specific post id from queue.json
+        required: false
+        default: ''
+      sync_metrics_only:
+        description: Sync YouTube analytics without publishing
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: (github.event_name == 'schedule' && github.event.schedule == '0 2,16,21 * * *') || (github.event_name == 'workflow_dispatch' && inputs.sync_metrics_only != true)
+    uses: cglendenning/organic-engine/.github/workflows/publish.yml@main
+    with:
+      app_root: '.'
+      marketing_dir: 'marketing'
+      post_id: ${{ inputs.post_id || '' }}
+      target: auto
+      jitter_max_seconds: ${{ github.event_name == 'schedule' && 600 || 0 }}
+    secrets: inherit
+
+  sync-metrics:
+    if: (github.event_name == 'schedule' && github.event.schedule == '0 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.sync_metrics_only == true)
+    uses: cglendenning/organic-engine/.github/workflows/sync-metrics.yml@main
+    with:
+      app_root: '.'
+      marketing_dir: 'marketing'
+    secrets: inherit

@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-from engine.config import load_game_pack, parse_hex_rgb, resolve_source
+from engine.config import load_app_pack, parse_hex_rgb, resolve_source
 
 DEFAULT_PALETTE = {
     "bg": (4, 9, 12),
@@ -54,8 +54,9 @@ def _extract_brand(pack):
     end_variants = [str(v).strip() for v in raw_variants if str(v).strip()] if isinstance(raw_variants, list) else []
 
     return {
-        "title": str(raw_brand.get("title") or "GAME"),
-        "cta": str(raw_brand.get("cta") or "IOS APP STORE & GOOGLE PLAY"),
+        "title": str(raw_brand.get("title") or config.get("name") or "APP"),
+        "cta": str(raw_brand.get("cta") or "DOWNLOAD NOW"),
+        "default_badge": str(raw_brand.get("default_badge") or "DOWNLOAD"),
         "bg": colors["bg"],
         "primary": colors["primary"],
         "accent": colors["accent"],
@@ -205,6 +206,8 @@ def crop_filter_for_mode(mode, w, h):
         )
     if mode == "fit_wide":
         return f"scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos"
+    if mode == "fill_vertical":
+        return f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}"
     fh = 880
     return (
         f"scale={w}:{fh}:force_original_aspect_ratio=increase:flags=lanczos,"
@@ -243,7 +246,7 @@ def render_short(pack, recipe, out_path, cycle=0):
     w, h = 1080, 1920
     brand = _extract_brand(pack)
     config = pack.get("config") if isinstance(pack.get("config"), dict) else {}
-    slug = str(config.get("slug") or "game")
+    slug = str(config.get("slug") or "app")
     post_id = str(recipe.get("id") or "post")
 
     segments = recipe.get("segments") or [
@@ -269,7 +272,7 @@ def render_short(pack, recipe, out_path, cycle=0):
             "mode": "fit_wide",
             "top": brand["title"],
             "bottom": brand["cta"],
-            "badge": "PLAY FREE",
+            "badge": brand["default_badge"],
         },
     ]
 
@@ -372,14 +375,15 @@ def render_short(pack, recipe, out_path, cycle=0):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Render a 1080x1920 Short from a game marketing pack")
-    parser.add_argument("--game-root", default=".")
+    parser = argparse.ArgumentParser(description="Render a 1080x1920 vertical video from an app marketing pack")
+    parser.add_argument("--app-root", "--game-root", dest="app_root", default=".")
+    parser.add_argument("--marketing-dir", default="marketing")
     parser.add_argument("--post-id", required=True)
     parser.add_argument("--cycle", type=int, default=0)
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
-    pack = load_game_pack(args.game_root)
+    pack = load_app_pack(args.app_root, marketing_dir=args.marketing_dir)
     posts = pack["queue"].get("posts", []) if isinstance(pack["queue"], dict) else []
     recipe = next((p for p in posts if p.get("id") == args.post_id), None)
     if recipe is None:

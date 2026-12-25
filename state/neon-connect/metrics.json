@@ -1,6 +1,8 @@
 {
-  "updated_at": "2026-12-25T23:05:46.156619+00:00",
+  "updated_at": "2026-12-25T23:52:29.535622+00:00",
   "settling_days": 4,
+  "retention_available": false,
+  "installs_total": 0,
   "videos": {
     "0UjPRda-IOI": {
       "post_id": "en-brain-01",
@@ -11,6 +13,10 @@
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": 0,
       "privacy_status": "public",
       "upload_status": "processed"
     }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T22:58:20.451137+00:00",
+  "updated_at": "2026-12-25T23:06:12.789611+00:00",
   "settling_days": 4,
   "videos": {
     "J6Z_lpnuxms": {
@@ -7,7 +7,7 @@
       "persona": "commuter-traveler",
       "language": null,
       "published_at": "2026-12-25T19:20:25Z",
-      "views": 22,
+      "views": 23,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -19,7 +19,7 @@
       "persona": "ad-hating-buyer",
       "language": null,
       "published_at": "2026-12-25T19:05:41Z",
-      "views": 19,
+      "views": 21,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -31,7 +31,7 @@
       "persona": "upgrade-grinder",
       "language": null,
       "published_at": "2026-12-25T18:35:40Z",
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

@@ -1,0 +1,392 @@
+import argparse
+import hashlib
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+from engine.config import load_game_pack, parse_hex_rgb, resolve_source
+
+DEFAULT_PALETTE = {
+    "bg": (4, 9, 12),
+    "primary": (255, 184, 71),
+    "accent": (255, 92, 20),
+    "text": (255, 255, 255),
+    "muted": (199, 219, 224),
+}
+
+ENCODE_ARGS = [
+    "-c:v", "libx264",
+    "-profile:v", "high",
+    "-pix_fmt", "yuv420p",
+    "-r", "30",
+    "-crf", "19",
+    "-preset", "medium",
+]
+
+
+def _resolve_brand_asset(root, rel_path):
+    if not isinstance(rel_path, str) or not rel_path.strip():
+        return None
+    candidate = Path(rel_path.strip())
+    if not candidate.is_absolute():
+        candidate = root / candidate
+    resolved = candidate.resolve()
+    return resolved if resolved.is_file() else None
+
+
+def _extract_brand(pack):
+    root = Path(pack["root"]).resolve()
+    config = pack.get("config") if isinstance(pack.get("config"), dict) else {}
+    raw_brand = config.get("brand") if isinstance(config.get("brand"), dict) else {}
+
+    colors = {}
+    for key, fallback in DEFAULT_PALETTE.items():
+        if key in raw_brand and raw_brand[key] is not None:
+            colors[key] = parse_hex_rgb(raw_brand[key])
+        else:
+            colors[key] = fallback
+
+    font_path = _resolve_brand_asset(root, raw_brand.get("font"))
+    music_path = _resolve_brand_asset(root, raw_brand.get("music"))
+    raw_variants = raw_brand.get("end_variants")
+    end_variants = [str(v).strip() for v in raw_variants if str(v).strip()] if isinstance(raw_variants, list) else []
+
+    return {
+        "title": str(raw_brand.get("title") or "GAME"),
+        "cta": str(raw_brand.get("cta") or "IOS APP STORE & GOOGLE PLAY"),
+        "bg": colors["bg"],
+        "primary": colors["primary"],
+        "accent": colors["accent"],
+        "text": colors["text"],
+        "muted": colors["muted"],
+        "font": str(font_path) if font_path else None,
+        "music": music_path,
+        "end_variants": end_variants,
+    }
+
+
+def _load_font(font_path, size):
+    if font_path:
+        return ImageFont.truetype(font_path, size)
+    for fallback in (
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ):
+        if Path(fallback).is_file():
+            return ImageFont.truetype(fallback, size)
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def fit_font(font_path, text, max_w, max_h, start_size):
+    size = start_size
+    while size > 20:
+        font = _load_font(font_path, size)
+        bb = font.getbbox(text)
+        if (bb[2] - bb[0]) <= max_w and (bb[3] - bb[1]) <= max_h:
+            return font, bb
+        size -= 2
+    font = _load_font(font_path, 20)
+    return font, font.getbbox(text)
+
+
+def wrap_lines(text, max_chars=22):
+    words = text.split()
+    lines = []
+    current = []
+    for word in words:
+        candidate = " ".join(current + [word])
+        if current and len(candidate) > max_chars:
+            lines.append(" ".join(current))
+            current = [word]
+        else:
+            current.append(word)
+    if current:
+        lines.append(" ".join(current))
+    return lines[:2]
+
+
+def draw_centered_block(draw, font_path, lines, w, box_y, box_h, color, max_size, stroke_w=7):
+    total_lines = len(lines)
+    slot_h = box_h // max(1, total_lines)
+    rendered = []
+    for line in lines:
+        font, bb = fit_font(font_path, line, int(w * 0.90), int(slot_h * 0.80), max_size)
+        rendered.append((line, font, bb))
+    total_h = sum(bb[3] - bb[1] for _, _, bb in rendered) + (total_lines - 1) * 14
+    cursor_y = box_y + (box_h - total_h) // 2
+    fill_rgba = color + (255,) if draw.mode == "RGBA" else color
+    stroke_rgba = (0, 0, 0, 240) if draw.mode == "RGBA" else (0, 0, 0)
+    for line, font, bb in rendered:
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        x = (w - tw) // 2 - bb[0]
+        y = cursor_y - bb[1]
+        draw.text((x, y), line, font=font, fill=fill_rgba, stroke_width=stroke_w, stroke_fill=stroke_rgba)
+        cursor_y += th + 14
+
+
+def build_overlay_png(out_path, w, h, top_text, bottom_text, badge_text, brand):
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    font_path = brand["font"]
+
+    if top_text:
+        draw.rectangle([0, 72, w, 392], fill=brand["bg"] + (185,))
+        draw.rectangle([90, 386, w - 90, 392], fill=brand["accent"] + (235,))
+        draw_centered_block(draw, font_path, wrap_lines(top_text.upper(), 18), w, 96, 276, brand["primary"], 86, stroke_w=7)
+
+    if badge_text:
+        pill_w, pill_h = 620, 72
+        px = (w - pill_w) // 2
+        py = 1455
+        draw.rounded_rectangle([px, py, px + pill_w, py + pill_h], radius=14, fill=brand["accent"] + (235,))
+        font, bb = fit_font(font_path, badge_text.upper(), pill_w - 40, pill_h - 18, 42)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        draw.text(
+            (px + (pill_w - tw) // 2 - bb[0], py + (pill_h - th) // 2 - bb[1]),
+            badge_text.upper(),
+            font=font,
+            fill=brand["text"] + (255,),
+        )
+
+    if bottom_text:
+        draw.rectangle([0, 1555, w, 1735], fill=brand["bg"] + (190,))
+        draw_centered_block(draw, font_path, wrap_lines(bottom_text.upper(), 24), w, 1568, 152, brand["text"], 52, stroke_w=5)
+
+    img.save(out_path, "PNG")
+
+
+def build_endcard_mp4(work_dir, w, h, dur, subtitle, out_path, brand):
+    png = work_dir / "endcard.png"
+    img = Image.new("RGB", (w, h), brand["bg"])
+    draw = ImageDraw.Draw(img)
+    font_path = brand["font"]
+
+    draw.rectangle([120, int(h * 0.34), w - 120, int(h * 0.34) + 8], fill=brand["accent"])
+    draw_centered_block(draw, font_path, [brand["title"].upper()], w, int(h * 0.36), 190, brand["text"], 132, stroke_w=0)
+    draw_centered_block(draw, font_path, wrap_lines(subtitle.upper(), 22), w, int(h * 0.49), 150, brand["primary"], 64, stroke_w=0)
+    draw_centered_block(draw, font_path, [brand["cta"].upper()], w, int(h * 0.60), 90, brand["muted"], 40, stroke_w=0)
+    draw.rectangle([120, int(h * 0.68), w - 120, int(h * 0.68) + 8], fill=brand["accent"])
+    img.save(png, "PNG")
+
+    subprocess.run(
+        [
+            "ffmpeg", "-loglevel", "error", "-y",
+            "-loop", "1", "-t", f"{dur:.2f}", "-i", str(png),
+            "-vf", f"fps=30,scale={w}:{h},setsar=1",
+            "-an", *ENCODE_ARGS, str(out_path),
+        ],
+        check=True,
+    )
+
+
+def crop_filter_for_mode(mode, w, h):
+    if mode == "zoom_left":
+        fh = 900
+        return (
+            f"scale={w}:{fh}:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop={w}:{fh}:max(0\\,(iw-{w})/2-140):(ih-{fh})/2"
+        )
+    if mode == "zoom_right":
+        fh = 900
+        return (
+            f"scale={w}:{fh}:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop={w}:{fh}:min(iw-{w}\\,(iw-{w})/2+140):(ih-{fh})/2"
+        )
+    if mode == "punch_in":
+        fh = 1040
+        return (
+            f"scale={w}:{fh}:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop={w}:{fh}:(iw-{w})/2:(ih-{fh})/2"
+        )
+    if mode == "fit_wide":
+        return f"scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos"
+    fh = 880
+    return (
+        f"scale={w}:{fh}:force_original_aspect_ratio=increase:flags=lanczos,"
+        f"crop={w}:{fh}:(iw-{w})/2:(ih-{fh})/2"
+    )
+
+
+def probe_duration(path):
+    out = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+        text=True,
+    ).strip()
+    return float(out)
+
+
+def _resolve_segment_source(pack, recipe, seg):
+    if isinstance(seg, dict) and isinstance(seg.get("source"), str) and seg["source"].strip():
+        return resolve_source(pack, seg)
+    return resolve_source(pack, recipe)
+
+
+def _select_end_subtitle(brand, recipe, cycle):
+    variants = []
+    recipe_sub = recipe.get("end_subtitle")
+    if isinstance(recipe_sub, str) and recipe_sub.strip():
+        variants.append(recipe_sub.strip())
+    for item in brand["end_variants"]:
+        if item not in variants:
+            variants.append(item)
+    if not variants:
+        variants.append(brand["cta"])
+    return variants[cycle % len(variants)]
+
+
+def render_short(pack, recipe, out_path, cycle=0):
+    w, h = 1080, 1920
+    brand = _extract_brand(pack)
+    config = pack.get("config") if isinstance(pack.get("config"), dict) else {}
+    slug = str(config.get("slug") or "game")
+    post_id = str(recipe.get("id") or "post")
+
+    segments = recipe.get("segments") or [
+        {
+            "start": 0.5,
+            "dur": 4.5,
+            "mode": "zoom_center",
+            "top": recipe.get("hook_top", brand["title"]),
+            "bottom": recipe.get("hook_bottom", brand["cta"]),
+            "badge": recipe.get("badge", brand["title"]),
+        },
+        {
+            "start": 10.5,
+            "dur": 4.5,
+            "mode": "zoom_right",
+            "top": recipe.get("mid_top", brand["title"]),
+            "bottom": recipe.get("hook_bottom", brand["cta"]),
+            "badge": recipe.get("badge", brand["title"]),
+        },
+        {
+            "start": 22.0,
+            "dur": 3.0,
+            "mode": "fit_wide",
+            "top": brand["title"],
+            "bottom": brand["cta"],
+            "badge": "PLAY FREE",
+        },
+    ]
+
+    duration_cache = {}
+    work = Path(tempfile.mkdtemp(prefix=f"{slug}-short-"))
+    try:
+        parts = []
+        shift = (cycle % 5) * 0.35
+        sat = 1.0 + ((cycle % 3) * 0.03)
+
+        for idx, seg in enumerate(segments):
+            src_path = _resolve_segment_source(pack, recipe, seg)
+            src_key = str(src_path)
+            if src_key not in duration_cache:
+                duration_cache[src_key] = probe_duration(src_path)
+            src_dur = duration_cache[src_key]
+
+            dur = float(seg["dur"])
+            raw_start = float(seg["start"]) + (shift if dur <= 6.0 else shift * 0.5)
+            start = max(0.0, min(raw_start, max(0.0, src_dur - dur - 0.2)))
+            mode = seg.get("mode", "zoom_center")
+            fg_filter = crop_filter_for_mode(mode, w, h)
+
+            overlay_png = work / f"ov_{idx}.png"
+            build_overlay_png(
+                overlay_png,
+                w,
+                h,
+                seg.get("top", ""),
+                seg.get("bottom", ""),
+                seg.get("badge", ""),
+                brand,
+            )
+
+            seg_out = work / f"seg_{idx}.mp4"
+            subprocess.run(
+                [
+                    "ffmpeg", "-loglevel", "error", "-y",
+                    "-ss", f"{start:.2f}", "-t", f"{dur:.2f}", "-i", src_key,
+                    "-i", str(overlay_png),
+                    "-filter_complex",
+                    f"[0:v]fps=30,eq=saturation={sat:.2f},split[a][b];"
+                    f"[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=26:2,eq=brightness=-0.26[bg];"
+                    f"[b]{fg_filter}[fg];"
+                    f"[bg][fg]overlay=(W-w)/2:(H-h)/2[mid];"
+                    f"[mid][1:v]overlay=0:0,setsar=1[v]",
+                    "-map", "[v]", "-an", *ENCODE_ARGS, str(seg_out),
+                ],
+                check=True,
+            )
+            parts.append(seg_out)
+
+        end_sub = _select_end_subtitle(brand, recipe, cycle)
+        end_mp4 = work / "end.mp4"
+        build_endcard_mp4(work, w, h, 2.2, end_sub, end_mp4, brand)
+        parts.append(end_mp4)
+
+        concat_file = work / "concat.txt"
+        concat_file.write_text("\n".join(f"file '{p.as_posix()}'" for p in parts) + "\n", encoding="utf-8")
+        total = sum(probe_duration(p) for p in parts)
+        fade_st = max(0.0, total - 1.4)
+
+        out_target = Path(out_path)
+        out_target.parent.mkdir(parents=True, exist_ok=True)
+
+        music_path = brand["music"]
+        if music_path is not None and music_path.is_file():
+            music_dur = probe_duration(music_path)
+            max_offset = max(1, min(38, int(music_dur)))
+            digest = hashlib.sha256(f"{slug}:{post_id}:{cycle}".encode("utf-8")).hexdigest()
+            music_offset = int(digest[:6], 16) % max_offset
+            subprocess.run(
+                [
+                    "ffmpeg", "-loglevel", "error", "-y",
+                    "-f", "concat", "-safe", "0", "-i", str(concat_file),
+                    "-stream_loop", "-1", "-ss", str(music_offset), "-i", str(music_path),
+                    "-filter_complex", f"[1:a]atrim=0:{total:.3f},afade=t=out:st={fade_st:.3f}:d=1.4,volume=0.82[a]",
+                    "-map", "0:v", "-map", "[a]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                    "-shortest", "-movflags", "+faststart", str(out_target),
+                ],
+                check=True,
+            )
+        else:
+            subprocess.run(
+                [
+                    "ffmpeg", "-loglevel", "error", "-y",
+                    "-f", "concat", "-safe", "0", "-i", str(concat_file),
+                    "-f", "lavfi", "-t", f"{total:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+                    "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                    "-shortest", "-movflags", "+faststart", str(out_target),
+                ],
+                check=True,
+            )
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+    return Path(out_path)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Render a 1080x1920 Short from a game marketing pack")
+    parser.add_argument("--game-root", default=".")
+    parser.add_argument("--post-id", required=True)
+    parser.add_argument("--cycle", type=int, default=0)
+    parser.add_argument("--out", required=True)
+    args = parser.parse_args()
+
+    pack = load_game_pack(args.game_root)
+    posts = pack["queue"].get("posts", []) if isinstance(pack["queue"], dict) else []
+    recipe = next((p for p in posts if p.get("id") == args.post_id), None)
+    if recipe is None:
+        raise SystemExit(f"Post id not found: {args.post_id}")
+    out = render_short(pack, recipe, args.out, cycle=args.cycle)
+    print(f"Rendered {out} ({round(out.stat().st_size / (1024 * 1024), 2)} MB, {probe_duration(out):.2f}s)")
+
+
+if __name__ == "__main__":
+    main()

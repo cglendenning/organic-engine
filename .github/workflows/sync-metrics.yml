@@ -1,0 +1,62 @@
+name: Sync Organic Metrics
+
+on:
+  workflow_call:
+    inputs:
+      engine_ref:
+        description: Git ref of cglendenning/organic-engine to check out
+        required: false
+        type: string
+        default: 'main'
+    secrets:
+      YOUTUBE_CLIENT_ID:
+        required: false
+      YOUTUBE_CLIENT_SECRET:
+        required: false
+      YOUTUBE_REFRESH_TOKEN:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout calling game repository
+        uses: actions/checkout@v4
+        with:
+          path: game
+
+      - name: Checkout organic-engine
+        uses: actions/checkout@v4
+        with:
+          repository: cglendenning/organic-engine
+          ref: ${{ inputs.engine_ref }}
+          path: organic-engine
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Sync YouTube analytics metrics
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: PYTHONPATH=organic-engine python3 -m engine.publish --game-root game --sync-metrics
+
+      - name: Commit updated metrics
+        working-directory: game
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f marketing/metrics.json ]; then
+            git add marketing/metrics.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync organic YouTube metrics"
+            git pull --rebase
+            git push
+          fi

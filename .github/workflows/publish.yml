@@ -1,0 +1,122 @@
+name: Publish Organic Short
+
+on:
+  workflow_call:
+    inputs:
+      post_id:
+        description: Optional specific post id from marketing/queue.json
+        required: false
+        type: string
+        default: ''
+      target:
+        description: Publishing target (auto, youtube, bluesky, tiktok, instagram, webhook, all)
+        required: false
+        type: string
+        default: 'auto'
+      jitter_max_seconds:
+        description: Maximum random cadence jitter delay in seconds before publishing
+        required: false
+        type: number
+        default: 0
+      engine_ref:
+        description: Git ref of cglendenning/organic-engine to check out
+        required: false
+        type: string
+        default: 'main'
+      public_video_url:
+        description: Optional public video URL for channels requiring a hosted media URL
+        required: false
+        type: string
+        default: ''
+    secrets:
+      YOUTUBE_CLIENT_ID:
+        required: false
+      YOUTUBE_CLIENT_SECRET:
+        required: false
+      YOUTUBE_REFRESH_TOKEN:
+        required: false
+      BSKY_HANDLE:
+        required: false
+      BSKY_APP_PASSWORD:
+        required: false
+      TIKTOK_ACCESS_TOKEN:
+        required: false
+      IG_USER_ID:
+        required: false
+      IG_ACCESS_TOKEN:
+        required: false
+      ORGANIC_WEBHOOK_URL:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout calling game repository
+        uses: actions/checkout@v4
+        with:
+          path: game
+
+      - name: Checkout organic-engine
+        uses: actions/checkout@v4
+        with:
+          repository: cglendenning/organic-engine
+          ref: ${{ inputs.engine_ref }}
+          path: organic-engine
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install media tools
+        run: |
+          python3 -m pip install --quiet pillow
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Lint game marketing pack
+        run: PYTHONPATH=organic-engine python3 -m engine.publish --game-root game --lint
+
+      - name: Render and publish organic Short
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ORGANIC_WEBHOOK_URL: ${{ secrets.ORGANIC_WEBHOOK_URL }}
+          INPUT_POST_ID: ${{ inputs.post_id }}
+          INPUT_TARGET: ${{ inputs.target }}
+          INPUT_JITTER_MAX_SECONDS: ${{ inputs.jitter_max_seconds }}
+          INPUT_PUBLIC_VIDEO_URL: ${{ inputs.public_video_url }}
+        run: |
+          args=(--game-root game --target "$INPUT_TARGET" --jitter-max-seconds "$INPUT_JITTER_MAX_SECONDS")
+          if [ -n "$INPUT_POST_ID" ]; then
+            args+=(--post-id "$INPUT_POST_ID")
+          fi
+          if [ -n "$INPUT_PUBLIC_VIDEO_URL" ]; then
+            args+=(--public-video-url "$INPUT_PUBLIC_VIDEO_URL")
+          fi
+          PYTHONPATH=organic-engine python3 -m engine.publish "${args[@]}"
+
+      - name: Commit updated publish history
+        working-directory: game
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f marketing/history.json ]; then
+            git add marketing/history.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record automated organic Short publish"
+            git pull --rebase
+            git push
+          fi

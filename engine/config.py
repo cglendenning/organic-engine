@@ -63,6 +63,7 @@ def load_app_pack(app_root, marketing_dir="marketing"):
         "history": resolved_marketing / "history.json",
         "metrics": resolved_marketing / "metrics.json",
         "pace": resolved_marketing / "pace.json",
+        "installs": resolved_marketing / "installs.json",
     }
     return {
         "root": root,
@@ -72,6 +73,7 @@ def load_app_pack(app_root, marketing_dir="marketing"):
         "history": load_json(paths["history"], []),
         "metrics": load_json(paths["metrics"], {}),
         "pace": load_json(paths["pace"], {}),
+        "installs": load_json(paths["installs"], {}),
         "paths": paths,
     }
 

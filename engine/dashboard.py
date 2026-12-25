@@ -102,6 +102,9 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
     total_views = 0
     total_likes = 0
     total_comments = 0
+    total_subs = 0
+    total_installs = int(metrics.get("installs_total", 0) or 0) if isinstance(metrics, dict) else 0
+    retention_pcts = []
     post_perf = {}
     persona_perf = {}
     settled_count = 0
@@ -112,14 +115,25 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
         views = int(info.get("views", 0) or 0)
         likes = int(info.get("likes", 0) or 0)
         comments = int(info.get("comments", 0) or 0)
+        subs = int(info.get("subscribers_gained", 0) or 0)
+        installs = int(info.get("attributed_installs", 0) or 0)
+        avg_pct = info.get("avg_view_pct")
         total_views += views
         total_likes += likes
         total_comments += comments
+        total_subs += subs
+        if isinstance(avg_pct, (int, float)) and avg_pct > 0:
+            retention_pcts.append(float(avg_pct))
 
         settled = _is_video_settled(info, now_dt, pace_cfg["settling_days"])
         if settled:
             settled_count += 1
-        weighted = _video_weighted_score(views, likes, comments)
+        weighted = _video_weighted_score(
+            views, likes, comments,
+            avg_view_pct=avg_pct,
+            subscribers_gained=subs,
+            attributed_installs=installs,
+        )
         pid = info.get("post_id") or vid
         p_obj = post_by_id.get(pid, {})
         persona = info.get("persona") or _post_persona(p_obj) or "default"
@@ -133,6 +147,9 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "views": 0,
             "likes": 0,
             "comments": 0,
+            "subscribers_gained": 0,
+            "attributed_installs": 0,
+            "avg_pcts": [],
             "videos": 0,
             "settled_scores": [],
             "video_ids": [],
@@ -140,6 +157,10 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
         entry["views"] += views
         entry["likes"] += likes
         entry["comments"] += comments
+        entry["subscribers_gained"] += subs
+        entry["attributed_installs"] += installs
+        if isinstance(avg_pct, (int, float)) and avg_pct > 0:
+            entry["avg_pcts"].append(float(avg_pct))
         entry["videos"] += 1
         entry["video_ids"].append(vid)
         if settled:
@@ -151,12 +172,19 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "views": 0,
             "likes": 0,
             "comments": 0,
+            "subscribers_gained": 0,
+            "attributed_installs": 0,
+            "avg_pcts": [],
             "videos": 0,
             "settled_scores": [],
         })
         pg["views"] += views
         pg["likes"] += likes
         pg["comments"] += comments
+        pg["subscribers_gained"] += subs
+        pg["attributed_installs"] += installs
+        if isinstance(avg_pct, (int, float)) and avg_pct > 0:
+            pg["avg_pcts"].append(float(avg_pct))
         pg["videos"] += 1
         if settled:
             pg["settled_scores"].append(weighted)
@@ -179,6 +207,7 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
         views = perf.get("views", 0)
         likes = perf.get("likes", 0)
         comments = perf.get("comments", 0)
+        pcts = perf.get("avg_pcts") or []
         persona_rows.append({
             "language": lang,
             "persona": persona,
@@ -188,6 +217,9 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "views": views,
             "likes": likes,
             "comments": comments,
+            "subscribers_gained": perf.get("subscribers_gained", 0),
+            "attributed_installs": perf.get("attributed_installs", 0),
+            "avg_view_pct": round(sum(pcts) / len(pcts), 1) if pcts else None,
             "engagement_rate": round((likes + comments) / views, 4) if views > 0 else 0.0,
             "settled_score": round(sum(scores) / len(scores), 1) if scores else None,
         })
@@ -200,6 +232,8 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
         views = perf["views"]
         likes = perf["likes"]
         comments = perf["comments"]
+        pcts = perf["avg_pcts"]
+        last_vid = perf["video_ids"][-1] if perf["video_ids"] else None
         top_posts.append({
             "post_id": pid,
             "title": perf["title"],
@@ -208,10 +242,14 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "views": views,
             "likes": likes,
             "comments": comments,
+            "subscribers_gained": perf["subscribers_gained"],
+            "attributed_installs": perf["attributed_installs"],
+            "avg_view_pct": round(sum(pcts) / len(pcts), 1) if pcts else None,
             "engagement_rate": round((likes + comments) / views, 4) if views > 0 else 0.0,
             "settled_score": round(sum(scores) / len(scores), 1) if scores else None,
             "score_multiplier": score_post(p_obj, metrics, now=now_dt, settling_days=pace_cfg["settling_days"]),
-            "url": f"https://youtube.com/shorts/{perf['video_ids'][-1]}" if perf["video_ids"] else None,
+            "url": f"https://youtube.com/shorts/{last_vid}" if last_vid else None,
+            "studio_url": f"https://studio.youtube.com/video/{last_vid}/edit" if last_vid else None,
         })
     top_posts.sort(key=lambda r: (-(r["settled_score"] or -1), -r["views"]))
 
@@ -256,9 +294,11 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "language": entry.get("language") or p_obj.get("language"),
             "target": entry.get("target"),
             "url": entry.get("url"),
+            "studio_url": f"https://studio.youtube.com/video/{vid}/edit" if vid and entry.get("target") == "youtube" else None,
             "published_at": entry.get("published_at"),
             "views": vinfo.get("views"),
             "likes": vinfo.get("likes"),
+            "avg_view_pct": vinfo.get("avg_view_pct"),
         })
 
     yt_cfg = config.get("youtube") if isinstance(config.get("youtube"), dict) else {}
@@ -337,6 +377,10 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "views": total_views,
             "likes": total_likes,
             "comments": total_comments,
+            "subscribers_gained": total_subs,
+            "installs_total": total_installs,
+            "avg_view_pct": round(sum(retention_pcts) / len(retention_pcts), 1) if retention_pcts else None,
+            "retention_available": bool(metrics.get("retention_available")) if isinstance(metrics, dict) else False,
             "engagement_rate": round((total_likes + total_comments) / total_views, 4) if total_views > 0 else 0.0,
             "videos_tracked": len(videos),
             "settled_videos": settled_count,
@@ -684,6 +728,7 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
         { ok: a.safety.channel_id_configured, cls: a.safety.channel_id_configured ? 'ok' : 'warn', label: a.safety.channel_id_configured ? 'Channel ID Guard' : 'No Channel ID Set' },
         { ok: true, cls: a.safety.repeat_policy === 'never' ? 'ok' : 'warn', label: `Repeat: ${a.safety.repeat_policy}` },
         { ok: true, cls: a.pace.adaptive ? 'ok' : '', label: a.pace.adaptive ? `Adaptive ${a.pace.rate}/${a.pace.ceiling}/day` : `Fixed ${a.pace.youtube_daily_cap}/day` },
+        { ok: true, cls: a.performance.retention_available ? 'ok' : '', label: a.performance.retention_available ? `Avg Retention: ${a.performance.avg_view_pct}%` : 'Retention API Ready' },
         { ok: true, cls: a.safety.fleet_enabled ? 'ok' : '', label: a.safety.fleet_enabled ? 'Fleet Linked' : 'Fleet Off' },
       ];
       const lintHtml = a.lint.errors.length
@@ -717,7 +762,7 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
       if (!rows.length) { el.innerHTML = '<div class="muted">No audience data yet.</div>'; return; }
       const maxScore = Math.max(1, ...rows.map(r => r.settled_score || r.views || 0));
       el.innerHTML = `<table>
-        <thead><tr><th>App</th><th>Lang</th><th>Persona</th><th>Views</th><th>Settled Score</th><th>Left</th></tr></thead>
+        <thead><tr><th>App</th><th>Lang</th><th>Persona</th><th>Views</th><th>Avg %</th><th>Settled</th><th>Left</th></tr></thead>
         <tbody>${rows.slice(0, 15).map(r => {
           const scoreVal = r.settled_score != null ? r.settled_score : r.views;
           const pct = Math.min(100, Math.round((scoreVal / maxScore) * 100));
@@ -726,6 +771,7 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
             <td class="mono">${esc(r.language)}</td>
             <td><strong>${esc(r.persona)}</strong><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></td>
             <td>${fmtNum(r.views)}</td>
+            <td class="mono">${r.avg_view_pct != null ? r.avg_view_pct + '%' : '<span class="muted">-</span>'}</td>
             <td>${r.settled_score != null ? fmtNum(r.settled_score) : '<span class="muted">settling</span>'}</td>
             <td>${r.clips_left}</td>
           </tr>`;
@@ -736,13 +782,14 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
       const el = document.getElementById('top-posts-table');
       if (!rows.length) { el.innerHTML = '<div class="muted">No tracked YouTube metrics yet.</div>'; return; }
       el.innerHTML = `<table>
-        <thead><tr><th>App</th><th>Hook / Title</th><th>Views</th><th>Likes</th><th>Weight</th></tr></thead>
+        <thead><tr><th>App</th><th>Hook / Title</th><th>Views</th><th>Avg %</th><th>Weight</th><th>Actions</th></tr></thead>
         <tbody>${rows.slice(0, 12).map(r => `<tr>
           <td>${esc(r.app_name || '')}</td>
-          <td>${r.url ? `<a href="${esc(r.url)}" target="_blank">${esc(r.title)}</a>` : esc(r.title)}<div class="muted mono">${esc(r.post_id)} • ${esc(r.persona || '-')}</div></td>
+          <td>${r.url ? `<a href="${esc(r.url)}" target="_blank">${esc(r.title)}</a>` : esc(r.title)}<div class="muted mono">${esc(r.post_id)} • ${esc(r.persona || '-')}${r.attributed_installs ? ' • ' + r.attributed_installs + ' installs' : ''}</div></td>
           <td>${fmtNum(r.views)}</td>
-          <td>${fmtNum(r.likes)}</td>
+          <td class="mono">${r.avg_view_pct != null ? r.avg_view_pct + '%' : '<span class="muted">-</span>'}</td>
           <td class="mono">${r.score_multiplier}x</td>
+          <td>${r.studio_url ? `<a href="${esc(r.studio_url)}" target="_blank" title="Attach Related Video in YouTube Studio">Studio</a>` : '-'}</td>
         </tr>`).join('')}</tbody></table>`;
     }
 
@@ -750,14 +797,15 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
       const el = document.getElementById('recent-table');
       if (!rows.length) { el.innerHTML = '<div class="muted">No published posts recorded yet.</div>'; return; }
       el.innerHTML = `<table>
-        <thead><tr><th>Time</th><th>App</th><th>Target</th><th>Post</th><th>Views</th><th>Link</th></tr></thead>
+        <thead><tr><th>Time</th><th>App</th><th>Target</th><th>Post</th><th>Views</th><th>Avg %</th><th>Links</th></tr></thead>
         <tbody>${rows.slice(0, 20).map(r => `<tr>
           <td class="muted">${esc(fmtDate(r.published_at))}</td>
           <td>${esc(r.app_name)}</td>
           <td class="mono">${esc(r.target)}</td>
           <td>${esc(r.title)}<div class="muted mono">${esc(r.post_id)}</div></td>
           <td>${r.views != null ? fmtNum(r.views) : '-'}</td>
-          <td>${r.url ? `<a href="${esc(r.url)}" target="_blank">Open</a>` : '-'}</td>
+          <td class="mono">${r.avg_view_pct != null ? r.avg_view_pct + '%' : '-'}</td>
+          <td>${r.url ? `<a href="${esc(r.url)}" target="_blank">Short</a>` : '-'}${r.studio_url ? ` • <a href="${esc(r.studio_url)}" target="_blank">Studio</a>` : ''}</td>
         </tr>`).join('')}</tbody></table>`;
     }
 

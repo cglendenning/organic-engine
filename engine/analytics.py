@@ -52,8 +52,81 @@ def extract_youtube_video_id(url):
     return None
 
 
-def _video_weighted_score(views, likes, comments):
-    return float(views) + 12.0 * float(likes) + 25.0 * float(comments)
+def _video_weighted_score(views, likes, comments, avg_view_pct=None, subscribers_gained=0, attributed_installs=0):
+    base = (
+        float(views)
+        + 12.0 * float(likes)
+        + 25.0 * float(comments)
+        + 80.0 * float(subscribers_gained or 0)
+        + 250.0 * float(attributed_installs or 0)
+    )
+    if avg_view_pct is not None and float(avg_view_pct) > 0:
+        retention_factor = max(0.4, min(2.0, float(avg_view_pct) / 70.0))
+        return base * retention_factor
+    return base
+
+
+def correlate_installs(installs_data):
+    """Parse optional installs.json into per-post UTM counts and daily totals."""
+    by_post = {}
+    daily_totals = {}
+    total_installs = 0
+    if not isinstance(installs_data, dict):
+        return {"by_post": by_post, "daily_totals": daily_totals, "total_installs": 0}
+
+    raw_utm = installs_data.get("utm_campaigns")
+    if isinstance(raw_utm, dict):
+        for pid, val in raw_utm.items():
+            try:
+                cnt = max(0, int(val))
+            except (TypeError, ValueError):
+                continue
+            if cnt > 0:
+                by_post[str(pid)] = by_post.get(str(pid), 0) + cnt
+
+    raw_daily = installs_data.get("daily")
+    if isinstance(raw_daily, dict):
+        for day, val in raw_daily.items():
+            if isinstance(val, dict):
+                cnt = int(val.get("ios", 0) or 0) + int(val.get("android", 0) or 0) + int(val.get("total", 0) or 0)
+                if val.get("total") is not None and (val.get("ios") is not None or val.get("android") is not None):
+                    cnt = int(val.get("total", 0) or 0)
+            else:
+                try:
+                    cnt = int(val or 0)
+                except (TypeError, ValueError):
+                    cnt = 0
+            if cnt > 0:
+                daily_totals[str(day)] = daily_totals.get(str(day), 0) + cnt
+                total_installs += cnt
+
+    raw_events = installs_data.get("events")
+    if isinstance(raw_events, list):
+        for ev in raw_events:
+            if not isinstance(ev, dict):
+                continue
+            try:
+                cnt = max(0, int(ev.get("installs", 1) or 0))
+            except (TypeError, ValueError):
+                continue
+            if cnt <= 0:
+                continue
+            camp = ev.get("utm_campaign") or ev.get("post_id")
+            if isinstance(camp, str) and camp.strip():
+                by_post[camp.strip()] = by_post.get(camp.strip(), 0) + cnt
+            day = ev.get("date")
+            if isinstance(day, str) and day.strip():
+                d_key = day.strip()[:10]
+                daily_totals[d_key] = daily_totals.get(d_key, 0) + cnt
+                total_installs += cnt
+
+    if total_installs == 0 and by_post:
+        total_installs = sum(by_post.values())
+    return {
+        "by_post": by_post,
+        "daily_totals": daily_totals,
+        "total_installs": total_installs,
+    }
 
 
 def _post_persona(post):
@@ -75,8 +148,18 @@ def _is_video_settled(info, now_dt, settling_days):
     return (now_dt - pub_dt) >= timedelta(days=settling_days)
 
 
-def build_metrics_from_videos(pack, api_videos, id_tag_prefix=DEFAULT_ID_TAG_PREFIX, now=None, settling_days=DEFAULT_SETTLING_DAYS):
+def build_metrics_from_videos(
+    pack,
+    api_videos,
+    id_tag_prefix=DEFAULT_ID_TAG_PREFIX,
+    now=None,
+    settling_days=DEFAULT_SETTLING_DAYS,
+    retention_by_video=None,
+):
     now_dt = now or datetime.now(timezone.utc)
+    retention_map = retention_by_video if isinstance(retention_by_video, dict) else {}
+    install_summary = correlate_installs(pack.get("installs"))
+    installs_by_post = install_summary["by_post"]
     queue_posts = pack.get("queue", {}).get("posts", [])
     post_meta_map = {
         post["id"]: {
@@ -138,6 +221,11 @@ def build_metrics_from_videos(pack, api_videos, id_tag_prefix=DEFAULT_ID_TAG_PRE
         engagement_rate = round((likes + comments) / views, 6) if views > 0 else 0.0
         meta = video_meta[vid]
         published_at = snippet.get("publishedAt") or meta.get("published_at")
+        ret = retention_map.get(vid) if isinstance(retention_map.get(vid), dict) else {}
+        avg_view_pct = ret.get("avg_view_pct")
+        avg_view_duration_s = ret.get("avg_view_duration_s")
+        subscribers_gained = int(ret.get("subscribers_gained", 0) or 0)
+        attributed_installs = int(installs_by_post.get(meta["post_id"], 0) or 0)
         videos[vid] = {
             "post_id": meta["post_id"],
             "persona": meta["persona"],
@@ -147,6 +235,10 @@ def build_metrics_from_videos(pack, api_videos, id_tag_prefix=DEFAULT_ID_TAG_PRE
             "likes": likes,
             "comments": comments,
             "engagement_rate": engagement_rate,
+            "avg_view_duration_s": avg_view_duration_s,
+            "avg_view_pct": avg_view_pct,
+            "subscribers_gained": subscribers_gained,
+            "attributed_installs": attributed_installs,
             "privacy_status": status.get("privacyStatus"),
             "upload_status": status.get("uploadStatus"),
         }
@@ -156,7 +248,14 @@ def build_metrics_from_videos(pack, api_videos, id_tag_prefix=DEFAULT_ID_TAG_PRE
     for info in videos.values():
         if not _is_video_settled(info, now_dt, settling_days):
             continue
-        score = _video_weighted_score(info["views"], info["likes"], info["comments"])
+        score = _video_weighted_score(
+            info["views"],
+            info["likes"],
+            info["comments"],
+            avg_view_pct=info.get("avg_view_pct"),
+            subscribers_gained=info.get("subscribers_gained", 0),
+            attributed_installs=info.get("attributed_installs", 0),
+        )
         pid = info.get("post_id")
         if pid:
             post_buckets.setdefault(pid, []).append(score)
@@ -178,10 +277,31 @@ def build_metrics_from_videos(pack, api_videos, id_tag_prefix=DEFAULT_ID_TAG_PRE
     return {
         "updated_at": now_dt.isoformat(),
         "settling_days": settling_days,
+        "retention_available": bool(retention_map),
+        "installs_total": install_summary["total_installs"],
         "videos": videos,
         "post_scores": post_scores,
         "persona_scores": persona_scores,
     }
+
+
+def fetch_retention_safe(youtube_client, video_ids):
+    """Best-effort official YouTube Analytics API v2 fetch; never fails the run if scope isn't enabled yet."""
+    if youtube_client is None or not getattr(youtube_client, "access_token", None) or not video_ids:
+        return {}
+    if not hasattr(youtube_client, "fetch_video_retention"):
+        return {}
+    try:
+        return youtube_client.fetch_video_retention(video_ids)
+    except YouTubeError as exc:
+        if exc.status_code in (401, 403) or (exc.reason in ("forbidden", "insufficientPermissions", "accessNotConfigured")):
+            print(
+                f"::warning::YouTube Analytics API retention metrics unavailable ({exc.reason or exc}); "
+                "enable YouTube Analytics API & re-run --auth-youtube to unlock retention scoring.",
+                flush=True,
+            )
+            return {}
+        raise
 
 
 def sync_youtube_metrics(
@@ -238,12 +358,14 @@ def sync_youtube_metrics(
         ch = client.get_channel()
         api_videos = client.list_uploads(ch.get("uploads_playlist_id"))
 
+    retention_map = fetch_retention_safe(client, [v.get("id") for v in api_videos if isinstance(v, dict) and v.get("id")])
     metrics = build_metrics_from_videos(
         pack,
         api_videos,
         id_tag_prefix=id_tag_prefix,
         now=now,
         settling_days=settling_days,
+        retention_by_video=retention_map,
     )
     save_json(pack["paths"]["metrics"], metrics)
     return metrics
@@ -272,7 +394,14 @@ def score_post(post, metrics, now=None, settling_days=DEFAULT_SETTLING_DAYS):
         comments = int(info.get("comments", 0) or 0)
         pid = info.get("post_id") or vid
         post_views[pid] = post_views.get(pid, 0) + views
-        weighted = _video_weighted_score(views, likes, comments)
+        weighted = _video_weighted_score(
+            views,
+            likes,
+            comments,
+            avg_view_pct=info.get("avg_view_pct"),
+            subscribers_gained=info.get("subscribers_gained", 0),
+            attributed_installs=info.get("attributed_installs", 0),
+        )
         derived_post_buckets.setdefault(pid, []).append(weighted)
         persona = info.get("persona")
         if persona and views >= MIN_MEASURED_VIEWS:
@@ -446,6 +575,9 @@ def _settled_persona_scores(metrics, candidate_ids_by_persona, now_dt, settling_
             int(info.get("views", 0) or 0),
             int(info.get("likes", 0) or 0),
             int(info.get("comments", 0) or 0),
+            avg_view_pct=info.get("avg_view_pct"),
+            subscribers_gained=int(info.get("subscribers_gained", 0) or 0),
+            attributed_installs=int(info.get("attributed_installs", 0) or 0),
         )
         buckets[persona].append(score)
     return {

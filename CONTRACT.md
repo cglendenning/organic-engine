@@ -102,6 +102,11 @@ Each app registered in `apps.json` maps to a **GitHub Environment** inside `cgle
 6. **Fair Settling Window:** Videos younger than `settling_days` (default `4` days) are excluded from winner scoring and reach-drop checks.
 7. **Native Cross-Channel Fleet Brake:** All apps read and write `state/fleet-status.json` directly inside `organic-engine`. A suspension or strike on one channel pauses or warns peer apps automatically.
 
+- **Retention & Install Conversion Telemetry**:
+  - When the app's OAuth token includes `yt-analytics.readonly` (requested automatically by `--auth-youtube`) and YouTube Analytics API is enabled on its Google Cloud Project, `organic-engine` pulls official `averageViewDuration`, `averageViewPercentage`, and `subscribersGained` per Short and weights settled winner scores by retention (`avg_view_pct / 70.0`, clamped to `[0.4, 2.0]`). If the scope/API isn't enabled yet, it falls back cleanly to Data API v3 stats with a warning.
+  - Optional `state/<slug>/installs.json` (`{"utm_campaigns": {"<post_id>": N}, "daily": {"YYYY-MM-DD": {"ios": N, "android": N}}}`) correlates real store installs directly into scoring and the monitoring dashboard.
+  - `brand.search_cta` renders a high-contrast search pill (e.g. `SEARCH "TREAD SHRED" ON APP STORE & PLAY`) on generated end-cards so mobile Shorts viewers have a clear install path even though Shorts descriptions aren't clickable.
+
 ---
 
 ## 5. CLI & Monitoring App Contract

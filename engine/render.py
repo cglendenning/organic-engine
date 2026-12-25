@@ -53,9 +53,11 @@ def _extract_brand(pack):
     raw_variants = raw_brand.get("end_variants")
     end_variants = [str(v).strip() for v in raw_variants if str(v).strip()] if isinstance(raw_variants, list) else []
 
+    title_str = str(raw_brand.get("title") or config.get("name") or "APP")
     return {
-        "title": str(raw_brand.get("title") or config.get("name") or "APP"),
+        "title": title_str,
         "cta": str(raw_brand.get("cta") or "DOWNLOAD NOW"),
+        "search_cta": str(raw_brand.get("search_cta") or "").strip(),
         "default_badge": str(raw_brand.get("default_badge") or "DOWNLOAD"),
         "bg": colors["bg"],
         "primary": colors["primary"],
@@ -167,11 +169,23 @@ def build_endcard_mp4(work_dir, w, h, dur, subtitle, out_path, brand):
     draw = ImageDraw.Draw(img)
     font_path = brand["font"]
 
-    draw.rectangle([120, int(h * 0.34), w - 120, int(h * 0.34) + 8], fill=brand["accent"])
-    draw_centered_block(draw, font_path, [brand["title"].upper()], w, int(h * 0.36), 190, brand["text"], 132, stroke_w=0)
-    draw_centered_block(draw, font_path, wrap_lines(subtitle.upper(), 22), w, int(h * 0.49), 150, brand["primary"], 64, stroke_w=0)
-    draw_centered_block(draw, font_path, [brand["cta"].upper()], w, int(h * 0.60), 90, brand["muted"], 40, stroke_w=0)
-    draw.rectangle([120, int(h * 0.68), w - 120, int(h * 0.68) + 8], fill=brand["accent"])
+    draw.rectangle([120, int(h * 0.30), w - 120, int(h * 0.30) + 8], fill=brand["accent"])
+    draw_centered_block(draw, font_path, [brand["title"].upper()], w, int(h * 0.32), 185, brand["text"], 132, stroke_w=0)
+    draw_centered_block(draw, font_path, wrap_lines(subtitle.upper(), 22), w, int(h * 0.44), 140, brand["primary"], 62, stroke_w=0)
+
+    search_cta = brand.get("search_cta") or ""
+    if search_cta:
+        pill_x1, pill_x2 = 88, w - 88
+        pill_y1, pill_y2 = int(h * 0.55), int(h * 0.55) + 104
+        draw.rounded_rectangle([pill_x1, pill_y1, pill_x2, pill_y2], radius=20, fill=brand["accent"])
+        draw_centered_block(
+            draw, font_path, wrap_lines(search_cta.upper(), 28), w, pill_y1 + 8, pill_y2 - pill_y1 - 16, brand["text"], 42, stroke_w=0
+        )
+        draw_centered_block(draw, font_path, [brand["cta"].upper()], w, int(h * 0.63), 80, brand["muted"], 36, stroke_w=0)
+        draw.rectangle([120, int(h * 0.70), w - 120, int(h * 0.70) + 8], fill=brand["accent"])
+    else:
+        draw_centered_block(draw, font_path, [brand["cta"].upper()], w, int(h * 0.58), 90, brand["muted"], 40, stroke_w=0)
+        draw.rectangle([120, int(h * 0.66), w - 120, int(h * 0.66) + 8], fill=brand["accent"])
     img.save(png, "PNG")
 
     subprocess.run(

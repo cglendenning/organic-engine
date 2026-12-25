@@ -155,6 +155,7 @@ def load_registered_pack(
         "history": state_dir / "history.json",
         "metrics": state_dir / "metrics.json",
         "pace": state_dir / "pace.json",
+        "installs": state_dir / "installs.json",
     }
     return {
         "root": media_root,
@@ -167,6 +168,7 @@ def load_registered_pack(
         "history": load_json(paths["history"], []),
         "metrics": load_json(paths["metrics"], {}),
         "pace": load_json(paths["pace"], {}),
+        "installs": load_json(paths["installs"], {}),
         "paths": paths,
     }
 

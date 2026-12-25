@@ -6,10 +6,12 @@ from datetime import datetime, timezone
 
 YOUTUBE_SCOPE = (
     "https://www.googleapis.com/auth/youtube.upload "
-    "https://www.googleapis.com/auth/youtube.readonly"
+    "https://www.googleapis.com/auth/youtube.readonly "
+    "https://www.googleapis.com/auth/yt-analytics.readonly"
 )
 YOUTUBE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 YOUTUBE_API_BASE = "https://www.googleapis.com/youtube/v3"
+YOUTUBE_ANALYTICS_API_URL = "https://youtubeanalytics.googleapis.com/v2/reports"
 YOUTUBE_UPLOAD_URL = (
     "https://www.googleapis.com/upload/youtube/v3/videos"
     "?uploadType=resumable&part=snippet,status"
@@ -213,6 +215,77 @@ class YouTubeClient:
         if not identifiers:
             return []
         return self.fetch_videos_by_id(identifiers, part="snippet,statistics,status")
+
+    def fetch_video_retention(self, video_ids, start_date=None, end_date=None):
+        """Fetch official YouTube Analytics API v2 retention & subscriber metrics per video.
+
+        Returns {video_id: {avg_view_duration_s, avg_view_pct, estimated_minutes_watched, subscribers_gained}}.
+        Requires OAuth token with yt-analytics.readonly scope. Never scrapes HTML.
+        """
+        if not self.access_token:
+            return {}
+        unique_ids = []
+        seen = set()
+        for vid in video_ids or []:
+            cleaned = str(vid or "").strip()
+            if cleaned and cleaned not in seen:
+                seen.add(cleaned)
+                unique_ids.append(cleaned)
+        if not unique_ids:
+            return {}
+
+        now_date = datetime.now(timezone.utc).date()
+        end_str = end_date or now_date.isoformat()
+        start_str = start_date or f"{now_date.year - 1}-{now_date.month:02d}-{now_date.day:02d}"
+
+        results = {}
+        headers = self._auth_headers()
+        for offset in range(0, len(unique_ids), 50):
+            batch = unique_ids[offset:offset + 50]
+            params = {
+                "ids": "channel==MINE",
+                "startDate": start_str,
+                "endDate": end_str,
+                "metrics": "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,subscribersGained",
+                "dimensions": "video",
+                "filters": f"video=={','.join(batch)}",
+            }
+            url = f"{YOUTUBE_ANALYTICS_API_URL}?{urllib.parse.urlencode(params)}"
+            req = urllib.request.Request(url, headers=headers, method="GET")
+            try:
+                with self.urlopen(req, timeout=30) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                reason = parse_api_error_reason(exc)
+                raise YouTubeError(
+                    f"YouTube Analytics API failed: {reason}",
+                    reason=reason,
+                    status_code=exc.code,
+                ) from exc
+
+            col_headers = [h.get("name") for h in (payload.get("columnHeaders") or [])]
+            idx_map = {name: idx for idx, name in enumerate(col_headers) if name}
+            if "video" not in idx_map:
+                continue
+            for row in payload.get("rows") or []:
+                if not isinstance(row, list) or idx_map["video"] >= len(row):
+                    continue
+                vid = str(row[idx_map["video"]])
+                def _num(col_name, cast=float, default=0):
+                    i = idx_map.get(col_name)
+                    if i is None or i >= len(row) or row[i] is None:
+                        return default
+                    try:
+                        return cast(row[i])
+                    except (TypeError, ValueError):
+                        return default
+                results[vid] = {
+                    "avg_view_duration_s": round(_num("averageViewDuration", float, 0.0), 2),
+                    "avg_view_pct": round(_num("averageViewPercentage", float, 0.0), 2),
+                    "estimated_minutes_watched": round(_num("estimatedMinutesWatched", float, 0.0), 2),
+                    "subscribers_gained": _num("subscribersGained", int, 0),
+                }
+        return results
 
     def upload_video(
         self,

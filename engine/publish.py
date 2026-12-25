@@ -18,6 +18,7 @@ from engine.analytics import (
     build_metrics_from_videos,
     count_remaining_stock,
     extract_youtube_video_id,
+    fetch_retention_safe,
     format_audience_summary,
     reconcile_posted_history,
     score_post,
@@ -889,12 +890,16 @@ def execute_publish(
 
         # Reconcile YouTube's own upload list so lost commits can never cause duplicate uploads
         effective_history = reconcile_posted_history(queue, history, channel_videos=videos, id_tag_prefix=id_prefix)
+        retention_map = fetch_retention_safe(
+            yt_client, [v.get("id") for v in videos if isinstance(v, dict) and v.get("id")]
+        )
         metrics = build_metrics_from_videos(
             pack,
             videos,
             id_tag_prefix=id_prefix,
             now=now_dt,
             settling_days=pace_cfg["settling_days"],
+            retention_by_video=retention_map,
         )
         save_json(pack["paths"]["metrics"], metrics)
 

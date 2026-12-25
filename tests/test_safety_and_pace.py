@@ -14,6 +14,8 @@ if str(ENGINE_ROOT) not in sys.path:
 
 from engine.analytics import (
     build_metrics_from_videos,
+    correlate_installs,
+    fetch_retention_safe,
     reconcile_posted_history,
     score_post,
     select_next_post,
@@ -626,6 +628,90 @@ class SafetyAndPaceTests(unittest.TestCase):
         self.assertEqual(dash_data["summary"]["total_apps"], 2)
         self.assertEqual(dash_data["summary"]["legacy_apps"], 0)
         self.assertTrue(all(a["migrated"] and a["lint"]["ok"] for a in dash_data["apps"]))
+
+    def test_retention_scoring_install_attribution_graceful_fallback_and_studio_links(self):
+        # 1. Retention multiplier boosts high-retention looping Short over swipe-away Short with same views
+        now = datetime(2026, 4, 10, tzinfo=timezone.utc)
+        settled_ts = (now - timedelta(days=8)).isoformat()
+        with tempfile.TemporaryDirectory(prefix="oe-retention-") as tmp:
+            root = Path(tmp)
+            pack = make_neon_like_pack(root, num_per_lang=6)
+            pack["installs"] = {
+                "utm_campaigns": {"en-calm-02": 15},
+                "daily": {"2026-04-02": {"ios": 10, "android": 15}},
+            }
+            installs_info = correlate_installs(pack["installs"])
+            self.assertEqual(installs_info["by_post"]["en-calm-02"], 15)
+            self.assertEqual(installs_info["total_installs"], 25)
+
+            api_videos = [
+                {
+                    "id": "v_swipe",
+                    "snippet": {"tags": ["clip-en-challenge-01"], "publishedAt": settled_ts},
+                    "statistics": {"viewCount": "500", "likeCount": "10", "commentCount": "0"},
+                    "status": {"privacyStatus": "public", "uploadStatus": "processed"},
+                },
+                {
+                    "id": "v_loop",
+                    "snippet": {"tags": ["clip-en-calm-02"], "publishedAt": settled_ts},
+                    "statistics": {"viewCount": "500", "likeCount": "10", "commentCount": "0"},
+                    "status": {"privacyStatus": "public", "uploadStatus": "processed"},
+                },
+            ]
+            retention = {
+                "v_swipe": {"avg_view_duration_s": 3.5, "avg_view_pct": 28.0, "subscribers_gained": 0},
+                "v_loop": {"avg_view_duration_s": 14.2, "avg_view_pct": 115.0, "subscribers_gained": 4},
+            }
+            metrics = build_metrics_from_videos(
+                pack, api_videos, id_tag_prefix="clip-", now=now, settling_days=4, retention_by_video=retention
+            )
+            self.assertTrue(metrics["retention_available"])
+            self.assertEqual(metrics["installs_total"], 25)
+            self.assertEqual(metrics["videos"]["v_loop"]["avg_view_pct"], 115.0)
+            self.assertEqual(metrics["videos"]["v_loop"]["attributed_installs"], 15)
+            self.assertGreater(metrics["post_scores"]["en-calm-02"], metrics["post_scores"]["en-challenge-01"] * 3)
+
+            # 2. Dashboard exposes avg_view_pct and 1-click YouTube Studio edit link
+            pack["paths"]["metrics"].write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+            pack["paths"]["history"].write_text(
+                json.dumps([{"post_id": "en-calm-02", "target": "youtube", "video_id": "v_loop", "url": "https://youtube.com/shorts/v_loop", "published_at": settled_ts}]),
+                encoding="utf-8",
+            )
+            dash = collect_dashboard_data([root], now=now)
+            app_snap = dash["apps"][0]
+            self.assertTrue(app_snap["performance"]["retention_available"])
+            self.assertEqual(app_snap["performance"]["installs_total"], 25)
+            top = app_snap["top_posts"][0]
+            self.assertEqual(top["post_id"], "en-calm-02")
+            self.assertEqual(top["avg_view_pct"], 115.0)
+            self.assertEqual(top["studio_url"], "https://studio.youtube.com/video/v_loop/edit")
+
+        # 3. Graceful fallback when Analytics API returns 403 insufficientPermissions
+        class ForbiddenAnalyticsClient:
+            access_token = "tok"
+            def fetch_video_retention(self, ids):
+                raise YouTubeError("insufficientPermissions", reason="insufficientPermissions", status_code=403)
+
+        self.assertEqual(fetch_retention_safe(ForbiddenAnalyticsClient(), ["v1"]), {})
+
+        # 4. Endcard with search_cta renders cleanly
+        from engine.render import build_endcard_mp4
+        with tempfile.TemporaryDirectory(prefix="oe-search-cta-") as tmp:
+            work = Path(tmp)
+            brand = _extract_brand({
+                "root": work,
+                "config": {
+                    "brand": {
+                        "title": "TREAD SHRED",
+                        "cta": "IOS & ANDROID",
+                        "search_cta": 'SEARCH "TREAD SHRED" ON APP STORE & PLAY',
+                    }
+                },
+            })
+            out_mp4 = work / "end.mp4"
+            build_endcard_mp4(work, 1080, 1920, 1.0, "NO ADS. JUST COMBAT.", out_mp4, brand)
+            self.assertTrue(out_mp4.is_file())
+            self.assertGreater(out_mp4.stat().st_size, 5000)
 
 
 if __name__ == "__main__":

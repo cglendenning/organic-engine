@@ -71,7 +71,7 @@ python3 -m engine.publish --registry apps.json --app <slug> --check
 - **Duplicate Prevention**: Combines workflow `concurrency` locks, YouTube upload ID-tag reconciliation, immediate per-channel state persistence, and `if: always()` state commits.
 - **No Unintended Reposts**: Defaults to `repeat_policy: "never"`.
 - **Language-Controlled Scheduling**: Slot-to-language routing guarantees exact multi-language cadences (e.g., 1 EN + 1 JA/day) and sets YouTube `defaultLanguage` & `defaultAudioLanguage`.
-- **Fair Settling Window**: Excludes videos younger than `settling_days` (default `4` days) from scoring and reach-drop comparisons.
+- **Fair Settling Window & Retention Scoring**: Excludes videos younger than `settling_days` (default `4` days) from scoring, weights settled winners by official YouTube Analytics retention (`averageViewPercentage`, `subscribersGained`) + optional `state/<slug>/installs.json` UTM install attribution, renders explicit `brand.search_cta` search pills on end-cards, and includes 1-click YouTube Studio links in the monitoring dashboard to attach Related Videos.
 - **Native Fleet Emergency Brake**: Shared `state/fleet-status.json` warns or pauses peer channels when any app suffers a suspension or strike.
 
 ## YouTube Quota & Rate-Limit Rules

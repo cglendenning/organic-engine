@@ -91,6 +91,8 @@ jobs:
     steps:
       - name: Checkout organic-engine
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Sparse-checkout app media assets
         if: matrix.source_repo != ''

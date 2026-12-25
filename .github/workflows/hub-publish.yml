@@ -1,0 +1,195 @@
+name: Organic Hub Publisher
+
+on:
+  schedule:
+    # Tread Shred slots
+    - cron: '0 2 * * *'
+    - cron: '0 16 * * *'
+    - cron: '0 21 * * *'
+    # Neon Connect slots (adaptive pace 2..6/day, EN + JA)
+    - cron: '17 23 * * *'
+    - cron: '17 11 * * *'
+    - cron: '17 17 * * *'
+    - cron: '17 22 * * *'
+    - cron: '17 2 * * *'
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Registered app slug from apps.json (e.g. tread-shred, neon-connect, or all)
+        required: true
+        default: 'all'
+      post_id:
+        description: Optional specific post id
+        required: false
+        default: ''
+      language:
+        description: Optional language filter (e.g. en, ja)
+        required: false
+        default: ''
+      check_only:
+        description: Inspect channel health, violations, and pace without posting
+        required: false
+        type: boolean
+        default: false
+      resume:
+        description: Clear paused state and restart at lowest pace
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: Select and prepare media without uploading or committing state
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: organic-hub
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+      has_apps: ${{ steps.pick.outputs.has_apps }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - id: pick
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          INPUT_APP: ${{ inputs.app }}
+        run: |
+          args=(--registry apps.json --resolve-matrix)
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            args+=(--slot "$SCHEDULE_CRON")
+          elif [ -n "$INPUT_APP" ]; then
+            args+=(--app "$INPUT_APP")
+          fi
+          matrix=$(python3 -m engine.publish "${args[@]}")
+          has_apps=$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print("true" if d.get("include") else "false")' "$matrix")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "has_apps=$has_apps" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: resolve
+    if: needs.resolve.outputs.has_apps == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJson(needs.resolve.outputs.matrix) }}
+    environment: ${{ matrix.environment }}
+    steps:
+      - name: Checkout organic-engine
+        uses: actions/checkout@v4
+
+      - name: Sparse-checkout app media assets
+        if: matrix.source_repo != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.source_repo }}
+          ref: ${{ matrix.source_ref }}
+          token: ${{ secrets.ORGANIC_APPS_TOKEN || github.token }}
+          path: app_media/${{ matrix.slug }}
+          sparse-checkout: ${{ matrix.sparse_paths }}
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install media tools
+        run: |
+          python3 -m pip install --quiet pillow
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Lint registered app
+        env:
+          ORGANIC_APPS_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN }}
+          GH_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN || github.token }}
+          APP_SLUG: ${{ matrix.slug }}
+          SOURCE_REPO: ${{ matrix.source_repo }}
+        run: |
+          args=(--registry apps.json --app "$APP_SLUG" --lint)
+          if [ -n "$SOURCE_REPO" ]; then
+            args+=(--media-root "app_media/$APP_SLUG")
+          fi
+          python3 -m engine.publish "${args[@]}"
+
+      - name: Run publisher
+        env:
+          ORGANIC_APPS_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN }}
+          GH_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN || github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ORGANIC_WEBHOOK_URL: ${{ secrets.ORGANIC_WEBHOOK_URL }}
+          APP_SLUG: ${{ matrix.slug }}
+          SLOT: ${{ matrix.slot }}
+          SOURCE_REPO: ${{ matrix.source_repo }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_POST_ID: ${{ inputs.post_id }}
+          INPUT_LANGUAGE: ${{ inputs.language }}
+          INPUT_CHECK_ONLY: ${{ inputs.check_only }}
+          INPUT_RESUME: ${{ inputs.resume }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          jitter=0
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            jitter=300
+          fi
+          args=(--registry apps.json --app "$APP_SLUG" --target auto --jitter-max-seconds "$jitter")
+          if [ -n "$SOURCE_REPO" ]; then
+            args+=(--media-root "app_media/$APP_SLUG")
+          fi
+          if [ -n "$SLOT" ]; then
+            args+=(--slot "$SLOT")
+          fi
+          if [ -n "$INPUT_POST_ID" ]; then
+            args+=(--post-id "$INPUT_POST_ID")
+          fi
+          if [ -n "$INPUT_LANGUAGE" ]; then
+            args+=(--language "$INPUT_LANGUAGE")
+          fi
+          if [ "$INPUT_CHECK_ONLY" = "true" ]; then
+            args+=(--check)
+          fi
+          if [ "$INPUT_RESUME" = "true" ]; then
+            args+=(--resume)
+          fi
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python3 -m engine.publish "${args[@]}"
+
+      - name: Commit updated state and fleet status
+        if: always() && inputs.dry_run != true
+        env:
+          APP_SLUG: ${{ matrix.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "state/${APP_SLUG}" state/fleet-status.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(${APP_SLUG}): update organic state"
+            git pull --rebase
+            git push
+          fi

@@ -1,0 +1,79 @@
+name: Organic Hub Metrics Sync
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Registered app slug from apps.json (or all)
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: organic-hub
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+      has_apps: ${{ steps.pick.outputs.has_apps }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - id: pick
+        env:
+          INPUT_APP: ${{ inputs.app || 'all' }}
+        run: |
+          matrix=$(python3 -m engine.publish --registry apps.json --app "$INPUT_APP" --resolve-matrix)
+          has_apps=$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print("true" if d.get("include") else "false")' "$matrix")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "has_apps=$has_apps" >> "$GITHUB_OUTPUT"
+
+  sync:
+    needs: resolve
+    if: needs.resolve.outputs.has_apps == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJson(needs.resolve.outputs.matrix) }}
+    environment: ${{ matrix.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Sync YouTube Data API v3 metrics
+        env:
+          ORGANIC_APPS_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN }}
+          GH_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN || github.token }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          APP_SLUG: ${{ matrix.slug }}
+        run: python3 -m engine.publish --registry apps.json --app "$APP_SLUG" --sync-metrics
+
+      - name: Commit updated metrics
+        if: always()
+        env:
+          APP_SLUG: ${{ matrix.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "state/${APP_SLUG}/metrics.json" 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(${APP_SLUG}): sync YouTube metrics"
+            git pull --rebase
+            git push
+          fi

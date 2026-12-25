@@ -191,20 +191,14 @@ def _lint_slots(raw_slots, prefix, errors):
         errors.append(f"{prefix} must be a list or JSON object")
 
 
-def lint_app_pack(app_root, check_media=True, marketing_dir="marketing"):
-    pack = load_app_pack(app_root, marketing_dir=marketing_dir)
-    root = pack["root"]
+def lint_pack(pack, check_media=True):
+    root = Path(pack["root"]).resolve()
     paths = pack["paths"]
     errors = []
 
-    if not paths["config"].is_file():
-        errors.append(f"Missing config file: {paths['config']}")
-    if not paths["queue"].is_file():
-        errors.append(f"Missing queue file: {paths['queue']}")
-
     config = pack["config"]
     if not isinstance(config, dict):
-        errors.append("config.json must contain a JSON object")
+        errors.append("config must be a JSON object")
         config = {}
 
     for key in REQUIRED_CONFIG_KEYS:
@@ -447,6 +441,18 @@ def lint_app_pack(app_root, check_media=True, marketing_dir="marketing"):
         if not isinstance(sources, dict) or "default" not in sources:
             errors.append("config.sources must include a 'default' entry when segments omit explicit sources")
 
+    return errors
+
+
+def lint_app_pack(app_root, check_media=True, marketing_dir="marketing"):
+    pack = load_app_pack(app_root, marketing_dir=marketing_dir)
+    paths = pack["paths"]
+    errors = []
+    if not paths["config"].is_file():
+        errors.append(f"Missing config file: {paths['config']}")
+    if not paths["queue"].is_file():
+        errors.append(f"Missing queue file: {paths['queue']}")
+    errors.extend(lint_pack(pack, check_media=check_media))
     return errors
 
 

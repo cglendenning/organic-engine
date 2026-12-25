@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "fleet": {
+    "enabled": true,
+    "local_path": "state/fleet-status.json",
+    "on_peer_incident": "pause"
+  },
+  "apps": {
+    "tread-shred": {
+      "slug": "tread-shred",
+      "name": "Tread Shred",
+      "enabled": true,
+      "environment": "tread-shred",
+      "queue": "queues/tread-shred.json",
+      "state_dir": "state/tread-shred",
+      "source_repo": {
+        "repo": "cglendenning/tanks-vs-tank",
+        "ref": "main",
+        "local_path": "../games/tread-shred",
+        "sparse_paths": [
+          "Store/media/2.0.7/creatives/app-store-preview-1920x886.mp4",
+          "Assets/Art/BlackOpsOne-Regular.ttf",
+          "Assets/Music/InGame.mp3"
+        ]
+      },
+      "youtube": {
+        "channel_id": "UCoGe6Tzeh6RRx-sGa2cIqIg",
+        "category_id": "20",
+        "made_for_kids": false
+      },
+      "brand": {
+        "title": "TREAD SHRED",
+        "cta": "IOS APP STORE & GOOGLE PLAY",
+        "bg": "#04090C",
+        "primary": "#FFB847",
+        "accent": "#FF5C14",
+        "text": "#FFFFFF",
+        "muted": "#C7DBE0",
+        "font": "Assets/Art/BlackOpsOne-Regular.ttf",
+        "music": "Assets/Music/InGame.mp3",
+        "end_variants": [
+          "NO ADS. JUST COMBAT.",
+          "120 MISSIONS. ZERO ADS.",
+          "60 FPS OFFLINE TANK ACTION",
+          "UPGRADE. SHRED. REPEAT."
+        ]
+      },
+      "store_links": {
+        "ios": "https://apps.apple.com/app/id1403763343",
+        "android": "https://play.google.com/store/apps/details?id=com.tgts.tankkvstank",
+        "web": "https://cglendenning.github.io/tanks-vs-tank/"
+      },
+      "sources": {
+        "default": "Store/media/2.0.7/creatives/app-store-preview-1920x886.mp4",
+        "trailer": "Store/media/2.0.7/creatives/app-store-preview-1920x886.mp4"
+      },
+      "cadence": {
+        "posts_per_day": 3,
+        "posts_per_week": 21,
+        "utc_hours": [2, 16, 21],
+        "pacific_times": ["08:00", "13:00", "18:00"],
+        "max_daily_youtube": 3,
+        "repeat_policy": "never",
+        "settling_days": 4,
+        "slots": [
+          { "cron": "0 2 * * *", "order": 1 },
+          { "cron": "0 16 * * *", "order": 2 },
+          { "cron": "0 21 * * *", "order": 3 }
+        ]
+      },
+      "public_video_url": "https://raw.githubusercontent.com/cglendenning/tanks-vs-tank/main/Store/media/2.0.7/creatives/ad-30s-portrait.mp4",
+      "banned_title_terms": []
+    },
+    "neon-connect": {
+      "slug": "neon-connect",
+      "name": "Neon Connect",
+      "enabled": true,
+      "environment": "neon-connect",
+      "queue": {
+        "github_repo": "cglendenning/neonconnect",
+        "github_release": "shorts-library",
+        "asset": "queue.json",
+        "fallback_path": "queues/neon-connect.json"
+      },
+      "state_dir": "state/neon-connect",
+      "youtube": {
+        "category_id": "20",
+        "made_for_kids": false,
+        "id_tag_prefix": "clip-"
+      },
+      "media": {
+        "github_repo": "cglendenning/neonconnect",
+        "github_release": "shorts-library",
+        "asset_pattern": "{id}.mp4"
+      },
+      "cadence": {
+        "repeat_policy": "never",
+        "settling_days": 4,
+        "low_stock_warning": 6,
+        "adaptive": {
+          "enabled": true,
+          "rates": [2, 3, 4, 5, 6],
+          "clean_days": 14,
+          "clean_share": 0.8,
+          "stock_days": 14,
+          "reach_sample": 10,
+          "reach_floor": 50,
+          "reach_drop_ratio": 0.4,
+          "slots": [
+            { "cron": "17 23 * * *", "order": 1, "language": "en" },
+            { "cron": "17 11 * * *", "order": 2, "language": "ja" },
+            { "cron": "17 17 * * *", "order": 3, "language": "en" },
+            { "cron": "17 22 * * *", "order": 4, "language": "ja" },
+            { "cron": "17 2 * * *", "order": 5, "language": "en" },
+            { "cron": "17 3 * * *", "order": 6, "language": "ja" }
+          ]
+        }
+      }
+    }
+  }
+}

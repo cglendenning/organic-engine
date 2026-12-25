@@ -15,10 +15,11 @@ from engine.analytics import (
     score_post,
     select_next_post,
 )
-from engine.config import lint_app_pack, load_app_pack, load_json
+from engine.config import lint_app_pack, lint_pack, load_app_pack, load_json
 from engine.fleet import check_fleet_health, default_fleet_state, load_fleet_state, resolve_fleet_config
 from engine.pace import normalize_pace_state, resolve_pace_config
 from engine.publish import count_posts_today, daily_cap_for, resolve_expected_channel_id
+from engine.registry import DEFAULT_REGISTRY_FILE, list_registered_apps, load_registered_pack, load_registry
 
 
 def _parse_app_spec(spec):
@@ -78,16 +79,21 @@ def collect_app_snapshot(app_root, marketing_dir="marketing", now=None):
             "next_post": None,
         }
 
+    lint_errors = lint_app_pack(root, check_media=True, marketing_dir=marketing_dir)
+    return collect_pack_snapshot(pack, lint_errors, root, marketing_dir=marketing_dir, now=now_dt)
+
+def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketing", now=None):
+    now_dt = now or datetime.now(timezone.utc)
     config = pack["config"]
     queue = pack["queue"]
     history = pack["history"]
     metrics = pack.get("metrics") or {}
-    slug = config.get("slug") or root.name
+    slug = config.get("slug") or Path(label_root).name
     name = config.get("name") or slug
     pace_cfg = resolve_pace_config(config)
     pace_state = normalize_pace_state(pack.get("pace"), pace_cfg, history=history, now=now_dt)
     cadence = config.get("cadence") or {}
-    lint_errors = lint_app_pack(root, check_media=True, marketing_dir=marketing_dir)
+    root = Path(label_root)
 
     posts = queue.get("posts", []) if isinstance(queue, dict) else []
     post_by_id = {p["id"]: p for p in posts if isinstance(p, dict) and p.get("id")}
@@ -344,16 +350,31 @@ def collect_app_snapshot(app_root, marketing_dir="marketing", now=None):
     }
 
 
-def collect_dashboard_data(app_specs, fleet_state_path=None, now=None):
+def collect_dashboard_data(app_specs=(), fleet_state_path=None, registry_path=None, now=None):
     now_dt = now or datetime.now(timezone.utc)
     apps = []
-    for spec in app_specs:
-        root, mdir = _parse_app_spec(spec)
-        apps.append(collect_app_snapshot(root, marketing_dir=mdir, now=now_dt))
+    resolved_fleet_path = fleet_state_path
+
+    if registry_path and Path(registry_path).is_file():
+        reg = load_registry(registry_path)
+        if not resolved_fleet_path and isinstance(reg.get("fleet"), dict):
+            fp = reg["fleet"].get("local_path")
+            if isinstance(fp, str) and fp.strip():
+                cand = Path(fp.strip())
+                resolved_fleet_path = str(cand if cand.is_absolute() else (reg["dir"] / cand).resolve())
+        for slug, _ in list_registered_apps(registry_path, enabled_only=False):
+            pack = load_registered_pack(registry_path, slug, fetch_remote_queue=False)
+            check_media = pack["root"] != pack["registry_dir"] or not pack["config"].get("source_repo")
+            errs = lint_pack(pack, check_media=check_media)
+            apps.append(collect_pack_snapshot(pack, errs, pack["root"], marketing_dir=str(pack["state_dir"]), now=now_dt))
+    else:
+        for spec in app_specs:
+            root, mdir = _parse_app_spec(spec)
+            apps.append(collect_app_snapshot(root, marketing_dir=mdir, now=now_dt))
 
     fleet_state = None
-    if fleet_state_path:
-        fleet_cfg = resolve_fleet_config({}, local_path=fleet_state_path)
+    if resolved_fleet_path:
+        fleet_cfg = resolve_fleet_config({}, local_path=resolved_fleet_path)
         fleet_state = load_fleet_state(fleet_cfg)
     else:
         fleet_state = default_fleet_state()
@@ -752,19 +773,19 @@ def render_dashboard_html(initial_data=None):
     return DASHBOARD_HTML_TEMPLATE.replace("__INITIAL_DATA__", payload)
 
 
-def handle_dashboard_route(path, app_specs, fleet_state_path=None):
+def handle_dashboard_route(path, app_specs=(), fleet_state_path=None, registry_path=None):
     parsed = urlparse(path)
     if parsed.path in ("/", "/index.html"):
         return 200, "text/html; charset=utf-8", render_dashboard_html().encode("utf-8")
     if parsed.path == "/api/snapshot":
-        data = collect_dashboard_data(app_specs, fleet_state_path=fleet_state_path)
+        data = collect_dashboard_data(app_specs, fleet_state_path=fleet_state_path, registry_path=registry_path)
         return 200, "application/json; charset=utf-8", json.dumps(data, indent=2).encode("utf-8")
     if parsed.path == "/health":
         return 200, "application/json; charset=utf-8", b'{"ok": true}'
     return 404, "application/json; charset=utf-8", b'{"error": "not found"}'
 
 
-def create_server(app_specs, host="127.0.0.1", port=8787, fleet_state_path=None):
+def create_server(app_specs=(), host="127.0.0.1", port=8787, fleet_state_path=None, registry_path=None):
     specs = list(app_specs)
 
     class Handler(BaseHTTPRequestHandler):
@@ -777,7 +798,7 @@ def create_server(app_specs, host="127.0.0.1", port=8787, fleet_state_path=None)
 
         def do_GET(self):
             status, content_type, body = handle_dashboard_route(
-                self.path, specs, fleet_state_path=fleet_state_path
+                self.path, specs, fleet_state_path=fleet_state_path, registry_path=registry_path
             )
             self._send_bytes(body, content_type, status=status)
 
@@ -787,22 +808,20 @@ def create_server(app_specs, host="127.0.0.1", port=8787, fleet_state_path=None)
     return ThreadingHTTPServer((host, port), Handler)
 
 
-def _default_app_specs():
-    env_apps = os.environ.get("ORGANIC_DASHBOARD_APPS")
-    if env_apps:
-        return [item.strip() for item in env_apps.split(",") if item.strip()]
-    candidates = []
-    home = Path.home()
-    for rel in ("games/tread-shred", "games/neon-connect"):
-        p = home / rel
-        if p.is_dir():
-            candidates.append(str(p))
-    return candidates
+def _default_registry_path():
+    repo_reg = Path(__file__).resolve().parent.parent / DEFAULT_REGISTRY_FILE
+    if repo_reg.is_file():
+        return str(repo_reg)
+    cwd_reg = Path(DEFAULT_REGISTRY_FILE)
+    if cwd_reg.is_file():
+        return str(cwd_reg.resolve())
+    return None
 
 
 def main():
     parser = argparse.ArgumentParser(description="Organic Engine live monitoring web app")
-    parser.add_argument("--apps", nargs="*", help="App repository paths (optional ::marketing_dir suffix)")
+    parser.add_argument("--registry", help="Path to centralized apps.json registry (auto-detected by default)")
+    parser.add_argument("--apps", nargs="*", help="Standalone app repository paths (overrides --registry)")
     parser.add_argument("--fleet-state", help="Optional path to shared fleet-status.json")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8787)
@@ -810,18 +829,20 @@ def main():
     parser.add_argument("--open", action="store_true", help="Open the dashboard in the default browser")
     args = parser.parse_args()
 
-    specs = args.apps if args.apps else _default_app_specs()
+    specs = list(args.apps) if args.apps else []
+    registry_path = None if specs else (args.registry or _default_registry_path())
     if args.export:
-        data = collect_dashboard_data(specs, fleet_state_path=args.fleet_state)
+        data = collect_dashboard_data(specs, fleet_state_path=args.fleet_state, registry_path=registry_path)
         out = Path(args.export).expanduser().resolve()
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(render_dashboard_html(initial_data=data), encoding="utf-8")
         print(f"Exported Organic Engine Monitor snapshot to {out}")
         return
 
-    server = create_server(specs, host=args.host, port=args.port, fleet_state_path=args.fleet_state)
+    server = create_server(specs, host=args.host, port=args.port, fleet_state_path=args.fleet_state, registry_path=registry_path)
     url = f"http://{args.host}:{server.server_address[1]}/"
-    print(f"Organic Engine Monitor running at {url} (monitoring {len(specs)} app(s))", flush=True)
+    source_desc = f"registry {registry_path}" if registry_path else f"{len(specs)} app(s)"
+    print(f"Organic Engine Monitor running at {url} ({source_desc})", flush=True)
     if args.open:
         webbrowser.open(url)
     try:

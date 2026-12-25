@@ -1,0 +1,223 @@
+import json
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+from engine.config import lint_pack, load_json
+from engine.pace import resolve_pace_config
+
+DEFAULT_REGISTRY_FILE = "apps.json"
+
+
+def _apps_env():
+    env = dict(os.environ)
+    apps_token = env.get("ORGANIC_APPS_TOKEN")
+    if apps_token:
+        env["GH_TOKEN"] = apps_token
+    return env
+
+
+def load_registry(registry_path):
+    target = Path(registry_path).expanduser().resolve()
+    if not target.is_file():
+        raise FileNotFoundError(f"Registry file not found: {target}")
+    raw = json.loads(target.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict) or not isinstance(raw.get("apps"), dict):
+        raise ValueError(f"Registry file {target} must be a JSON object with an 'apps' object")
+    return {
+        "path": target,
+        "dir": target.parent,
+        "schema_version": raw.get("schema_version", 1),
+        "fleet": raw.get("fleet") if isinstance(raw.get("fleet"), dict) else {},
+        "apps": raw["apps"],
+    }
+
+
+def list_registered_apps(registry_path, enabled_only=True):
+    reg = load_registry(registry_path)
+    items = []
+    for slug, cfg in sorted(reg["apps"].items()):
+        if not isinstance(cfg, dict):
+            continue
+        if enabled_only and not cfg.get("enabled", True):
+            continue
+        items.append((slug, cfg))
+    return items
+
+
+def _resolve_fleet_for_app(reg, app_cfg):
+    merged = dict(reg.get("fleet") or {})
+    if isinstance(app_cfg.get("fleet"), dict):
+        merged.update(app_cfg["fleet"])
+    local_path = merged.get("local_path")
+    if isinstance(local_path, str) and local_path.strip():
+        candidate = Path(local_path.strip())
+        if not candidate.is_absolute():
+            candidate = (reg["dir"] / candidate).resolve()
+        merged["local_path"] = str(candidate)
+    return merged
+
+
+def _resolve_media_root(reg, app_cfg, media_root_override=None):
+    if media_root_override:
+        return Path(media_root_override).expanduser().resolve()
+    src_repo = app_cfg.get("source_repo")
+    if isinstance(src_repo, dict):
+        local_rel = src_repo.get("local_path")
+        if isinstance(local_rel, str) and local_rel.strip():
+            candidate = Path(local_rel.strip()).expanduser()
+            if not candidate.is_absolute():
+                candidate = (reg["dir"] / candidate).resolve()
+            try:
+                if candidate.is_dir():
+                    next(candidate.iterdir(), None)
+                    return candidate
+            except OSError:
+                pass
+    return reg["dir"]
+
+
+def _load_queue_for_app(reg, app_cfg, fetch_remote_queue=True, runner=subprocess.run):
+    q_spec = app_cfg.get("queue")
+    if isinstance(q_spec, str) and q_spec.strip():
+        q_path = Path(q_spec.strip())
+        if not q_path.is_absolute():
+            q_path = (reg["dir"] / q_path).resolve()
+        return load_json(q_path, {}), q_path
+
+    if isinstance(q_spec, dict):
+        fallback_path = None
+        fb_raw = q_spec.get("fallback_path")
+        if isinstance(fb_raw, str) and fb_raw.strip():
+            fb = Path(fb_raw.strip())
+            fallback_path = fb.resolve() if fb.is_absolute() else (reg["dir"] / fb).resolve()
+
+        gh_repo = q_spec.get("github_repo")
+        gh_release = q_spec.get("github_release")
+        asset = q_spec.get("asset") or "queue.json"
+
+        if fetch_remote_queue and gh_repo and gh_release:
+            with tempfile.TemporaryDirectory(prefix="organic-queue-dl-") as tmp:
+                cmd = [
+                    "gh", "release", "download", str(gh_release),
+                    "--repo", str(gh_repo),
+                    "--pattern", str(asset),
+                    "--dir", tmp,
+                    "--clobber",
+                ]
+                result = runner(cmd, env=_apps_env(), capture_output=True, text=True, check=False, timeout=60)
+                downloaded = Path(tmp) / asset
+                if result.returncode == 0 and downloaded.is_file():
+                    return json.loads(downloaded.read_text(encoding="utf-8")), downloaded
+
+        if fallback_path and fallback_path.is_file():
+            return load_json(fallback_path, {}), fallback_path
+
+        return {}, fallback_path or (reg["dir"] / "missing-queue.json")
+
+    return {}, reg["dir"] / "missing-queue.json"
+
+
+def load_registered_pack(
+    registry_path,
+    slug,
+    media_root_override=None,
+    fetch_remote_queue=True,
+    runner=subprocess.run,
+):
+    reg = load_registry(registry_path)
+    if slug not in reg["apps"]:
+        raise KeyError(f"App '{slug}' is not registered in {reg['path']}")
+    raw_cfg = reg["apps"][slug]
+    if not isinstance(raw_cfg, dict):
+        raise ValueError(f"App '{slug}' entry in {reg['path']} must be a JSON object")
+
+    app_cfg = dict(raw_cfg)
+    app_cfg.setdefault("slug", slug)
+    merged_fleet = _resolve_fleet_for_app(reg, app_cfg)
+    if merged_fleet:
+        app_cfg["fleet"] = merged_fleet
+
+    state_rel = app_cfg.get("state_dir") or f"state/{slug}"
+    state_dir = Path(state_rel)
+    if not state_dir.is_absolute():
+        state_dir = (reg["dir"] / state_dir).resolve()
+
+    media_root = _resolve_media_root(reg, app_cfg, media_root_override=media_root_override)
+    queue_data, queue_path = _load_queue_for_app(
+        reg, app_cfg, fetch_remote_queue=fetch_remote_queue, runner=runner
+    )
+
+    paths = {
+        "config": reg["path"],
+        "queue": queue_path,
+        "history": state_dir / "history.json",
+        "metrics": state_dir / "metrics.json",
+        "pace": state_dir / "pace.json",
+    }
+    return {
+        "root": media_root,
+        "marketing_dir": state_dir,
+        "state_dir": state_dir,
+        "registry_path": reg["path"],
+        "registry_dir": reg["dir"],
+        "config": app_cfg,
+        "queue": queue_data,
+        "history": load_json(paths["history"], []),
+        "metrics": load_json(paths["metrics"], {}),
+        "pace": load_json(paths["pace"], {}),
+        "paths": paths,
+    }
+
+
+def resolve_matrix_for_schedule(registry_path, cron_expr=None, app_slug=None):
+    """Build GitHub Actions matrix entries for apps matching a schedule cron or manual app selection."""
+    entries = []
+    for slug, cfg in list_registered_apps(registry_path, enabled_only=True):
+        if app_slug and app_slug != "all" and slug != app_slug:
+            continue
+        pace_cfg = resolve_pace_config(cfg)
+        slots = pace_cfg.get("slots") or {}
+        if cron_expr:
+            if cron_expr not in slots:
+                continue
+        src_repo = cfg.get("source_repo") if isinstance(cfg.get("source_repo"), dict) else {}
+        entries.append({
+            "slug": slug,
+            "environment": str(cfg.get("environment") or slug),
+            "slot": cron_expr or "",
+            "source_repo": str(src_repo.get("repo") or ""),
+            "source_ref": str(src_repo.get("ref") or "main"),
+            "sparse_paths": "\n".join(src_repo.get("sparse_paths") or []),
+        })
+    return entries
+
+
+def lint_registry(registry_path, check_media=False, fetch_remote_queue=False, app_slug=None):
+    reg = load_registry(registry_path)
+    results = {}
+    all_errors = []
+    slugs = [app_slug] if app_slug else sorted(reg["apps"].keys())
+    for slug in slugs:
+        if slug not in reg["apps"]:
+            err = f"App '{slug}' not found in registry"
+            results[slug] = [err]
+            all_errors.append(f"[{slug}] {err}")
+            continue
+        pack = load_registered_pack(
+            registry_path,
+            slug,
+            fetch_remote_queue=fetch_remote_queue,
+        )
+        # Only verify media on disk if check_media=True and we actually have a local media root
+        effective_check_media = check_media
+        src_repo = pack["config"].get("source_repo")
+        if check_media and isinstance(src_repo, dict) and pack["root"] == reg["dir"]:
+            # Media lives in a remote source_repo that isn't checked out locally
+            effective_check_media = False
+        errs = lint_pack(pack, check_media=effective_check_media)
+        results[slug] = errs
+        for err in errs:
+            all_errors.append(f"[{slug}] {err}")
+    return results, all_errors

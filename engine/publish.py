@@ -24,7 +24,13 @@ from engine.analytics import (
     select_next_post,
     sync_youtube_metrics,
 )
-from engine.config import lint_app_pack, load_app_pack, resolve_release_asset, save_json
+from engine.config import lint_app_pack, lint_pack, load_app_pack, resolve_release_asset, save_json
+from engine.registry import (
+    DEFAULT_REGISTRY_FILE,
+    lint_registry,
+    load_registered_pack,
+    resolve_matrix_for_schedule,
+)
 from engine.fleet import (
     check_fleet_health,
     clear_fleet_pause,
@@ -153,7 +159,10 @@ def download_release_asset(release_tag, asset_name, temp_dir, github_repo=None, 
     ]
     if github_repo:
         cmd.extend(["--repo", github_repo])
-    runner(cmd, check=True, timeout=300)
+    env = dict(os.environ)
+    if env.get("ORGANIC_APPS_TOKEN"):
+        env["GH_TOKEN"] = env["ORGANIC_APPS_TOKEN"]
+    runner(cmd, env=env, check=True, timeout=300)
     downloaded = Path(temp_dir) / asset_name
     if not downloaded.is_file():
         raise SystemExit(f"Release asset '{asset_name}' not found after downloading from '{release_tag}'")
@@ -1128,6 +1137,11 @@ def execute_publish(
 
 def main():
     parser = argparse.ArgumentParser(description="Automated multi-platform organic distribution runner")
+    parser.add_argument("--registry", help="Path to centralized apps.json registry")
+    parser.add_argument("--app", help="Registered app slug inside --registry (e.g. tread-shred, neon-connect)")
+    parser.add_argument("--media-root", help="Optional override directory containing checked-out app media assets")
+    parser.add_argument("--resolve-matrix", action="store_true", help="Print GitHub Actions matrix JSON for matching apps")
+    parser.add_argument("--offline", action="store_true", help="Do not fetch remote release queue manifests")
     parser.add_argument("--app-root", "--game-root", dest="app_root", default=".")
     parser.add_argument("--marketing-dir", default="marketing")
     parser.add_argument("--status", action="store_true")
@@ -1156,7 +1170,61 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
+    registry_path = args.registry
+    if not registry_path and args.app:
+        default_reg = Path(DEFAULT_REGISTRY_FILE)
+        if default_reg.is_file():
+            registry_path = str(default_reg)
+        else:
+            repo_reg = Path(__file__).resolve().parent.parent / DEFAULT_REGISTRY_FILE
+            if repo_reg.is_file():
+                registry_path = str(repo_reg)
+
+    if args.resolve_matrix:
+        reg_file = registry_path or str(Path(__file__).resolve().parent.parent / DEFAULT_REGISTRY_FILE)
+        matrix = resolve_matrix_for_schedule(reg_file, cron_expr=args.slot, app_slug=args.app)
+        print(json.dumps({"include": matrix}))
+        return
+
     if args.lint:
+        if registry_path:
+            if args.app:
+                pack = load_registered_pack(
+                    registry_path,
+                    args.app,
+                    media_root_override=args.media_root,
+                    fetch_remote_queue=not args.offline,
+                )
+                check_media = bool(args.media_root) or (
+                    pack["root"] != pack["registry_dir"] or not pack["config"].get("source_repo")
+                )
+                errors = lint_pack(pack, check_media=check_media)
+                print(json.dumps({
+                    "registry": str(Path(registry_path).resolve()),
+                    "app": args.app,
+                    "ok": len(errors) == 0,
+                    "error_count": len(errors),
+                    "errors": errors,
+                }, indent=2))
+                if errors:
+                    sys.exit(1)
+                return
+            per_app, all_errors = lint_registry(
+                registry_path,
+                check_media=bool(args.media_root),
+                fetch_remote_queue=not args.offline,
+            )
+            print(json.dumps({
+                "registry": str(Path(registry_path).resolve()),
+                "ok": len(all_errors) == 0,
+                "error_count": len(all_errors),
+                "apps": {slug: {"ok": len(errs) == 0, "errors": errs} for slug, errs in per_app.items()},
+                "errors": all_errors,
+            }, indent=2))
+            if all_errors:
+                sys.exit(1)
+            return
+
         errors = lint_app_pack(args.app_root, marketing_dir=args.marketing_dir)
         print(json.dumps({
             "app_root": str(Path(args.app_root).resolve()),
@@ -1169,7 +1237,31 @@ def main():
             sys.exit(1)
         return
 
-    pack = load_app_pack(args.app_root, marketing_dir=args.marketing_dir)
+    if registry_path:
+        if not args.app:
+            if args.fleet_status or args.fleet_clear_all:
+                from engine.registry import load_registry
+                reg = load_registry(registry_path)
+                fleet_cfg = resolve_fleet_config({"fleet": reg.get("fleet") or {}}, local_path=args.fleet_state)
+                if fleet_cfg.get("local_path") and not Path(fleet_cfg["local_path"]).is_absolute():
+                    fleet_cfg["local_path"] = str((reg["dir"] / fleet_cfg["local_path"]).resolve())
+                if not fleet_cfg.get("enabled"):
+                    raise SystemExit("Fleet coordination is not configured.")
+                state = load_fleet_state(fleet_cfg)
+                if args.fleet_clear_all:
+                    state = clear_fleet_pause(state, clear_all=True)
+                    save_fleet_state(state, fleet_cfg)
+                print(format_fleet_summary(state))
+                return
+            raise SystemExit("Pass --app <slug> when using --registry (or --lint / --fleet-status).")
+        pack = load_registered_pack(
+            registry_path,
+            args.app,
+            media_root_override=args.media_root,
+            fetch_remote_queue=not args.offline,
+        )
+    else:
+        pack = load_app_pack(args.app_root, marketing_dir=args.marketing_dir)
     config = pack["config"]
     slug = config.get("slug") or pack["root"].name
     pace_cfg = resolve_pace_config(config)

@@ -38,6 +38,7 @@ from engine.pace import (
     step_back,
 )
 from engine.publish import execute_publish, prepare_video
+from engine.registry import lint_registry, load_registered_pack, resolve_matrix_for_schedule
 from engine.render import build_overlay_png, _extract_brand
 from engine.youtube import ChannelMismatchError, YouTubeError
 
@@ -594,6 +595,37 @@ class SafetyAndPaceTests(unittest.TestCase):
 
             nf_status, _, _ = handle_dashboard_route("/missing", [app1, legacy_app])
             self.assertEqual(nf_status, 404)
+
+    def test_centralized_apps_json_registry_matrix_and_dashboard(self):
+        registry_file = ENGINE_ROOT / "apps.json"
+        self.assertTrue(registry_file.is_file())
+
+        per_app, all_errors = lint_registry(registry_file, check_media=False, fetch_remote_queue=False)
+        self.assertEqual(all_errors, [])
+        self.assertIn("tread-shred", per_app)
+        self.assertIn("neon-connect", per_app)
+
+        ts_matrix = resolve_matrix_for_schedule(registry_file, cron_expr="0 2 * * *")
+        self.assertEqual([m["slug"] for m in ts_matrix], ["tread-shred"])
+        self.assertEqual(ts_matrix[0]["environment"], "tread-shred")
+        self.assertEqual(ts_matrix[0]["source_repo"], "cglendenning/tanks-vs-tank")
+
+        nc_matrix = resolve_matrix_for_schedule(registry_file, cron_expr="17 23 * * *")
+        self.assertEqual([m["slug"] for m in nc_matrix], ["neon-connect"])
+        self.assertEqual(nc_matrix[0]["environment"], "neon-connect")
+        self.assertEqual(nc_matrix[0]["source_repo"], "")
+
+        all_matrix = resolve_matrix_for_schedule(registry_file, app_slug="all")
+        self.assertEqual({m["slug"] for m in all_matrix}, {"tread-shred", "neon-connect"})
+
+        nc_pack = load_registered_pack(registry_file, "neon-connect", fetch_remote_queue=False)
+        self.assertEqual(len(nc_pack["queue"]["posts"]), 180)
+        self.assertEqual(nc_pack["config"]["youtube"]["id_tag_prefix"], "clip-")
+
+        dash_data = collect_dashboard_data(registry_path=str(registry_file))
+        self.assertEqual(dash_data["summary"]["total_apps"], 2)
+        self.assertEqual(dash_data["summary"]["legacy_apps"], 0)
+        self.assertTrue(all(a["migrated"] and a["lint"]["ok"] for a in dash_data["apps"]))
 
 
 if __name__ == "__main__":

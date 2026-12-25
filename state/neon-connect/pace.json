@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "rate": 2,
+  "since": "2026-12-25T19:22:13.811423+00:00",
+  "ceiling": 6,
+  "paused": null,
+  "long_uploads": "eligible",
+  "posts": [
+    {
+      "video_id": "0UjPRda-IOI",
+      "post_id": "en-brain-01",
+      "rate": 2,
+      "expected_privacy": "public",
+      "published_at": "2026-12-25T15:27:27+00:00"
+    }
+  ],
+  "handled": [],
+  "events": []
+}

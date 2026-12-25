@@ -1,0 +1,836 @@
+import argparse
+import json
+import os
+import webbrowser
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+from engine.analytics import (
+    _is_video_settled,
+    _post_persona,
+    _video_weighted_score,
+    count_remaining_stock,
+    score_post,
+    select_next_post,
+)
+from engine.config import lint_app_pack, load_app_pack, load_json
+from engine.fleet import check_fleet_health, default_fleet_state, load_fleet_state, resolve_fleet_config
+from engine.pace import normalize_pace_state, resolve_pace_config
+from engine.publish import count_posts_today, daily_cap_for, resolve_expected_channel_id
+
+
+def _parse_app_spec(spec):
+    raw = str(spec).strip()
+    if "::" in raw:
+        root_str, mdir = raw.split("::", 1)
+        return Path(root_str).expanduser().resolve(), mdir.strip() or "marketing"
+    return Path(raw).expanduser().resolve(), "marketing"
+
+
+def _detect_legacy_marketing(root, marketing_dir="marketing"):
+    mdir = (Path(root) / marketing_dir).resolve()
+    clips_file = mdir / "clips.json"
+    if clips_file.is_file():
+        clips_data = load_json(clips_file, {})
+        clips = clips_data.get("clips") if isinstance(clips_data, dict) else []
+        return {
+            "detected": True,
+            "clips_count": len(clips) if isinstance(clips, list) else 0,
+            "note": "Legacy custom marketing/clips.json detected; not yet migrated to organic-engine contract.",
+        }
+    return {"detected": False}
+
+
+def collect_app_snapshot(app_root, marketing_dir="marketing", now=None):
+    now_dt = now or datetime.now(timezone.utc)
+    root = Path(app_root).expanduser().resolve()
+    pack = load_app_pack(root, marketing_dir=marketing_dir)
+    paths = pack["paths"]
+    has_config = paths["config"].is_file()
+    has_queue = paths["queue"].is_file()
+
+    if not has_config or not has_queue:
+        legacy = _detect_legacy_marketing(root, marketing_dir=marketing_dir)
+        status = "legacy" if legacy["detected"] else "unconfigured"
+        return {
+            "slug": root.name,
+            "name": root.name.replace("-", " ").title(),
+            "app_root": str(root),
+            "marketing_dir": marketing_dir,
+            "status": status,
+            "migrated": False,
+            "legacy": legacy,
+            "lint": {
+                "ok": False,
+                "error_count": 0 if legacy["detected"] else 1,
+                "errors": [] if legacy["detected"] else ["Missing marketing/config.json or marketing/queue.json"],
+            },
+            "safety": {},
+            "pace": {},
+            "stock": {"total": 0, "published": 0, "remaining_total": 0, "by_language": {}, "runway_days": 0},
+            "performance": {"views": 0, "likes": 0, "comments": 0, "engagement_rate": 0.0, "videos_tracked": 0},
+            "personas": [],
+            "top_posts": [],
+            "recent_posts": [],
+            "incidents": [],
+            "next_post": None,
+        }
+
+    config = pack["config"]
+    queue = pack["queue"]
+    history = pack["history"]
+    metrics = pack.get("metrics") or {}
+    slug = config.get("slug") or root.name
+    name = config.get("name") or slug
+    pace_cfg = resolve_pace_config(config)
+    pace_state = normalize_pace_state(pack.get("pace"), pace_cfg, history=history, now=now_dt)
+    cadence = config.get("cadence") or {}
+    lint_errors = lint_app_pack(root, check_media=True, marketing_dir=marketing_dir)
+
+    posts = queue.get("posts", []) if isinstance(queue, dict) else []
+    post_by_id = {p["id"]: p for p in posts if isinstance(p, dict) and p.get("id")}
+    videos = metrics.get("videos") if isinstance(metrics, dict) and isinstance(metrics.get("videos"), dict) else {}
+
+    total_views = 0
+    total_likes = 0
+    total_comments = 0
+    post_perf = {}
+    persona_perf = {}
+    settled_count = 0
+
+    for vid, info in videos.items():
+        if not isinstance(info, dict):
+            continue
+        views = int(info.get("views", 0) or 0)
+        likes = int(info.get("likes", 0) or 0)
+        comments = int(info.get("comments", 0) or 0)
+        total_views += views
+        total_likes += likes
+        total_comments += comments
+
+        settled = _is_video_settled(info, now_dt, pace_cfg["settling_days"])
+        if settled:
+            settled_count += 1
+        weighted = _video_weighted_score(views, likes, comments)
+        pid = info.get("post_id") or vid
+        p_obj = post_by_id.get(pid, {})
+        persona = info.get("persona") or _post_persona(p_obj) or "default"
+        lang = info.get("language") or p_obj.get("language") or "-"
+
+        entry = post_perf.setdefault(pid, {
+            "post_id": pid,
+            "title": p_obj.get("title") or pid,
+            "persona": persona,
+            "language": lang,
+            "views": 0,
+            "likes": 0,
+            "comments": 0,
+            "videos": 0,
+            "settled_scores": [],
+            "video_ids": [],
+        })
+        entry["views"] += views
+        entry["likes"] += likes
+        entry["comments"] += comments
+        entry["videos"] += 1
+        entry["video_ids"].append(vid)
+        if settled:
+            entry["settled_scores"].append(weighted)
+
+        pg = persona_perf.setdefault((lang, persona), {
+            "language": lang,
+            "persona": persona,
+            "views": 0,
+            "likes": 0,
+            "comments": 0,
+            "videos": 0,
+            "settled_scores": [],
+        })
+        pg["views"] += views
+        pg["likes"] += likes
+        pg["comments"] += comments
+        pg["videos"] += 1
+        if settled:
+            pg["settled_scores"].append(weighted)
+
+    used_ids = {e.get("post_id") for e in history if isinstance(e, dict) and e.get("post_id")}
+    persona_rows = []
+    all_groups = sorted({
+        (p.get("language") or "-", _post_persona(p) or "default")
+        for p in posts if isinstance(p, dict)
+    } | set(persona_perf.keys()))
+    for lang, persona in all_groups:
+        members = {
+            p["id"] for p in posts
+            if isinstance(p, dict)
+            and (p.get("language") or "-") == lang
+            and (_post_persona(p) or "default") == persona
+        }
+        perf = persona_perf.get((lang, persona), {})
+        scores = perf.get("settled_scores") or []
+        views = perf.get("views", 0)
+        likes = perf.get("likes", 0)
+        comments = perf.get("comments", 0)
+        persona_rows.append({
+            "language": lang,
+            "persona": persona,
+            "total_in_queue": len(members),
+            "clips_left": len(members - used_ids),
+            "videos": perf.get("videos", 0),
+            "views": views,
+            "likes": likes,
+            "comments": comments,
+            "engagement_rate": round((likes + comments) / views, 4) if views > 0 else 0.0,
+            "settled_score": round(sum(scores) / len(scores), 1) if scores else None,
+        })
+    persona_rows.sort(key=lambda r: (-(r["settled_score"] or -1), -r["views"], r["persona"]))
+
+    top_posts = []
+    for pid, perf in post_perf.items():
+        p_obj = post_by_id.get(pid, {"id": pid, "persona": perf["persona"]})
+        scores = perf["settled_scores"]
+        views = perf["views"]
+        likes = perf["likes"]
+        comments = perf["comments"]
+        top_posts.append({
+            "post_id": pid,
+            "title": perf["title"],
+            "persona": perf["persona"],
+            "language": perf["language"],
+            "views": views,
+            "likes": likes,
+            "comments": comments,
+            "engagement_rate": round((likes + comments) / views, 4) if views > 0 else 0.0,
+            "settled_score": round(sum(scores) / len(scores), 1) if scores else None,
+            "score_multiplier": score_post(p_obj, metrics, now=now_dt, settling_days=pace_cfg["settling_days"]),
+            "url": f"https://youtube.com/shorts/{perf['video_ids'][-1]}" if perf["video_ids"] else None,
+        })
+    top_posts.sort(key=lambda r: (-(r["settled_score"] or -1), -r["views"]))
+
+    remaining_by_lang = count_remaining_stock(queue, history)
+    remaining_total = sum(remaining_by_lang.values()) if isinstance(remaining_by_lang, dict) else int(remaining_by_lang)
+    current_rate = max(1, int(pace_state["rate"]))
+    runway_days = round(remaining_total / current_rate, 1) if remaining_total > 0 else 0.0
+
+    next_post_obj = None
+    try:
+        np_item, np_cycle = select_next_post(
+            queue, history, metrics=metrics,
+            repeat_policy=pace_cfg["repeat_policy"],
+            max_cycles=pace_cfg["max_cycles"],
+            now=now_dt,
+            settling_days=pace_cfg["settling_days"],
+        )
+        if np_item:
+            next_post_obj = {
+                "id": np_item["id"],
+                "title": np_item.get("title"),
+                "persona": _post_persona(np_item),
+                "language": np_item.get("language"),
+                "cycle": np_cycle,
+            }
+    except SystemExit:
+        next_post_obj = None
+
+    recent_posts = []
+    for entry in reversed(history[-15:]):
+        if not isinstance(entry, dict):
+            continue
+        vid = entry.get("video_id")
+        vinfo = videos.get(vid, {}) if vid else {}
+        p_obj = post_by_id.get(entry.get("post_id"), {})
+        recent_posts.append({
+            "slug": slug,
+            "app_name": name,
+            "post_id": entry.get("post_id"),
+            "title": p_obj.get("title") or entry.get("post_id"),
+            "persona": entry.get("persona") or _post_persona(p_obj),
+            "language": entry.get("language") or p_obj.get("language"),
+            "target": entry.get("target"),
+            "url": entry.get("url"),
+            "published_at": entry.get("published_at"),
+            "views": vinfo.get("views"),
+            "likes": vinfo.get("likes"),
+        })
+
+    yt_cfg = config.get("youtube") if isinstance(config.get("youtube"), dict) else {}
+    try:
+        expected_ch = resolve_expected_channel_id(pack)
+    except Exception:
+        expected_ch = yt_cfg.get("channel_id")
+
+    low_stock = pace_cfg["repeat_policy"] == "never" and remaining_total <= pace_cfg["low_stock_warning"]
+    incidents = list(pace_state.get("events") or [])
+
+    if pace_state.get("paused"):
+        status = "paused"
+    elif lint_errors:
+        status = "lint_error"
+    elif low_stock or (pace_cfg["enabled"] and pace_state["ceiling"] < pace_cfg["rates"][-1]):
+        status = "warning"
+    else:
+        status = "healthy"
+
+    media_mode = "mixed"
+    kinds = set()
+    for p in posts:
+        if isinstance(p, dict):
+            if p.get("segments"):
+                kinds.add("rendered")
+            elif p.get("video"):
+                kinds.add("local_video")
+            else:
+                kinds.add("github_release")
+    if len(kinds) == 1:
+        media_mode = next(iter(kinds))
+
+    return {
+        "slug": slug,
+        "name": name,
+        "app_root": str(root),
+        "marketing_dir": marketing_dir,
+        "status": status,
+        "migrated": True,
+        "media_mode": media_mode,
+        "lint": {
+            "ok": len(lint_errors) == 0,
+            "error_count": len(lint_errors),
+            "errors": lint_errors,
+        },
+        "safety": {
+            "channel_id_configured": bool(expected_ch),
+            "channel_id": expected_ch,
+            "repeat_policy": pace_cfg["repeat_policy"],
+            "made_for_kids": bool(yt_cfg.get("made_for_kids", False)),
+            "settling_days": pace_cfg["settling_days"],
+            "id_tag_prefix": yt_cfg.get("id_tag_prefix") or "organic-id:",
+            "long_uploads": pace_state.get("long_uploads"),
+            "fleet_enabled": bool(resolve_fleet_config(config).get("enabled")),
+        },
+        "pace": {
+            "adaptive": pace_cfg["enabled"],
+            "rate": pace_state["rate"],
+            "ceiling": pace_state["ceiling"],
+            "rates": pace_cfg["rates"],
+            "paused": pace_state.get("paused"),
+            "since": pace_state.get("since"),
+            "youtube_today_utc": count_posts_today(history, "youtube", now=now_dt),
+            "youtube_daily_cap": daily_cap_for(cadence, "youtube", pace_state=pace_state),
+        },
+        "stock": {
+            "total": len(posts),
+            "published": len(history),
+            "remaining_total": remaining_total,
+            "by_language": remaining_by_lang,
+            "runway_days": runway_days,
+            "low_stock": low_stock,
+        },
+        "performance": {
+            "views": total_views,
+            "likes": total_likes,
+            "comments": total_comments,
+            "engagement_rate": round((total_likes + total_comments) / total_views, 4) if total_views > 0 else 0.0,
+            "videos_tracked": len(videos),
+            "settled_videos": settled_count,
+            "metrics_updated_at": metrics.get("updated_at"),
+        },
+        "personas": persona_rows,
+        "top_posts": top_posts[:12],
+        "recent_posts": recent_posts,
+        "incidents": incidents[-10:],
+        "next_post": next_post_obj,
+    }
+
+
+def collect_dashboard_data(app_specs, fleet_state_path=None, now=None):
+    now_dt = now or datetime.now(timezone.utc)
+    apps = []
+    for spec in app_specs:
+        root, mdir = _parse_app_spec(spec)
+        apps.append(collect_app_snapshot(root, marketing_dir=mdir, now=now_dt))
+
+    fleet_state = None
+    if fleet_state_path:
+        fleet_cfg = resolve_fleet_config({}, local_path=fleet_state_path)
+        fleet_state = load_fleet_state(fleet_cfg)
+    else:
+        fleet_state = default_fleet_state()
+
+    fleet_alerts = []
+    if fleet_state:
+        health = check_fleet_health(fleet_state, current_slug="__dashboard__", on_peer_incident="pause")
+        fleet_alerts = health["blocking_reasons"] + health["warnings"]
+
+    total_views = sum(a["performance"]["views"] for a in apps)
+    total_likes = sum(a["performance"]["likes"] for a in apps)
+    total_comments = sum(a["performance"]["comments"] for a in apps)
+    total_published = sum(a["stock"]["published"] for a in apps)
+    total_remaining = sum(a["stock"]["remaining_total"] for a in apps)
+
+    combined_recent = []
+    combined_top = []
+    for a in apps:
+        combined_recent.extend(a["recent_posts"])
+        for tp in a["top_posts"]:
+            item = dict(tp)
+            item["slug"] = a["slug"]
+            item["app_name"] = a["name"]
+            combined_top.append(item)
+
+    combined_recent.sort(key=lambda r: str(r.get("published_at") or ""), reverse=True)
+    combined_top.sort(key=lambda r: (-(r["settled_score"] or -1), -r["views"]))
+
+    return {
+        "generated_at": now_dt.isoformat(),
+        "summary": {
+            "total_apps": len(apps),
+            "healthy_apps": sum(1 for a in apps if a["status"] == "healthy"),
+            "attention_apps": sum(1 for a in apps if a["status"] in ("paused", "lint_error", "warning")),
+            "legacy_apps": sum(1 for a in apps if a["status"] == "legacy"),
+            "total_views": total_views,
+            "total_likes": total_likes,
+            "total_comments": total_comments,
+            "engagement_rate": round((total_likes + total_comments) / total_views, 4) if total_views > 0 else 0.0,
+            "total_published": total_published,
+            "total_remaining": total_remaining,
+        },
+        "fleet": {
+            "state": fleet_state,
+            "alerts": fleet_alerts,
+        },
+        "apps": apps,
+        "top_posts": combined_top[:15],
+        "recent_posts": combined_recent[:25],
+    }
+
+
+DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Organic Engine Monitor</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-2: #19233d;
+      --border: #263354;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --accent: #4fd1c5;
+      --amber: #f6ad55;
+      --red: #fc8181;
+      --green: #68d391;
+      --purple: #b794f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: 0.3px; }
+    header .sub { color: var(--muted); font-size: 13px; }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.active { background: var(--accent); color: #08101c; border-color: var(--accent); }
+    main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 48px; }
+    .alert-banner {
+      background: rgba(252, 129, 129, 0.14);
+      border: 1px solid var(--red);
+      color: #ffd6d6;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi .val { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .kpi .hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .grid-apps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .card h2 { margin: 0; font-size: 17px; }
+    .card h3 { margin: 0 0 12px; font-size: 15px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.4px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .pill.healthy { background: rgba(104, 211, 145, 0.16); color: var(--green); border: 1px solid rgba(104, 211, 145, 0.4); }
+    .pill.warning { background: rgba(246, 173, 85, 0.16); color: var(--amber); border: 1px solid rgba(246, 173, 85, 0.4); }
+    .pill.paused, .pill.lint_error { background: rgba(252, 129, 129, 0.16); color: var(--red); border: 1px solid rgba(252, 129, 129, 0.4); }
+    .pill.legacy, .pill.unconfigured { background: rgba(183, 148, 244, 0.16); color: var(--purple); border: 1px solid rgba(183, 148, 244, 0.4); }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; font-size: 13px; margin: 10px 0 12px; }
+    .meta-item span { color: var(--muted); display: block; font-size: 11px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .check-chip { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border); }
+    .check-chip.ok { border-color: rgba(104, 211, 145, 0.5); color: var(--green); }
+    .check-chip.warn { border-color: rgba(246, 173, 85, 0.5); color: var(--amber); }
+    .check-chip.bad { border-color: rgba(252, 129, 129, 0.5); color: var(--red); }
+    .bar-track { height: 7px; background: var(--panel-2); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 99px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .error-list { margin: 8px 0 0; padding-left: 18px; color: var(--red); font-size: 12px; }
+    @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } .grid-apps { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Organic Engine Monitor</h1>
+      <div class="sub" id="updated-at">Loading status...</div>
+    </div>
+    <div class="controls">
+      <button id="refresh-btn" onclick="refreshData()">Refresh Now</button>
+    </div>
+  </header>
+  <main>
+    <div id="fleet-alerts"></div>
+    <section class="kpis" id="kpis"></section>
+    <div class="tabs" id="app-tabs"></div>
+    <section class="grid-apps" id="app-cards"></section>
+    <section class="two-col">
+      <div class="card">
+        <h3>What's Working — Audience / Persona Performance</h3>
+        <div id="persona-table"></div>
+      </div>
+      <div class="card">
+        <h3>Top Hooks &amp; Posts</h3>
+        <div id="top-posts-table"></div>
+      </div>
+    </section>
+    <section class="card">
+      <h3>Recent Publishes</h3>
+      <div id="recent-table"></div>
+    </section>
+  </main>
+
+  <script>
+    const STATIC_DATA = __INITIAL_DATA__;
+    let currentData = STATIC_DATA;
+    let selectedSlug = 'all';
+
+    function esc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function fmtNum(n) { return Number(n || 0).toLocaleString(); }
+    function fmtPct(r) { return ((Number(r || 0)) * 100).toFixed(1) + '%'; }
+    function fmtDate(iso) {
+      if (!iso) return '-';
+      try { return new Date(iso).toLocaleString(); } catch { return iso; }
+    }
+
+    async function refreshData() {
+      if (STATIC_DATA && location.protocol === 'file:') {
+        render(STATIC_DATA);
+        return;
+      }
+      try {
+        const res = await fetch('/api/snapshot');
+        currentData = await res.json();
+        render(currentData);
+      } catch (err) {
+        if (currentData) render(currentData);
+      }
+    }
+
+    function selectApp(slug) {
+      selectedSlug = slug;
+      if (currentData) render(currentData);
+    }
+
+    function render(data) {
+      document.getElementById('updated-at').textContent =
+        'Updated ' + fmtDate(data.generated_at) + ' • ' + data.summary.total_apps + ' app(s) monitored';
+
+      const alertsEl = document.getElementById('fleet-alerts');
+      const alerts = (data.fleet && data.fleet.alerts) || [];
+      alertsEl.innerHTML = alerts.length
+        ? '<div class="alert-banner"><strong>Fleet Alert:</strong> ' + alerts.map(esc).join(' | ') + '</div>'
+        : '';
+
+      const s = data.summary;
+      document.getElementById('kpis').innerHTML = [
+        { label: 'Monitored Apps', val: s.total_apps, hint: `${s.healthy_apps} healthy, ${s.attention_apps} need attention, ${s.legacy_apps} legacy` },
+        { label: 'Total Views', val: fmtNum(s.total_views), hint: `${fmtNum(s.total_likes)} likes • ${fmtNum(s.total_comments)} comments` },
+        { label: 'Engagement Rate', val: fmtPct(s.engagement_rate), hint: '(likes + comments) / views' },
+        { label: 'Total Published', val: fmtNum(s.total_published), hint: `${fmtNum(s.total_remaining)} unposted clips left` },
+      ].map(k => `<div class="kpi"><div class="label">${esc(k.label)}</div><div class="val">${esc(k.val)}</div><div class="hint">${esc(k.hint)}</div></div>`).join('');
+
+      const tabsEl = document.getElementById('app-tabs');
+      tabsEl.innerHTML = [`<button class="${selectedSlug === 'all' ? 'active' : ''}" onclick="selectApp('all')">All Apps</button>`]
+        .concat(data.apps.map(a => `<button class="${selectedSlug === a.slug ? 'active' : ''}" onclick="selectApp('${esc(a.slug)}')">${esc(a.name)}</button>`))
+        .join('');
+
+      const visibleApps = selectedSlug === 'all' ? data.apps : data.apps.filter(a => a.slug === selectedSlug);
+      document.getElementById('app-cards').innerHTML = visibleApps.map(renderAppCard).join('');
+
+      const personas = visibleApps.flatMap(a => a.personas.map(p => ({ ...p, app_name: a.name })));
+      renderPersonas(personas);
+
+      const topPosts = selectedSlug === 'all'
+        ? data.top_posts
+        : visibleApps.flatMap(a => a.top_posts.map(p => ({ ...p, app_name: a.name })));
+      renderTopPosts(topPosts);
+
+      const recent = selectedSlug === 'all'
+        ? data.recent_posts
+        : visibleApps.flatMap(a => a.recent_posts);
+      renderRecent(recent);
+    }
+
+    function renderAppCard(a) {
+      if (!a.migrated) {
+        const note = a.legacy && a.legacy.detected
+          ? `${a.legacy.clips_count} clips found in legacy marketing/clips.json. Ready to migrate to organic-engine contract.`
+          : 'No organic-engine marketing pack detected yet.';
+        return `<div class="card">
+          <div class="card-header">
+            <div><h2>${esc(a.name)}</h2><div class="muted mono">${esc(a.app_root)}</div></div>
+            <span class="pill ${esc(a.status)}">${esc(a.status)}</span>
+          </div>
+          <p class="muted">${esc(note)}</p>
+        </div>`;
+      }
+      const stockPct = a.stock.total > 0 ? Math.round((a.stock.remaining_total / a.stock.total) * 100) : 0;
+      const langSummary = Object.entries(a.stock.by_language || {}).map(([k, v]) => `${k}: ${v}`).join(', ');
+      const chips = [
+        { ok: a.lint.ok, cls: a.lint.ok ? 'ok' : 'bad', label: a.lint.ok ? 'Lint OK' : `${a.lint.error_count} Lint Errors` },
+        { ok: a.safety.channel_id_configured, cls: a.safety.channel_id_configured ? 'ok' : 'warn', label: a.safety.channel_id_configured ? 'Channel ID Guard' : 'No Channel ID Set' },
+        { ok: true, cls: a.safety.repeat_policy === 'never' ? 'ok' : 'warn', label: `Repeat: ${a.safety.repeat_policy}` },
+        { ok: true, cls: a.pace.adaptive ? 'ok' : '', label: a.pace.adaptive ? `Adaptive ${a.pace.rate}/${a.pace.ceiling}/day` : `Fixed ${a.pace.youtube_daily_cap}/day` },
+        { ok: true, cls: a.safety.fleet_enabled ? 'ok' : '', label: a.safety.fleet_enabled ? 'Fleet Linked' : 'Fleet Off' },
+      ];
+      const lintHtml = a.lint.errors.length
+        ? `<ul class="error-list">${a.lint.errors.slice(0, 5).map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
+      const pauseHtml = a.pace.paused
+        ? `<div class="alert-banner" style="margin:10px 0 0;padding:8px 10px;font-size:12px;">Paused: ${esc(a.pace.paused)}</div>` : '';
+      return `<div class="card">
+        <div class="card-header">
+          <div>
+            <h2>${esc(a.name)}</h2>
+            <div class="muted mono">${esc(a.slug)} • ${esc(a.media_mode)}</div>
+          </div>
+          <span class="pill ${esc(a.status)}">${esc(a.status)}</span>
+        </div>
+        ${pauseHtml}
+        <div class="meta-grid">
+          <div class="meta-item"><span>Views / Likes</span><strong>${fmtNum(a.performance.views)}</strong> / ${fmtNum(a.performance.likes)}</div>
+          <div class="meta-item"><span>Today (UTC)</span><strong>${a.pace.youtube_today_utc} / ${a.pace.youtube_daily_cap}</strong></div>
+          <div class="meta-item"><span>Queue Runway</span><strong>${a.stock.runway_days}d</strong> (${a.stock.remaining_total}/${a.stock.total} left)</div>
+          <div class="meta-item"><span>Stock by Language</span>${esc(langSummary || '-')}</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${stockPct}%"></div></div>
+        <div class="checks">${chips.map(c => `<span class="check-chip ${c.cls}">${esc(c.label)}</span>`).join('')}</div>
+        ${a.next_post ? `<div class="muted" style="margin-top:10px;font-size:12px;">Next up: <strong style="color:var(--text)">${esc(a.next_post.id)}</strong> (${esc(a.next_post.persona || '-')})</div>` : ''}
+        ${lintHtml}
+      </div>`;
+    }
+
+    function renderPersonas(rows) {
+      const el = document.getElementById('persona-table');
+      if (!rows.length) { el.innerHTML = '<div class="muted">No audience data yet.</div>'; return; }
+      const maxScore = Math.max(1, ...rows.map(r => r.settled_score || r.views || 0));
+      el.innerHTML = `<table>
+        <thead><tr><th>App</th><th>Lang</th><th>Persona</th><th>Views</th><th>Settled Score</th><th>Left</th></tr></thead>
+        <tbody>${rows.slice(0, 15).map(r => {
+          const scoreVal = r.settled_score != null ? r.settled_score : r.views;
+          const pct = Math.min(100, Math.round((scoreVal / maxScore) * 100));
+          return `<tr>
+            <td>${esc(r.app_name)}</td>
+            <td class="mono">${esc(r.language)}</td>
+            <td><strong>${esc(r.persona)}</strong><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></td>
+            <td>${fmtNum(r.views)}</td>
+            <td>${r.settled_score != null ? fmtNum(r.settled_score) : '<span class="muted">settling</span>'}</td>
+            <td>${r.clips_left}</td>
+          </tr>`;
+        }).join('')}</tbody></table>`;
+    }
+
+    function renderTopPosts(rows) {
+      const el = document.getElementById('top-posts-table');
+      if (!rows.length) { el.innerHTML = '<div class="muted">No tracked YouTube metrics yet.</div>'; return; }
+      el.innerHTML = `<table>
+        <thead><tr><th>App</th><th>Hook / Title</th><th>Views</th><th>Likes</th><th>Weight</th></tr></thead>
+        <tbody>${rows.slice(0, 12).map(r => `<tr>
+          <td>${esc(r.app_name || '')}</td>
+          <td>${r.url ? `<a href="${esc(r.url)}" target="_blank">${esc(r.title)}</a>` : esc(r.title)}<div class="muted mono">${esc(r.post_id)} • ${esc(r.persona || '-')}</div></td>
+          <td>${fmtNum(r.views)}</td>
+          <td>${fmtNum(r.likes)}</td>
+          <td class="mono">${r.score_multiplier}x</td>
+        </tr>`).join('')}</tbody></table>`;
+    }
+
+    function renderRecent(rows) {
+      const el = document.getElementById('recent-table');
+      if (!rows.length) { el.innerHTML = '<div class="muted">No published posts recorded yet.</div>'; return; }
+      el.innerHTML = `<table>
+        <thead><tr><th>Time</th><th>App</th><th>Target</th><th>Post</th><th>Views</th><th>Link</th></tr></thead>
+        <tbody>${rows.slice(0, 20).map(r => `<tr>
+          <td class="muted">${esc(fmtDate(r.published_at))}</td>
+          <td>${esc(r.app_name)}</td>
+          <td class="mono">${esc(r.target)}</td>
+          <td>${esc(r.title)}<div class="muted mono">${esc(r.post_id)}</div></td>
+          <td>${r.views != null ? fmtNum(r.views) : '-'}</td>
+          <td>${r.url ? `<a href="${esc(r.url)}" target="_blank">Open</a>` : '-'}</td>
+        </tr>`).join('')}</tbody></table>`;
+    }
+
+    if (currentData) { render(currentData); } else { refreshData(); }
+  </script>
+</body>
+</html>
+"""
+
+
+def render_dashboard_html(initial_data=None):
+    payload = json.dumps(initial_data) if initial_data is not None else "null"
+    return DASHBOARD_HTML_TEMPLATE.replace("__INITIAL_DATA__", payload)
+
+
+def handle_dashboard_route(path, app_specs, fleet_state_path=None):
+    parsed = urlparse(path)
+    if parsed.path in ("/", "/index.html"):
+        return 200, "text/html; charset=utf-8", render_dashboard_html().encode("utf-8")
+    if parsed.path == "/api/snapshot":
+        data = collect_dashboard_data(app_specs, fleet_state_path=fleet_state_path)
+        return 200, "application/json; charset=utf-8", json.dumps(data, indent=2).encode("utf-8")
+    if parsed.path == "/health":
+        return 200, "application/json; charset=utf-8", b'{"ok": true}'
+    return 404, "application/json; charset=utf-8", b'{"error": "not found"}'
+
+
+def create_server(app_specs, host="127.0.0.1", port=8787, fleet_state_path=None):
+    specs = list(app_specs)
+
+    class Handler(BaseHTTPRequestHandler):
+        def _send_bytes(self, content, content_type, status=200):
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+
+        def do_GET(self):
+            status, content_type, body = handle_dashboard_route(
+                self.path, specs, fleet_state_path=fleet_state_path
+            )
+            self._send_bytes(body, content_type, status=status)
+
+        def log_message(self, format, *args):
+            return
+
+    return ThreadingHTTPServer((host, port), Handler)
+
+
+def _default_app_specs():
+    env_apps = os.environ.get("ORGANIC_DASHBOARD_APPS")
+    if env_apps:
+        return [item.strip() for item in env_apps.split(",") if item.strip()]
+    candidates = []
+    home = Path.home()
+    for rel in ("games/tread-shred", "games/neon-connect"):
+        p = home / rel
+        if p.is_dir():
+            candidates.append(str(p))
+    return candidates
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Organic Engine live monitoring web app")
+    parser.add_argument("--apps", nargs="*", help="App repository paths (optional ::marketing_dir suffix)")
+    parser.add_argument("--fleet-state", help="Optional path to shared fleet-status.json")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8787)
+    parser.add_argument("--export", help="Write a self-contained static HTML dashboard snapshot and exit")
+    parser.add_argument("--open", action="store_true", help="Open the dashboard in the default browser")
+    args = parser.parse_args()
+
+    specs = args.apps if args.apps else _default_app_specs()
+    if args.export:
+        data = collect_dashboard_data(specs, fleet_state_path=args.fleet_state)
+        out = Path(args.export).expanduser().resolve()
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render_dashboard_html(initial_data=data), encoding="utf-8")
+        print(f"Exported Organic Engine Monitor snapshot to {out}")
+        return
+
+    server = create_server(specs, host=args.host, port=args.port, fleet_state_path=args.fleet_state)
+    url = f"http://{args.host}:{server.server_address[1]}/"
+    print(f"Organic Engine Monitor running at {url} (monitoring {len(specs)} app(s))", flush=True)
+    if args.open:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

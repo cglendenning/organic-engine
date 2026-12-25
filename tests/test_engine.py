@@ -256,14 +256,14 @@ class EngineTests(unittest.TestCase):
         ]
         history.append({"post_id": "p_mid1", "persona": "mid-a", "target": "youtube"})
 
-        first_pick, first_cycle = select_next_post(queue, history, metrics=warm_metrics)
+        first_pick, first_cycle = select_next_post(queue, history, metrics=warm_metrics, repeat_policy="recycle")
         self.assertEqual(first_pick["id"], "p_winner")
         self.assertEqual(first_cycle, 1)
 
         counts = {p["id"]: 0 for p in posts}
         sim_history = list(history)
         for _ in range(12):
-            picked, _ = select_next_post(queue, sim_history, metrics=warm_metrics)
+            picked, _ = select_next_post(queue, sim_history, metrics=warm_metrics, repeat_policy="recycle")
             counts[picked["id"]] += 1
             sim_history.append({"post_id": picked["id"], "persona": picked["persona"], "target": "youtube"})
         self.assertGreaterEqual(counts["p_winner"], counts["p_loser"] * 2)

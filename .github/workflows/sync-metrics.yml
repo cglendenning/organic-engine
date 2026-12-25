@@ -27,13 +27,22 @@ on:
         required: false
       YOUTUBE_REFRESH_TOKEN:
         required: false
+      YOUTUBE_CHANNEL_ID:
+        required: false
+      ORGANIC_FLEET_TOKEN:
+        required: false
 
 permissions:
   contents: write
 
+concurrency:
+  group: organic-engine-${{ github.repository }}-${{ inputs.app_root }}-${{ inputs.marketing_dir }}
+  cancel-in-progress: false
+
 jobs:
   sync-metrics:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout calling app repository
         uses: actions/checkout@v4
@@ -58,6 +67,8 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          ORGANIC_FLEET_TOKEN: ${{ secrets.ORGANIC_FLEET_TOKEN }}
           INPUT_APP_ROOT: ${{ inputs.app_root }}
           INPUT_MARKETING_DIR: ${{ inputs.marketing_dir }}
         run: PYTHONPATH=organic-engine python3 -m engine.publish --app-root "app/$INPUT_APP_ROOT" --marketing-dir "$INPUT_MARKETING_DIR" --sync-metrics

@@ -297,13 +297,22 @@ def render_short(pack, recipe, out_path, cycle=0):
             fg_filter = crop_filter_for_mode(mode, w, h)
 
             overlay_png = work / f"ov_{idx}.png"
+            caption_text = str(seg.get("caption") or "").strip()
+            top_text = str(seg.get("top") or "").strip()
+            bottom_text = str(seg.get("bottom") or "").strip()
+            badge_text = str(seg.get("badge") or "").strip()
+            if caption_text:
+                if not top_text:
+                    top_text = caption_text
+                elif not bottom_text:
+                    bottom_text = caption_text
             build_overlay_png(
                 overlay_png,
                 w,
                 h,
-                seg.get("top", ""),
-                seg.get("bottom", ""),
-                seg.get("badge", ""),
+                top_text,
+                bottom_text,
+                badge_text,
                 brand,
             )
 

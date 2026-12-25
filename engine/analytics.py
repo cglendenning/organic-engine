@@ -1,40 +1,25 @@
-import json
 import os
 import re
 import statistics
-import urllib.error
 import urllib.parse
-import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from engine.config import save_json
+from engine.pace import DEFAULT_SETTLING_DAYS
+from engine.youtube import (
+    DEFAULT_ID_TAG_PREFIX,
+    YouTubeClient,
+    YouTubeError,
+    extract_tagged_posts,
+    parse_iso_timestamp,
+)
 
-YOUTUBE_VIDEOS_API_URL = "https://www.googleapis.com/youtube/v3/videos"
 YOUTUBE_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
-PUBLIC_VIEW_RE = re.compile(r'"viewCount"\s*:\s*"(\d+)"')
-PUBLIC_LIKE_RE = re.compile(r'"likeCount"\s*:\s*(\d+)')
-PUBLIC_COMMENT_RE = re.compile(r'"commentCount"\s*:\s*\{\s*"simpleText"\s*:\s*"([\d,]+)"')
 MIN_MEASURED_POSTS = 5
 MIN_MEASURED_VIEWS = 50
 MIN_MULTIPLIER = 0.25
 MAX_MULTIPLIER = 2.5
-
-
-def _fetch_public_video_stats(video_id):
-    url = f"https://www.youtube.com/watch?v={urllib.parse.quote(video_id)}&hl=en"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            html = resp.read().decode("utf-8", errors="ignore")
-    except Exception:
-        return 0, 0, 0
-    vm = PUBLIC_VIEW_RE.search(html)
-    lm = PUBLIC_LIKE_RE.search(html)
-    cm = PUBLIC_COMMENT_RE.search(html)
-    views = int(vm.group(1)) if vm else 0
-    likes = int(lm.group(1)) if lm else 0
-    comments = int(cm.group(1).replace(",", "")) if cm else 0
-    return views, likes, comments
+DEFAULT_EXPLORE_EVERY = 3
 
 
 def extract_youtube_video_id(url):
@@ -71,10 +56,33 @@ def _video_weighted_score(views, likes, comments):
     return float(views) + 12.0 * float(likes) + 25.0 * float(comments)
 
 
-def sync_youtube_metrics(pack, access_token):
+def _post_persona(post):
+    if not isinstance(post, dict):
+        return None
+    return post.get("persona") or post.get("angle")
+
+
+def _is_video_settled(info, now_dt, settling_days):
+    if settling_days <= 0:
+        return True
+    pub_raw = info.get("published_at")
+    if not pub_raw:
+        # Preserve backward compatibility for legacy metrics fixtures without timestamps
+        return True
+    pub_dt = parse_iso_timestamp(pub_raw)
+    if pub_dt is None:
+        return True
+    return (now_dt - pub_dt) >= timedelta(days=settling_days)
+
+
+def build_metrics_from_videos(pack, api_videos, id_tag_prefix=DEFAULT_ID_TAG_PREFIX, now=None, settling_days=DEFAULT_SETTLING_DAYS):
+    now_dt = now or datetime.now(timezone.utc)
     queue_posts = pack.get("queue", {}).get("posts", [])
-    post_persona_map = {
-        post["id"]: post.get("persona")
+    post_meta_map = {
+        post["id"]: {
+            "persona": _post_persona(post),
+            "language": post.get("language"),
+        }
         for post in queue_posts
         if isinstance(post, dict) and post.get("id")
     }
@@ -83,8 +91,7 @@ def sync_youtube_metrics(pack, access_token):
     for entry in pack.get("history", []):
         if not isinstance(entry, dict):
             continue
-        url = entry.get("url")
-        vid = extract_youtube_video_id(url)
+        vid = extract_youtube_video_id(entry.get("url"))
         if not vid and entry.get("target") == "youtube":
             raw_vid = entry.get("video_id")
             if isinstance(raw_vid, str) and YOUTUBE_VIDEO_ID_RE.fullmatch(raw_vid.strip()):
@@ -92,71 +99,63 @@ def sync_youtube_metrics(pack, access_token):
         if not vid:
             continue
         post_id = entry.get("post_id")
-        persona = entry.get("persona") or post_persona_map.get(post_id)
+        qmeta = post_meta_map.get(post_id, {})
         video_meta[vid] = {
             "post_id": post_id,
-            "persona": persona
+            "persona": entry.get("persona") or qmeta.get("persona"),
+            "language": entry.get("language") or qmeta.get("language"),
+            "published_at": entry.get("published_at"),
+        }
+
+    # Also incorporate tagged videos directly from the YouTube channel
+    for item in extract_tagged_posts(api_videos, id_tag_prefix=id_tag_prefix):
+        vid = item.get("video_id")
+        if not vid:
+            continue
+        post_id = item.get("post_id")
+        qmeta = post_meta_map.get(post_id, {})
+        existing = video_meta.get(vid, {})
+        video_meta[vid] = {
+            "post_id": existing.get("post_id") or post_id,
+            "persona": existing.get("persona") or qmeta.get("persona"),
+            "language": existing.get("language") or qmeta.get("language"),
+            "published_at": item.get("published_at") or existing.get("published_at"),
         }
 
     videos = {}
-    video_ids = list(video_meta.keys())
-    api_key = os.environ.get("YOUTUBE_API_KEY")
-    use_public_fallback = False
-    for offset in range(0, len(video_ids), 50):
-        batch = video_ids[offset:offset + 50]
-        if not use_public_fallback:
-            params = {"part": "statistics", "id": ",".join(batch)}
-            headers = {}
-            if api_key:
-                params["key"] = api_key
-            elif access_token:
-                headers["Authorization"] = f"Bearer {access_token}"
-            req = urllib.request.Request(
-                f"{YOUTUBE_VIDEOS_API_URL}?{urllib.parse.urlencode(params)}",
-                headers=headers
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=30) as resp:
-                    payload = json.loads(resp.read().decode("utf-8"))
-                for item in payload.get("items", []):
-                    vid = item.get("id")
-                    if vid not in video_meta:
-                        continue
-                    stats = item.get("statistics", {})
-                    views = int(stats.get("viewCount", 0) or 0)
-                    likes = int(stats.get("likeCount", 0) or 0)
-                    comments = int(stats.get("commentCount", 0) or 0)
-                    engagement_rate = round((likes + comments) / views, 6) if views > 0 else 0.0
-                    meta = video_meta[vid]
-                    videos[vid] = {
-                        "post_id": meta["post_id"],
-                        "persona": meta["persona"],
-                        "views": views,
-                        "likes": likes,
-                        "comments": comments,
-                        "engagement_rate": engagement_rate
-                    }
-                continue
-            except urllib.error.HTTPError as err:
-                if err.code not in (401, 403):
-                    raise
-                use_public_fallback = True
-        for vid in batch:
-            views, likes, comments = _fetch_public_video_stats(vid)
-            engagement_rate = round((likes + comments) / views, 6) if views > 0 else 0.0
-            meta = video_meta[vid]
-            videos[vid] = {
-                "post_id": meta["post_id"],
-                "persona": meta["persona"],
-                "views": views,
-                "likes": likes,
-                "comments": comments,
-                "engagement_rate": engagement_rate
-            }
+    for item in api_videos or []:
+        if not isinstance(item, dict):
+            continue
+        vid = item.get("id")
+        if not vid or vid not in video_meta:
+            continue
+        stats = item.get("statistics") or {}
+        snippet = item.get("snippet") or {}
+        status = item.get("status") or {}
+        views = int(stats.get("viewCount", 0) or 0)
+        likes = int(stats.get("likeCount", 0) or 0)
+        comments = int(stats.get("commentCount", 0) or 0)
+        engagement_rate = round((likes + comments) / views, 6) if views > 0 else 0.0
+        meta = video_meta[vid]
+        published_at = snippet.get("publishedAt") or meta.get("published_at")
+        videos[vid] = {
+            "post_id": meta["post_id"],
+            "persona": meta["persona"],
+            "language": meta.get("language"),
+            "published_at": published_at,
+            "views": views,
+            "likes": likes,
+            "comments": comments,
+            "engagement_rate": engagement_rate,
+            "privacy_status": status.get("privacyStatus"),
+            "upload_status": status.get("uploadStatus"),
+        }
 
     post_buckets = {}
     persona_buckets = {}
     for info in videos.values():
+        if not _is_video_settled(info, now_dt, settling_days):
+            continue
         score = _video_weighted_score(info["views"], info["likes"], info["comments"])
         pid = info.get("post_id")
         if pid:
@@ -176,17 +175,81 @@ def sync_youtube_metrics(pack, access_token):
         if scores
     }
 
-    metrics = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
+    return {
+        "updated_at": now_dt.isoformat(),
+        "settling_days": settling_days,
         "videos": videos,
         "post_scores": post_scores,
-        "persona_scores": persona_scores
+        "persona_scores": persona_scores,
     }
+
+
+def sync_youtube_metrics(
+    pack,
+    access_token=None,
+    youtube_client=None,
+    id_tag_prefix=DEFAULT_ID_TAG_PREFIX,
+    settling_days=DEFAULT_SETTLING_DAYS,
+    now=None,
+):
+    """Fetch video statistics strictly via official YouTube Data API v3.
+
+    Never scrapes YouTube HTML pages and never overwrites metrics.json with zeros on failure.
+    """
+    video_ids = []
+    seen = set()
+    for entry in pack.get("history", []):
+        if not isinstance(entry, dict):
+            continue
+        vid = extract_youtube_video_id(entry.get("url"))
+        if not vid and entry.get("target") == "youtube":
+            raw_vid = entry.get("video_id")
+            if isinstance(raw_vid, str) and YOUTUBE_VIDEO_ID_RE.fullmatch(raw_vid.strip()):
+                vid = raw_vid.strip()
+        if vid and vid not in seen:
+            seen.add(vid)
+            video_ids.append(vid)
+
+    pace_posts = (pack.get("pace") or {}).get("posts") if isinstance(pack.get("pace"), dict) else []
+    for entry in pace_posts or []:
+        if not isinstance(entry, dict):
+            continue
+        vid = entry.get("video_id") or entry.get("video")
+        if isinstance(vid, str) and YOUTUBE_VIDEO_ID_RE.fullmatch(vid.strip()) and vid.strip() not in seen:
+            seen.add(vid.strip())
+            video_ids.append(vid.strip())
+
+    client = youtube_client
+    if client is None:
+        api_key = os.environ.get("YOUTUBE_API_KEY")
+        if access_token or api_key:
+            client = YouTubeClient(access_token=access_token, api_key=api_key)
+
+    api_videos = []
+    if video_ids:
+        if client is None:
+            raise YouTubeError(
+                "YouTube Data API credentials (OAuth token or YOUTUBE_API_KEY) are required to sync metrics. "
+                "Refusing to scrape public pages or overwrite metrics with zeros."
+            )
+        api_videos = client.fetch_videos_by_id(video_ids, part="snippet,statistics,status")
+    elif client is not None and client.access_token:
+        # No local history yet; still allow discovering tagged channel videos if OAuth is present
+        ch = client.get_channel()
+        api_videos = client.list_uploads(ch.get("uploads_playlist_id"))
+
+    metrics = build_metrics_from_videos(
+        pack,
+        api_videos,
+        id_tag_prefix=id_tag_prefix,
+        now=now,
+        settling_days=settling_days,
+    )
     save_json(pack["paths"]["metrics"], metrics)
     return metrics
 
 
-def score_post(post, metrics):
+def score_post(post, metrics, now=None, settling_days=DEFAULT_SETTLING_DAYS):
     if not metrics or not isinstance(metrics, dict):
         return 1.0
 
@@ -194,12 +257,15 @@ def score_post(post, metrics):
     if not isinstance(videos, dict) or not videos:
         return 1.0
 
+    now_dt = now or datetime.now(timezone.utc)
     post_views = {}
     derived_post_buckets = {}
     derived_persona_buckets = {}
 
     for vid, info in videos.items():
         if not isinstance(info, dict):
+            continue
+        if not _is_video_settled(info, now_dt, settling_days):
             continue
         views = int(info.get("views", 0) or 0)
         likes = int(info.get("likes", 0) or 0)
@@ -227,7 +293,7 @@ def score_post(post, metrics):
     explicit_post_scores = metrics.get("post_scores")
     if isinstance(explicit_post_scores, dict):
         for pid, val in explicit_post_scores.items():
-            if isinstance(val, (int, float)):
+            if pid in measured_post_ids and isinstance(val, (int, float)):
                 post_scores[pid] = float(val)
 
     persona_scores = {
@@ -238,7 +304,7 @@ def score_post(post, metrics):
     explicit_persona_scores = metrics.get("persona_scores")
     if isinstance(explicit_persona_scores, dict):
         for persona, val in explicit_persona_scores.items():
-            if isinstance(val, (int, float)):
+            if persona in derived_persona_buckets and isinstance(val, (int, float)):
                 persona_scores[persona] = float(val)
 
     measured_scores = sorted(
@@ -254,7 +320,7 @@ def score_post(post, metrics):
         return 1.0
 
     pid = post.get("id") if isinstance(post, dict) else None
-    persona = post.get("persona") if isinstance(post, dict) else None
+    persona = _post_persona(post)
 
     if pid in measured_post_ids and pid in post_scores:
         raw_score = float(post_scores[pid])
@@ -285,40 +351,266 @@ def score_post(post, metrics):
     return round(max(MIN_MULTIPLIER, min(MAX_MULTIPLIER, float(multiplier))), 4)
 
 
-def select_next_post(queue, history, metrics=None, requested_id=None):
-    posts = queue.get("posts", [])
+def reconcile_posted_history(queue, history, channel_videos=None, id_tag_prefix=DEFAULT_ID_TAG_PREFIX):
+    """Merge local history.json with YouTube channel uploads so remote uploads are never duplicated."""
+    posts = queue.get("posts", []) if isinstance(queue, dict) else []
+    post_by_id = {p["id"]: p for p in posts if isinstance(p, dict) and p.get("id")}
+
+    merged = []
+    seen_yt_video_ids = set()
+    for entry in history or []:
+        if not isinstance(entry, dict):
+            continue
+        item = dict(entry)
+        pid = item.get("post_id")
+        if pid in post_by_id:
+            if not item.get("persona"):
+                item["persona"] = _post_persona(post_by_id[pid])
+            if not item.get("language"):
+                item["language"] = post_by_id[pid].get("language")
+        if item.get("target") == "youtube":
+            vid = item.get("video_id") or extract_youtube_video_id(item.get("url"))
+            if vid:
+                seen_yt_video_ids.add(vid)
+                item["video_id"] = vid
+        merged.append(item)
+
+    if channel_videos:
+        for tagged in extract_tagged_posts(channel_videos, id_tag_prefix=id_tag_prefix):
+            vid = tagged.get("video_id")
+            if vid and vid in seen_yt_video_ids:
+                continue
+            pid = tagged.get("post_id")
+            post_meta = post_by_id.get(pid, {})
+            merged.append({
+                "post_id": pid,
+                "persona": _post_persona(post_meta),
+                "language": post_meta.get("language"),
+                "target": "youtube",
+                "video_id": vid,
+                "url": f"https://youtube.com/shorts/{vid}" if vid else None,
+                "published_at": tagged.get("published_at"),
+                "reconciled_from_youtube": True,
+            })
+            if vid:
+                seen_yt_video_ids.add(vid)
+
+    return merged
+
+
+def count_remaining_stock(queue, history, language=None):
+    posts = queue.get("posts", []) if isinstance(queue, dict) else []
+    used_ids = {
+        entry.get("post_id")
+        for entry in (history or [])
+        if isinstance(entry, dict) and entry.get("post_id")
+    }
+    if language:
+        return sum(
+            1 for p in posts
+            if isinstance(p, dict) and p.get("language") == language and p.get("id") not in used_ids
+        )
+
+    languages = sorted({p.get("language") for p in posts if isinstance(p, dict) and p.get("language")})
+    if languages:
+        return {
+            lang: sum(
+                1 for p in posts
+                if isinstance(p, dict) and p.get("language") == lang and p.get("id") not in used_ids
+            )
+            for lang in languages
+        }
+    return {
+        "default": sum(1 for p in posts if isinstance(p, dict) and p.get("id") not in used_ids)
+    }
+
+
+def _settled_persona_scores(metrics, candidate_ids_by_persona, now_dt, settling_days):
+    if not isinstance(metrics, dict) or not isinstance(metrics.get("videos"), dict):
+        return {persona: None for persona in candidate_ids_by_persona}
+    buckets = {persona: [] for persona in candidate_ids_by_persona}
+    id_to_persona = {}
+    for persona, pids in candidate_ids_by_persona.items():
+        for pid in pids:
+            id_to_persona[pid] = persona
+    for info in metrics["videos"].values():
+        if not isinstance(info, dict):
+            continue
+        if not _is_video_settled(info, now_dt, settling_days):
+            continue
+        pid = info.get("post_id")
+        persona = id_to_persona.get(pid)
+        if persona is None:
+            continue
+        score = _video_weighted_score(
+            int(info.get("views", 0) or 0),
+            int(info.get("likes", 0) or 0),
+            int(info.get("comments", 0) or 0),
+        )
+        buckets[persona].append(score)
+    return {
+        persona: (sum(vals) / len(vals) if vals else None)
+        for persona, vals in buckets.items()
+    }
+
+
+def select_next_post(
+    queue,
+    history,
+    metrics=None,
+    requested_id=None,
+    language=None,
+    repeat_policy="never",
+    max_cycles=None,
+    now=None,
+    settling_days=DEFAULT_SETTLING_DAYS,
+    explore_every=DEFAULT_EXPLORE_EVERY,
+):
+    posts = queue.get("posts", []) if isinstance(queue, dict) else []
     if not posts:
         raise SystemExit("No posts configured in queue.")
 
-    posted_counts = {post["id"]: 0 for post in posts}
-    last_posted_id = history[-1].get("post_id") if history else None
-    last_persona = history[-1].get("persona") if history else None
-    if last_posted_id and not last_persona:
-        for post in posts:
-            if post["id"] == last_posted_id:
-                last_persona = post.get("persona")
-                break
+    now_dt = now or datetime.now(timezone.utc)
+    posted_counts = {post["id"]: 0 for post in posts if isinstance(post, dict) and post.get("id")}
+    post_by_id = {post["id"]: post for post in posts if isinstance(post, dict) and post.get("id")}
 
-    for entry in history:
+    for entry in history or []:
+        if not isinstance(entry, dict):
+            continue
         pid = entry.get("post_id")
         if pid in posted_counts:
             posted_counts[pid] += 1
 
     if requested_id:
-        for post in posts:
-            if post["id"] == requested_id:
-                return post, posted_counts[post["id"]]
+        if requested_id in post_by_id:
+            return post_by_id[requested_id], posted_counts[requested_id]
         raise SystemExit(f"Post id not found: {requested_id}")
 
-    ranked = sorted(
-        posts,
-        key=lambda p: (
-            0 if posted_counts[p["id"]] == 0 else 1,
-            1 if p["id"] == last_posted_id else 0,
-            1 if last_persona and p.get("persona") == last_persona else 0,
-            posted_counts[p["id"]] / score_post(p, metrics),
-            posted_counts[p["id"]]
+    candidates = [p for p in posts if isinstance(p, dict) and p.get("id")]
+    if language:
+        candidates = [p for p in candidates if p.get("language") == language]
+        if not candidates:
+            return None, 0
+
+    # Scope history for recency/persona-alternation to the active candidate pool (e.g. active language)
+    candidate_ids = {p["id"] for p in candidates}
+    scoped_history = [
+        entry for entry in (history or [])
+        if isinstance(entry, dict) and entry.get("post_id") in candidate_ids
+    ]
+    last_posted_id = scoped_history[-1].get("post_id") if scoped_history else None
+    last_persona = scoped_history[-1].get("persona") if scoped_history else None
+    if last_posted_id and not last_persona and last_posted_id in post_by_id:
+        last_persona = _post_persona(post_by_id[last_posted_id])
+
+    unposted = [p for p in candidates if posted_counts[p["id"]] == 0]
+    if unposted:
+        # Group unposted candidates by persona/angle and alternate + explore/exploit using settled metrics
+        personas_available = sorted({_post_persona(p) or "" for p in unposted})
+        if len(personas_available) > 1 and last_persona in personas_available:
+            eligible_personas = [p for p in personas_available if p != last_persona]
+        else:
+            eligible_personas = personas_available
+
+        all_ids_by_persona = {}
+        for p in candidates:
+            key = _post_persona(p) or ""
+            all_ids_by_persona.setdefault(key, set()).add(p["id"])
+
+        history_count_by_persona = {key: 0 for key in eligible_personas}
+        for entry in scoped_history:
+            pid = entry.get("post_id")
+            p_obj = post_by_id.get(pid)
+            key = (_post_persona(p_obj) if p_obj else entry.get("persona")) or ""
+            if key in history_count_by_persona:
+                history_count_by_persona[key] += 1
+
+        settled_scores = _settled_persona_scores(
+            metrics,
+            {key: all_ids_by_persona.get(key, set()) for key in eligible_personas},
+            now_dt,
+            settling_days,
         )
+        exploring = (
+            explore_every > 0 and len(scoped_history) % explore_every == 0
+        ) or any(val is None for val in settled_scores.values())
+
+        if exploring:
+            chosen_persona = min(eligible_personas, key=lambda name: (history_count_by_persona[name], name))
+        else:
+            chosen_persona = max(eligible_personas, key=lambda name: (settled_scores[name], name))
+
+        chosen = next(p for p in unposted if (_post_persona(p) or "") == chosen_persona)
+        return chosen, 0
+
+    # All candidates have been posted at least once
+    policy = str(repeat_policy or "never").strip().lower()
+    if policy == "never":
+        return None, 0
+
+    eligible_repeats = candidates
+    if max_cycles is not None:
+        eligible_repeats = [p for p in candidates if posted_counts[p["id"]] < int(max_cycles)]
+        if not eligible_repeats:
+            return None, 0
+
+    ranked = sorted(
+        eligible_repeats,
+        key=lambda p: (
+            1 if p["id"] == last_posted_id else 0,
+            1 if last_persona and _post_persona(p) == last_persona else 0,
+            posted_counts[p["id"]] / score_post(p, metrics, now=now_dt, settling_days=settling_days),
+            posted_counts[p["id"]],
+        ),
     )
     chosen = ranked[0]
     return chosen, posted_counts[chosen["id"]]
+
+
+def format_audience_summary(queue, history, metrics, now=None, settling_days=DEFAULT_SETTLING_DAYS):
+    now_dt = now or datetime.now(timezone.utc)
+    posts = queue.get("posts", []) if isinstance(queue, dict) else []
+    used = {
+        entry.get("post_id")
+        for entry in (history or [])
+        if isinstance(entry, dict) and entry.get("post_id")
+    }
+    videos = (metrics or {}).get("videos") if isinstance(metrics, dict) else {}
+    if not isinstance(videos, dict):
+        videos = {}
+
+    groups = sorted({
+        (p.get("language") or "-", _post_persona(p) or "default")
+        for p in posts
+        if isinstance(p, dict)
+    })
+    lines = [
+        "| Language | Audience | Posted | Views | Likes | Settled score | Clips left |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for lang, persona in groups:
+        members = {
+            p["id"]
+            for p in posts
+            if isinstance(p, dict)
+            and (p.get("language") or "-") == lang
+            and (_post_persona(p) or "default") == persona
+        }
+        posted_count = sum(1 for e in (history or []) if isinstance(e, dict) and e.get("post_id") in members)
+        group_videos = [v for v in videos.values() if isinstance(v, dict) and v.get("post_id") in members]
+        views = sum(int(v.get("views", 0) or 0) for v in group_videos)
+        likes = sum(int(v.get("likes", 0) or 0) for v in group_videos)
+        settled = [
+            _video_weighted_score(
+                int(v.get("views", 0) or 0),
+                int(v.get("likes", 0) or 0),
+                int(v.get("comments", 0) or 0),
+            )
+            for v in group_videos
+            if _is_video_settled(v, now_dt, settling_days)
+        ]
+        score_text = str(round(sum(settled) / len(settled))) if settled else "waiting"
+        lines.append(
+            f"| {lang} | {persona} | {posted_count} | {views} | {likes} | {score_text} | {len(members - used)} |"
+        )
+    return "\n".join(lines)

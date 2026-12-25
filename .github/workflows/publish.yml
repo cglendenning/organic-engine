@@ -18,16 +18,46 @@ on:
         required: false
         type: string
         default: ''
+      slot:
+        description: Optional schedule slot cron or name from config.cadence.slots
+        required: false
+        type: string
+        default: ''
+      language:
+        description: Optional language code filter (e.g. en, ja)
+        required: false
+        type: string
+        default: ''
       target:
         description: Publishing target (auto, youtube, bluesky, tiktok, instagram, webhook, all)
         required: false
         type: string
         default: 'auto'
+      privacy:
+        description: YouTube privacy status (public, unlisted, private)
+        required: false
+        type: string
+        default: 'public'
       jitter_max_seconds:
         description: Maximum random cadence jitter delay in seconds before publishing
         required: false
         type: number
         default: 0
+      check_only:
+        description: Inspect channel health, violations, pace, and stock without posting
+        required: false
+        type: boolean
+        default: false
+      resume:
+        description: Clear paused state and restart at the lowest pace
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: Select and prepare media without uploading or mutating state
+        required: false
+        type: boolean
+        default: false
       engine_ref:
         description: Git ref of cglendenning/organic-engine to check out
         required: false
@@ -45,6 +75,8 @@ on:
         required: false
       YOUTUBE_REFRESH_TOKEN:
         required: false
+      YOUTUBE_CHANNEL_ID:
+        required: false
       BSKY_HANDLE:
         required: false
       BSKY_APP_PASSWORD:
@@ -57,13 +89,20 @@ on:
         required: false
       ORGANIC_WEBHOOK_URL:
         required: false
+      ORGANIC_FLEET_TOKEN:
+        required: false
 
 permissions:
   contents: write
 
+concurrency:
+  group: organic-engine-${{ github.repository }}-${{ inputs.app_root }}-${{ inputs.marketing_dir }}
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout calling app repository
         uses: actions/checkout@v4
@@ -96,33 +135,59 @@ jobs:
         run: PYTHONPATH=organic-engine python3 -m engine.publish --app-root "app/$INPUT_APP_ROOT" --marketing-dir "$INPUT_MARKETING_DIR" --lint
 
       - name: Render and publish organic Short
+        working-directory: app
         env:
+          GH_TOKEN: ${{ github.token }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           ORGANIC_WEBHOOK_URL: ${{ secrets.ORGANIC_WEBHOOK_URL }}
+          ORGANIC_FLEET_TOKEN: ${{ secrets.ORGANIC_FLEET_TOKEN }}
           INPUT_APP_ROOT: ${{ inputs.app_root }}
           INPUT_MARKETING_DIR: ${{ inputs.marketing_dir }}
           INPUT_POST_ID: ${{ inputs.post_id }}
+          INPUT_SLOT: ${{ inputs.slot }}
+          INPUT_LANGUAGE: ${{ inputs.language }}
           INPUT_TARGET: ${{ inputs.target }}
+          INPUT_PRIVACY: ${{ inputs.privacy }}
           INPUT_JITTER_MAX_SECONDS: ${{ inputs.jitter_max_seconds }}
+          INPUT_CHECK_ONLY: ${{ inputs.check_only }}
+          INPUT_RESUME: ${{ inputs.resume }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_PUBLIC_VIDEO_URL: ${{ inputs.public_video_url }}
         run: |
-          args=(--app-root "app/$INPUT_APP_ROOT" --marketing-dir "$INPUT_MARKETING_DIR" --target "$INPUT_TARGET" --jitter-max-seconds "$INPUT_JITTER_MAX_SECONDS")
+          args=(--app-root "$INPUT_APP_ROOT" --marketing-dir "$INPUT_MARKETING_DIR" --target "$INPUT_TARGET" --privacy "$INPUT_PRIVACY" --jitter-max-seconds "$INPUT_JITTER_MAX_SECONDS")
           if [ -n "$INPUT_POST_ID" ]; then
             args+=(--post-id "$INPUT_POST_ID")
+          fi
+          if [ -n "$INPUT_SLOT" ]; then
+            args+=(--slot "$INPUT_SLOT")
+          fi
+          if [ -n "$INPUT_LANGUAGE" ]; then
+            args+=(--language "$INPUT_LANGUAGE")
           fi
           if [ -n "$INPUT_PUBLIC_VIDEO_URL" ]; then
             args+=(--public-video-url "$INPUT_PUBLIC_VIDEO_URL")
           fi
-          PYTHONPATH=organic-engine python3 -m engine.publish "${args[@]}"
+          if [ "$INPUT_CHECK_ONLY" = "true" ]; then
+            args+=(--check)
+          fi
+          if [ "$INPUT_RESUME" = "true" ]; then
+            args+=(--resume)
+          fi
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          PYTHONPATH=../organic-engine python3 -m engine.publish "${args[@]}"
 
-      - name: Commit updated publish history
+      - name: Commit updated organic state
+        if: always() && inputs.dry_run != true
         working-directory: app
         env:
           INPUT_APP_ROOT: ${{ inputs.app_root }}
@@ -130,12 +195,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          history_path="${INPUT_APP_ROOT}/${INPUT_MARKETING_DIR}/history.json"
-          if [ -f "$history_path" ]; then
-            git add "$history_path"
-          fi
+          for file in history.json pace.json metrics.json; do
+            state_path="${INPUT_APP_ROOT}/${INPUT_MARKETING_DIR}/${file}"
+            if [ -f "$state_path" ]; then
+              git add "$state_path"
+            fi
+          done
           if ! git diff --cached --quiet; then
-            git commit -m "chore: record automated organic publish"
+            git commit -m "chore: update automated organic state"
             git pull --rebase
             git push
           fi

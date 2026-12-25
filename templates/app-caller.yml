@@ -10,6 +10,25 @@ on:
         description: Optional specific post id from queue.json
         required: false
         default: ''
+      language:
+        description: Optional language code filter (e.g. en, ja)
+        required: false
+        default: ''
+      check_only:
+        description: Check channel health, violations, and pace without posting
+        required: false
+        type: boolean
+        default: false
+      resume:
+        description: Resume posting after a pause (restarts at lowest pace)
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: Select and prepare media without uploading
+        required: false
+        type: boolean
+        default: false
       sync_metrics_only:
         description: Sync YouTube analytics without publishing
         required: false
@@ -19,16 +38,25 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: organic-shorts-caller
+  cancel-in-progress: false
+
 jobs:
   publish:
-    if: (github.event_name == 'schedule' && github.event.schedule == '0 2,16,21 * * *') || (github.event_name == 'workflow_dispatch' && inputs.sync_metrics_only != true)
+    if: (github.event_name == 'schedule' && github.event.schedule != '0 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.sync_metrics_only != true)
     uses: cglendenning/organic-engine/.github/workflows/publish.yml@main
     with:
       app_root: '.'
       marketing_dir: 'marketing'
       post_id: ${{ inputs.post_id || '' }}
+      slot: ${{ github.event_name == 'schedule' && github.event.schedule || '' }}
+      language: ${{ inputs.language || '' }}
       target: auto
       jitter_max_seconds: ${{ github.event_name == 'schedule' && 600 || 0 }}
+      check_only: ${{ inputs.check_only == true }}
+      resume: ${{ inputs.resume == true }}
+      dry_run: ${{ inputs.dry_run == true }}
     secrets: inherit
 
   sync-metrics:

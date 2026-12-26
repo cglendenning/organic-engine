@@ -1,8 +1,6 @@
 name: Record Gameplay
 
 on:
-  push:
-    branches: [gameplay-bots]
   schedule:
     # Only apps that are short of clips are recorded, so most runs finish in seconds.
     - cron: '27 */2 * * *'
@@ -30,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TEST_ONLY: ${{ (inputs.test_only || github.event_name == 'push') && 'true' || 'false' }}
+  TEST_ONLY: ${{ inputs.test_only && 'true' || 'false' }}
 
 jobs:
   plan:
@@ -46,7 +44,7 @@ jobs:
       - id: plan
         env:
           INPUT_APP: ${{ inputs.app }}
-          INPUT_COUNT: ${{ inputs.count || (github.event_name == 'push' && '2' || '') }}
+          INPUT_COUNT: ${{ inputs.count }}
         run: |
           python3 -m pip install --quiet pillow
           args=(--plan)

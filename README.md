@@ -60,6 +60,18 @@ python3 -m engine.publish --registry apps.json --app <slug> --status
 python3 -m engine.publish --registry apps.json --app <slug> --check
 ```
 
+## Gameplay Bots
+
+`record-gameplay.yml` runs every two hours on a free GitHub Mac. For each enabled app that is short of fresh clips, it plays the game, renders finished Shorts, stores them in this repo's `gameplay-clips` release and queues them in `queues/bot/<slug>.json`. Posted videos are deleted after a day.
+
+The bot is a separate recording build of the game, never shipped to players. After a game update, rebuild it on a Mac with Unity:
+
+```bash
+python3 bots/build.py --app <slug> --checkout <game checkout> --work <new empty folder> --publish
+```
+
+`ORGANIC_APPS_TOKEN` needs read access to the game's repo. To record a switched-off app before launch, run the workflow with its slug.
+
 ## Built-In Safety Protections
 
 - **Strict Channel-ID Guard**: Verifies `channels.list(mine=true)` matches `YOUTUBE_CHANNEL_ID` / `youtube.channel_id` before any upload or check (fail-closed).

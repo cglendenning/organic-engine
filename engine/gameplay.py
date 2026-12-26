@@ -52,10 +52,11 @@ def clips_wanted(pack, now):
 def recording_plan(registry_path, now, app_slug=None, count=None):
     """GitHub Actions matrix entries for every app whose bot has clips to record."""
     entries = []
-    # Switched-off apps are stocked too, so they can start posting the day their channel is connected.
-    for slug, cfg in list_registered_apps(registry_path, enabled_only=False):
+    # Naming a switched-off app records it too, so it has clips the day its channel is connected.
+    named = app_slug if app_slug != "all" else None
+    for slug, cfg in list_registered_apps(registry_path, enabled_only=not named):
         bot = cfg.get("bot")
-        if not bot or (app_slug and app_slug != "all" and slug != app_slug):
+        if not bot or (named and slug != named):
             continue
         pack = load_registered_pack(registry_path, slug, fetch_remote_queue=False, include_bot_posts=True)
         wanted = count or clips_wanted(pack, now)
@@ -83,6 +84,11 @@ def play(player, output, count, seed, extra=(), runner=subprocess.run):
         raise RuntimeError(f"Gameplay bot exited with {result.returncode}\n{tail}")
 
 
+def clip_id(slug, seed, index):
+    """Every app shares one clip release, so the app is part of the name."""
+    return f"bot-{slug}-{seed}-{index + 1:03d}"
+
+
 def as_release_post(post, repo):
     """Turn a rendered recipe into a post whose finished video waits in the clip release."""
     finished = {k: v for k, v in post.items() if k not in ("segments", "source")}
@@ -104,6 +110,7 @@ def record_recipes(pack, player, count, seed, work, videos):
     raw = Path(work).resolve() / "raw"
     play(player, raw, count, seed)
     config = pack["config"]
+    slug = config["slug"]
     brand = config.get("brand") or {}
     templates = []
     if config["bot"].get("templates"):
@@ -116,7 +123,7 @@ def record_recipes(pack, player, count, seed, work, videos):
     for index, label_file in enumerate(sorted(raw.glob("clip*.txt"))):
         video = label_file.with_suffix(".mp4")
         post = build_posts(video.relative_to(root).as_posix(), RAW_SECONDS, known, brand, hook_ids)[0]
-        post["id"] = f"bot-{seed}-{index + 1:03d}"
+        post["id"] = clip_id(slug, seed, index)
         post["title"] = unique_title(
             by_id[post["template_id"]]["title"], label_file.read_text(encoding="utf-8").strip(), taken
         )
@@ -134,7 +141,7 @@ def load_marketing_module(root, relative):
     return module
 
 
-def puzzle_clips(catalogue, posts, count, seed):
+def puzzle_clips(catalogue, slug, posts, count, seed):
     """New neon connect clips: unseen stage and language pairs, dressed with the game's own wording."""
     dice = random.Random(seed)
     stages = catalogue.suitable_stages(*catalogue.NEW_LINES)
@@ -152,7 +159,7 @@ def puzzle_clips(catalogue, posts, count, seed):
             if f"{t} {word} {w}-{s} #Shorts" not in taken
         )
         clip = {
-            "id": f"bot-{seed}-{index + 1:03d}",
+            "id": clip_id(slug, seed, index),
             "language": language,
             "angle": angle,
             "hook": dice.choice(catalogue.HOOKS[language][angle] + catalogue.NEW_HOOKS[language][angle]),
@@ -177,7 +184,7 @@ def record_puzzles(pack, player, count, seed, work, videos):
     root = Path(pack["root"])
     catalogue = load_marketing_module(root, "marketing/catalogue.py")
     encoder = load_marketing_module(root, "marketing/render/render.py")
-    clips = puzzle_clips(catalogue, pack["queue"]["posts"], count, seed)
+    clips = puzzle_clips(catalogue, pack["config"]["slug"], pack["queue"]["posts"], count, seed)
     listing = Path(work) / "clips.json"
     listing.write_text(json.dumps({"clips": clips}, ensure_ascii=False), encoding="utf-8")
     frames = Path(work) / "frames"

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "rate": 2,
-  "since": "2026-12-26T05:43:44.304174+00:00",
-  "ceiling": 6,
+  "rate": 4,
+  "since": "2026-12-26T18:50:56.382898+00:00",
+  "ceiling": 24,
   "paused": null,
   "long_uploads": "allowed",
   "posts": [
@@ -12,6 +12,20 @@
       "rate": 2,
       "expected_privacy": "public",
       "published_at": "2026-12-26T05:43:44.304174+00:00"
+    },
+    {
+      "video_id": "--phMC71MhQ",
+      "post_id": "office-deal-closed-03",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-26T18:50:56.382898+00:00"
+    },
+    {
+      "video_id": "xftzVCI3fS8",
+      "post_id": "office-executive-exit-05",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-26T18:54:14.546167+00:00"
     }
   ],
   "handled": [],

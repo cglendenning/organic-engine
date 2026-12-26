@@ -10,5 +10,29 @@
     "url": "https://youtube.com/shorts/ryXl3aebzF0",
     "video_id": "ryXl3aebzF0",
     "published_at": "2026-12-26T05:43:44.304174+00:00"
+  },
+  {
+    "post_id": "office-deal-closed-03",
+    "persona": "office-comedy",
+    "hook_angle": "close-the-deal-820ft",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/--phMC71MhQ",
+    "video_id": "--phMC71MhQ",
+    "published_at": "2026-12-26T18:50:56.382898+00:00"
+  },
+  {
+    "post_id": "office-executive-exit-05",
+    "persona": "office-comedy",
+    "hook_angle": "corporate-commute-chaos",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/xftzVCI3fS8",
+    "video_id": "xftzVCI3fS8",
+    "published_at": "2026-12-26T18:54:14.546167+00:00"
   }
 ]

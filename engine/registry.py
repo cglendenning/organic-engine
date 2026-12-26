@@ -121,13 +121,19 @@ def _load_queue_for_app(reg, app_cfg, fetch_remote_queue=True, runner=subprocess
     return {}, reg["dir"] / "missing-queue.json"
 
 
+def bot_queue_path(registry_dir, slug):
+    return Path(registry_dir) / "queues" / "bot" / f"{slug}.json"
+
+
 def load_registered_pack(
     registry_path,
     slug,
     media_root_override=None,
     fetch_remote_queue=True,
     runner=subprocess.run,
+    include_bot_posts=False,
 ):
+    """Load one app. `include_bot_posts` adds the clips its gameplay bot has recorded to the queue."""
     reg = load_registry(registry_path)
     if slug not in reg["apps"]:
         raise KeyError(f"App '{slug}' is not registered in {reg['path']}")
@@ -150,6 +156,9 @@ def load_registered_pack(
     queue_data, queue_path = _load_queue_for_app(
         reg, app_cfg, fetch_remote_queue=fetch_remote_queue, runner=runner
     )
+    if include_bot_posts:
+        bot_posts = load_json(bot_queue_path(reg["dir"], slug), {"posts": []})["posts"]
+        queue_data = dict(queue_data, posts=list(queue_data.get("posts") or []) + bot_posts)
 
     paths = {
         "config": reg["path"],
@@ -388,7 +397,10 @@ def lint_registry(registry_path, check_media=False, fetch_remote_queue=False, ap
     reg = load_registry(registry_path)
     results = {}
     all_errors = []
-    slugs = [app_slug] if app_slug else sorted(reg["apps"].keys())
+    # A switched-off app may still be waiting for its channel; it is checked when linted by name or enabled.
+    slugs = [app_slug] if app_slug else sorted(
+        slug for slug, cfg in reg["apps"].items() if not isinstance(cfg, dict) or cfg.get("enabled", True)
+    )
     for slug in slugs:
         if slug not in reg["apps"]:
             err = f"App '{slug}' not found in registry"
@@ -399,6 +411,7 @@ def lint_registry(registry_path, check_media=False, fetch_remote_queue=False, ap
             registry_path,
             slug,
             fetch_remote_queue=fetch_remote_queue,
+            include_bot_posts=True,
         )
         # Only verify media on disk if check_media=True and we actually have a local media root
         effective_check_media = check_media

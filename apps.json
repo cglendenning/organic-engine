@@ -78,6 +78,14 @@
         "no-subscription-needed-15s",
         "no-tracking-privacy-game-15s"
       ],
+      "bot": {
+        "repo": "cglendenning/tanks-vs-tank",
+        "recorder": "recipes",
+        "sparse_paths": [
+          "Assets/Art/BlackOpsOne-Regular.ttf",
+          "Assets/Music/InGame.mp3"
+        ]
+      },
       "cadence": {
         "repeat_policy": "never",
         "settling_days": 4,
@@ -159,6 +167,16 @@
         "github_repo": "cglendenning/neonconnect",
         "github_release": "shorts-library",
         "asset_pattern": "{id}.mp4"
+      },
+      "bot": {
+        "repo": "cglendenning/neonconnect",
+        "recorder": "puzzles",
+        "sparse_paths": [
+          "marketing/",
+          "Assets/NeonConnect/Resources/Font/",
+          "Assets/NeonConnect/Resources/Audio/",
+          "Assets/NeonConnect/Resources/Package_*/"
+        ]
       },
       "cadence": {
         "repeat_policy": "never",
@@ -300,6 +318,14 @@
         "commuter-smooth-landscape-05",
         "ragdoll-midair-pose-05"
       ],
+      "bot": {
+        "repo": "cglendenning/superhero-game",
+        "recorder": "recipes",
+        "sparse_paths": [
+          "unity/Assets/Legacy/Fonts/",
+          "unity/Assets/Resources/LegacyAudio/skyline_ceo_theme.wav"
+        ]
+      },
       "cadence": {
         "repeat_policy": "never",
         "settling_days": 4,
@@ -378,6 +404,140 @@
         "exploration_floor": 0.1,
         "discount": 0.95,
         "reuse_cooldown_hours": 168
+      }
+    },
+    "sky-swirl": {
+      "slug": "sky-swirl",
+      "name": "Sky Swirl",
+      "enabled": false,
+      "environment": "sky-swirl",
+      "queue": "queues/sky-swirl.json",
+      "state_dir": "state/sky-swirl",
+      "youtube": {
+        "channel_id": "",
+        "category_id": "20",
+        "made_for_kids": false,
+        "default_language": "en",
+        "id_tag_prefix": "organic-id:"
+      },
+      "store_links": {
+        "ios": "https://apps.apple.com/us/app/id1399835710"
+      },
+      "brand": {
+        "title": "SKY SWIRL",
+        "cta": "FREE ON THE APP STORE",
+        "search_cta": "TAP CHANNEL FOR DOWNLOAD LINK",
+        "default_badge": "PLAY FREE NOW",
+        "bg": "#05070F",
+        "primary": "#00F0E6",
+        "accent": "#7C4DFF",
+        "text": "#FFFFFF",
+        "muted": "#B8C7D9",
+        "font": "Assets/Fonts/ChakraPetch-700.ttf",
+        "music": "Assets/Music_Sound/MainMusic.mp3",
+        "end_variants": [
+          "ONE THUMB. FULL SPEED.",
+          "THREAD THE NEXT GATE.",
+          "HOW DEEP CAN YOU FLY?",
+          "9 SHIPS TO FLY."
+        ]
+      },
+      "source_repo": {
+        "repo": "cglendenning/sky-swirl",
+        "ref": "main",
+        "local_path": "../games/sky-swirl",
+        "sparse_paths": [
+          "Assets/Fonts/ChakraPetch-700.ttf",
+          "Assets/Music_Sound/MainMusic.mp3"
+        ]
+      },
+      "bot": {
+        "repo": "cglendenning/sky-swirl",
+        "recorder": "recipes",
+        "templates": "queues/sky-swirl-hooks.json",
+        "sparse_paths": [
+          "Assets/Fonts/ChakraPetch-700.ttf",
+          "Assets/Music_Sound/MainMusic.mp3"
+        ]
+      },
+      "banned_title_terms": [
+        "no ads",
+        "ad-free",
+        "zero ads"
+      ],
+      "learning": {
+        "policy": "thompson",
+        "objective": "downloads",
+        "proxy_objective": "retention_weighted_views",
+        "arm_granularity": "auto",
+        "checkpoints_hours": [
+          48,
+          168
+        ],
+        "mature_checkpoint": "7d",
+        "cold_start_min_per_arm": 1,
+        "exploration_floor": 0.1,
+        "discount": 0.95,
+        "reuse_cooldown_hours": 168
+      },
+      "cadence": {
+        "repeat_policy": "never",
+        "settling_days": 4,
+        "low_stock_warning": 6,
+        "adaptive": {
+          "enabled": true,
+          "rates": [
+            2,
+            4,
+            8,
+            16,
+            24
+          ],
+          "start_rate": 4,
+          "spread": true,
+          "max_posts_per_run": 8,
+          "clean_days": 4,
+          "clean_share": 0.8,
+          "stock_days": 3,
+          "reach_sample": 8,
+          "reach_settling_hours": 48,
+          "reach_floor": 50,
+          "reach_drop_ratio": 0.4,
+          "ceiling_retry_days": 7,
+          "max_footage_reuse": 3,
+          "slots": [
+            {
+              "cron": "37 15 * * *",
+              "order": 1,
+              "language": "en"
+            },
+            {
+              "cron": "37 20 * * *",
+              "order": 2,
+              "language": "en"
+            },
+            {
+              "cron": "37 1 * * *",
+              "order": 3,
+              "language": "en"
+            },
+            {
+              "cron": "37 18 * * *",
+              "order": 4,
+              "language": "en"
+            },
+            {
+              "cron": "37 22 * * *",
+              "order": 5,
+              "language": "en"
+            },
+            {
+              "cron": "37 4 * * *",
+              "order": 6,
+              "language": "en"
+            }
+          ]
+        }
       }
     }
   }

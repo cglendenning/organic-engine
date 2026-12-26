@@ -1290,6 +1290,7 @@ def main():
                     args.app,
                     media_root_override=args.media_root,
                     fetch_remote_queue=not args.offline,
+                    include_bot_posts=True,
                 )
                 check_media = bool(args.media_root) or (
                     pack["root"] != pack["registry_dir"] or not pack["config"].get("source_repo")
@@ -1356,6 +1357,7 @@ def main():
                 args.app,
                 media_root_override=args.media_root,
                 fetch_remote_queue=not args.offline,
+                include_bot_posts=True,
             )
     else:
         def load_pack():

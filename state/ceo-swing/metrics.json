@@ -1,9 +1,27 @@
 {
-  "updated_at": "2026-12-26T05:43:44.304174+00:00",
+  "updated_at": "2026-12-26T15:34:54.894517+00:00",
   "settling_days": 4,
   "retention_available": false,
   "installs_total": null,
-  "videos": {},
+  "videos": {
+    "ryXl3aebzF0": {
+      "post_id": "office-deadline-sprint-04",
+      "persona": "office-comedy",
+      "language": "en",
+      "published_at": "2026-12-26T05:44:23Z",
+      "views": 333,
+      "likes": 0,
+      "comments": 0,
+      "engagement_rate": 0.0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "privacy_status": "public",
+      "upload_status": "processed"
+    }
+  },
   "post_scores": {},
   "persona_scores": {}
 }

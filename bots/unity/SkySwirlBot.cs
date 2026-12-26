@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Globalization;
 using System.Reflection;
 using SkySwirl;
 using UnityEngine;
@@ -12,10 +13,14 @@ public sealed class SkySwirlBot : GameplayBot
     private const float LaneStep = 10f;
     private const float TurnCost = 0.05f;
     private const float FastestTurn = 230f;
-    private const float LongestWarmUp = 40f;
+    private const float LongestWarmUp = 8f;
 
     private static readonly PropertyInfo Angle = typeof(Player).GetProperty("OrbitAngleDegrees");
     private static readonly PropertyInfo Spin = typeof(Player).GetProperty("AngularVelocity");
+
+    private static readonly PropertyInfo Score = typeof(GameManager).GetProperty("Score");
+    private static readonly FieldInfo Sector = PrivateField("currentSectorIndex");
+    private static readonly FieldInfo NextBreak = PrivateField("nextBreakScoreTarget");
 
     private float turnSpeed;
 
@@ -33,7 +38,8 @@ public sealed class SkySwirlBot : GameplayBot
             Launch<SkySwirlBot>();
     }
 
-    protected override string Label => "Sector " + GameManager.Instance.SectorNumber;
+    protected override string Label => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(
+        GameData.Sectors[(GameManager.Instance.SectorNumber - 1) % GameData.Sectors.Length].SectorName.ToLowerInvariant());
 
     protected override bool RunEnded =>
         GameManager.Instance.State != GameState.Playing && GameManager.Instance.State != GameState.SectorClear;
@@ -45,9 +51,25 @@ public sealed class SkySwirlBot : GameplayBot
         yield return new WaitForSeconds(0.5f);
         GameData.SelectedCraftIndex = Dice.Next(GameData.Crafts.Length);
         GameManager.Instance.StartNewRun();
+        SkipToSector(Dice.Next(GameData.Sectors.Length));
         var warmUp = 2f + (float)Dice.NextDouble() * LongestWarmUp;
         for (var until = Time.time + warmUp; Time.time < until && !RunEnded;)
             yield return null;
+    }
+
+    private static FieldInfo PrivateField(string name) =>
+        typeof(GameManager).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic);
+
+    /// <summary>Starts the run where a player who cleared the earlier sectors would be.</summary>
+    private static void SkipToSector(int sector)
+    {
+        var game = GameManager.Instance;
+        var gatesPerBreak = (int)NextBreak.GetValue(game);
+        var score = sector * 10;
+        Score.SetValue(game, score);
+        Sector.SetValue(game, sector);
+        NextBreak.SetValue(game, (score / gatesPerBreak + 1) * gatesPerBreak);
+        VortexVisualController.Instance.SetSector(sector, false);
     }
 
     private void Update()

@@ -5,3 +5,4 @@ firebase/public/*.ipa
 firebase/.firebase/
 ios/**/xcuserdata/
 ios/**/DerivedData/
+.claude/worktrees/

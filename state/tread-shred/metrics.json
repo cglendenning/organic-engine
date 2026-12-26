@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-25T23:51:19.650417+00:00",
+  "updated_at": "2026-12-26T02:29:52.700482+00:00",
   "settling_days": 4,
   "retention_available": false,
-  "installs_total": 0,
+  "installs_total": null,
   "videos": {
     "-H62kA02wEs": {
       "post_id": "no-ads-offline-tank-combat-15s",
@@ -16,7 +16,8 @@
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
-      "attributed_installs": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
       "privacy_status": "public",
       "upload_status": "processed"
     },
@@ -25,14 +26,15 @@
       "persona": "upgrade-grinder",
       "language": null,
       "published_at": "2026-12-25T18:35:40Z",
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
-      "attributed_installs": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
       "privacy_status": "public",
       "upload_status": "processed"
     },
@@ -48,7 +50,8 @@
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
-      "attributed_installs": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
       "privacy_status": "public",
       "upload_status": "processed"
     },
@@ -57,14 +60,15 @@
       "persona": "commuter-traveler",
       "language": null,
       "published_at": "2026-12-25T19:20:25Z",
-      "views": 23,
-      "likes": 0,
+      "views": 28,
+      "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.0,
+      "engagement_rate": 0.035714,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
-      "attributed_installs": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
       "privacy_status": "public",
       "upload_status": "processed"
     }

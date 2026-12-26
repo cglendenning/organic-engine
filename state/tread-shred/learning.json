@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "slug": "tread-shred",
+  "updated_at": "2026-12-26T02:29:52.702080+00:00",
+  "policy": "legacy",
+  "policy_version": "v1-thompson-2026-12:legacy",
+  "arm_granularity": "archetype",
+  "configured_objective": "downloads",
+  "active_objective": "views",
+  "using_proxy": true,
+  "attribution_level": "none",
+  "model_type": "log_nig",
+  "mature_checkpoint": "7d",
+  "discount": 0.95,
+  "eligible_publication_count": 0,
+  "total_youtube_publications": 4,
+  "missing_observations": 0,
+  "data_completeness": 0.0,
+  "arms": {
+    "ad-hating-buyer": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    },
+    "arcade-nostalgia": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    },
+    "commuter-traveler": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    },
+    "hardcore-competitor": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    },
+    "upgrade-grinder": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    },
+    "visual-spectacle": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    }
+  }
+}

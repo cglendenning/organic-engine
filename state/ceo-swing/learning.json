@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2026-12-26T05:18:07.105052+00:00",
+  "updated_at": "2026-12-26T05:43:44.304174+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",

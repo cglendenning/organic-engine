@@ -1,1 +1,27 @@
-[]
+[
+  {
+    "decision_id": "943b45e0-e9e5-4881-a669-7d27a1589069",
+    "decided_at": "2026-12-26T05:43:44.304174+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "candidate_arms": [
+      "en:challenge-hook",
+      "en:commuter-arcade",
+      "en:office-comedy",
+      "en:physics-skill",
+      "en:ragdoll-spectacle"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:office-comedy",
+    "chosen_post_id": "office-deadline-sprint-04",
+    "reason": "cold_start_underexposed",
+    "video_id": "ryXl3aebzF0",
+    "publication_id": "yt:ryXl3aebzF0"
+  }
+]

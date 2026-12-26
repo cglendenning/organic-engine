@@ -15,7 +15,12 @@ final class MonitorStore: ObservableObject {
         (Bundle.main.object(forInfoDictionaryKey: "FirebaseReadKey") as? String) ?? ""
     }
 
+    /// Pull to refresh cancels its own task when the screen redraws, so the request runs in a separate one.
     func refresh() async {
+        await Task { await load() }.value
+    }
+
+    private func load() async {
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }

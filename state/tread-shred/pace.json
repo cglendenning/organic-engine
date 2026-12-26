@@ -5,7 +5,15 @@
   "ceiling": 3,
   "paused": null,
   "long_uploads": "allowed",
-  "posts": [],
+  "posts": [
+    {
+      "video_id": "6smjW3GKx4A",
+      "post_id": "wii-tanks-nostalgia-15s",
+      "rate": 3,
+      "expected_privacy": "public",
+      "published_at": "2026-12-26T16:33:07.129869+00:00"
+    }
+  ],
   "handled": [],
   "events": []
 }

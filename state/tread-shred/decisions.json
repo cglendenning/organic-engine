@@ -1,0 +1,18 @@
+[
+  {
+    "decided_at": "2026-12-26T16:33:07.129869+00:00",
+    "policy": "legacy",
+    "policy_version": "v1-thompson-2026-12:legacy",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "chosen_arm": "arcade-nostalgia",
+    "chosen_post_id": "wii-tanks-nostalgia-15s",
+    "reason": "legacy_selector",
+    "video_id": "6smjW3GKx4A",
+    "publication_id": "yt:6smjW3GKx4A"
+  }
+]

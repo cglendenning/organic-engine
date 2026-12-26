@@ -30,5 +30,17 @@
     "target": "youtube",
     "url": "https://youtube.com/shorts/J6Z_lpnuxms",
     "published_at": "2026-12-25T19:20:05.730118+00:00"
+  },
+  {
+    "post_id": "wii-tanks-nostalgia-15s",
+    "persona": "arcade-nostalgia",
+    "hook_angle": "wii-tanks-modern-successor",
+    "language": null,
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/6smjW3GKx4A",
+    "video_id": "6smjW3GKx4A",
+    "published_at": "2026-12-26T16:33:07.129869+00:00"
   }
 ]

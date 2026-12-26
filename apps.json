@@ -222,9 +222,9 @@
       },
       "brand": {
         "title": "SKYLINE CEO",
-        "cta": "FREE ON ANDROID - IOS SOON",
-        "search_cta": "TAP CHANNEL FOR ANDROID LINK",
-        "default_badge": "PLAY ON ANDROID",
+        "cta": "FREE ON IOS & ANDROID",
+        "search_cta": "TAP CHANNEL FOR DOWNLOAD LINKS",
+        "default_badge": "PLAY FREE NOW",
         "bg": "#0B132B",
         "primary": "#F5B700",
         "accent": "#00D1FF",
@@ -240,7 +240,7 @@
         ]
       },
       "store_links": {
-        "ios": "",
+        "ios": "https://apps.apple.com/us/app/id986807910",
         "android": "https://play.google.com/store/apps/details?id=com.mallow.superheroswing"
       },
       "sources": {

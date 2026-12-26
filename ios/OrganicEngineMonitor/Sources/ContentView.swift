@@ -32,6 +32,7 @@ struct ContentView: View {
 
 struct OverviewTab: View {
     @EnvironmentObject var store: MonitorStore
+    @State private var showsMarketReport = false
 
     var body: some View {
         NavigationStack {
@@ -89,7 +90,16 @@ struct OverviewTab: View {
             }
             .background(bgColor.ignoresSafeArea())
             .navigationTitle("Organic Engine")
+            .navigationDestination(isPresented: $showsMarketReport) { MarketCardView() }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Menu {
+                        Button("Market report") { showsMarketReport = true }
+                    } label: {
+                        Image(systemName: "line.3.horizontal")
+                    }
+                    .accessibilityLabel("Menu")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         Task { await store.refresh() }

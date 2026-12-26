@@ -1,0 +1,36 @@
+name: Market Report
+
+on:
+  # Started by the posting timer. It makes one report a day and picks up where the last run stopped.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: market-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Make today's card
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
+          ORGANIC_APPS_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::ANTHROPIC_API_KEY is not set, so no market card was made."
+            exit 0
+          fi
+          python3 -m pip install --quiet 'anthropic>=1,<2'
+          python3 -m engine.market_report

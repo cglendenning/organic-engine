@@ -148,6 +148,7 @@
     "neon-connect": {
       "slug": "neon-connect",
       "name": "Neon Connect",
+      "app_store_id": "1398082362",
       "enabled": true,
       "environment": "neon-connect",
       "queue": {

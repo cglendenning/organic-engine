@@ -67,6 +67,11 @@ final class MonitorStore: ObservableObject {
         try await document("\(readKey)-bot-\(slug)").map(FirestoreDecoder.decodeBotDetail)
     }
 
+    /// Today's market report, or nil before the first one is made.
+    func marketCard() async throws -> MarketCard? {
+        try await document("\(readKey)-market").map(FirestoreDecoder.decodeMarketCard)
+    }
+
     /// Returns nil when the document does not exist yet.
     private func document(_ name: String) async throws -> [String: Any]? {
         let url = URL(string: "https://firestore.googleapis.com/v1/projects/\(projectId)/databases/(default)/documents/organic_engine_feeds/\(name)")!

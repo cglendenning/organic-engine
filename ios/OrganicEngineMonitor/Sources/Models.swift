@@ -79,6 +79,48 @@ struct BotClip: Identifiable {
     let videoURL: URL?
 }
 
+/// The daily report on what other games are doing well.
+struct MarketCard {
+    let date: String
+    let note: String
+    let findings: [MarketFinding]
+    let suggestions: [MarketSuggestion]
+
+    var day: String { MarketCard.readable(date) }
+
+    static func readable(_ date: String) -> String {
+        let parser = DateFormatter()
+        parser.locale = Locale(identifier: "en_US_POSIX")
+        parser.dateFormat = "yyyy-MM-dd"
+        return parser.date(from: date)?.formatted(date: .abbreviated, time: .omitted) ?? date
+    }
+}
+
+struct MarketFinding: Identifiable {
+    let id: Int
+    let text: String
+    let sources: [MarketSource]
+}
+
+struct MarketSuggestion: Identifiable {
+    let id: String
+    let name: String
+    let change: String
+    let reason: String
+    let strength: String
+    let since: String
+    let sources: [MarketSource]
+
+    var isWeak: Bool { strength == "weak" }
+    var footnote: String { "\(strength.capitalized) evidence. Suggested \(MarketCard.readable(since))." }
+}
+
+struct MarketSource: Identifiable {
+    let id: Int
+    let label: String
+    let url: URL
+}
+
 struct SummaryMetrics {
     let totalApps: Int
     let healthyApps: Int
@@ -317,6 +359,36 @@ enum FirestoreDecoder {
                     views: optInt($0, "views"),
                     youtubeURL: url($0, "url"),
                     videoURL: url($0, "video_url")
+                )
+            }
+        )
+    }
+
+    static func decodeMarketCard(from document: [String: Any]) -> MarketCard {
+        let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
+        func items(_ obj: [String: Any], _ key: String) -> [[String: Any]] {
+            (obj[key] as? [Any] ?? []).compactMap { $0 as? [String: Any] }
+        }
+        func sources(_ obj: [String: Any]) -> [MarketSource] {
+            items(obj, "sources").enumerated().compactMap { index, item in
+                url(item, "url").map { MarketSource(id: index, label: strVal(item, "label"), url: $0) }
+            }
+        }
+        return MarketCard(
+            date: strVal(root, "date"),
+            note: strVal(root, "note"),
+            findings: items(root, "findings").enumerated().map { index, item in
+                MarketFinding(id: index, text: strVal(item, "text"), sources: sources(item))
+            },
+            suggestions: items(root, "suggestions").map {
+                MarketSuggestion(
+                    id: strVal($0, "slug"),
+                    name: strVal($0, "name"),
+                    change: strVal($0, "change"),
+                    reason: strVal($0, "reason"),
+                    strength: strVal($0, "strength"),
+                    since: strVal($0, "since"),
+                    sources: sources($0)
                 )
             }
         )

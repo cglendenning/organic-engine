@@ -32,7 +32,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "SWING TO THE OFFICE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "DEAL CLOSED"
         },
         {
@@ -78,7 +78,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "SUIT + ROPE = COMMUTE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "NO TRAFFIC JAMS"
         },
         {
@@ -124,7 +124,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "DON'T TOUCH THE STREET",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "DEAL CLOSED"
         },
         {
@@ -170,7 +170,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "BEAT THE DEADLINE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "START YOUR DAY"
         },
         {
@@ -216,7 +216,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "GRAPPLE THE SKYLINE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "SUIT & SWING"
         },
         {
@@ -262,7 +262,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "PROJECT LOST!",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "RETRY PLAN"
         },
         {
@@ -308,7 +308,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "TAP TO ATTACH & LAUNCH",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "PURE MOMENTUM"
         },
         {
@@ -354,7 +354,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "CARRY YOUR MOMENTUM",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "CLEAN ARC"
         },
         {
@@ -400,7 +400,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "NO SKY GRAPPLES",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "SKILL ONLY"
         },
         {
@@ -446,7 +446,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "USE THE BACKSWING",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "CLUTCH SAVE"
         },
         {
@@ -492,7 +492,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "MAX SKYLINE SPEED",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "FLOW STATE"
         },
         {
@@ -538,7 +538,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "NAIL THE LAUNCH ANGLE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "STAY AIRBORNE"
         },
         {
@@ -584,7 +584,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "CAN YOU CLEAR LEVEL 1?",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "TRY IT NOW"
         },
         {
@@ -630,7 +630,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "STAY ABOVE THE PLAZA",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "DON'T DROP"
         },
         {
@@ -676,7 +676,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "SPEEDRUN THE SKYLINE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "BEAT THE CLOCK"
         },
         {
@@ -722,7 +722,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "HIGHER ARC = MORE DISTANCE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "GO BIG"
         },
         {
@@ -768,7 +768,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "NO CLOCK. JUST DISTANCE.",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "SET YOUR PB"
         },
         {
@@ -814,7 +814,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "WAIT FOR THE LATER STAGES",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "LEVEL PLAN"
         },
         {
@@ -860,7 +860,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "JUST TAP A BUILDING",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "ONE-TAP FLOW"
         },
         {
@@ -906,7 +906,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "ONE MORE SWING",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "QUICK RUNS"
         },
         {
@@ -952,7 +952,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "PURE ARCADE LOOP",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "ONE MORE TRY"
         },
         {
@@ -998,7 +998,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "TAP AGAIN = RELEASE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "EASY TO LEARN"
         },
         {
@@ -1044,7 +1044,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "ALL EYES ON THE SKYLINE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "PURE ARCADE"
         },
         {
@@ -1090,7 +1090,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "JUST SWING & FLOW",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "FREE SWING"
         },
         {
@@ -1136,7 +1136,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "LAUNCH ACROSS THE CITY",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "SKYLINE CEO"
         },
         {
@@ -1182,7 +1182,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "FRESH PALETTE EVERY STAGE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "EXPLORE THE CITY"
         },
         {
@@ -1228,7 +1228,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "CONFETTI + FANFARE!",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "DEAL CLOSED"
         },
         {
@@ -1274,7 +1274,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "THAT WAS WAY TOO CLOSE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "CLEAN SAVE"
         },
         {
@@ -1320,7 +1320,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "WHEN YOU HAVE A ROPE",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "SUIT & SWING"
         },
         {
@@ -1366,7 +1366,7 @@
           "dur": 4.5,
           "mode": "zoom_right",
           "top": "RAGDOLL WIPEOUT!",
-          "bottom": "TAP TO ATTACH \u2022 TAP TO LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
           "badge": "TRY AGAIN"
         },
         {

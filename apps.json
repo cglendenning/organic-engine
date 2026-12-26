@@ -58,15 +58,32 @@
       "cadence": {
         "posts_per_day": 3,
         "posts_per_week": 21,
-        "utc_hours": [2, 16, 21],
-        "pacific_times": ["08:00", "13:00", "18:00"],
+        "utc_hours": [
+          2,
+          16,
+          21
+        ],
+        "pacific_times": [
+          "08:00",
+          "13:00",
+          "18:00"
+        ],
         "max_daily_youtube": 3,
         "repeat_policy": "never",
         "settling_days": 4,
         "slots": [
-          { "cron": "0 2 * * *", "order": 1 },
-          { "cron": "0 16 * * *", "order": 2 },
-          { "cron": "0 21 * * *", "order": 3 }
+          {
+            "cron": "0 2 * * *",
+            "order": 1
+          },
+          {
+            "cron": "0 16 * * *",
+            "order": 2
+          },
+          {
+            "cron": "0 21 * * *",
+            "order": 3
+          }
         ]
       },
       "public_video_url": "https://raw.githubusercontent.com/cglendenning/tanks-vs-tank/main/Store/media/2.0.7/creatives/ad-30s-portrait.mp4",
@@ -76,7 +93,10 @@
         "objective": "downloads",
         "proxy_objective": "retention_weighted_views",
         "arm_granularity": "auto",
-        "checkpoints_hours": [48, 168],
+        "checkpoints_hours": [
+          48,
+          168
+        ],
         "mature_checkpoint": "7d",
         "cold_start_min_per_arm": 1,
         "exploration_floor": 0.1,
@@ -113,7 +133,13 @@
         "low_stock_warning": 6,
         "adaptive": {
           "enabled": true,
-          "rates": [2, 3, 4, 5, 6],
+          "rates": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
           "clean_days": 14,
           "clean_share": 0.8,
           "stock_days": 14,
@@ -121,12 +147,36 @@
           "reach_floor": 50,
           "reach_drop_ratio": 0.4,
           "slots": [
-            { "cron": "17 23 * * *", "order": 1, "language": "en" },
-            { "cron": "17 11 * * *", "order": 2, "language": "ja" },
-            { "cron": "17 17 * * *", "order": 3, "language": "en" },
-            { "cron": "17 22 * * *", "order": 4, "language": "ja" },
-            { "cron": "17 2 * * *", "order": 5, "language": "en" },
-            { "cron": "17 3 * * *", "order": 6, "language": "ja" }
+            {
+              "cron": "17 23 * * *",
+              "order": 1,
+              "language": "en"
+            },
+            {
+              "cron": "17 11 * * *",
+              "order": 2,
+              "language": "ja"
+            },
+            {
+              "cron": "17 17 * * *",
+              "order": 3,
+              "language": "en"
+            },
+            {
+              "cron": "17 22 * * *",
+              "order": 4,
+              "language": "ja"
+            },
+            {
+              "cron": "17 2 * * *",
+              "order": 5,
+              "language": "en"
+            },
+            {
+              "cron": "17 3 * * *",
+              "order": 6,
+              "language": "ja"
+            }
           ]
         }
       },
@@ -135,7 +185,10 @@
         "objective": "downloads",
         "proxy_objective": "retention_weighted_views",
         "arm_granularity": "auto",
-        "checkpoints_hours": [48, 168],
+        "checkpoints_hours": [
+          48,
+          168
+        ],
         "mature_checkpoint": "7d",
         "cold_start_min_per_arm": 1,
         "exploration_floor": 0.1,
@@ -169,7 +222,7 @@
       "brand": {
         "title": "SKYLINE CEO",
         "cta": "COMING SOON TO IOS & ANDROID",
-        "search_cta": "SKYLINE CEO — COMING SOON",
+        "search_cta": "SKYLINE CEO - COMING SOON",
         "default_badge": "COMING SOON",
         "bg": "#0B132B",
         "primary": "#F5B700",
@@ -199,7 +252,13 @@
         "low_stock_warning": 6,
         "adaptive": {
           "enabled": true,
-          "rates": [2, 3, 4, 5, 6],
+          "rates": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
           "clean_days": 14,
           "clean_share": 0.8,
           "stock_days": 14,
@@ -207,12 +266,36 @@
           "reach_floor": 50,
           "reach_drop_ratio": 0.4,
           "slots": [
-            { "cron": "17 15 * * *", "order": 1, "language": "en" },
-            { "cron": "17 20 * * *", "order": 2, "language": "en" },
-            { "cron": "17 1 * * *", "order": 3, "language": "en" },
-            { "cron": "17 18 * * *", "order": 4, "language": "en" },
-            { "cron": "17 22 * * *", "order": 5, "language": "en" },
-            { "cron": "17 4 * * *", "order": 6, "language": "en" }
+            {
+              "cron": "17 15 * * *",
+              "order": 1,
+              "language": "en"
+            },
+            {
+              "cron": "17 20 * * *",
+              "order": 2,
+              "language": "en"
+            },
+            {
+              "cron": "17 1 * * *",
+              "order": 3,
+              "language": "en"
+            },
+            {
+              "cron": "17 18 * * *",
+              "order": 4,
+              "language": "en"
+            },
+            {
+              "cron": "17 22 * * *",
+              "order": 5,
+              "language": "en"
+            },
+            {
+              "cron": "17 4 * * *",
+              "order": 6,
+              "language": "en"
+            }
           ]
         }
       },
@@ -226,7 +309,10 @@
         "objective": "downloads",
         "proxy_objective": "retention_weighted_views",
         "arm_granularity": "auto",
-        "checkpoints_hours": [48, 168],
+        "checkpoints_hours": [
+          48,
+          168
+        ],
         "mature_checkpoint": "7d",
         "cold_start_min_per_arm": 1,
         "exploration_floor": 0.1,

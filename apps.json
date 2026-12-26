@@ -409,7 +409,7 @@
     "sky-swirl": {
       "slug": "sky-swirl",
       "name": "Sky Swirl",
-      "enabled": false,
+      "enabled": true,
       "environment": "sky-swirl",
       "queue": "queues/sky-swirl.json",
       "state_dir": "state/sky-swirl",

@@ -14,5 +14,21 @@
     "reason": "legacy_selector",
     "video_id": "6smjW3GKx4A",
     "publication_id": "yt:6smjW3GKx4A"
+  },
+  {
+    "decided_at": "2026-12-26T18:55:52.823124+00:00",
+    "policy": "legacy",
+    "policy_version": "v1-thompson-2026-12:legacy",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "chosen_arm": "hardcore-competitor",
+    "chosen_post_id": "elite-tier-challenge-30s",
+    "reason": "legacy_selector",
+    "video_id": "CdmzuX6MZKY",
+    "publication_id": "yt:CdmzuX6MZKY"
   }
 ]

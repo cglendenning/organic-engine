@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T18:55:52.823124+00:00",
+  "updated_at": "2026-12-26T21:02:59.155670+00:00",
   "pause_all": false,
   "pause_reason": null,
   "pause_source": null,
@@ -30,6 +30,15 @@
       "rate": 4,
       "paused": null,
       "last_checked_at": "2026-12-26T18:54:14.546167+00:00",
+      "last_incident": null
+    },
+    "sky-swirl": {
+      "slug": "sky-swirl",
+      "channel_id": "UC7Ay8FSBoRhsDJJHx66CPJA",
+      "status": "healthy",
+      "rate": 4,
+      "paused": null,
+      "last_checked_at": "2026-12-26T21:02:59.155670+00:00",
       "last_incident": null
     }
   }

@@ -199,7 +199,7 @@
     "ceo-swing": {
       "slug": "ceo-swing",
       "name": "Skyline CEO: Suit & Swing",
-      "enabled": false,
+      "enabled": true,
       "environment": "ceo-swing",
       "queue": "queues/ceo-swing.json",
       "state_dir": "state/ceo-swing",
@@ -214,6 +214,7 @@
         ]
       },
       "youtube": {
+        "channel_id": "UCsMLBcsQzX4SdgqzB3Kus3A",
         "category_id": "20",
         "made_for_kids": false,
         "default_language": "en",

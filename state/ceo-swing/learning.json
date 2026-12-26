@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "slug": "ceo-swing",
+  "updated_at": "2026-12-26T05:17:26.883673+00:00",
+  "policy": "thompson",
+  "policy_version": "v1-thompson-2026-12:thompson",
+  "arm_granularity": "archetype",
+  "configured_objective": "downloads",
+  "active_objective": "views",
+  "using_proxy": true,
+  "attribution_level": "none",
+  "model_type": "log_nig",
+  "mature_checkpoint": "7d",
+  "discount": 0.95,
+  "eligible_publication_count": 0,
+  "total_youtube_publications": 0,
+  "missing_observations": 0,
+  "data_completeness": 0.0,
+  "arms": {
+    "en:challenge-hook": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    },
+    "en:commuter-arcade": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    },
+    "en:office-comedy": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    },
+    "en:physics-skill": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    },
+    "en:ragdoll-spectacle": {
+      "n": 0,
+      "effective_n": 0.0,
+      "expected_reward": 53.5982,
+      "uncertainty": 1.4142,
+      "posterior": {
+        "mu": 4.0,
+        "kappa": 1.0,
+        "alpha": 2.0,
+        "beta": 2.0
+      },
+      "recent_reward": null,
+      "older_reward": null
+    }
+  }
+}

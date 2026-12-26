@@ -1,9 +1,26 @@
 {
-  "updated_at": "2026-12-26T16:28:46.858447+00:00",
+  "updated_at": "2026-12-26T18:55:00.179216+00:00",
   "settling_days": 4,
   "retention_available": false,
   "installs_total": null,
   "videos": {
+    "ZdTNcm8Jr54": {
+      "post_id": "ja-brain-01",
+      "persona": "brain",
+      "language": "ja",
+      "published_at": "2026-12-26T16:32:46Z",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "engagement_rate": 0.0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "privacy_status": "public",
+      "upload_status": "processed"
+    },
     "0UjPRda-IOI": {
       "post_id": "en-brain-01",
       "persona": "brain",

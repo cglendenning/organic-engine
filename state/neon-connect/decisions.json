@@ -1,0 +1,18 @@
+[
+  {
+    "decided_at": "2026-12-26T16:28:46.858447+00:00",
+    "policy": "legacy",
+    "policy_version": "v1-thompson-2026-12:legacy",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "ja",
+    "chosen_arm": "ja:brain",
+    "chosen_post_id": "ja-brain-01",
+    "reason": "legacy_selector",
+    "video_id": "ZdTNcm8Jr54",
+    "publication_id": "yt:ZdTNcm8Jr54"
+  }
+]

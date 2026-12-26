@@ -10,5 +10,17 @@
     "url": "https://youtube.com/shorts/0UjPRda-IOI",
     "video_id": "0UjPRda-IOI",
     "published_at": "2026-12-25T15:27:27+00:00"
+  },
+  {
+    "post_id": "ja-brain-01",
+    "persona": "brain",
+    "hook_angle": null,
+    "language": "ja",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/ZdTNcm8Jr54",
+    "video_id": "ZdTNcm8Jr54",
+    "published_at": "2026-12-26T16:28:46.858447+00:00"
   }
 ]

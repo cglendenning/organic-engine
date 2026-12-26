@@ -7,9 +7,21 @@ struct DashboardSnapshot: Identifiable {
     let fleetAlerts: [String]
     let fleetPauseAll: Bool
     let fleetPauseReason: String?
+    let volume: VolumeConstraint?
     let apps: [AppSnapshot]
     let topPosts: [PostMetric]
     let recentPosts: [RecentPost]
+}
+
+/// The one thing stopping the fleet from posting more, and how to fix it.
+struct VolumeConstraint {
+    let title: String
+    let detail: String
+    let fix: String
+    let needsYou: Bool
+    let appNames: [String]
+    let postsPerDay: Int
+    let maxPostsPerDay: Int
 }
 
 struct SummaryMetrics {
@@ -350,12 +362,25 @@ enum FirestoreDecoder {
             return decodeRecentPost(m, fallbackSlug: strVal(m, "slug"), fallbackApp: strVal(m, "app_name"))
         }
 
+        let volume: VolumeConstraint? = (root["volume"] as? [String: Any]).map { v in
+            VolumeConstraint(
+                title: strVal(v, "title"),
+                detail: strVal(v, "detail"),
+                fix: strVal(v, "fix"),
+                needsYou: boolVal(v, "needs_you", default: true),
+                appNames: (v["apps"] as? [Any] ?? []).compactMap { $0 as? String },
+                postsPerDay: intVal(v, "posts_per_day"),
+                maxPostsPerDay: intVal(v, "max_posts_per_day")
+            )
+        }
+
         return DashboardSnapshot(
             generatedAt: strVal(root, "generated_at"),
             summary: summary,
             fleetAlerts: alerts,
             fleetPauseAll: boolVal(fleetStateObj, "pause_all"),
             fleetPauseReason: optStr(fleetStateObj, "pause_reason"),
+            volume: volume,
             apps: apps,
             topPosts: topPosts,
             recentPosts: recentPosts

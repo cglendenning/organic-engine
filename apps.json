@@ -55,36 +55,69 @@
         "default": "Store/media/2.0.7/creatives/app-store-preview-1920x886.mp4",
         "trailer": "Store/media/2.0.7/creatives/app-store-preview-1920x886.mp4"
       },
+      "footage": [
+        "Store/media/2.0.3/clips/trailer.mp4",
+        "Store/media/2.0.4/clips/trailer.mp4",
+        "Store/media/2.0.5/clips/trailer.mp4",
+        "Store/media/footage/*.mp4"
+      ],
+      "footage_hooks": [
+        "no-ads-offline-tank-combat-15s",
+        "flight-mode-arcade-tank-30s",
+        "wii-tanks-nostalgia-15s",
+        "no-paywall-respect-players-15s",
+        "commute-no-signal-15s",
+        "pocket-tanks-arcade-vibe-15s",
+        "no-ads-after-death-15s",
+        "solo-dev-tank-game-20s",
+        "road-trip-offline-game-15s",
+        "five-minute-break-game-15s",
+        "classic-atari-combat-evolved-15s",
+        "pocket-arcade-weekend-pick-15s",
+        "no-gacha-no-lootbox-15s",
+        "no-subscription-needed-15s",
+        "no-tracking-privacy-game-15s"
+      ],
       "cadence": {
-        "posts_per_day": 3,
-        "posts_per_week": 21,
-        "utc_hours": [
-          2,
-          16,
-          21
-        ],
-        "pacific_times": [
-          "08:00",
-          "13:00",
-          "18:00"
-        ],
-        "max_daily_youtube": 3,
         "repeat_policy": "never",
         "settling_days": 4,
-        "slots": [
-          {
-            "cron": "0 2 * * *",
-            "order": 1
-          },
-          {
-            "cron": "0 16 * * *",
-            "order": 2
-          },
-          {
-            "cron": "0 21 * * *",
-            "order": 3
-          }
-        ]
+        "low_stock_warning": 6,
+        "adaptive": {
+          "enabled": true,
+          "rates": [
+            2,
+            4,
+            8,
+            16,
+            24
+          ],
+          "start_rate": 4,
+          "spread": true,
+          "max_posts_per_run": 8,
+          "clean_days": 4,
+          "clean_share": 0.8,
+          "stock_days": 3,
+          "reach_sample": 8,
+          "reach_settling_hours": 48,
+          "reach_floor": 50,
+          "reach_drop_ratio": 0.4,
+          "ceiling_retry_days": 7,
+          "max_footage_reuse": 3,
+          "slots": [
+            {
+              "cron": "0 2 * * *",
+              "order": 1
+            },
+            {
+              "cron": "0 16 * * *",
+              "order": 2
+            },
+            {
+              "cron": "0 21 * * *",
+              "order": 3
+            }
+          ]
+        }
       },
       "public_video_url": "https://raw.githubusercontent.com/cglendenning/tanks-vs-tank/main/Store/media/2.0.7/creatives/ad-30s-portrait.mp4",
       "banned_title_terms": [],
@@ -135,17 +168,23 @@
           "enabled": true,
           "rates": [
             2,
-            3,
             4,
-            5,
-            6
+            8,
+            16,
+            24
           ],
-          "clean_days": 14,
+          "start_rate": 4,
+          "spread": true,
+          "max_posts_per_run": 8,
+          "clean_days": 4,
           "clean_share": 0.8,
-          "stock_days": 14,
-          "reach_sample": 10,
+          "stock_days": 3,
+          "reach_sample": 8,
+          "reach_settling_hours": 48,
           "reach_floor": 50,
           "reach_drop_ratio": 0.4,
+          "ceiling_retry_days": 7,
+          "max_footage_reuse": 3,
           "slots": [
             {
               "cron": "17 23 * * *",
@@ -246,8 +285,22 @@
       "sources": {
         "default": "store-submissions/gameplay-capture.mp4"
       },
+      "footage": [
+        "store-submissions/footage/*.mp4"
+      ],
+      "footage_hooks": [
+        "office-traffic-skip-02",
+        "office-executive-exit-05",
+        "physics-pendulum-01",
+        "physics-release-arc-02",
+        "commuter-one-tap-01",
+        "commuter-30sec-run-02",
+        "commuter-instant-retry-03",
+        "commuter-pick-up-play-04",
+        "commuter-smooth-landscape-05",
+        "ragdoll-midair-pose-05"
+      ],
       "cadence": {
-        "max_daily_youtube": 2,
         "repeat_policy": "never",
         "settling_days": 4,
         "low_stock_warning": 6,
@@ -255,17 +308,23 @@
           "enabled": true,
           "rates": [
             2,
-            3,
             4,
-            5,
-            6
+            8,
+            16,
+            24
           ],
-          "clean_days": 14,
+          "start_rate": 4,
+          "spread": true,
+          "max_posts_per_run": 8,
+          "clean_days": 4,
           "clean_share": 0.8,
-          "stock_days": 14,
-          "reach_sample": 10,
+          "stock_days": 3,
+          "reach_sample": 8,
+          "reach_settling_hours": 48,
           "reach_floor": 50,
           "reach_drop_ratio": 0.4,
+          "ceiling_retry_days": 7,
+          "max_footage_reuse": 3,
           "slots": [
             {
               "cron": "17 15 * * *",

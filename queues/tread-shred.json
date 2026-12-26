@@ -1662,6 +1662,408 @@
         }
       ],
       "end_subtitle": "CLAIM THE #1 SPOT."
+    },
+    {
+      "persona": "ad-hating-buyer",
+      "hook_angle": "anti-ad-fatigue-offline-buyer",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @treadshred at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Tread Shred\" on the App Store / Google Play.)\n\nTired of 30-second ads after every level? Tread Shred is 60 FPS offline tank combat — snow-capped alpine peaks, real 3D treads, multi-stage explosions, permanent upgrades, and ZERO ads.\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #OfflineGames #MobileGaming #TankGame #NoAds #Shorts",
+      "tags": [
+        "TreadShred",
+        "offline mobile games",
+        "no ads mobile game",
+        "tank game",
+        "mobile gaming",
+        "arcade action",
+        "iOS games",
+        "Android games",
+        "Shorts"
+      ],
+      "end_subtitle": "NO ADS. JUST COMBAT.",
+      "id": "store-media-2-0-3-clips-trailer-001",
+      "template_id": "no-ads-offline-tank-combat-15s",
+      "title": "Zero Ads. Pure Offline Tank Combat on Mobile - Run 2 #Shorts",
+      "source": "Store/media/2.0.3/clips/trailer.mp4",
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "TIRED OF 30-SECOND ADS?",
+          "bottom": "ZERO ADS · PURE TANK COMBAT",
+          "badge": "NO FORCED ADS"
+        },
+        {
+          "start": 4.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "NO ADS. JUST COMBAT.",
+          "bottom": "TREAD SHRED",
+          "badge": "NO FORCED ADS"
+        },
+        {
+          "start": 8.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "TREAD SHRED",
+          "bottom": "IOS APP STORE & GOOGLE PLAY",
+          "badge": "NO FORCED ADS"
+        }
+      ]
+    },
+    {
+      "persona": "commuter-traveler",
+      "hook_angle": "offline-commute-flight-play",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @treadshred at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Tread Shred\" on the App Store / Google Play.)\n\nAirplane mode ready. No Wi-Fi needed. No sign-up. No video ads interrupting your run. 40 battlefields across 8 climates, snow-capped mountains, and 3 difficulty tiers.\n\nGrab it free:\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #NoWifiGames #OfflineGames #TankGame #MobileGaming #Shorts",
+      "tags": [
+        "TreadShred",
+        "no wifi games",
+        "offline games iOS",
+        "offline games Android",
+        "best offline mobile games",
+        "tank combat",
+        "Shorts"
+      ],
+      "end_subtitle": "AIRPLANE MODE READY",
+      "id": "store-media-2-0-3-clips-trailer-002",
+      "template_id": "flight-mode-arcade-tank-30s",
+      "title": "Best Offline Tank Game for Flights & No Wi-Fi (Zero Ads) - Run 2 #Shorts",
+      "source": "Store/media/2.0.3/clips/trailer.mp4",
+      "segments": [
+        {
+          "start": 12.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "BEST AIRPLANE MODE GAME",
+          "bottom": "NO WI-FI · NO SIGN-UP · NO ADS",
+          "badge": "100% OFFLINE"
+        },
+        {
+          "start": 16.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "120 MISSIONS. ZERO ADS.",
+          "bottom": "TREAD SHRED",
+          "badge": "100% OFFLINE"
+        },
+        {
+          "start": 20.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "TREAD SHRED",
+          "bottom": "IOS APP STORE & GOOGLE PLAY",
+          "badge": "100% OFFLINE"
+        }
+      ]
+    },
+    {
+      "persona": "arcade-nostalgia",
+      "hook_angle": "wii-tanks-modern-successor",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @treadshred at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Tread Shred\" on the App Store / Google Play.)\n\nIf you miss classic walled-arena tank duels like Wii Play Tanks, Tread Shred brings tactical ricochet cover, permanent upgrades, and 120 offline missions to iOS and Android — with zero ads.\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #WiiTanks #ArcadeGames #TankGame #OfflineGames #Shorts",
+      "tags": [
+        "TreadShred",
+        "Wii Tanks mobile",
+        "classic tank game",
+        "arcade tank battle",
+        "offline mobile games",
+        "no ads",
+        "Shorts"
+      ],
+      "end_subtitle": "CLASSIC ARENA. MODERN FIRE.",
+      "id": "store-media-2-0-3-clips-trailer-003",
+      "template_id": "wii-tanks-nostalgia-15s",
+      "title": "Loved Wii Play Tanks? This 60 FPS Mobile Tank Game Has Zero Ads - Run 2 #Shorts",
+      "source": "Store/media/2.0.3/clips/trailer.mp4",
+      "segments": [
+        {
+          "start": 24.0,
+          "dur": 4.0,
+          "mode": "zoom_right",
+          "top": "MISS CLASSIC TANK ARENAS?",
+          "bottom": "WALLED DUELS · MODERN 60 FPS",
+          "badge": "ZERO ADS"
+        },
+        {
+          "start": 28.0,
+          "dur": 4.0,
+          "mode": "zoom_right",
+          "top": "60 FPS OFFLINE TANK ACTION",
+          "bottom": "TREAD SHRED",
+          "badge": "ZERO ADS"
+        },
+        {
+          "start": 32.0,
+          "dur": 4.0,
+          "mode": "zoom_right",
+          "top": "TREAD SHRED",
+          "bottom": "IOS APP STORE & GOOGLE PLAY",
+          "badge": "ZERO ADS"
+        }
+      ]
+    },
+    {
+      "persona": "ad-hating-buyer",
+      "hook_angle": "ethical-indie-respects-players",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @treadshred at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Tread Shred\" on the App Store / Google Play.)\n\nNo energy timers. No forced video ads. No account login wall. Just launch Tread Shred, drop into a tank battle in seconds, and earn permanent upgrades every win.\n\nTry it free:\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #IndieDev #NoAds #MobileGaming #OfflineGames #Shorts",
+      "tags": [
+        "TreadShred",
+        "mobile games without ads",
+        "no energy timer mobile game",
+        "indie mobile game",
+        "offline games",
+        "Shorts"
+      ],
+      "end_subtitle": "NO ADS. NO TIMERS.",
+      "id": "store-media-2-0-4-clips-trailer-001",
+      "template_id": "no-paywall-respect-players-15s",
+      "title": "An Indie Mobile Game That Actually Respects Your Time (Zero Ads) - Run 2 #Shorts",
+      "source": "Store/media/2.0.4/clips/trailer.mp4",
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "NO ADS. NO ENERGY TIMERS.",
+          "bottom": "NO ACCOUNT SIGN-UP REQUIRED",
+          "badge": "RESPECTS YOUR TIME"
+        },
+        {
+          "start": 4.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "NO ADS. JUST COMBAT.",
+          "bottom": "TREAD SHRED",
+          "badge": "RESPECTS YOUR TIME"
+        },
+        {
+          "start": 8.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "TREAD SHRED",
+          "bottom": "IOS APP STORE & GOOGLE PLAY",
+          "badge": "RESPECTS YOUR TIME"
+        }
+      ]
+    },
+    {
+      "persona": "commuter-traveler",
+      "hook_angle": "subway-train-no-signal-game",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @treadshred at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Tread Shred\" on the App Store / Google Play.)\n\nSubway tunnel? Rural highway? Long flight? Tread Shred runs 100% offline with zero loading lag and zero ads. Play a full tank mission in 60 seconds.\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #OfflineGames #CommuteGames #NoWifi #TankGame #Shorts",
+      "tags": [
+        "TreadShred",
+        "subway offline games",
+        "commute mobile games",
+        "no signal games",
+        "offline iPhone games",
+        "Shorts"
+      ],
+      "end_subtitle": "PLAY ANYWHERE. OFFLINE.",
+      "id": "store-media-2-0-4-clips-trailer-002",
+      "template_id": "commute-no-signal-15s",
+      "title": "Zero Signal on the Train? This Tank Game Plays 100% Offline - Run 2 #Shorts",
+      "source": "Store/media/2.0.4/clips/trailer.mp4",
+      "segments": [
+        {
+          "start": 12.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "NO SIGNAL? KEEP PLAYING.",
+          "bottom": "ZERO WI-FI · ZERO LOADING",
+          "badge": "100% OFFLINE"
+        },
+        {
+          "start": 16.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "120 MISSIONS. ZERO ADS.",
+          "bottom": "TREAD SHRED",
+          "badge": "100% OFFLINE"
+        },
+        {
+          "start": 20.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "TREAD SHRED",
+          "bottom": "IOS APP STORE & GOOGLE PLAY",
+          "badge": "100% OFFLINE"
+        }
+      ]
+    },
+    {
+      "persona": "arcade-nostalgia",
+      "hook_angle": "classic-arcade-action-modernized",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @treadshred at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Tread Shred\" on the App Store / Google Play.)\n\nFast twin-stick controls, crunchy tank explosions, permanent upgrades, and zero ad spam. Built for players who miss pure arcade action on mobile.\n\nDownload free:\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #RetroGaming #ArcadeAction #TankGame #MobileGames #Shorts",
+      "tags": [
+        "TreadShred",
+        "arcade tank game",
+        "retro mobile games",
+        "twin stick shooter mobile",
+        "no ads",
+        "Shorts"
+      ],
+      "end_subtitle": "PURE ARCADE COMBAT.",
+      "id": "store-media-2-0-4-clips-trailer-003",
+      "template_id": "pocket-tanks-arcade-vibe-15s",
+      "title": "Old-School Arcade Tank Action — Upgraded to 60 FPS 3D - Run 2 #Shorts",
+      "source": "Store/media/2.0.4/clips/trailer.mp4",
+      "segments": [
+        {
+          "start": 24.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "PURE ARCADE TANK ACTION",
+          "bottom": "THUMB STICK + TAP TO FIRE",
+          "badge": "ZERO BLOAT"
+        },
+        {
+          "start": 28.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "60 FPS OFFLINE TANK ACTION",
+          "bottom": "TREAD SHRED",
+          "badge": "ZERO BLOAT"
+        },
+        {
+          "start": 32.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "TREAD SHRED",
+          "bottom": "IOS APP STORE & GOOGLE PLAY",
+          "badge": "ZERO BLOAT"
+        }
+      ]
+    },
+    {
+      "persona": "ad-hating-buyer",
+      "hook_angle": "instant-retry-zero-ad-interruption",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @treadshred at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Tread Shred\" on the App Store / Google Play.)\n\nDie in most mobile games and you're forced to watch a 30-second ad. In Tread Shred there are ZERO ads — tap retry and you're back in the fight in 1 second.\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #NoAds #MobileGameRant #OfflineGames #TankGame #Shorts",
+      "tags": [
+        "TreadShred",
+        "no ads mobile games",
+        "games without ads iOS",
+        "games without ads Android",
+        "offline tank game",
+        "Shorts"
+      ],
+      "end_subtitle": "ZERO ADS. EVER.",
+      "id": "store-media-2-0-5-clips-trailer-001",
+      "template_id": "no-ads-after-death-15s",
+      "title": "Why Do Mobile Games Show a 30s Ad Every Time You Die? Not Here. - Run 2 #Shorts",
+      "source": "Store/media/2.0.5/clips/trailer.mp4",
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "ZERO ADS WHEN YOU DIE",
+          "bottom": "1-SECOND INSTANT RETRY",
+          "badge": "NO VIDEO ADS"
+        },
+        {
+          "start": 4.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "NO ADS. JUST COMBAT.",
+          "bottom": "TREAD SHRED",
+          "badge": "NO VIDEO ADS"
+        },
+        {
+          "start": 8.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "TREAD SHRED",
+          "bottom": "IOS APP STORE & GOOGLE PLAY",
+          "badge": "NO VIDEO ADS"
+        }
+      ]
+    },
+    {
+      "persona": "ad-hating-buyer",
+      "hook_angle": "indie-passion-zero-bloat",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @treadshred at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Tread Shred\" on the App Store / Google Play.)\n\nNo ad networks. No tracking pop-ups. Just crisp 60 FPS offline tank battles across 8 biomes with snow-capped mountains, permanent upgrades, and Game Center / Google Play leaderboards.\n\nTry it free:\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #IndieGame #SoloDev #MobileGameDev #OfflineGames #Shorts",
+      "tags": [
+        "TreadShred",
+        "indie mobile game",
+        "solo dev game",
+        "no ads game",
+        "tank game",
+        "Unity game dev",
+        "Shorts"
+      ],
+      "end_subtitle": "PLAY FREE. ZERO ADS.",
+      "id": "store-media-2-0-5-clips-trailer-002",
+      "template_id": "solo-dev-tank-game-20s",
+      "title": "Built an Offline Tank Game With Zero Ads & 120 Missions - Run 2 #Shorts",
+      "source": "Store/media/2.0.5/clips/trailer.mp4",
+      "segments": [
+        {
+          "start": 12.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "120 MISSIONS. ZERO ADS.",
+          "bottom": "BUILT FOR REAL GAMERS",
+          "badge": "INDIE MOBILE"
+        },
+        {
+          "start": 16.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "120 MISSIONS. ZERO ADS.",
+          "bottom": "TREAD SHRED",
+          "badge": "INDIE MOBILE"
+        },
+        {
+          "start": 20.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "TREAD SHRED",
+          "bottom": "IOS APP STORE & GOOGLE PLAY",
+          "badge": "INDIE MOBILE"
+        }
+      ]
+    },
+    {
+      "persona": "commuter-traveler",
+      "hook_angle": "road-trip-battery-friendly-offline",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @treadshred at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Tread Shred\" on the App Store / Google Play.)\n\nKeep Tread Shred on your phone for flights, road trips, and waiting rooms. Starts in seconds, works completely offline, and never interrupts you with ads.\n\nDownload free:\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #TravelGames #OfflineGames #iPhoneGames #AndroidGames #Shorts",
+      "tags": [
+        "TreadShred",
+        "flight games offline",
+        "road trip phone games",
+        "best offline iPhone games",
+        "best offline Android games",
+        "Shorts"
+      ],
+      "end_subtitle": "READY FOR AIRPLANE MODE",
+      "id": "store-media-2-0-5-clips-trailer-003",
+      "template_id": "road-trip-offline-game-15s",
+      "title": "Download This Before Your Next Flight or Road Trip (No Wi-Fi) - Run 2 #Shorts",
+      "source": "Store/media/2.0.5/clips/trailer.mp4",
+      "segments": [
+        {
+          "start": 24.0,
+          "dur": 4.0,
+          "mode": "zoom_left",
+          "top": "DOWNLOAD BEFORE YOUR FLIGHT",
+          "bottom": "100% OFFLINE · ZERO ADS",
+          "badge": "NO WI-FI NEEDED"
+        },
+        {
+          "start": 28.0,
+          "dur": 4.0,
+          "mode": "zoom_left",
+          "top": "60 FPS OFFLINE TANK ACTION",
+          "bottom": "TREAD SHRED",
+          "badge": "NO WI-FI NEEDED"
+        },
+        {
+          "start": 32.0,
+          "dur": 4.0,
+          "mode": "zoom_left",
+          "top": "TREAD SHRED",
+          "bottom": "IOS APP STORE & GOOGLE PLAY",
+          "badge": "NO WI-FI NEEDED"
+        }
+      ]
     }
   ]
 }

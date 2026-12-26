@@ -42,6 +42,10 @@ struct OverviewTab: View {
                     }
 
                     if let snap = store.snapshot {
+                        if let volume = snap.volume {
+                            VolumeConstraintPanel(volume: volume)
+                        }
+
                         if snap.fleetPauseAll || !snap.fleetAlerts.isEmpty {
                             AlertBanner(
                                 title: "Fleet Safety Brake Active",
@@ -346,6 +350,28 @@ struct ActivityTab: View {
 }
 
 // MARK: - Reusable Components
+
+struct VolumeConstraintPanel: View {
+    let volume: VolumeConstraint
+
+    private var tint: Color { volume.needsYou ? amberColor : greenColor }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Can we do more volume?").font(.caption.bold()).foregroundStyle(.secondary)
+            Text(volume.title).font(.title3.bold())
+            Text("\(volume.appNames.joined(separator: ", ")): \(volume.detail)").font(.subheadline)
+            Text("Fix: \(volume.fix)").font(.subheadline.bold())
+            Text("Now \(volume.postsPerDay) posts a day, built for \(volume.maxPostsPerDay).")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardColor)
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(tint, lineWidth: 2))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
 
 struct FleetHealthyBanner: View {
     let generatedAt: String

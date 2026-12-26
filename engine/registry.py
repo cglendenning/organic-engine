@@ -6,7 +6,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from engine.config import lint_pack, load_json
-from engine.pace import normalize_pace_state, resolve_pace_config
+from engine.pace import normalize_pace_state, posts_owed, resolve_pace_config
+from engine.youtube import parse_iso_timestamp
 
 DEFAULT_REGISTRY_FILE = "apps.json"
 
@@ -232,11 +233,8 @@ def _parse_utc_day(ts):
     return dt.astimezone(timezone.utc).date()
 
 
-def _select_due_slot_for_utc_hour(reg, slug, cfg, pace_cfg, utc_hour, now=None):
-    """Return the earliest overdue active slot for today UTC, or None if caught up/paused."""
-    slots = pace_cfg.get("slots") or {}
-    if not slots:
-        return None
+def _load_schedule_state(reg, slug, cfg, pace_cfg, now=None):
+    """Return (pace_state, YouTube history entries, now in UTC) for one app."""
     state_rel = cfg.get("state_dir") or f"state/{slug}"
     state_dir = (reg["dir"] / state_rel).resolve()
     history = load_json(state_dir / "history.json", [])
@@ -251,11 +249,38 @@ def _select_due_slot_for_utc_hour(reg, slug, cfg, pace_cfg, utc_hour, now=None):
         now_utc = now_utc.replace(tzinfo=timezone.utc)
     else:
         now_utc = now_utc.astimezone(timezone.utc)
-    today_utc = now_utc.date()
-
     pace_state = normalize_pace_state(pace_raw, pace_cfg, history=history, now=now_utc)
+    youtube_posts = [h for h in history if isinstance(h, dict) and h.get("target") == "youtube"]
+    return pace_state, youtube_posts, now_utc
+
+
+def youtube_publish_times(history):
+    times = [
+        parse_iso_timestamp(h.get("published_at"))
+        for h in history or []
+        if isinstance(h, dict) and h.get("target") == "youtube"
+    ]
+    return [t for t in times if t is not None]
+
+
+def _spread_posts_due(reg, slug, cfg, pace_cfg, now=None):
+    """Return how many posts the next run should publish, catching up after late or skipped runs."""
+    pace_state, youtube_posts, now_utc = _load_schedule_state(reg, slug, cfg, pace_cfg, now=now)
+    if pace_state.get("paused"):
+        return 0
+    owed = posts_owed(pace_state["rate"], youtube_publish_times(youtube_posts), now_utc)
+    return min(owed, pace_cfg["max_posts_per_run"])
+
+
+def _select_due_slot_for_utc_hour(reg, slug, cfg, pace_cfg, utc_hour, now=None):
+    """Return the earliest overdue active slot for today UTC, or None if caught up/paused."""
+    slots = pace_cfg.get("slots") or {}
+    if not slots:
+        return None
+    pace_state, youtube_posts, now_utc = _load_schedule_state(reg, slug, cfg, pace_cfg, now=now)
     if pace_state.get("paused"):
         return None
+    today_utc = now_utc.date()
 
     if pace_cfg.get("enabled"):
         rate = int(pace_state.get("rate") or (pace_cfg.get("rates") or [1])[0])
@@ -270,10 +295,8 @@ def _select_due_slot_for_utc_hour(reg, slug, cfg, pace_cfg, utc_hour, now=None):
         return None
 
     published_today = [
-        h for h in history
-        if isinstance(h, dict)
-        and h.get("target") == "youtube"
-        and _parse_utc_day(h.get("published_at")) == today_utc
+        h for h in youtube_posts
+        if _parse_utc_day(h.get("published_at")) == today_utc
     ]
     if len(published_today) >= rate:
         return None
@@ -322,7 +345,12 @@ def resolve_matrix_for_schedule(
         pace_cfg = resolve_pace_config(cfg)
         slots = pace_cfg.get("slots") or {}
         matched_slot = ""
-        if cron_expr:
+        count = 1
+        if utc_hour is not None and catch_up and pace_cfg["spread"]:
+            count = _spread_posts_due(reg, slug, cfg, pace_cfg, now=now)
+            if count == 0:
+                continue
+        elif cron_expr:
             if cron_expr not in slots:
                 continue
             matched_slot = cron_expr
@@ -340,14 +368,18 @@ def resolve_matrix_for_schedule(
                 if not matched_keys:
                     continue
                 matched_slot = matched_keys[0]
+        elif pace_cfg["spread"]:
+            # A hand-started run also clears whatever is overdue, and always publishes at least one post.
+            count = max(1, _spread_posts_due(reg, slug, cfg, pace_cfg, now=now))
         src_repo = cfg.get("source_repo") if isinstance(cfg.get("source_repo"), dict) else {}
         entries.append({
             "slug": slug,
             "environment": str(cfg.get("environment") or slug),
             "slot": matched_slot,
+            "count": count,
             "source_repo": str(src_repo.get("repo") or ""),
             "source_ref": str(src_repo.get("ref") or "main"),
-            "sparse_paths": "\n".join(src_repo.get("sparse_paths") or []),
+            "sparse_paths": "\n".join((src_repo.get("sparse_paths") or []) + (cfg.get("footage") or [])),
         })
     return entries
 

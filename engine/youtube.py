@@ -358,6 +358,37 @@ class YouTubeClient:
             reason = parse_api_error_reason(exc)
             raise YouTubeError(f"YouTube upload transfer failed: {reason}", reason=reason, status_code=exc.code) from exc
 
+    def update_video_snippet(self, video_id, title, description, tags=(), category_id="20", language=None):
+        """Update an existing YouTube video's snippet via official videos.update API."""
+        if not self.access_token:
+            raise YouTubeError("OAuth access token is required to update video snippets")
+        snippet = {
+            "title": str(title)[:100],
+            "description": str(description),
+            "tags": list(tags),
+            "categoryId": str(category_id),
+        }
+        if isinstance(language, str) and language.strip():
+            lang = language.strip()
+            snippet["defaultLanguage"] = lang
+            snippet["defaultAudioLanguage"] = lang
+        payload = json.dumps({"id": str(video_id), "snippet": snippet}).encode("utf-8")
+        req = urllib.request.Request(
+            f"{YOUTUBE_API_BASE}/videos?part=snippet",
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {self.access_token}",
+                "Content-Type": "application/json; charset=UTF-8",
+            },
+            method="PUT",
+        )
+        try:
+            with self.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            reason = parse_api_error_reason(exc)
+            raise YouTubeError(f"YouTube videos.update failed: {reason}", reason=reason, status_code=exc.code) from exc
+
 
 def parse_iso_timestamp(value):
     if not value or not isinstance(value, str):

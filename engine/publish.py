@@ -1202,6 +1202,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="Inspect channel, violations, pace, and fleet without posting")
     parser.add_argument("--resume", action="store_true", help="Clear paused state and restart at lowest pace")
     parser.add_argument("--sync-metrics", action="store_true")
+    parser.add_argument("--sync-descriptions", action="store_true", help="Update existing live YouTube video descriptions to match queue.json")
     parser.add_argument("--fleet-status", action="store_true", help="Show cross-channel fleet health")
     parser.add_argument("--fleet-clear", action="store_true", help="Clear fleet pause for this app")
     parser.add_argument("--fleet-clear-all", action="store_true", help="Clear fleet-wide pause across all apps")
@@ -1337,6 +1338,66 @@ def main():
             pack, args.client_id, args.client_secret, args.auth_code, args.port,
             expected_channel_id=expected_ch,
         )
+        return
+
+    if args.sync_descriptions:
+        client = build_youtube_client(slug)
+        expected_ch = resolve_expected_channel_id(pack, cli_channel_id=args.channel_id)
+        if _require_channel_id(pack) or expected_ch:
+            ch_info = client.verify_channel(expected_ch)
+        else:
+            ch_info = client.get_channel()
+        post_by_id = {
+            p["id"]: p for p in (pack["queue"].get("posts") or [])
+            if isinstance(p, dict) and p.get("id")
+        }
+        known_ids = [
+            entry.get("video_id") or extract_youtube_video_id(entry.get("url"))
+            for entry in pack["history"]
+            if isinstance(entry, dict) and entry.get("target") == "youtube"
+        ]
+        known_ids = [vid for vid in known_ids if vid]
+        videos = client.list_uploads(ch_info.get("uploads_playlist_id"), known_video_ids=known_ids)
+        prefix = _id_tag_prefix(pack)
+        vid_to_post = {}
+        for entry in pack["history"]:
+            if isinstance(entry, dict) and entry.get("target") == "youtube":
+                vid = entry.get("video_id") or extract_youtube_video_id(entry.get("url"))
+                if vid and entry.get("post_id"):
+                    vid_to_post[vid] = entry["post_id"]
+        for item in extract_tagged_posts(videos, id_tag_prefix=prefix):
+            if item.get("video_id") and item.get("post_id"):
+                vid_to_post.setdefault(item["video_id"], item["post_id"])
+
+        updated = []
+        skipped = []
+        for v in videos:
+            vid = v.get("id")
+            pid = vid_to_post.get(vid)
+            post = post_by_id.get(pid)
+            if not vid or not post:
+                continue
+            snippet = v.get("snippet") or {}
+            desired_desc = post["description"]
+            if snippet.get("description") == desired_desc:
+                skipped.append(vid)
+                continue
+            tags = list(snippet.get("tags") or post.get("tags") or [])
+            id_tag = f"{prefix}{pid}"
+            if id_tag not in tags:
+                tags.append(id_tag)
+            cat_id = str(snippet.get("categoryId") or _youtube_config(pack).get("category_id") or "20")
+            lang = _resolve_post_language(pack, post)
+            client.update_video_snippet(
+                vid,
+                title=snippet.get("title") or post["title"],
+                description=desired_desc,
+                tags=tags,
+                category_id=cat_id,
+                language=lang,
+            )
+            updated.append({"video_id": vid, "post_id": pid})
+        print(json.dumps({"slug": slug, "updated": updated, "skipped": skipped}, indent=2))
         return
 
     if args.sync_metrics:

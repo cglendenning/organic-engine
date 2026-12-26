@@ -82,8 +82,7 @@ def _clip_shortage(kind, title, detail, config):
     if config.get("bot"):
         return _constraint(
             kind, title, detail,
-            f"Nothing to do. The gameplay bot is recording new clips. If this stays, open the last failed {BOT_WORKFLOW} "
-            "run on GitHub.",
+            "Nothing to do. The gameplay bot records more by itself and retries when a recording fails.",
             needs_you=False,
         )
     return _constraint(kind, title, detail, _clip_source_fix(config))
@@ -122,7 +121,7 @@ def _find_constraint(config, queue, history, posted_items, publish_times, pace_s
         if config.get("bot"):
             return _constraint(
                 "out_of_clips", "Out of clips", "Every clip has been posted and the gameplay bot has not added more.",
-                f"Open the last failed {BOT_WORKFLOW} run on GitHub and fix what stopped it.",
+                f"{BOT_WORKFLOW} keeps retrying by itself. If this lasts a day, ask Claude to fix it.",
             )
         return _constraint("out_of_clips", "Out of clips", "Every clip has been posted.", _clip_source_fix(config))
 

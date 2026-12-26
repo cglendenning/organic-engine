@@ -19,9 +19,14 @@ on:
         required: false
         type: boolean
         default: false
+      attempt:
+        description: Set by the engine when it retries by itself
+        required: false
+        default: '1'
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: record-gameplay
@@ -29,6 +34,7 @@ concurrency:
 
 env:
   TEST_ONLY: ${{ inputs.test_only && 'true' || 'false' }}
+  ATTEMPT: ${{ inputs.attempt || '1' }}
 
 jobs:
   plan:
@@ -58,11 +64,21 @@ jobs:
           echo "$matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "needed=$(python3 -c 'import json,sys; print("true" if json.loads(sys.argv[1])["include"] else "false")' "$matrix")" >> "$GITHUB_OUTPUT"
+      - name: Tell the iPhone app what is waiting
+        if: env.TEST_ONLY != 'true' && steps.plan.outputs.needed == 'true'
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
+          MATRIX: ${{ steps.plan.outputs.matrix }}
+        run: python3 -m engine.bot_status --matrix "$MATRIX" --attempt "$ATTEMPT"
 
   record:
+    name: record ${{ matrix.slug }}
     needs: plan
     if: needs.plan.outputs.needed == 'true'
-    runs-on: macos-15
+    # GitHub runs out of one kind of Mac at a time, so the second try asks for the other kind.
+    runs-on: ${{ inputs.attempt == '2' && 'macos-26' || 'macos-15' }}
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -104,10 +120,14 @@ jobs:
           APP_SLUG: ${{ matrix.slug }}
           CLIP_COUNT: ${{ matrix.count }}
           SEED: ${{ github.run_number }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
         run: |
           args=(--app "$APP_SLUG" --count "$CLIP_COUNT" --seed "$SEED" --player player/Game.app --media-root "app_media/$APP_SLUG")
           if [ "$TEST_ONLY" = "true" ]; then
             args+=(--videos "$RUNNER_TEMP/clips")
+          else
+            args+=(--live-status)
           fi
           time python3 -m engine.gameplay "${args[@]}"
 
@@ -134,3 +154,35 @@ jobs:
           done
           echo "::error::Could not push the new clips for ${APP_SLUG}"
           exit 1
+
+  follow-up:
+    needs: [plan, record]
+    if: always() && needs.plan.outputs.needed == 'true' && !inputs.test_only
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Report the outcome and retry what failed
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
+          MATRIX: ${{ needs.plan.outputs.matrix }}
+        run: |
+          python3 -m pip install --quiet pillow
+          retry=$(python3 -m engine.bot_status --matrix "$MATRIX" --attempt "$ATTEMPT" --run "$GITHUB_RUN_ID")
+          if [ -n "$retry" ]; then
+            echo "Retrying: $retry"
+            gh workflow run record-gameplay.yml --ref main -f app="$retry" -f attempt="$((ATTEMPT + 1))"
+          fi
+      - name: Refresh the iPhone app with the new stock
+        if: always()
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
+        run: python3 -m engine.firestore_sync --registry apps.json

@@ -43,7 +43,7 @@ struct OverviewTab: View {
 
                     if let snap = store.snapshot {
                         if let volume = snap.volume {
-                            VolumeConstraintPanel(volume: volume)
+                            VolumeConstraintPanel(volume: volume, bots: store.bots)
                         }
 
                         if snap.fleetPauseAll || !snap.fleetAlerts.isEmpty {
@@ -353,6 +353,7 @@ struct ActivityTab: View {
 
 struct VolumeConstraintPanel: View {
     let volume: VolumeConstraint
+    let bots: [BotStatus]
 
     private var tint: Color { volume.needsYou ? amberColor : greenColor }
 
@@ -364,6 +365,17 @@ struct VolumeConstraintPanel: View {
             Text("Fix: \(volume.fix)").font(.subheadline.bold())
             Text("Now \(volume.postsPerDay) posts a day, built for \(volume.maxPostsPerDay).")
                 .font(.caption).foregroundStyle(.secondary)
+            if !bots.isEmpty {
+                Divider()
+                Text("What the gameplay bots are doing").font(.caption.bold()).foregroundStyle(.secondary)
+                ForEach(bots) { bot in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(bot.name).font(.subheadline.bold())
+                        Text(bot.text).font(.subheadline).foregroundStyle(bot.isInTrouble ? amberColor : .primary)
+                        Text(shortDate(bot.updatedAt)).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:33:07.129869+00:00",
+  "updated_at": "2026-12-26T18:55:52.823124+00:00",
   "pause_all": false,
   "pause_reason": null,
   "pause_source": null,
@@ -9,27 +9,27 @@
       "slug": "neon-connect",
       "channel_id": "UC4LsIhm9hsXnGKDYVjJrfMg",
       "status": "healthy",
-      "rate": 2,
+      "rate": 4,
       "paused": null,
-      "last_checked_at": "2026-12-26T16:28:46.858447+00:00",
+      "last_checked_at": "2026-12-26T18:55:00.179216+00:00",
       "last_incident": null
     },
     "tread-shred": {
       "slug": "tread-shred",
       "channel_id": "UCoGe6Tzeh6RRx-sGa2cIqIg",
       "status": "healthy",
-      "rate": 3,
+      "rate": 4,
       "paused": null,
-      "last_checked_at": "2026-12-26T16:33:07.129869+00:00",
+      "last_checked_at": "2026-12-26T18:55:52.823124+00:00",
       "last_incident": null
     },
     "ceo-swing": {
       "slug": "ceo-swing",
       "channel_id": "UCsMLBcsQzX4SdgqzB3Kus3A",
       "status": "healthy",
-      "rate": 2,
+      "rate": 4,
       "paused": null,
-      "last_checked_at": "2026-12-26T05:43:44.304174+00:00",
+      "last_checked_at": "2026-12-26T18:54:14.546167+00:00",
       "last_incident": null
     }
   }

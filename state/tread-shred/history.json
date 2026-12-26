@@ -42,5 +42,17 @@
     "url": "https://youtube.com/shorts/6smjW3GKx4A",
     "video_id": "6smjW3GKx4A",
     "published_at": "2026-12-26T16:33:07.129869+00:00"
+  },
+  {
+    "post_id": "elite-tier-challenge-30s",
+    "persona": "hardcore-competitor",
+    "hook_angle": "hardcore-leaderboard-skill",
+    "language": null,
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/CdmzuX6MZKY",
+    "video_id": "CdmzuX6MZKY",
+    "published_at": "2026-12-26T18:55:52.823124+00:00"
   }
 ]

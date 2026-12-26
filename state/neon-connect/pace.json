@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "rate": 2,
-  "since": "2026-12-25T19:22:13.811423+00:00",
-  "ceiling": 6,
+  "rate": 4,
+  "since": "2026-12-26T18:55:00.179216+00:00",
+  "ceiling": 24,
   "paused": null,
   "long_uploads": "eligible",
   "posts": [
@@ -19,6 +19,13 @@
       "rate": 2,
       "expected_privacy": "public",
       "published_at": "2026-12-26T16:28:46.858447+00:00"
+    },
+    {
+      "video_id": "Ffy-eioKK8k",
+      "post_id": "en-calm-01",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-26T18:55:00.179216+00:00"
     }
   ],
   "handled": [],

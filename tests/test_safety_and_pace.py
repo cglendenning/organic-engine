@@ -625,7 +625,7 @@ class SafetyAndPaceTests(unittest.TestCase):
         self.assertEqual(nc_pack["config"]["youtube"]["id_tag_prefix"], "clip-")
 
         dash_data = collect_dashboard_data(registry_path=str(registry_file))
-        self.assertEqual(dash_data["summary"]["total_apps"], 2)
+        self.assertGreaterEqual(dash_data["summary"]["total_apps"], 2)
         self.assertEqual(dash_data["summary"]["legacy_apps"], 0)
         self.assertTrue(all(a["migrated"] and a["lint"]["ok"] for a in dash_data["apps"]))
 

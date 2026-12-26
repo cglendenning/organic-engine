@@ -142,6 +142,97 @@
         "discount": 0.95,
         "reuse_cooldown_hours": 168
       }
+    },
+    "ceo-swing": {
+      "slug": "ceo-swing",
+      "name": "Skyline CEO: Suit & Swing",
+      "enabled": false,
+      "environment": "ceo-swing",
+      "queue": "queues/ceo-swing.json",
+      "state_dir": "state/ceo-swing",
+      "source_repo": {
+        "repo": "cglendenning/superhero-game",
+        "ref": "main",
+        "local_path": "../games/ceo-swing",
+        "sparse_paths": [
+          "store-submissions/gameplay-capture.mp4",
+          "unity/Assets/Legacy/Fonts/AVENGEANCE HEROIC AVENGER_0.ttf",
+          "unity/Assets/Resources/LegacyAudio/skyline_ceo_theme.wav"
+        ]
+      },
+      "youtube": {
+        "category_id": "20",
+        "made_for_kids": false,
+        "default_language": "en",
+        "id_tag_prefix": "organic-id:"
+      },
+      "brand": {
+        "title": "SKYLINE CEO",
+        "cta": "DOWNLOAD ON IOS & ANDROID",
+        "search_cta": "SEARCH \"SKYLINE CEO\" ON APP STORE & PLAY",
+        "default_badge": "PLAY NOW",
+        "bg": "#0B132B",
+        "primary": "#F5B700",
+        "accent": "#00D1FF",
+        "text": "#FFFFFF",
+        "muted": "#CBD5E1",
+        "font": "unity/Assets/Legacy/Fonts/AVENGEANCE HEROIC AVENGER_0.ttf",
+        "music": "unity/Assets/Resources/LegacyAudio/skyline_ceo_theme.wav",
+        "end_variants": [
+          "TAP. SWING. CLOSE THE DEAL.",
+          "820 FEET ABOVE THE STREET.",
+          "BEAT THE MEETING DEADLINE.",
+          "ONE-TAP SKYLINE PHYSICS."
+        ]
+      },
+      "store_links": {
+        "ios": "",
+        "android": ""
+      },
+      "sources": {
+        "default": "store-submissions/gameplay-capture.mp4"
+      },
+      "cadence": {
+        "max_daily_youtube": 2,
+        "repeat_policy": "never",
+        "settling_days": 4,
+        "low_stock_warning": 6,
+        "adaptive": {
+          "enabled": true,
+          "rates": [2, 3, 4, 5, 6],
+          "clean_days": 14,
+          "clean_share": 0.8,
+          "stock_days": 14,
+          "reach_sample": 10,
+          "reach_floor": 50,
+          "reach_drop_ratio": 0.4,
+          "slots": [
+            { "cron": "17 15 * * *", "order": 1, "language": "en" },
+            { "cron": "17 20 * * *", "order": 2, "language": "en" },
+            { "cron": "17 1 * * *", "order": 3, "language": "en" },
+            { "cron": "17 18 * * *", "order": 4, "language": "en" },
+            { "cron": "17 22 * * *", "order": 5, "language": "en" },
+            { "cron": "17 4 * * *", "order": 6, "language": "en" }
+          ]
+        }
+      },
+      "banned_title_terms": [
+        "no ads",
+        "ad-free",
+        "zero ads"
+      ],
+      "learning": {
+        "policy": "thompson",
+        "objective": "downloads",
+        "proxy_objective": "retention_weighted_views",
+        "arm_granularity": "auto",
+        "checkpoints_hours": [48, 168],
+        "mature_checkpoint": "7d",
+        "cold_start_min_per_arm": 1,
+        "exploration_floor": 0.1,
+        "discount": 0.95,
+        "reuse_cooldown_hours": 168
+      }
     }
   }
 }

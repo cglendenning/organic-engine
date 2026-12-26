@@ -12,6 +12,7 @@ import threading
 import urllib.parse
 from datetime import datetime, timezone
 
+from engine.bot_history import cloud_mac, run_url, this_machine
 from engine.firestore_sync import (
     load_read_key,
     load_service_account,
@@ -24,9 +25,11 @@ MAX_ATTEMPTS = 3
 REPORT_EVERY_SECONDS = 20
 
 
-def status(name, state, text, now=None):
+def status(name, state, text, now=None, where="GitHub's cloud"):
     now = now or datetime.now(timezone.utc)
-    return {"name": name, "state": state, "text": text, "updated_at": now.isoformat()}
+    return {
+        "name": name, "state": state, "text": text, "updated_at": now.isoformat(), "where": where, "run_url": run_url(),
+    }
 
 
 def waiting_text(count, attempt):
@@ -43,7 +46,8 @@ def progress_text(filmed, finishing, count):
 def result(job, name, count, attempt, now=None):
     """Status for one finished recording job, or None while GitHub has nothing to say about it."""
     if job["conclusion"] == "success":
-        return status(name, "done", f"Added {_clips(count, new=True)}.", now)
+        where = cloud_mac(job["labels"][0].split("-")[-1]) if job.get("labels") else "GitHub's cloud"
+        return status(name, "done", f"Added {_clips(count, new=True)}.", now, where)
     # A job GitHub never gave a machine has no steps.
     problem = "The recording failed" if job.get("steps") else "No Mac was free"
     if attempt < MAX_ATTEMPTS:
@@ -77,7 +81,7 @@ def live(slug, name, describe, send=report, every=REPORT_EVERY_SECONDS):
             text = describe()
             if text != last:
                 try:
-                    send({slug: status(name, "recording", text)})
+                    send({slug: status(name, "recording", text, where=this_machine())})
                     last = text
                 except Exception as error:
                     print(f"::warning::Could not report bot progress: {error}", flush=True)
@@ -93,6 +97,13 @@ def live(slug, name, describe, send=report, every=REPORT_EVERY_SECONDS):
         thread.join()
 
 
+def idle_apps(apps, planned, asked="all"):
+    """Apps whose bot was checked and has nothing to record."""
+    if asked != "all":
+        return [asked] if asked not in planned else []
+    return [s for s, cfg in apps.items() if cfg.get("bot") and cfg.get("enabled", True) and s not in planned]
+
+
 def recording_jobs(run_id, runner=subprocess.run):
     """This run's recording jobs by app slug, from GitHub."""
     path = f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}/jobs?per_page=100"
@@ -104,13 +115,17 @@ def main():
     parser = argparse.ArgumentParser(description="Report what the gameplay bots are doing to the iPhone app")
     parser.add_argument("--registry", default=DEFAULT_REGISTRY_FILE)
     parser.add_argument("--matrix", required=True, help="The recording plan, as printed by engine.gameplay --plan")
+    parser.add_argument("--app", default="all", help="The app the plan was made for")
     parser.add_argument("--attempt", type=int, default=1)
     parser.add_argument("--run", help="Report how this workflow run ended and print the apps to retry")
     args = parser.parse_args()
     apps = load_registry(args.registry)["apps"]
     counts = {entry["slug"]: entry["count"] for entry in json.loads(args.matrix)["include"]}
     if not args.run:
-        report({s: status(apps[s]["name"], "waiting", waiting_text(n, args.attempt)) for s, n in counts.items()})
+        statuses = {s: status(apps[s]["name"], "waiting", waiting_text(n, args.attempt)) for s, n in counts.items()}
+        for slug in idle_apps(apps, counts, args.app):
+            statuses[slug] = status(apps[slug]["name"], "idle", "Enough clips in stock. Nothing to record.")
+        report(statuses)
         return
     jobs = recording_jobs(args.run)
     results = {s: result(jobs[s], apps[s]["name"], n, args.attempt) for s, n in counts.items()}

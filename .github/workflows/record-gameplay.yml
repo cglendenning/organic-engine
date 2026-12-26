@@ -65,13 +65,14 @@ jobs:
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "needed=$(python3 -c 'import json,sys; print("true" if json.loads(sys.argv[1])["include"] else "false")' "$matrix")" >> "$GITHUB_OUTPUT"
       - name: Tell the iPhone app what is waiting
-        if: env.TEST_ONLY != 'true' && steps.plan.outputs.needed == 'true'
+        if: env.TEST_ONLY != 'true'
         continue-on-error: true
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
           MATRIX: ${{ steps.plan.outputs.matrix }}
-        run: python3 -m engine.bot_status --matrix "$MATRIX" --attempt "$ATTEMPT"
+          INPUT_APP: ${{ inputs.app || 'all' }}
+        run: python3 -m engine.bot_status --matrix "$MATRIX" --app "$INPUT_APP" --attempt "$ATTEMPT"
 
   record:
     name: record ${{ matrix.slug }}
@@ -146,7 +147,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "queues/bot/${APP_SLUG}.json"
+          git add "queues/bot/${APP_SLUG}.json" "state/${APP_SLUG}/recordings.json"
           git commit -m "chore(${APP_SLUG}): add recorded gameplay clips"
           for attempt in 1 2 3 4 5; do
             git pull --rebase && git push && exit 0

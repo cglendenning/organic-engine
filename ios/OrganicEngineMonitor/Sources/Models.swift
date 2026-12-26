@@ -9,6 +9,7 @@ struct DashboardSnapshot: Identifiable {
     let fleetPauseReason: String?
     let volume: VolumeConstraint?
     let apps: [AppSnapshot]
+    let appsInSetup: [AppInSetup]
     let topPosts: [PostMetric]
     let recentPosts: [RecentPost]
 }
@@ -24,6 +25,16 @@ struct VolumeConstraint {
     let maxPostsPerDay: Int
 }
 
+/// A registered app that is not posting yet, and what it still needs.
+struct AppInSetup: Identifiable {
+    let slug: String
+    let name: String
+    let needs: String
+    let clipsReady: Int
+
+    var id: String { slug }
+}
+
 /// What one app's gameplay bot is doing right now.
 struct BotStatus: Identifiable {
     let slug: String
@@ -31,9 +42,41 @@ struct BotStatus: Identifiable {
     let state: String
     let text: String
     let updatedAt: String
+    let place: String
+    let runURL: URL?
 
     var id: String { slug }
     var isInTrouble: Bool { state == "failed" }
+}
+
+/// One gameplay bot's page: its stock, recording runs and every clip it made.
+struct BotDetail {
+    let enabled: Bool
+    let schedule: String
+    let readyToPost: Int
+    let clipsRecorded: Int
+    let clipsPosted: Int
+    let runs: [BotRun]
+    let clips: [BotClip]
+}
+
+struct BotRun: Identifiable {
+    let recordedAt: String
+    let place: String
+    let clips: Int
+    let url: URL?
+
+    var id: String { recordedAt }
+}
+
+struct BotClip: Identifiable {
+    let id: String
+    let title: String
+    let recordedAt: String
+    let postedAt: String?
+    let views: Int?
+    let youtubeURL: URL?
+    let videoURL: URL?
 }
 
 struct SummaryMetrics {
@@ -240,9 +283,47 @@ enum FirestoreDecoder {
                 name: strVal(bot, "name", default: slug),
                 state: strVal(bot, "state"),
                 text: strVal(bot, "text"),
-                updatedAt: strVal(bot, "updated_at")
+                updatedAt: strVal(bot, "updated_at"),
+                place: strVal(bot, "where"),
+                runURL: url(bot, "run_url")
             )
         }
+    }
+
+    static func decodeBotDetail(from document: [String: Any]) -> BotDetail {
+        let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
+        let runs = (root["runs"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }
+        let clips = (root["clips"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }
+        return BotDetail(
+            enabled: boolVal(root, "enabled", default: true),
+            schedule: strVal(root, "schedule"),
+            readyToPost: intVal(root, "ready_to_post"),
+            clipsRecorded: intVal(root, "clips_recorded"),
+            clipsPosted: intVal(root, "clips_posted"),
+            runs: runs.map {
+                BotRun(
+                    recordedAt: strVal($0, "recorded_at"),
+                    place: strVal($0, "where"),
+                    clips: intVal($0, "clips"),
+                    url: url($0, "run_url")
+                )
+            },
+            clips: clips.map {
+                BotClip(
+                    id: strVal($0, "id"),
+                    title: strVal($0, "title"),
+                    recordedAt: strVal($0, "recorded_at"),
+                    postedAt: optStr($0, "posted_at"),
+                    views: optInt($0, "views"),
+                    youtubeURL: url($0, "url"),
+                    videoURL: url($0, "video_url")
+                )
+            }
+        )
+    }
+
+    private static func url(_ obj: [String: Any], _ key: String) -> URL? {
+        optStr(obj, key).flatMap(URL.init(string:))
     }
 
     static func decodeSnapshot(from document: [String: Any]) -> DashboardSnapshot? {
@@ -408,6 +489,14 @@ enum FirestoreDecoder {
             fleetPauseReason: optStr(fleetStateObj, "pause_reason"),
             volume: volume,
             apps: apps,
+            appsInSetup: (root["apps_in_setup"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }.map {
+                AppInSetup(
+                    slug: strVal($0, "slug"),
+                    name: strVal($0, "name"),
+                    needs: strVal($0, "needs"),
+                    clipsReady: intVal($0, "clips_ready")
+                )
+            },
             topPosts: topPosts,
             recentPosts: recentPosts
         )

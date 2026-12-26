@@ -451,6 +451,23 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
     }
 
 
+def collect_apps_in_setup(registry_path):
+    """Registered apps that are switched off, with the one thing each still needs before it can post."""
+    waiting = []
+    for slug, cfg in list_registered_apps(registry_path, enabled_only=False):
+        if cfg.get("enabled", True):
+            continue
+        pack = load_registered_pack(registry_path, slug, fetch_remote_queue=False, include_bot_posts=True)
+        has_channel = bool((cfg.get("youtube") or {}).get("channel_id"))
+        waiting.append({
+            "slug": slug,
+            "name": cfg.get("name") or slug,
+            "needs": "Waiting for permission to post to its YouTube channel." if has_channel else "Waiting for its YouTube channel.",
+            "clips_ready": sum(count_remaining_stock(pack["queue"], pack["history"]).values()),
+        })
+    return waiting
+
+
 def collect_dashboard_data(app_specs=(), fleet_state_path=None, registry_path=None, now=None):
     now_dt = now or datetime.now(timezone.utc)
     apps = []
@@ -518,6 +535,7 @@ def collect_dashboard_data(app_specs=(), fleet_state_path=None, registry_path=No
             "total_published": total_published,
             "total_remaining": total_remaining,
         },
+        "apps_in_setup": collect_apps_in_setup(registry_path) if registry_path and Path(registry_path).is_file() else [],
         "volume": diagnose_fleet([a["volume"] for a in apps if a.get("volume")], fleet_state),
         "fleet": {
             "state": fleet_state,

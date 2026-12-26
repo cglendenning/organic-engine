@@ -1,11 +1,11 @@
 import SwiftUI
 
-private let bgColor = Color(red: 11/255, green: 16/255, blue: 32/255)
-private let cardColor = Color(red: 19/255, green: 26/255, blue: 46/255)
-private let accentTeal = Color(red: 79/255, green: 209/255, blue: 197/255)
-private let amberColor = Color(red: 246/255, green: 173/255, blue: 85/255)
+let bgColor = Color(red: 11/255, green: 16/255, blue: 32/255)
+let cardColor = Color(red: 19/255, green: 26/255, blue: 46/255)
+let accentTeal = Color(red: 79/255, green: 209/255, blue: 197/255)
+let amberColor = Color(red: 246/255, green: 173/255, blue: 85/255)
 private let redColor = Color(red: 252/255, green: 129/255, blue: 129/255)
-private let greenColor = Color(red: 104/255, green: 211/255, blue: 145/255)
+let greenColor = Color(red: 104/255, green: 211/255, blue: 145/255)
 
 struct ContentView: View {
     @EnvironmentObject var store: MonitorStore
@@ -43,7 +43,11 @@ struct OverviewTab: View {
 
                     if let snap = store.snapshot {
                         if let volume = snap.volume {
-                            VolumeConstraintPanel(volume: volume, bots: store.bots)
+                            VolumeConstraintPanel(volume: volume)
+                        }
+
+                        if !store.bots.isEmpty {
+                            GameplayBotsCard(bots: store.bots)
                         }
 
                         if snap.fleetPauseAll || !snap.fleetAlerts.isEmpty {
@@ -57,7 +61,7 @@ struct OverviewTab: View {
                         }
 
                         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                            KpiCard(title: "Apps", value: "\(snap.summary.totalApps)", subtitle: "\(snap.summary.healthyApps) healthy")
+                            KpiCard(title: "Apps", value: "\(snap.apps.count + snap.appsInSetup.count)", subtitle: "\(snap.apps.count) posting")
                             KpiCard(title: "Total Views", value: formatNumber(snap.summary.totalViews), subtitle: "\(snap.summary.totalLikes) likes")
                             KpiCard(title: "Engagement", value: String(format: "%.1f%%", snap.summary.engagementRate * 100), subtitle: "likes + comments")
                             KpiCard(title: "Published", value: "\(snap.summary.totalPublished)", subtitle: "\(snap.summary.totalRemaining) clips left")
@@ -65,6 +69,12 @@ struct OverviewTab: View {
 
                         ForEach(snap.apps) { app in
                             AppSummaryCard(app: app)
+                        }
+                        ForEach(snap.appsInSetup) { app in
+                            AppInSetupRow(app: app)
+                                .padding(14)
+                                .background(cardColor)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
                     } else if store.isLoading {
                         ProgressView("Syncing from Firestore...")
@@ -120,6 +130,11 @@ struct AppsTab: View {
                             .padding(.vertical, 4)
                         }
                         .listRowBackground(cardColor)
+                    }
+                    ForEach(snap.appsInSetup) { app in
+                        AppInSetupRow(app: app)
+                            .padding(.vertical, 4)
+                            .listRowBackground(cardColor)
                     }
                 }
             }
@@ -353,7 +368,6 @@ struct ActivityTab: View {
 
 struct VolumeConstraintPanel: View {
     let volume: VolumeConstraint
-    let bots: [BotStatus]
 
     private var tint: Color { volume.needsYou ? amberColor : greenColor }
 
@@ -365,17 +379,6 @@ struct VolumeConstraintPanel: View {
             Text("Fix: \(volume.fix)").font(.subheadline.bold())
             Text("Now \(volume.postsPerDay) posts a day, built for \(volume.maxPostsPerDay).")
                 .font(.caption).foregroundStyle(.secondary)
-            if !bots.isEmpty {
-                Divider()
-                Text("What the gameplay bots are doing").font(.caption.bold()).foregroundStyle(.secondary)
-                ForEach(bots) { bot in
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(bot.name).font(.subheadline.bold())
-                        Text(bot.text).font(.subheadline).foregroundStyle(bot.isInTrouble ? amberColor : .primary)
-                        Text(shortDate(bot.updatedAt)).font(.caption).foregroundStyle(.secondary)
-                    }
-                }
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
@@ -480,6 +483,21 @@ struct AppSummaryCard: View {
     }
 }
 
+struct AppInSetupRow: View {
+    let app: AppInSetup
+
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(app.name).font(.headline)
+                Text("\(app.needs) \(app.clipsReady) clips ready.").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            StatusPill(status: "not posting yet")
+        }
+    }
+}
+
 struct StatusPill: View {
     let status: String
 
@@ -522,7 +540,7 @@ private func formatNumber(_ n: Int) -> String {
     return formatter.string(from: NSNumber(value: n)) ?? "\(n)"
 }
 
-private func shortDate(_ iso: String) -> String {
+func shortDate(_ iso: String) -> String {
     let parser = ISO8601DateFormatter()
     parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
     if let dt = parser.date(from: iso) ?? ISO8601DateFormatter().date(from: iso) {

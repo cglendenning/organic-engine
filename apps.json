@@ -70,7 +70,19 @@
         ]
       },
       "public_video_url": "https://raw.githubusercontent.com/cglendenning/tanks-vs-tank/main/Store/media/2.0.7/creatives/ad-30s-portrait.mp4",
-      "banned_title_terms": []
+      "banned_title_terms": [],
+      "learning": {
+        "policy": "legacy",
+        "objective": "downloads",
+        "proxy_objective": "retention_weighted_views",
+        "arm_granularity": "auto",
+        "checkpoints_hours": [48, 168],
+        "mature_checkpoint": "7d",
+        "cold_start_min_per_arm": 1,
+        "exploration_floor": 0.1,
+        "discount": 0.95,
+        "reuse_cooldown_hours": 168
+      }
     },
     "neon-connect": {
       "slug": "neon-connect",
@@ -117,6 +129,18 @@
             { "cron": "17 3 * * *", "order": 6, "language": "ja" }
           ]
         }
+      },
+      "learning": {
+        "policy": "legacy",
+        "objective": "downloads",
+        "proxy_objective": "retention_weighted_views",
+        "arm_granularity": "auto",
+        "checkpoints_hours": [48, 168],
+        "mature_checkpoint": "7d",
+        "cold_start_min_per_arm": 1,
+        "exploration_floor": 0.1,
+        "discount": 0.95,
+        "reuse_cooldown_hours": 168
       }
     }
   }

@@ -156,6 +156,9 @@ def load_registered_pack(
         "metrics": state_dir / "metrics.json",
         "pace": state_dir / "pace.json",
         "installs": state_dir / "installs.json",
+        "observations": state_dir / "observations.json",
+        "learning": state_dir / "learning.json",
+        "decisions": state_dir / "decisions.json",
     }
     return {
         "root": media_root,
@@ -169,26 +172,72 @@ def load_registered_pack(
         "metrics": load_json(paths["metrics"], {}),
         "pace": load_json(paths["pace"], {}),
         "installs": load_json(paths["installs"], {}),
+        "observations": load_json(paths["observations"], {}),
+        "learning": load_json(paths["learning"], {}),
+        "decisions": load_json(paths["decisions"], []),
         "paths": paths,
     }
 
 
-def resolve_matrix_for_schedule(registry_path, cron_expr=None, app_slug=None):
-    """Build GitHub Actions matrix entries for apps matching a schedule cron or manual app selection."""
+def _cron_matches_utc_hour(cron_key, utc_hour):
+    parts = str(cron_key or "").strip().split()
+    if len(parts) < 2:
+        return False
+    hour_field = parts[1]
+    if hour_field == "*":
+        return True
+    hours = set()
+    for token in hour_field.split(","):
+        token = token.strip()
+        if not token:
+            continue
+        if token.startswith("*/"):
+            try:
+                step = int(token[2:])
+                if step > 0:
+                    hours.update(range(0, 24, step))
+            except ValueError:
+                continue
+        elif "-" in token:
+            try:
+                lo, hi = token.split("-", 1)
+                hours.update(range(int(lo), int(hi) + 1))
+            except ValueError:
+                continue
+        else:
+            try:
+                hours.add(int(token))
+            except ValueError:
+                continue
+    return int(utc_hour) in hours
+
+
+def resolve_matrix_for_schedule(registry_path, cron_expr=None, app_slug=None, utc_hour=None):
+    """Build GitHub Actions matrix entries for apps matching a schedule cron, UTC hour, or manual app selection."""
     entries = []
     for slug, cfg in list_registered_apps(registry_path, enabled_only=True):
         if app_slug and app_slug != "all" and slug != app_slug:
             continue
         pace_cfg = resolve_pace_config(cfg)
         slots = pace_cfg.get("slots") or {}
+        matched_slot = ""
         if cron_expr:
             if cron_expr not in slots:
                 continue
+            matched_slot = cron_expr
+        elif utc_hour is not None:
+            matched_keys = [
+                k for k in sorted(slots.keys(), key=lambda x: slots[x].get("order", 999))
+                if _cron_matches_utc_hour(k, utc_hour)
+            ]
+            if not matched_keys:
+                continue
+            matched_slot = matched_keys[0]
         src_repo = cfg.get("source_repo") if isinstance(cfg.get("source_repo"), dict) else {}
         entries.append({
             "slug": slug,
             "environment": str(cfg.get("environment") or slug),
-            "slot": cron_expr or "",
+            "slot": matched_slot,
             "source_repo": str(src_repo.get("repo") or ""),
             "source_ref": str(src_repo.get("ref") or "main"),
             "sparse_paths": "\n".join(src_repo.get("sparse_paths") or []),

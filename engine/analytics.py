@@ -77,12 +77,13 @@ def correlate_installs(installs_data):
     raw_utm = installs_data.get("utm_campaigns")
     if isinstance(raw_utm, dict):
         for pid, val in raw_utm.items():
+            if val is None:
+                continue
             try:
                 cnt = max(0, int(val))
             except (TypeError, ValueError):
                 continue
-            if cnt > 0:
-                by_post[str(pid)] = by_post.get(str(pid), 0) + cnt
+            by_post[str(pid)] = by_post.get(str(pid), 0) + cnt
 
     raw_daily = installs_data.get("daily")
     if isinstance(raw_daily, dict):
@@ -225,7 +226,8 @@ def build_metrics_from_videos(
         avg_view_pct = ret.get("avg_view_pct")
         avg_view_duration_s = ret.get("avg_view_duration_s")
         subscribers_gained = int(ret.get("subscribers_gained", 0) or 0)
-        attributed_installs = int(installs_by_post.get(meta["post_id"], 0) or 0)
+        has_post_attr = meta["post_id"] in installs_by_post
+        attributed_installs = int(installs_by_post[meta["post_id"]]) if has_post_attr else None
         videos[vid] = {
             "post_id": meta["post_id"],
             "persona": meta["persona"],
@@ -239,6 +241,7 @@ def build_metrics_from_videos(
             "avg_view_pct": avg_view_pct,
             "subscribers_gained": subscribers_gained,
             "attributed_installs": attributed_installs,
+            "attribution_status": "observed" if has_post_attr else "unknown",
             "privacy_status": status.get("privacyStatus"),
             "upload_status": status.get("uploadStatus"),
         }
@@ -278,7 +281,7 @@ def build_metrics_from_videos(
         "updated_at": now_dt.isoformat(),
         "settling_days": settling_days,
         "retention_available": bool(retention_map),
-        "installs_total": install_summary["total_installs"],
+        "installs_total": install_summary["total_installs"] if (install_summary["daily_totals"] or install_summary["by_post"]) else None,
         "videos": videos,
         "post_scores": post_scores,
         "persona_scores": persona_scores,

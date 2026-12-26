@@ -12,12 +12,12 @@ In the **centralized hub architecture**, app repositories need **zero knowledge 
 | --- | --- | --- |
 | **`organic-engine`** | `apps.json` | Single declarative registry containing configuration for every registered app (identity, YouTube settings, media source pointers, cadence/adaptive pacing, slots, and fleet policy). |
 | **`organic-engine`** | `queues/<slug>.json` | Hook recipe queues for rendered apps (or local fallback copy for release-manifest apps). |
-| **`organic-engine`** | `state/<slug>/{history,metrics,pace}.json` | Auto-committed publish log, official YouTube Data API v3 stats, and pacing/violation safety state. |
+| **`organic-engine`** | `state/<slug>/{history,metrics,pace,observations,learning,decisions}.json` | Auto-committed publish log, official YouTube stats, safety/pace state, idempotent 48h/7d observation ledger, Thompson Sampling posteriors, and append-only decision log. |
 | **`organic-engine`** | `state/fleet-status.json` | Native cross-channel health and emergency pause state shared across every registered app. |
 | **`organic-engine`** | `.github/workflows/hub-publish.yml`, `hub-sync-metrics.yml` | Central scheduled & manual workflows running each app in its own isolated **GitHub Environment** (`tread-shred`, `neon-connect`, etc.). |
 | **App Repository** | App code + media outputs only | Either raw source media (trailer/font/music in the repo, fetched via sparse checkout) OR a GitHub Release of pre-rendered `.mp4` clips + `queue.json` manifest (e.g., `shorts-library`). Zero publishing code or engine config. |
 
-> **Contract Rule:** App repos NEVER import or call `organic-engine`. Registering a new app requires only adding an entry to `apps.json`, creating its GitHub Environment with its isolated secrets, and adding its cron slots to `hub-publish.yml`.
+> **Contract Rule:** App repos NEVER import or call `organic-engine`. Registering a new app requires only adding an entry to `apps.json` and creating its GitHub Environment with its isolated secrets (`hub-publish.yml` dispatches hourly from `apps.json` with zero workflow edits).
 
 ---
 
@@ -77,6 +77,16 @@ Every post MUST provide one of:
   - `low_stock_warning` (int, default `6`): emits a `::warning::` when remaining unposted stock drops to or below this count.
   - `slots`: list of `{ "cron": "...", "order": 1, "language": "en" }`. Used by `hub-publish.yml` to map schedule crons to apps, pace tiers, and languages.
   - `adaptive`: `{ "enabled": true, "rates": [2,3,4,5,6], "clean_days": 14, "clean_share": 0.8, "stock_days": 14, "reach_sample": 10, "reach_floor": 50, "reach_drop_ratio": 0.4, "slots": [...] }`.
+
+- **`learning`** *(optional — self-learning multi-armed bandit behind a feature flag)*:
+  - `policy` (`"legacy"` | `"thompson"` | `"random"`, default `"legacy"`): enables Thompson Sampling or rollback without losing history.
+  - `objective` (string, default `"downloads"`): configured primary business objective.
+  - `proxy_objective` (string, default `"retention_weighted_views"`): explicitly labeled temporary proxy used until `min_objective_observations` mature publication-level objective outcomes are observed (`unknown` / `null` is strictly kept separate from observed `0`).
+  - `arm_granularity` (`"auto"` | `"archetype"` | `"asset"`, default `"auto"`): uses **archetype-level arms** (`language:persona`) under `repeat_policy: "never"` so Thompson Sampling selects fresh unposted clips from winning archetypes, and **asset-level arms** (with `reuse_cooldown_hours`) only when `repeat_policy: "recycle"` is enabled.
+  - `checkpoints_hours` (int[], default `[48, 168]`): observation checkpoints (`48h` early diagnostic + `7d` mature model update). Missing/pending observations never alter posteriors.
+  - `discount` (float in `(0, 1]`, default `0.95`): exponential forgetting factor applied chronologically to adapt to fatigue.
+  - `exploration_floor` (float in `[0, 1]`, default `0.10`) & `cold_start_min_per_arm` (int, default `1`).
+  - **Calibrated models**: automatically uses **log-scaled Normal-Inverse-Gamma (`log_nig`)** for heavily overdispersed YouTube reach/retention proxies, and **Gamma-Poisson (`gamma_poisson`)** when publication-level download counts are active.
 
 ---
 

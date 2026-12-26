@@ -25,6 +25,7 @@ cglendenning/organic-engine/
 │   ├── youtube.py               # Official YouTube Data API v3 client (zero HTML scraping)
 │   ├── pace.py                  # Adaptive daily pacing, slot gating, violation & reach-drop checks
 │   ├── fleet.py                 # Cross-channel health tracking & emergency pause brake
+│   ├── learning.py              # Idempotent 48h/7d observation ledger & Thompson Sampling bandit
 │   ├── render.py                # Pillow RGBA overlays + ffmpeg 1080x1920 vertical renderer
 │   ├── analytics.py             # Settled scoring, history reconciliation, language-aware selection
 │   ├── publish.py               # CLI entrypoint, OAuth helper, resilient multi-platform publisher
@@ -54,8 +55,7 @@ python3 -m engine.dashboard --export monitor-snapshot.html
 1. Add an entry under `"apps"` in [`apps.json`](apps.json) (see [`CONTRACT.md`](CONTRACT.md)).
 2. Create a matching **GitHub Environment** in `cglendenning/organic-engine` (`Settings -> Environments`) and add that app's isolated secrets (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, `YOUTUBE_CHANNEL_ID`, plus any optional Bluesky/TikTok/Instagram/Webhook secrets).
    - If the app's media or release clips live in a **private** GitHub repo, set the repo-level secret `ORGANIC_APPS_TOKEN` (read-only PAT for that repo).
-3. Add the app's schedule crons to [`.github/workflows/hub-publish.yml`](.github/workflows/hub-publish.yml).
-4. Validate locally:
+3. Validate locally (`hub-publish.yml` dispatches hourly from `apps.json` automatically — **no workflow YAML edits required**):
 
 ```bash
 python3 -m engine.publish --registry apps.json --lint --offline

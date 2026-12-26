@@ -2,17 +2,9 @@ name: Organic Hub Publisher
 
 on:
   schedule:
-    # Tread Shred slots
-    - cron: '0 2 * * *'
-    - cron: '0 16 * * *'
-    - cron: '0 21 * * *'
-    # Neon Connect slots (adaptive pace 2..6/day, EN + JA)
-    - cron: '17 23 * * *'
-    - cron: '17 11 * * *'
-    - cron: '17 17 * * *'
-    - cron: '17 22 * * *'
-    - cron: '17 2 * * *'
-    - cron: '17 3 * * *'
+    # Generic hourly dispatcher: reads per-app slot UTC hours dynamically from apps.json
+    # so onboarding a new app requires ONLY editing apps.json (zero workflow edits).
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       app:
@@ -69,7 +61,8 @@ jobs:
         run: |
           args=(--registry apps.json --resolve-matrix)
           if [ "$EVENT_NAME" = "schedule" ]; then
-            args+=(--slot "$SCHEDULE_CRON")
+            utc_hour=$((10#$(date -u +%H)))
+            args+=(--utc-hour "$utc_hour")
           elif [ -n "$INPUT_APP" ]; then
             args+=(--app "$INPUT_APP")
           fi

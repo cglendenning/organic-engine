@@ -41,6 +41,14 @@ from engine.fleet import (
     resolve_fleet_config,
     save_fleet_state,
 )
+from engine.learning import (
+    append_decision,
+    arm_id_for_post,
+    rebuild_learning_state,
+    resolve_learning_config,
+    select_post_with_learning,
+    update_learning_artifacts,
+)
 from engine.pace import (
     DEFAULT_MAX_DAILY_YOUTUBE,
     LIMIT_REASONS,
@@ -738,6 +746,7 @@ def execute_publish(
     metrics = pack.get("metrics") or {}
     cadence = config.get("cadence") or queue.get("cadence") or {}
     pace_cfg = resolve_pace_config(config)
+    learning_cfg = resolve_learning_config(config)
     id_prefix = _id_tag_prefix(pack)
     fleet_cfg = resolve_fleet_config(config, local_path=fleet_local_path)
     fleet_state = load_fleet_state(fleet_cfg, runner=fleet_runner) if fleet_cfg.get("enabled") else None
@@ -902,6 +911,7 @@ def execute_publish(
             retention_by_video=retention_map,
         )
         save_json(pack["paths"]["metrics"], metrics)
+        _, learning_state = update_learning_artifacts(pack, metrics, now=now_dt)
 
         remaining_map = count_remaining_stock(queue, effective_history)
         tagged_items = extract_tagged_posts(videos, id_tag_prefix=id_prefix)
@@ -937,17 +947,50 @@ def execute_publish(
             return {"status": "slot_skipped", "slug": slug, "slot": slot, "rate": pace_state["rate"]}
 
     requested_id = post_id.strip() if isinstance(post_id, str) and post_id.strip() else None
-    post, cycle = select_next_post(
-        queue,
-        effective_history,
-        metrics=metrics,
-        requested_id=requested_id,
-        language=effective_language,
-        repeat_policy=pace_cfg["repeat_policy"],
-        max_cycles=pace_cfg["max_cycles"],
-        now=now_dt,
-        settling_days=pace_cfg["settling_days"],
+    learning_state = pack.get("learning") if isinstance(pack.get("learning"), dict) and pack["learning"].get("arms") else rebuild_learning_state(
+        pack, pack.get("observations"), learning_cfg, now=now_dt
     )
+    decision_record = None
+    if learning_cfg["policy"] in ("thompson", "random"):
+        post, cycle, decision_record = select_post_with_learning(
+            queue,
+            effective_history,
+            learning_state,
+            learning_cfg,
+            requested_id=requested_id,
+            language=effective_language,
+            repeat_policy=pace_cfg["repeat_policy"],
+            max_cycles=pace_cfg["max_cycles"],
+            now=now_dt,
+        )
+    else:
+        post, cycle = select_next_post(
+            queue,
+            effective_history,
+            metrics=metrics,
+            requested_id=requested_id,
+            language=effective_language,
+            repeat_policy=pace_cfg["repeat_policy"],
+            max_cycles=pace_cfg["max_cycles"],
+            now=now_dt,
+            settling_days=pace_cfg["settling_days"],
+        )
+        if post is not None:
+            chosen_arm = arm_id_for_post(post, learning_cfg["effective_granularity"])
+            decision_record = {
+                "decided_at": now_dt.isoformat(),
+                "policy": "legacy",
+                "policy_version": learning_cfg["policy_version"],
+                "configured_objective": learning_cfg["objective"],
+                "active_objective": learning_state.get("active_objective"),
+                "using_proxy": learning_state.get("using_proxy", True),
+                "model_type": learning_state.get("model_type"),
+                "arm_granularity": learning_cfg["effective_granularity"],
+                "language": effective_language,
+                "chosen_arm": chosen_arm,
+                "chosen_post_id": post["id"],
+                "reason": "legacy_selector",
+            }
     if post is None:
         lang_desc = f" for language '{effective_language}'" if effective_language else ""
         msg = (
@@ -1030,12 +1073,15 @@ def execute_publish(
                         raise SystemExit(f"YouTube refused channel '{slug}' ({reason}). Posting is paused.") from exc
                     raise SystemExit(f"YouTube upload failed: {reason}") from exc
 
-                # Immediately persist to BOTH history.json and pace.json BEFORE running secondary channels
+                # Immediately persist to history.json, pace.json, and decisions.json BEFORE running secondary channels
                 pub_at = record_history(pack, post, "youtube", youtube_url, video_id, cycle, privacy=privacy, now=now_dt)
                 pace_state = record_pace_post(
                     pace_state, video_id, post_id=post["id"], expected_privacy=privacy, published_at=pub_at
                 )
                 save_json(pack["paths"]["pace"], pace_state)
+                if decision_record is not None:
+                    decision_record = dict(decision_record, video_id=video_id, publication_id=f"yt:{video_id}")
+                    append_decision(pack, decision_record)
                 results["youtube"] = youtube_url
                 _report(f"Published YouTube Short: {youtube_url}")
 
@@ -1146,6 +1192,7 @@ def main():
     parser.add_argument("--app", help="Registered app slug inside --registry (e.g. tread-shred, neon-connect)")
     parser.add_argument("--media-root", help="Optional override directory containing checked-out app media assets")
     parser.add_argument("--resolve-matrix", action="store_true", help="Print GitHub Actions matrix JSON for matching apps")
+    parser.add_argument("--utc-hour", type=int, help="UTC hour (0-23) for hourly hub dispatcher matrix resolution")
     parser.add_argument("--offline", action="store_true", help="Do not fetch remote release queue manifests")
     parser.add_argument("--app-root", "--game-root", dest="app_root", default=".")
     parser.add_argument("--marketing-dir", default="marketing")
@@ -1187,7 +1234,9 @@ def main():
 
     if args.resolve_matrix:
         reg_file = registry_path or str(Path(__file__).resolve().parent.parent / DEFAULT_REGISTRY_FILE)
-        matrix = resolve_matrix_for_schedule(reg_file, cron_expr=args.slot, app_slug=args.app)
+        matrix = resolve_matrix_for_schedule(
+            reg_file, cron_expr=args.slot, app_slug=args.app, utc_hour=args.utc_hour
+        )
         print(json.dumps({"include": matrix}))
         return
 
@@ -1306,12 +1355,21 @@ def main():
             id_tag_prefix=_id_tag_prefix(pack),
             settling_days=pace_cfg["settling_days"],
         )
+        _, learning_state = update_learning_artifacts(pack, metrics)
         print(json.dumps({
             "slug": slug,
             "updated_at": metrics.get("updated_at"),
             "videos_tracked": len(metrics.get("videos", {})),
             "posts_scored": len(metrics.get("post_scores", {})),
             "personas_scored": len(metrics.get("persona_scores", {})),
+            "learning": {
+                "policy": learning_state.get("policy"),
+                "configured_objective": learning_state.get("configured_objective"),
+                "active_objective": learning_state.get("active_objective"),
+                "using_proxy": learning_state.get("using_proxy"),
+                "model_type": learning_state.get("model_type"),
+                "eligible_publication_count": learning_state.get("eligible_publication_count"),
+            },
             "metrics_path": str(pack["paths"]["metrics"]),
         }, indent=2))
         return
@@ -1356,6 +1414,13 @@ def main():
             "youtube_daily_cap": daily_cap_for(cadence, "youtube", pace_state=pace_state),
             "configured_channels": active,
             "metrics_videos_tracked": len(metrics.get("videos", {})),
+            "learning": {
+                "policy": resolve_learning_config(config)["policy"],
+                "active_objective": (pack.get("learning") or {}).get("active_objective"),
+                "using_proxy": (pack.get("learning") or {}).get("using_proxy", True),
+                "model_type": (pack.get("learning") or {}).get("model_type"),
+                "eligible_publication_count": (pack.get("learning") or {}).get("eligible_publication_count", 0),
+            },
             "next_post": {
                 "id": post["id"],
                 "persona": post.get("persona") or post.get("angle"),

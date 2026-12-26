@@ -68,16 +68,16 @@ jobs:
           APP_SLUG: ${{ matrix.slug }}
         run: python3 -m engine.publish --registry apps.json --app "$APP_SLUG" --sync-metrics
 
-      - name: Commit updated metrics
+      - name: Commit updated metrics and learning state
         if: always()
         env:
           APP_SLUG: ${{ matrix.slug }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f "state/${APP_SLUG}/metrics.json" 2>/dev/null || true
+          git add -f "state/${APP_SLUG}/metrics.json" "state/${APP_SLUG}/observations.json" "state/${APP_SLUG}/learning.json" 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "chore(${APP_SLUG}): sync YouTube metrics"
+            git commit -m "chore(${APP_SLUG}): sync YouTube metrics and learning state"
             git pull --rebase
             git push
           fi

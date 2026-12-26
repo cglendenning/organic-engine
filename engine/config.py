@@ -5,6 +5,8 @@ REQUIRED_CONFIG_KEYS = ("slug", "cadence")
 VALID_SEGMENT_MODES = frozenset({"zoom_center", "zoom_left", "zoom_right", "punch_in", "fit_wide", "fill_vertical"})
 VALID_REPEAT_POLICIES = frozenset({"never", "recycle"})
 VALID_PEER_POLICIES = frozenset({"pause", "warn", "ignore"})
+VALID_LEARNING_POLICIES = frozenset({"legacy", "thompson", "random"})
+VALID_ARM_GRANULARITIES = frozenset({"auto", "archetype", "asset"})
 BRAND_COLOR_KEYS = ("bg", "primary", "accent", "text", "muted")
 
 
@@ -64,6 +66,9 @@ def load_app_pack(app_root, marketing_dir="marketing"):
         "metrics": resolved_marketing / "metrics.json",
         "pace": resolved_marketing / "pace.json",
         "installs": resolved_marketing / "installs.json",
+        "observations": resolved_marketing / "observations.json",
+        "learning": resolved_marketing / "learning.json",
+        "decisions": resolved_marketing / "decisions.json",
     }
     return {
         "root": root,
@@ -74,6 +79,9 @@ def load_app_pack(app_root, marketing_dir="marketing"):
         "metrics": load_json(paths["metrics"], {}),
         "pace": load_json(paths["pace"], {}),
         "installs": load_json(paths["installs"], {}),
+        "observations": load_json(paths["observations"], {}),
+        "learning": load_json(paths["learning"], {}),
+        "decisions": load_json(paths["decisions"], []),
         "paths": paths,
     }
 
@@ -270,6 +278,35 @@ def lint_pack(pack, check_media=True):
             errors.append(f"config.fleet.on_peer_incident must be one of {sorted(VALID_PEER_POLICIES)}")
     elif "fleet" in config and fleet_cfg is not None:
         errors.append("config.fleet must be a JSON object")
+
+    learning_cfg = config.get("learning")
+    if isinstance(learning_cfg, dict):
+        lp = learning_cfg.get("policy")
+        if lp is not None and str(lp).strip().lower() not in VALID_LEARNING_POLICIES:
+            errors.append(f"config.learning.policy must be one of {sorted(VALID_LEARNING_POLICIES)}")
+        ag = learning_cfg.get("arm_granularity")
+        if ag is not None and str(ag).strip().lower() not in VALID_ARM_GRANULARITIES:
+            errors.append(f"config.learning.arm_granularity must be one of {sorted(VALID_ARM_GRANULARITIES)}")
+        if "checkpoints_hours" in learning_cfg and learning_cfg["checkpoints_hours"] is not None:
+            cps = learning_cfg["checkpoints_hours"]
+            if not isinstance(cps, list) or not cps or any(not isinstance(h, int) or h < 1 for h in cps):
+                errors.append("config.learning.checkpoints_hours must be a non-empty list of positive integers")
+        if "exploration_floor" in learning_cfg and learning_cfg["exploration_floor"] is not None:
+            try:
+                ef = float(learning_cfg["exploration_floor"])
+                if not (0.0 <= ef <= 1.0):
+                    errors.append("config.learning.exploration_floor must be between 0.0 and 1.0")
+            except (TypeError, ValueError):
+                errors.append("config.learning.exploration_floor must be a number")
+        if "discount" in learning_cfg and learning_cfg["discount"] is not None:
+            try:
+                dc = float(learning_cfg["discount"])
+                if not (0.0 < dc <= 1.0):
+                    errors.append("config.learning.discount must be in (0.0, 1.0]")
+            except (TypeError, ValueError):
+                errors.append("config.learning.discount must be a number")
+    elif "learning" in config and learning_cfg is not None:
+        errors.append("config.learning must be a JSON object")
 
     cadence = config.get("cadence")
     if isinstance(cadence, dict):

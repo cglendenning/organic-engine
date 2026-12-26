@@ -17,6 +17,7 @@ from engine.analytics import (
 )
 from engine.config import lint_app_pack, lint_pack, load_app_pack, load_json
 from engine.fleet import check_fleet_health, default_fleet_state, load_fleet_state, resolve_fleet_config
+from engine.learning import rebuild_learning_state, resolve_learning_config
 from engine.pace import normalize_pace_state, resolve_pace_config
 from engine.publish import count_posts_today, daily_cap_for, resolve_expected_channel_id
 from engine.registry import DEFAULT_REGISTRY_FILE, list_registered_apps, load_registered_pack, load_registry
@@ -103,7 +104,8 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
     total_likes = 0
     total_comments = 0
     total_subs = 0
-    total_installs = int(metrics.get("installs_total", 0) or 0) if isinstance(metrics, dict) else 0
+    raw_installs_total = metrics.get("installs_total") if isinstance(metrics, dict) else None
+    total_installs = int(raw_installs_total) if raw_installs_total is not None else None
     retention_pcts = []
     post_perf = {}
     persona_perf = {}
@@ -332,6 +334,26 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
     if len(kinds) == 1:
         media_mode = next(iter(kinds))
 
+    learning_cfg = resolve_learning_config(config)
+    learning_state = pack.get("learning")
+    if not isinstance(learning_state, dict) or not learning_state.get("arms"):
+        learning_state = rebuild_learning_state(pack, pack.get("observations"), learning_cfg, now=now_dt)
+    learning_arms = []
+    for arm_id, ainfo in sorted((learning_state.get("arms") or {}).items()):
+        if not isinstance(ainfo, dict):
+            continue
+        learning_arms.append({
+            "app_name": name,
+            "slug": slug,
+            "arm_id": arm_id,
+            "n": ainfo.get("n", 0),
+            "expected_reward": ainfo.get("expected_reward"),
+            "uncertainty": ainfo.get("uncertainty"),
+            "recent_reward": ainfo.get("recent_reward"),
+            "older_reward": ainfo.get("older_reward"),
+        })
+    learning_arms.sort(key=lambda r: (-(r["n"] > 0), -(r["expected_reward"] or 0), r["arm_id"]))
+
     return {
         "slug": slug,
         "name": name,
@@ -344,6 +366,20 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "ok": len(lint_errors) == 0,
             "error_count": len(lint_errors),
             "errors": lint_errors,
+        },
+        "learning": {
+            "policy": learning_cfg["policy"],
+            "policy_version": learning_state.get("policy_version") or learning_cfg["policy_version"],
+            "configured_objective": learning_state.get("configured_objective") or learning_cfg["objective"],
+            "active_objective": learning_state.get("active_objective") or learning_cfg["proxy_objective"],
+            "using_proxy": bool(learning_state.get("using_proxy", True)),
+            "attribution_level": learning_state.get("attribution_level") or "none",
+            "model_type": learning_state.get("model_type") or "log_nig",
+            "arm_granularity": learning_state.get("arm_granularity") or learning_cfg["effective_granularity"],
+            "eligible_publication_count": learning_state.get("eligible_publication_count", 0),
+            "data_completeness": learning_state.get("data_completeness", 0.0),
+            "decisions_logged": len(pack.get("decisions") or []),
+            "arms": learning_arms,
         },
         "safety": {
             "channel_id_configured": bool(expected_ch),
@@ -627,6 +663,10 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
         <div id="top-posts-table"></div>
       </div>
     </section>
+    <section class="card" style="margin-bottom:24px;">
+      <h3>Self-Learning Bandit Posteriors (Objective / Proxy &amp; Uncertainty)</h3>
+      <div id="learning-table"></div>
+    </section>
     <section class="card">
       <h3>Recent Publishes</h3>
       <div id="recent-table"></div>
@@ -706,6 +746,15 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
         ? data.recent_posts
         : visibleApps.flatMap(a => a.recent_posts);
       renderRecent(recent);
+
+      const arms = visibleApps.flatMap(a => ((a.learning && a.learning.arms) || []).map(x => ({
+        ...x,
+        policy: a.learning.policy,
+        active_objective: a.learning.active_objective,
+        using_proxy: a.learning.using_proxy,
+        model_type: a.learning.model_type,
+      })));
+      renderLearning(arms);
     }
 
     function renderAppCard(a) {
@@ -729,6 +778,7 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
         { ok: true, cls: a.safety.repeat_policy === 'never' ? 'ok' : 'warn', label: `Repeat: ${a.safety.repeat_policy}` },
         { ok: true, cls: a.pace.adaptive ? 'ok' : '', label: a.pace.adaptive ? `Adaptive ${a.pace.rate}/${a.pace.ceiling}/day` : `Fixed ${a.pace.youtube_daily_cap}/day` },
         { ok: true, cls: a.performance.retention_available ? 'ok' : '', label: a.performance.retention_available ? `Avg Retention: ${a.performance.avg_view_pct}%` : 'Retention API Ready' },
+        { ok: true, cls: a.learning && a.learning.policy === 'thompson' ? 'ok' : '', label: a.learning ? `Policy: ${a.learning.policy} (${a.learning.using_proxy ? 'proxy: ' + a.learning.active_objective : a.learning.active_objective})` : 'Policy: legacy' },
         { ok: true, cls: a.safety.fleet_enabled ? 'ok' : '', label: a.safety.fleet_enabled ? 'Fleet Linked' : 'Fleet Off' },
       ];
       const lintHtml = a.lint.errors.length
@@ -806,6 +856,23 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
           <td>${r.views != null ? fmtNum(r.views) : '-'}</td>
           <td class="mono">${r.avg_view_pct != null ? r.avg_view_pct + '%' : '-'}</td>
           <td>${r.url ? `<a href="${esc(r.url)}" target="_blank">Short</a>` : '-'}${r.studio_url ? ` • <a href="${esc(r.studio_url)}" target="_blank">Studio</a>` : ''}</td>
+        </tr>`).join('')}</tbody></table>`;
+    }
+
+    function renderLearning(rows) {
+      const el = document.getElementById('learning-table');
+      if (!rows.length) { el.innerHTML = '<div class="muted">No learning arms initialized yet.</div>'; return; }
+      el.innerHTML = `<table>
+        <thead><tr><th>App</th><th>Arm</th><th>Policy / Model</th><th>Active Objective</th><th>Mature N</th><th>Expected</th><th>Uncertainty</th><th>Recent vs Older</th></tr></thead>
+        <tbody>${rows.slice(0, 24).map(r => `<tr>
+          <td>${esc(r.app_name)}</td>
+          <td class="mono"><strong>${esc(r.arm_id)}</strong></td>
+          <td class="mono">${esc(r.policy)} / ${esc(r.model_type)}</td>
+          <td class="mono">${esc(r.active_objective)}${r.using_proxy ? ' <span class="muted">(proxy)</span>' : ''}</td>
+          <td>${r.n}</td>
+          <td class="mono">${r.expected_reward != null ? fmtNum(Math.round(r.expected_reward * 10) / 10) : '-'}</td>
+          <td class="mono">&plusmn;${r.uncertainty != null ? r.uncertainty : '-'}</td>
+          <td class="mono">${r.recent_reward != null ? r.recent_reward : '-'} / ${r.older_reward != null ? r.older_reward : '-'}</td>
         </tr>`).join('')}</tbody></table>`;
     }
 

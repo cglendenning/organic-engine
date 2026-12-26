@@ -24,6 +24,18 @@ struct VolumeConstraint {
     let maxPostsPerDay: Int
 }
 
+/// What one app's gameplay bot is doing right now.
+struct BotStatus: Identifiable {
+    let slug: String
+    let name: String
+    let state: String
+    let text: String
+    let updatedAt: String
+
+    var id: String { slug }
+    var isInTrouble: Bool { state == "failed" }
+}
+
 struct SummaryMetrics {
     let totalApps: Int
     let healthyApps: Int
@@ -217,6 +229,20 @@ enum FirestoreDecoder {
 
     static func boolVal(_ obj: [String: Any], _ key: String, default fallback: Bool = false) -> Bool {
         (obj[key] as? Bool) ?? fallback
+    }
+
+    static func decodeBots(from document: [String: Any]) -> [BotStatus] {
+        let bots = unwrapFields(document["fields"] as? [String: Any] ?? [:])
+        return bots.keys.sorted().compactMap { slug in
+            guard let bot = bots[slug] as? [String: Any] else { return nil }
+            return BotStatus(
+                slug: slug,
+                name: strVal(bot, "name", default: slug),
+                state: strVal(bot, "state"),
+                text: strVal(bot, "text"),
+                updatedAt: strVal(bot, "updated_at")
+            )
+        }
     }
 
     static func decodeSnapshot(from document: [String: Any]) -> DashboardSnapshot? {

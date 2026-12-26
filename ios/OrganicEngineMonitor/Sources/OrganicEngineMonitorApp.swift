@@ -10,7 +10,7 @@ struct OrganicEngineMonitorApp: App {
                 .environmentObject(store)
                 .preferredColorScheme(.dark)
                 .task {
-                    await store.refresh()
+                    await store.keepFresh()
                 }
         }
     }

@@ -217,3 +217,21 @@ jobs:
             git pull --rebase
             git push
           fi
+
+  refresh:
+    # Nothing was due, so no publish job synced. Keep the iPhone app current anyway.
+    needs: resolve
+    if: needs.resolve.outputs.has_apps != 'true' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Sync state to Cloud Firestore
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 -m engine.firestore_sync --registry apps.json

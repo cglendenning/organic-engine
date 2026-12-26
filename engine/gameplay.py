@@ -4,6 +4,7 @@ The bot players are built by bots/build.py. This runs in the Record Gameplay wor
 """
 
 import argparse
+import contextlib
 import importlib.util
 import json
 import math
@@ -14,6 +15,7 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from engine import bot_status
 from engine.analytics import count_remaining_stock
 from engine.clips import build_posts, titled
 from engine.config import load_json
@@ -234,7 +236,15 @@ def delete_videos(names, repo, runner=subprocess.run):
         runner(["gh", "release", "delete-asset", CLIP_RELEASE, name, "--repo", repo, "--yes"], check=True)
 
 
-def record(registry_path, slug, player, count, seed, clip_repo, media_root=None, videos=None, now=None):
+def progress(work, videos, count):
+    """What the recorder is on, read from the files it has written so far."""
+    filmed = sum(1 for _ in Path(work).glob("raw/clip*.txt")) or sum(1 for _ in Path(work).glob("frames/*/"))
+    return bot_status.progress_text(filmed, sum(1 for _ in Path(videos).glob("*.mp4")), count)
+
+
+def record(
+    registry_path, slug, player, count, seed, clip_repo, media_root=None, videos=None, now=None, live_status=False
+):
     """Record, publish and queue `count` new clips. With `videos` set, only write the clips there."""
     now = now or datetime.now(timezone.utc)
     pack = load_registered_pack(registry_path, slug, media_root_override=media_root, include_bot_posts=True)
@@ -242,7 +252,11 @@ def record(registry_path, slug, player, count, seed, clip_repo, media_root=None,
     with tempfile.TemporaryDirectory(prefix=".gameplay-bot-", dir=pack["root"]) as work:
         folder = Path(videos) if videos else Path(work) / "videos"
         folder.mkdir(parents=True, exist_ok=True)
-        posts = [as_release_post(p, clip_repo) for p in recorder(pack, player, count, seed, work, folder)]
+        watcher = contextlib.nullcontext()
+        if live_status:
+            watcher = bot_status.live(slug, pack["config"]["name"], lambda: progress(work, folder, count))
+        with watcher:
+            posts = [as_release_post(p, clip_repo) for p in recorder(pack, player, count, seed, work, folder)]
         if videos:
             return posts
         upload_clips([folder / p["release_asset"] for p in posts], clip_repo)
@@ -264,6 +278,7 @@ def main():
     parser.add_argument("--media-root")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--videos", type=Path, help="Only write clips to this folder; upload and queue nothing")
+    parser.add_argument("--live-status", action="store_true", help="Report progress to the iPhone app")
     parser.add_argument("--clip-repo", default=os.environ.get("GITHUB_REPOSITORY"))
     args = parser.parse_args()
     if args.plan:
@@ -273,7 +288,7 @@ def main():
         parser.error("recording needs --app, --player, --count, --seed and --clip-repo")
     posts = record(
         args.registry, args.app, args.player, args.count, args.seed, args.clip_repo,
-        media_root=args.media_root, videos=args.videos,
+        media_root=args.media_root, videos=args.videos, live_status=args.live_status,
     )
     print(json.dumps({"app": args.app, "recorded": [p["title"] for p in posts]}, indent=2, ensure_ascii=False))
 

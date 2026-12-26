@@ -618,7 +618,7 @@ class SafetyAndPaceTests(unittest.TestCase):
         self.assertEqual(nc_matrix[0]["source_repo"], "")
 
         all_matrix = resolve_matrix_for_schedule(registry_file, app_slug="all")
-        self.assertEqual({m["slug"] for m in all_matrix}, {"tread-shred", "neon-connect"})
+        self.assertEqual({m["slug"] for m in all_matrix}, {"tread-shred", "neon-connect", "ceo-swing"})
 
         nc_pack = load_registered_pack(registry_file, "neon-connect", fetch_remote_queue=False)
         self.assertEqual(len(nc_pack["queue"]["posts"]), 180)

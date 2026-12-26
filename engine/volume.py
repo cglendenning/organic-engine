@@ -3,6 +3,9 @@
 from engine.analytics import count_remaining_stock
 from engine.pace import advance_pace, last_incident_was_platform_limit, posts_owed
 
+FINISHED_CLIP_SECONDS = 12.0
+BOT_WORKFLOW = "Record Gameplay"
+
 # Checked in this order: the first limit that applies is the one to fix before any other matters.
 CONSTRAINT_ORDER = (
     "paused",
@@ -26,7 +29,10 @@ def footage_summary(posts, sources=None):
     source_paths = sources if isinstance(sources, dict) else {}
     spans = {}
     used_seconds = 0.0
+    finished_clips = 0
     for post in posts or []:
+        if isinstance(post, dict) and not post.get("segments"):
+            finished_clips += 1
         for seg in (post.get("segments") or []) if isinstance(post, dict) else []:
             ref = seg.get("source") or post.get("source") or "default"
             start, dur = float(seg["start"]), float(seg["dur"])
@@ -35,7 +41,9 @@ def footage_summary(posts, sources=None):
     if used_seconds <= 0:
         return None
 
-    distinct_seconds = 0.0
+    # A finished clip carries its own footage, so it dilutes reuse instead of adding to it.
+    used_seconds += finished_clips * FINISHED_CLIP_SECONDS
+    distinct_seconds = finished_clips * FINISHED_CLIP_SECONDS
     for intervals in spans.values():
         covered_to = 0.0
         for start, end in sorted(intervals):
@@ -70,6 +78,17 @@ def footage_hold_note(summary, pace_cfg):
     )
 
 
+def _clip_shortage(kind, title, detail, config):
+    if config.get("bot"):
+        return _constraint(
+            kind, title, detail,
+            f"Nothing to do. The gameplay bot is recording new clips. If this stays, open the last failed {BOT_WORKFLOW} "
+            "run on GitHub.",
+            needs_you=False,
+        )
+    return _constraint(kind, title, detail, _clip_source_fix(config))
+
+
 def _clip_source_fix(config):
     footage = config.get("footage")
     repo = (config.get("source_repo") or {}).get("repo")
@@ -100,6 +119,11 @@ def _find_constraint(config, queue, history, posted_items, publish_times, pace_s
     remaining = count_remaining_stock(queue, history)
     left = sum(remaining.values())
     if left == 0 and pace_cfg["repeat_policy"] == "never":
+        if config.get("bot"):
+            return _constraint(
+                "out_of_clips", "Out of clips", "Every clip has been posted and the gameplay bot has not added more.",
+                f"Open the last failed {BOT_WORKFLOW} run on GitHub and fix what stopped it.",
+            )
         return _constraint("out_of_clips", "Out of clips", "Every clip has been posted.", _clip_source_fix(config))
 
     if pace_cfg["spread"]:
@@ -113,11 +137,11 @@ def _find_constraint(config, queue, history, posted_items, publish_times, pace_s
 
     hold = footage_hold(queue, history, config, pace_cfg)
     if hold:
-        return _constraint(
+        return _clip_shortage(
             "footage", "Not enough fresh gameplay footage",
             f"Unposted clips reuse the same {hold['distinct_seconds']:.0f} seconds of footage {hold['reuse']:.0f} "
             "times over. Posting them faster looks like spam and risks the channel.",
-            _clip_source_fix(config),
+            config,
         )
 
     top = pace_cfg["rates"][-1]
@@ -129,7 +153,7 @@ def _find_constraint(config, queue, history, posted_items, publish_times, pace_s
 
     _, note = advance_pace(pace_state, posted_items, remaining, pace_cfg, now=now)
     if note.startswith("Holding"):
-        return _constraint("clip_stock", "Not enough clips in stock", note, _clip_source_fix(config))
+        return _clip_shortage("clip_stock", "Not enough clips in stock", note, config)
     if int(pace_state["ceiling"]) <= rate:
         problem = str((pace_state.get("events") or [{}])[-1].get("problem") or "an earlier incident")
         if last_incident_was_platform_limit(pace_state) and pace_cfg["ceiling_retry_days"] is not None:

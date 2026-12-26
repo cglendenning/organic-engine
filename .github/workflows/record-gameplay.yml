@@ -1,0 +1,138 @@
+name: Record Gameplay
+
+on:
+  push:
+    branches: [gameplay-bots]
+  schedule:
+    # Only apps that are short of clips are recorded, so most runs finish in seconds.
+    - cron: '27 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Registered app slug from apps.json, or all
+        required: true
+        default: 'all'
+      count:
+        description: Clips to record per app. Leave empty to record what is needed.
+        required: false
+        default: ''
+      test_only:
+        description: Record and attach the clips to this run without queueing them
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record-gameplay
+  cancel-in-progress: false
+
+env:
+  TEST_ONLY: ${{ (inputs.test_only || github.event_name == 'push') && 'true' || 'false' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      needed: ${{ steps.plan.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - id: plan
+        env:
+          INPUT_APP: ${{ inputs.app }}
+          INPUT_COUNT: ${{ inputs.count || (github.event_name == 'push' && '2' || '') }}
+        run: |
+          python3 -m pip install --quiet pillow
+          args=(--plan)
+          if [ -n "$INPUT_APP" ]; then
+            args+=(--app "$INPUT_APP")
+          fi
+          if [ -n "$INPUT_COUNT" ]; then
+            args+=(--count "$INPUT_COUNT")
+          fi
+          matrix=$(python3 -m engine.gameplay "${args[@]}")
+          echo "$matrix"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "needed=$(python3 -c 'import json,sys; print("true" if json.loads(sys.argv[1])["include"] else "false")' "$matrix")" >> "$GITHUB_OUTPUT"
+
+  record:
+    needs: plan
+    if: needs.plan.outputs.needed == 'true'
+    runs-on: macos-15
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout organic-engine
+        uses: actions/checkout@v4
+
+      - name: Checkout the game's fonts and music
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          token: ${{ secrets.ORGANIC_APPS_TOKEN }}
+          path: app_media/${{ matrix.slug }}
+          sparse-checkout: ${{ matrix.sparse_paths }}
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install media tools
+        run: |
+          python3 -m pip install --quiet pillow
+          command -v ffmpeg >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet ffmpeg
+
+      - name: Download the gameplay bot
+        env:
+          GH_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN }}
+          GAME_REPO: ${{ matrix.repo }}
+        run: |
+          gh release download gameplay-bot --repo "$GAME_REPO" --pattern player.zip --dir player
+          ditto -x -k player/player.zip player
+
+      - name: Record new clips
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ORGANIC_APPS_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN }}
+          APP_SLUG: ${{ matrix.slug }}
+          CLIP_COUNT: ${{ matrix.count }}
+          SEED: ${{ github.run_number }}
+        run: |
+          args=(--app "$APP_SLUG" --count "$CLIP_COUNT" --seed "$SEED" --player player/Game.app --media-root "app_media/$APP_SLUG")
+          if [ "$TEST_ONLY" = "true" ]; then
+            args+=(--videos "$RUNNER_TEMP/clips")
+          fi
+          time python3 -m engine.gameplay "${args[@]}"
+
+      - name: Attach test clips
+        if: env.TEST_ONLY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: clips-${{ matrix.slug }}
+          path: ${{ runner.temp }}/clips
+          retention-days: 3
+
+      - name: Commit the new clips to the queue
+        if: env.TEST_ONLY != 'true'
+        env:
+          APP_SLUG: ${{ matrix.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "queues/bot/${APP_SLUG}.json"
+          git commit -m "chore(${APP_SLUG}): add recorded gameplay clips"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not push the new clips for ${APP_SLUG}"
+          exit 1

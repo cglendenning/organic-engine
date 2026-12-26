@@ -1,0 +1,275 @@
+"""Record new gameplay with a game's bot and turn it into finished, unposted Shorts.
+
+The bot players are built by bots/build.py. This runs in the Record Gameplay workflow, on a Mac runner.
+"""
+
+import argparse
+import importlib.util
+import json
+import math
+import os
+import random
+import subprocess
+import tempfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from engine.analytics import count_remaining_stock
+from engine.clips import build_posts, titled
+from engine.config import load_json
+from engine.pace import normalize_pace_state, resolve_pace_config
+from engine.registry import DEFAULT_REGISTRY_FILE, bot_queue_path, list_registered_apps, load_registered_pack
+from engine.render import render_short
+from engine.volume import footage_hold
+from engine.youtube import parse_iso_timestamp
+
+PLAYER_RELEASE = "gameplay-bot"
+PLAYER_ASSET = "player.zip"
+CLIP_RELEASE = "gameplay-clips"
+RAW_SECONDS = 13
+MAX_CLIPS_PER_RUN = 24
+STOCK_MARGIN = 1.5
+KEEP_POSTED_DAYS = 30
+SECONDS_PER_CLIP_LIMIT = 240
+# The bot plays the real game, so it gets no network: no analytics events, ad requests or leaderboard scores.
+NO_NETWORK = "(version 1)(allow default)(deny network* (remote ip))"
+
+
+def clips_wanted(pack, now):
+    """How many clips to record so the next pace step is never held up by stock."""
+    pace_cfg = resolve_pace_config(pack["config"])
+    rate = int(normalize_pace_state(pack["pace"], pace_cfg, history=pack["history"], now=now)["rate"])
+    next_rate = min((r for r in pace_cfg["rates"] if r > rate), default=rate)
+    target = math.ceil(next_rate * pace_cfg["stock_days"] * STOCK_MARGIN)
+    queue = pack["queue"]
+    if footage_hold(queue, pack["history"], pack["config"], pace_cfg):
+        # Clips cut from the same few seconds do not count as stock.
+        queue = {"posts": [p for p in queue["posts"] if not p.get("segments")]}
+    stock = sum(count_remaining_stock(queue, pack["history"]).values())
+    return max(0, min(MAX_CLIPS_PER_RUN, target - stock))
+
+
+def recording_plan(registry_path, now, app_slug=None, count=None):
+    """GitHub Actions matrix entries for every app whose bot has clips to record."""
+    entries = []
+    # Switched-off apps are stocked too, so they can start posting the day their channel is connected.
+    for slug, cfg in list_registered_apps(registry_path, enabled_only=False):
+        bot = cfg.get("bot")
+        if not bot or (app_slug and app_slug != "all" and slug != app_slug):
+            continue
+        pack = load_registered_pack(registry_path, slug, fetch_remote_queue=False, include_bot_posts=True)
+        wanted = count or clips_wanted(pack, now)
+        if wanted:
+            entries.append({
+                "slug": slug, "count": wanted, "repo": bot["repo"], "sparse_paths": "\n".join(bot["sparse_paths"]),
+            })
+    return entries
+
+
+def play(player, output, count, seed, extra=(), runner=subprocess.run):
+    """Run the bot until it has filmed `count` clips into `output`."""
+    executables = sorted((Path(player) / "Contents" / "MacOS").iterdir())
+    if len(executables) != 1:
+        raise RuntimeError(f"Expected one executable in {player}, found {len(executables)}")
+    log = Path(output).with_suffix(".log")
+    cmd = [
+        "sandbox-exec", "-p", NO_NETWORK, str(executables[0]), "-batchmode", "-logFile", str(log),
+        "-botOutput", str(output), "-botClips", str(count), "-botSeed", str(seed), "-botSeconds", str(RAW_SECONDS),
+        *extra,
+    ]
+    result = runner(cmd, timeout=120 + count * SECONDS_PER_CLIP_LIMIT)
+    if result.returncode:
+        tail = log.read_text(encoding="utf-8", errors="replace")[-3000:] if log.is_file() else "no log written"
+        raise RuntimeError(f"Gameplay bot exited with {result.returncode}\n{tail}")
+
+
+def as_release_post(post, repo):
+    """Turn a rendered recipe into a post whose finished video waits in the clip release."""
+    finished = {k: v for k, v in post.items() if k not in ("segments", "source")}
+    finished.update(release_asset=f"{post['id']}.mp4", release_tag=CLIP_RELEASE, github_repo=repo)
+    return finished
+
+
+def unique_title(title, label, taken):
+    candidate, run = titled(title, label), 2
+    while candidate in taken:
+        candidate, run = titled(title, f"{label}, Run {run}"), run + 1
+    taken.add(candidate)
+    return candidate
+
+
+def record_recipes(pack, player, count, seed, work, videos):
+    """Film raw runs, then dress each one with the app's own captions, end card and music."""
+    root = Path(pack["root"]).resolve()
+    raw = Path(work).resolve() / "raw"
+    play(player, raw, count, seed)
+    config = pack["config"]
+    brand = config.get("brand") or {}
+    templates = []
+    if config["bot"].get("templates"):
+        templates = load_json(Path(pack["registry_dir"]) / config["bot"]["templates"], {"posts": []})["posts"]
+    hook_ids = set(config.get("footage_hooks") or []) | {t["id"] for t in templates}
+    known = pack["queue"]["posts"] + templates
+    by_id = {p["id"]: p for p in known}
+    taken = {p.get("title") for p in known}
+    created = []
+    for index, label_file in enumerate(sorted(raw.glob("clip*.txt"))):
+        video = label_file.with_suffix(".mp4")
+        post = build_posts(video.relative_to(root).as_posix(), RAW_SECONDS, known, brand, hook_ids)[0]
+        post["id"] = f"bot-{seed}-{index + 1:03d}"
+        post["title"] = unique_title(
+            by_id[post["template_id"]]["title"], label_file.read_text(encoding="utf-8").strip(), taken
+        )
+        render_short(pack, post, videos / f"{post['id']}.mp4")
+        known.append(post)
+        created.append(post)
+    return created
+
+
+def load_marketing_module(root, relative):
+    path = Path(root) / relative
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def puzzle_clips(catalogue, posts, count, seed):
+    """New neon connect clips: unseen stage and language pairs, dressed with the game's own wording."""
+    dice = random.Random(seed)
+    stages = catalogue.suitable_stages(*catalogue.NEW_LINES)
+    taken = {p.get("title") for p in posts}
+    clips = []
+    for index in range(count):
+        language = ("en", "ja")[index % 2]
+        angle = dice.choice(sorted(catalogue.HOOKS[language]))
+        dice.shuffle(stages)
+        word = "ステージ" if language == "ja" else "Stage"
+        world, stage, title = next(
+            (w, s, t)
+            for w, s in stages
+            for t in catalogue.TITLES[language][angle]
+            if f"{t} {word} {w}-{s} #Shorts" not in taken
+        )
+        clip = {
+            "id": f"bot-{seed}-{index + 1:03d}",
+            "language": language,
+            "angle": angle,
+            "hook": dice.choice(catalogue.HOOKS[language][angle] + catalogue.NEW_HOOKS[language][angle]),
+            "world": world,
+            "stage": stage,
+            "backdrop": dice.randrange(catalogue.BACKDROPS),
+            "scene": dice.randrange(catalogue.REWARD_SCENES),
+            "affirmation": dice.randrange(catalogue.AFFIRMATIONS),
+            "chime": dice.randrange(5),
+            "tags": catalogue.TAGS[language],
+            "title": f"{title} {word} {world}-{stage} #Shorts",
+            **dice.choice(catalogue.NEW_FORMATS[angle]),
+        }
+        clip["description"] = catalogue.describe(clip)
+        taken.add(clip["title"])
+        clips.append(clip)
+    return clips
+
+
+def record_puzzles(pack, player, count, seed, work, videos):
+    """Film neon connect puzzles and finish them with the game's own encoder."""
+    root = Path(pack["root"])
+    catalogue = load_marketing_module(root, "marketing/catalogue.py")
+    encoder = load_marketing_module(root, "marketing/render/render.py")
+    clips = puzzle_clips(catalogue, pack["queue"]["posts"], count, seed)
+    listing = Path(work) / "clips.json"
+    listing.write_text(json.dumps({"clips": clips}, ensure_ascii=False), encoding="utf-8")
+    frames = Path(work) / "frames"
+    play(player, frames, count, seed, extra=("-botCatalogue", str(listing)))
+    font = encoder.RESOURCES / "Font" / "ZenMaruGothic-Bold.ttf"
+    for clip in clips:
+        encoder.encode(clip, frames, videos, font)
+    fields = ("id", "language", "title", "description", "tags")
+    return [dict({k: clip[k] for k in fields}, persona=clip["angle"]) for clip in clips]
+
+
+RECORDERS = {"recipes": record_recipes, "puzzles": record_puzzles}
+
+
+def upload_clips(videos, repo, runner=subprocess.run):
+    if runner(["gh", "release", "view", CLIP_RELEASE, "--repo", repo], capture_output=True).returncode:
+        runner(
+            ["gh", "release", "create", CLIP_RELEASE, "--repo", repo, "--latest=false", "--title", "Gameplay clips",
+             "--notes", "Finished clips waiting to be posted. Posted clips are deleted."],
+            check=True,
+        )
+    runner(["gh", "release", "upload", CLIP_RELEASE, *map(str, videos), "--repo", repo, "--clobber"], check=True)
+
+
+def tidy_posted(posts, history, now):
+    """Split bot posts into the ones to keep listing and the videos no longer needed."""
+    posted = {
+        e.get("post_id"): parse_iso_timestamp(e.get("published_at"))
+        for e in history if isinstance(e, dict) and e.get("target") == "youtube"
+    }
+    keep, stale = [], []
+    for post in posts:
+        when = posted.get(post["id"])
+        if when is None:
+            keep.append(post)
+            continue
+        if now - when > timedelta(days=1) and not post.get("video_deleted"):
+            stale.append(post["release_asset"])
+            post = dict(post, video_deleted=True)
+        if now - when < timedelta(days=KEEP_POSTED_DAYS):
+            keep.append(post)
+    return keep, stale
+
+
+def delete_videos(names, repo, runner=subprocess.run):
+    for name in names:
+        runner(["gh", "release", "delete-asset", CLIP_RELEASE, name, "--repo", repo, "--yes"], check=True)
+
+
+def record(registry_path, slug, player, count, seed, clip_repo, media_root=None, videos=None, now=None):
+    """Record, publish and queue `count` new clips. With `videos` set, only write the clips there."""
+    now = now or datetime.now(timezone.utc)
+    pack = load_registered_pack(registry_path, slug, media_root_override=media_root, include_bot_posts=True)
+    recorder = RECORDERS[pack["config"]["bot"]["recorder"]]
+    with tempfile.TemporaryDirectory(prefix=".gameplay-bot-", dir=pack["root"]) as work:
+        folder = Path(videos) if videos else Path(work) / "videos"
+        folder.mkdir(parents=True, exist_ok=True)
+        posts = [as_release_post(p, clip_repo) for p in recorder(pack, player, count, seed, work, folder)]
+        if videos:
+            return posts
+        upload_clips([folder / p["release_asset"] for p in posts], clip_repo)
+    path = bot_queue_path(pack["registry_dir"], slug)
+    keep, stale = tidy_posted(load_json(path, {"posts": []})["posts"], pack["history"], now)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"posts": keep + posts}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    delete_videos(stale, clip_repo)
+    return posts
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Record new gameplay clips with a game's bot")
+    parser.add_argument("--registry", default=DEFAULT_REGISTRY_FILE)
+    parser.add_argument("--app")
+    parser.add_argument("--plan", action="store_true", help="Print the apps that need clips, as a workflow matrix")
+    parser.add_argument("--count", type=int)
+    parser.add_argument("--player", type=Path, help="Path of the bot's .app")
+    parser.add_argument("--media-root")
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--videos", type=Path, help="Only write clips to this folder; upload and queue nothing")
+    parser.add_argument("--clip-repo", default=os.environ.get("GITHUB_REPOSITORY"))
+    args = parser.parse_args()
+    if args.plan:
+        print(json.dumps({"include": recording_plan(args.registry, datetime.now(timezone.utc), args.app, args.count)}))
+        return
+    if not (args.app and args.player and args.count and args.seed is not None and args.clip_repo):
+        parser.error("recording needs --app, --player, --count, --seed and --clip-repo")
+    posts = record(
+        args.registry, args.app, args.player, args.count, args.seed, args.clip_repo,
+        media_root=args.media_root, videos=args.videos,
+    )
+    print(json.dumps({"app": args.app, "recorded": [p["title"] for p in posts]}, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

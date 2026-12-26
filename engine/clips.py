@@ -30,9 +30,10 @@ def find_new_footage(root, patterns, posts):
     return found
 
 
-def _numbered_title(title, run):
+def titled(title, note):
+    """Append a short note to a Shorts title, trimming the title to stay within YouTube's limit."""
     base = title.replace(SHORTS_TAG, "").strip()
-    suffix = f" - Run {run} {SHORTS_TAG}"
+    suffix = f" - {note} {SHORTS_TAG}"
     return base[: MAX_TITLE - len(suffix)].rstrip() + suffix
 
 
@@ -73,7 +74,7 @@ def build_posts(rel_path, duration, posts, brand, hook_ids):
         post.update({
             "id": f"{_slugify(str(Path(rel_path).with_suffix('')))}-{index + 1:03d}",
             "template_id": template["id"],
-            "title": _numbered_title(template["title"], uses[template["id"]]),
+            "title": titled(template["title"], f"Run {uses[template['id']]}"),
             "source": rel_path,
             "segments": [
                 {

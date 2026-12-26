@@ -128,7 +128,8 @@ def main():
         report(statuses)
         return
     jobs = recording_jobs(args.run)
-    results = {s: result(jobs[s], apps[s]["name"], n, args.attempt) for s, n in counts.items()}
+    never_created = {"conclusion": "failure", "steps": [{}]}
+    results = {s: result(jobs.get(s, never_created), apps[s]["name"], n, args.attempt) for s, n in counts.items()}
     report(results)
     retry = [s for s, r in results.items() if r["state"] == "retrying"]
     # Only one run can wait in line, so several apps are retried together.

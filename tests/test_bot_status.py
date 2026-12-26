@@ -61,6 +61,14 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(self._retry({"a": CRASHED}, attempt="3")[0], "")
 
 
+class WorkflowTests(unittest.TestCase):
+    def test_the_plan_job_uses_no_secrets(self):
+        """GitHub silently drops the matrix output of a job that has used a JSON secret."""
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/record-gameplay.yml").read_text(encoding="utf-8")
+        plan = workflow[workflow.index("\n  plan:"):workflow.index("\n  announce:")]
+        self.assertNotIn("secrets.", plan)
+
+
 class IdleTests(unittest.TestCase):
     APPS = {"a": {"bot": {}, "x": 1}, "b": {"bot": {"repo": "r"}}, "c": {"bot": {"repo": "r"}, "enabled": False}}
 

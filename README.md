@@ -76,6 +76,16 @@ python3 bots/build.py --app <slug> --checkout <game checkout> --work <new empty 
 
 `ORGANIC_APPS_TOKEN` needs read access to the game's repo. To record a switched-off app before launch, run the workflow with its slug.
 
+## Market Report
+
+`market-report.yml` makes one card a day for the iPhone app: what other mobile games are doing well, and one change for each registered game. The posting timer starts it.
+
+- `engine/market.py` collects free public evidence (App Store charts, store pages, reviews and industry news) and turns it into numbered facts.
+- `engine/market_report.py` asks Claude to write the card from those facts. A card is rejected if it cites a fact that does not exist or uses a number its evidence does not contain.
+- `engine/claude.py` holds the $15 monthly cap. The most a request could cost is set aside before it is sent.
+- Game profiles, evidence and spending are kept in a private Firestore collection, because this repository is public.
+- It needs the `ANTHROPIC_API_KEY` repository secret, and skips itself without one.
+
 ## Built-In Safety Protections
 
 - **Strict Channel-ID Guard**: Verifies `channels.list(mine=true)` matches `YOUTUBE_CHANNEL_ID` / `youtube.channel_id` before any upload or check (fail-closed).

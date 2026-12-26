@@ -37,3 +37,11 @@ jobs:
           if [ $((10#$(date -u +%H) % 2)) -eq 0 ] && [ $((10#$(date -u +%M))) -lt 31 ]; then
             gh workflow run record-gameplay.yml --ref main -f app=all
           fi
+
+      - name: Make the daily market card
+        if: always()
+        # A finished day costs nothing to check again, so later starts only pick up what an earlier one left.
+        run: |
+          case "$(date -u +%H)" in
+            10|13|16|19) gh workflow run market-report.yml --ref main ;;
+          esac

@@ -11,6 +11,7 @@
 		55F91CD56041695E70DFB237 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 618CD829D74FB1D7FA2607D5 /* Models.swift */; };
 		5C020E2F4074CC9938AC2610 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 176AD3BE0527604051B3D243 /* ContentView.swift */; };
 		5C020E2F4074CC9938AC2611 /* GameplayBotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 176AD3BE0527604051B3D244 /* GameplayBotsView.swift */; };
+		7D13AF405185DDAA49BD3722 /* MarketCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287BE4CF1638715162C4E355 /* MarketCardView.swift */; };
 		86B2D6A929E6204BD4FD937A /* FirestoreClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B4F63D4FA1217C00FBE274 /* FirestoreClient.swift */; };
 		F2B65AF8518DFCDFD25B9CBD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE2936E34DAFF000DDDFCC30 /* Assets.xcassets */; };
 		FB2DF7767B8EF9CEAD7A45C5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2FBB3160BD218814BC2FF03 /* Foundation.framework */; };
@@ -19,6 +20,7 @@
 /* Begin PBXFileReference section */
 		176AD3BE0527604051B3D243 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		176AD3BE0527604051B3D244 /* GameplayBotsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameplayBotsView.swift; sourceTree = "<group>"; };
+		287BE4CF1638715162C4E355 /* MarketCardView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MarketCardView.swift; sourceTree = "<group>"; };
 		19959494C9509163A59968E0 /* OrganicEngineMonitorApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OrganicEngineMonitorApp.swift; sourceTree = "<group>"; };
 		29B2A6140959C0DBC67DD789 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		35426AA4B486BFDD2EE4F09C /* OrganicEngineMonitor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OrganicEngineMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -83,6 +85,7 @@
 				D1B4F63D4FA1217C00FBE274 /* FirestoreClient.swift */,
 				176AD3BE0527604051B3D243 /* ContentView.swift */,
 				176AD3BE0527604051B3D244 /* GameplayBotsView.swift */,
+				287BE4CF1638715162C4E355 /* MarketCardView.swift */,
 			);
 			name = Sources;
 			path = Sources;
@@ -158,6 +161,7 @@
 				86B2D6A929E6204BD4FD937A /* FirestoreClient.swift in Sources */,
 				5C020E2F4074CC9938AC2610 /* ContentView.swift in Sources */,
 				5C020E2F4074CC9938AC2611 /* GameplayBotsView.swift in Sources */,
+				7D13AF405185DDAA49BD3722 /* MarketCardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -172,7 +176,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = 66F1F59CE546829AA563FE01BF325E9BC197584A;
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = MCALPSQ5P5;
 				FIREBASE_PROJECT_ID = "organic-engine-hub";
 				FIREBASE_READ_KEY = "";
@@ -197,7 +201,7 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = 66F1F59CE546829AA563FE01BF325E9BC197584A;
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = MCALPSQ5P5;
 				FIREBASE_PROJECT_ID = "organic-engine-hub";
 				FIREBASE_READ_KEY = "";

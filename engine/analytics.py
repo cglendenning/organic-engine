@@ -557,6 +557,20 @@ def count_remaining_stock(queue, history, language=None):
     }
 
 
+def pick_language(queue, history, now):
+    """Pick the language with stock left that has been posted least in the last 24 hours."""
+    remaining = {lang: n for lang, n in count_remaining_stock(queue, history).items() if lang != "default" and n > 0}
+    if not remaining:
+        return None
+    recent = dict.fromkeys(remaining, 0)
+    for entry in history or []:
+        posted = parse_iso_timestamp(entry.get("published_at"))
+        if entry.get("target") == "youtube" and entry.get("language") in recent:
+            if posted is not None and now - posted < timedelta(hours=24):
+                recent[entry["language"]] += 1
+    return min(remaining, key=lambda lang: (recent[lang], -remaining[lang], lang))
+
+
 def _settled_persona_scores(metrics, candidate_ids_by_persona, now_dt, settling_days):
     if not isinstance(metrics, dict) or not isinstance(metrics.get("videos"), dict):
         return {persona: None for persona in candidate_ids_by_persona}

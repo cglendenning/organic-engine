@@ -173,6 +173,7 @@ def sync_registry_to_firestore(
         "generated_at": snapshot["generated_at"],
         "summary": snapshot["summary"],
         "fleet": snapshot["fleet"],
+        "volume": snapshot["volume"],
         "apps": snapshot["apps"],
         "top_posts": snapshot["top_posts"],
         "recent_posts": snapshot["recent_posts"],

@@ -20,7 +20,14 @@ from engine.fleet import check_fleet_health, default_fleet_state, load_fleet_sta
 from engine.learning import rebuild_learning_state, resolve_learning_config
 from engine.pace import normalize_pace_state, resolve_pace_config
 from engine.publish import count_posts_today, daily_cap_for, resolve_expected_channel_id
-from engine.registry import DEFAULT_REGISTRY_FILE, list_registered_apps, load_registered_pack, load_registry
+from engine.registry import (
+    DEFAULT_REGISTRY_FILE,
+    list_registered_apps,
+    load_registered_pack,
+    load_registry,
+    youtube_publish_times,
+)
+from engine.volume import diagnose_app, diagnose_fleet
 
 
 def _parse_app_spec(spec):
@@ -354,12 +361,26 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
         })
     learning_arms.sort(key=lambda r: (-(r["n"] > 0), -(r["expected_reward"] or 0), r["arm_id"]))
 
+    publish_times = youtube_publish_times(history)
+    volume = diagnose_app(
+        dict(config, slug=slug, name=name),
+        queue,
+        history,
+        [{"published_dt": t} for t in publish_times],
+        publish_times,
+        pace_state,
+        pace_cfg,
+        lint_errors,
+        now_dt,
+    )
+
     return {
         "slug": slug,
         "name": name,
         "app_root": str(root),
         "marketing_dir": marketing_dir,
         "status": status,
+        "volume": volume,
         "migrated": True,
         "media_mode": media_mode,
         "lint": {
@@ -497,6 +518,7 @@ def collect_dashboard_data(app_specs=(), fleet_state_path=None, registry_path=No
             "total_published": total_published,
             "total_remaining": total_remaining,
         },
+        "volume": diagnose_fleet([a["volume"] for a in apps if a.get("volume")], fleet_state),
         "fleet": {
             "state": fleet_state,
             "alerts": fleet_alerts,
@@ -573,6 +595,11 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
       margin-bottom: 18px;
       font-size: 14px;
     }
+    .constraint { background: var(--panel); border: 2px solid var(--amber); border-radius: 12px; padding: 20px; margin-bottom: 22px; }
+    .constraint.clear { border-color: var(--green); }
+    .constraint .question { color: var(--muted); font-size: 13px; }
+    .constraint h2 { margin: 4px 0 8px; font-size: 24px; }
+    .constraint .fix { margin-top: 12px; font-weight: 600; }
     .kpis {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -649,6 +676,7 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </header>
   <main>
+    <section id="volume-constraint"></section>
     <div id="fleet-alerts"></div>
     <section class="kpis" id="kpis"></section>
     <div class="tabs" id="app-tabs"></div>
@@ -711,6 +739,14 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
     function render(data) {
       document.getElementById('updated-at').textContent =
         'Updated ' + fmtDate(data.generated_at) + ' • ' + data.summary.total_apps + ' app(s) monitored';
+
+      const v = data.volume;
+      document.getElementById('volume-constraint').innerHTML = v ? `<div class="constraint ${v.needs_you ? '' : 'clear'}">
+        <div class="question">Can we do more volume? Now ${v.posts_per_day} posts a day, built for ${v.max_posts_per_day}. The one constraint:</div>
+        <h2>${esc(v.title)}</h2>
+        <div>${esc(v.apps.join(', '))}: ${esc(v.detail)}</div>
+        <div class="fix">Fix: ${esc(v.fix)}</div>
+      </div>` : '';
 
       const alertsEl = document.getElementById('fleet-alerts');
       const alerts = (data.fleet && data.fleet.alerts) || [];

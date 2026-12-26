@@ -16,7 +16,9 @@ DEFAULT_LOW_STOCK_WARNING = 6
 DEFAULT_MAX_DAILY_YOUTUBE = 3
 
 VALID_REPEAT_POLICIES = frozenset({"never", "recycle"})
-LIMIT_REASONS = frozenset({"uploadLimitExceeded"})
+LIMIT_REASONS = frozenset({"uploadLimitExceeded", "quotaExceeded"})
+# A just-uploaded video can be briefly missing from API reads; batches post minutes apart.
+NEW_UPLOAD_GRACE = timedelta(minutes=20)
 STOP_REASONS = frozenset({
     "channelSuspended",
     "channelClosed",
@@ -103,16 +105,33 @@ def resolve_pace_config(config):
     if settling_days is None:
         settling_days = cadence.get("settling_days", DEFAULT_SETTLING_DAYS)
 
+    settling_days = max(0, int(settling_days))
+
+    start_rate = rates[0]
+    if enabled and adaptive.get("start_rate") is not None:
+        start_rate = int(adaptive["start_rate"])
+        if start_rate not in rates:
+            raise ValueError(f"cadence.adaptive.start_rate {start_rate} must be one of {rates}")
+
+    retry_days = adaptive.get("ceiling_retry_days")
+    max_reuse = adaptive.get("max_footage_reuse")
+
     return {
         "enabled": enabled,
         "rates": rates,
+        "start_rate": start_rate,
+        "spread": enabled and bool(adaptive.get("spread", False)),
+        "max_posts_per_run": max(1, int(adaptive.get("max_posts_per_run", 1))),
+        "reach_settling_hours": int(adaptive.get("reach_settling_hours", settling_days * 24)),
+        "ceiling_retry_days": int(retry_days) if retry_days is not None else None,
+        "max_footage_reuse": float(max_reuse) if max_reuse is not None else None,
         "clean_days": int(adaptive.get("clean_days", DEFAULT_CLEAN_DAYS)),
         "clean_share": float(adaptive.get("clean_share", DEFAULT_CLEAN_SHARE)),
         "stock_days": int(adaptive.get("stock_days", DEFAULT_STOCK_DAYS)),
         "reach_sample": int(adaptive.get("reach_sample", DEFAULT_REACH_SAMPLE)),
         "reach_floor": int(adaptive.get("reach_floor", DEFAULT_REACH_FLOOR)),
         "reach_drop_ratio": float(adaptive.get("reach_drop_ratio", DEFAULT_REACH_DROP_RATIO)),
-        "settling_days": max(0, int(settling_days)),
+        "settling_days": settling_days,
         "confirm_seconds": max(0, int(adaptive.get("confirm_seconds", cadence.get("confirm_seconds", DEFAULT_CONFIRM_SECONDS)))),
         "low_stock_warning": max(0, int(adaptive.get("low_stock_warning", cadence.get("low_stock_warning", DEFAULT_LOW_STOCK_WARNING)))),
         "repeat_policy": repeat_policy,
@@ -124,7 +143,7 @@ def resolve_pace_config(config):
 def init_pace_state(pace_cfg, videos=(), long_uploads=None, id_tag_prefix=DEFAULT_ID_TAG_PREFIX, history=(), now=None):
     now_dt = now or datetime.now(timezone.utc)
     rates = pace_cfg["rates"]
-    base_rate = rates[0]
+    base_rate = pace_cfg["start_rate"]
 
     posts = []
     seen_vids = set()
@@ -189,6 +208,12 @@ def normalize_pace_state(raw, pace_cfg, videos=(), long_uploads=None, id_tag_pre
         "handled": list(raw.get("handled") or []),
         "events": list(raw.get("events") or []),
     }
+    # A channel with no incident on record adopts the configured pace instead of a saved, older limit.
+    if pace_cfg["enabled"] and not state["paused"] and not state["events"]:
+        state["ceiling"] = rates[-1]
+        if state["rate"] < pace_cfg["start_rate"]:
+            state["rate"] = pace_cfg["start_rate"]
+            state["since"] = now_dt.isoformat()
     seen_vids = set()
     for p in raw.get("posts") or []:
         if not isinstance(p, dict):
@@ -233,7 +258,17 @@ def is_slot_due(state, pace_cfg, slot_key):
     return slot["order"] <= int(state["rate"])
 
 
-def detect_violations(state, videos, long_uploads):
+def posts_owed(rate, publish_times, now):
+    """Posts owed since the last one, uncapped by batch size, at `rate` posts per rolling 24 hours."""
+    if not publish_times:
+        return 1
+    elapsed_hours = (now - max(publish_times)).total_seconds() / 3600
+    last_day = sum(1 for t in publish_times if now - t < timedelta(hours=24))
+    return max(0, min(int(elapsed_hours * int(rate) / 24), int(rate) - last_day))
+
+
+def detect_violations(state, videos, long_uploads, now=None):
+    now_dt = now or datetime.now(timezone.utc)
     found = {}
     visible = {v["id"]: v for v in (videos or []) if isinstance(v, dict) and v.get("id")}
     handled = set(state.get("handled") or [])
@@ -245,7 +280,9 @@ def detect_violations(state, videos, long_uploads):
         expected_privacy = post.get("expected_privacy") or "public"
         video = visible.get(vid)
         if video is None:
-            found[vid] = "was removed"
+            posted = parse_iso_timestamp(post.get("published_at"))
+            if posted is None or now_dt - posted >= NEW_UPLOAD_GRACE:
+                found[vid] = "was removed"
         else:
             status = video.get("status") or {}
             if status.get("uploadStatus") == "rejected":
@@ -269,7 +306,7 @@ def detect_reach_drop(state, videos, pace_cfg, id_tag_prefix=DEFAULT_ID_TAG_PREF
         return False
 
     rate_of = {p["video_id"]: int(p["rate"]) for p in (state.get("posts") or []) if p.get("video_id")}
-    settling_delta = timedelta(days=pace_cfg["settling_days"])
+    settling_delta = timedelta(hours=pace_cfg["reach_settling_hours"])
     tagged_by_vid = {
         item["video_id"]: item
         for item in extract_tagged_posts(videos, id_tag_prefix=id_tag_prefix)
@@ -348,6 +385,7 @@ def resume_pace(state, problems, long_uploads, pace_cfg, now=None):
         state,
         paused=None,
         rate=pace_cfg["rates"][0],
+        ceiling=pace_cfg["rates"][-1],
         since=now_dt.isoformat(),
         long_uploads=long_uploads,
         handled=handled,
@@ -368,18 +406,38 @@ def record_pace_post(state, video_id, post_id=None, expected_privacy="public", p
     return dict(state, posts=posts)
 
 
+def last_incident_was_platform_limit(state):
+    """True when the latest incident was only an upload limit or a reach drop, not a content violation."""
+    events = state.get("events") or []
+    if not events:
+        return False
+    parts = str(events[-1].get("problem") or "").split("; ")
+    return all(part.startswith(("upload ", "reach ")) for part in parts)
+
+
 def advance_pace(state, posted_items, remaining_by_language, pace_cfg, now=None):
     if not pace_cfg.get("enabled"):
         return state, f"Fixed daily cap ({state['rate']}/day)."
 
     now_dt = now or datetime.now(timezone.utc)
     rates = pace_cfg["rates"]
+    since = parse_iso_timestamp(state.get("since")) or now_dt
+    days = (now_dt - since).days
+
+    retry_days = pace_cfg["ceiling_retry_days"]
+    if (
+        retry_days is not None
+        and days >= retry_days
+        and int(state["rate"]) >= int(state["ceiling"])
+        and int(state["ceiling"]) < rates[-1]
+        and last_incident_was_platform_limit(state)
+    ):
+        state = dict(state, ceiling=min(r for r in rates if r > int(state["ceiling"])))
+
     higher = [r for r in rates if int(state["rate"]) < r <= int(state["ceiling"])]
     if not higher:
         return state, "This is the highest pace allowed."
 
-    since = parse_iso_timestamp(state.get("since")) or now_dt
-    days = (now_dt - since).days
     clean_days = pace_cfg["clean_days"]
     if days < clean_days:
         return state, f"{clean_days - days} more clean days before the pace can rise."
@@ -394,7 +452,7 @@ def advance_pace(state, posted_items, remaining_by_language, pace_cfg, now=None)
 
     next_rate = higher[0]
     if pace_cfg["repeat_policy"] == "never":
-        slots = pace_cfg.get("slots") or {}
+        slots = {} if pace_cfg["spread"] else (pace_cfg.get("slots") or {})
         stock_days = pace_cfg["stock_days"]
         if slots and remaining_by_language:
             for lang in sorted(remaining_by_language.keys()):

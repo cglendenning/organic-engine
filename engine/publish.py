@@ -20,6 +20,7 @@ from engine.analytics import (
     extract_youtube_video_id,
     fetch_retention_safe,
     format_audience_summary,
+    pick_language,
     reconcile_posted_history,
     score_post,
     select_next_post,
@@ -65,6 +66,7 @@ from engine.pace import (
     resume_pace,
     step_back,
 )
+from engine.volume import footage_hold, footage_hold_note
 from engine.youtube import (
     DEFAULT_ID_TAG_PREFIX,
     YOUTUBE_SCOPE,
@@ -822,13 +824,13 @@ def execute_publish(
                 history=history,
                 now=now_dt,
             )
-            problems = detect_violations(pace_state, videos, long_uploads)
+            problems = detect_violations(pace_state, videos, long_uploads, now=now_dt)
             if problems and pace_cfg["confirm_seconds"] > 0:
                 sleep_fn(pace_cfg["confirm_seconds"])
                 ch_info = yt_client.get_channel()
                 long_uploads = ch_info.get("long_uploads_status")
                 videos = yt_client.list_uploads(ch_info.get("uploads_playlist_id"), known_video_ids=known_ids)
-                again = detect_violations(pace_state, videos, long_uploads)
+                again = detect_violations(pace_state, videos, long_uploads, now=now_dt)
                 problems = {k: v for k, v in again.items() if k in problems}
         except ChannelMismatchError as exc:
             raise SystemExit(str(exc)) from exc
@@ -915,9 +917,13 @@ def execute_publish(
 
         remaining_map = count_remaining_stock(queue, effective_history)
         tagged_items = extract_tagged_posts(videos, id_tag_prefix=id_prefix)
-        advanced_state, pace_note = advance_pace(
-            pace_state, tagged_items, remaining_map, pace_cfg, now=now_dt
-        )
+        hold = footage_hold(queue, effective_history, config, pace_cfg)
+        if hold:
+            advanced_state, pace_note = pace_state, footage_hold_note(hold, pace_cfg)
+        else:
+            advanced_state, pace_note = advance_pace(
+                pace_state, tagged_items, remaining_map, pace_cfg, now=now_dt
+            )
         if advanced_state != pace_state:
             pace_state = advanced_state
             save_json(pack["paths"]["pace"], pace_state)
@@ -1186,6 +1192,34 @@ def execute_publish(
         return {"status": "published", "slug": slug, "post_id": post["id"], "results": results}
 
 
+def publish_batch(load_pack, count, spacing_seconds, *, language=None, jitter_max_seconds=0, sleep_fn=time.sleep, **options):
+    """Publish up to `count` posts, reloading saved state before each one. Stops at the first run that posts nothing."""
+    if options.get("post_id") or options.get("dry_run"):
+        count = min(count, 1)  # Neither moves on to a new post, so a second pass would repeat the first.
+    outcomes = []
+    for index in range(count):
+        if index:
+            options["resume"] = False
+            _report(f"Next post in {spacing_seconds}s ({index + 1} of {count}).")
+            sleep_fn(spacing_seconds)
+        pack = load_pack()
+        spread = resolve_pace_config(pack["config"])["spread"]
+        chosen = language
+        if not chosen and spread and not options.get("slot") and not options.get("post_id"):
+            chosen = pick_language(pack["queue"], pack["history"], options.get("now") or datetime.now(timezone.utc))
+        outcome = execute_publish(
+            pack,
+            language=chosen,
+            jitter_max_seconds=0 if index else jitter_max_seconds,
+            sleep_fn=sleep_fn,
+            **options,
+        )
+        outcomes.append(outcome)
+        if outcome.get("status") != "published" or not outcome.get("results"):
+            break
+    return outcomes
+
+
 def main():
     parser = argparse.ArgumentParser(description="Automated multi-platform organic distribution runner")
     parser.add_argument("--registry", help="Path to centralized apps.json registry")
@@ -1214,6 +1248,8 @@ def main():
     parser.add_argument("--post-id")
     parser.add_argument("--privacy", choices=["public", "unlisted", "private"], default="public")
     parser.add_argument("--jitter-max-seconds", type=parse_non_negative_int, default=0)
+    parser.add_argument("--count", type=parse_non_negative_int, default=1, help="Posts to publish in this run")
+    parser.add_argument("--spacing-seconds", type=parse_non_negative_int, default=180, help="Wait between posts in a run")
     parser.add_argument("--webhook-url", default=os.environ.get("ORGANIC_WEBHOOK_URL"))
     parser.add_argument("--public-video-url", default=os.environ.get("IG_PUBLIC_VIDEO_URL"))
     parser.add_argument("--channel-id", help="Expected YouTube channel ID override")
@@ -1314,14 +1350,17 @@ def main():
                 print(format_fleet_summary(state))
                 return
             raise SystemExit("Pass --app <slug> when using --registry (or --lint / --fleet-status).")
-        pack = load_registered_pack(
-            registry_path,
-            args.app,
-            media_root_override=args.media_root,
-            fetch_remote_queue=not args.offline,
-        )
+        def load_pack():
+            return load_registered_pack(
+                registry_path,
+                args.app,
+                media_root_override=args.media_root,
+                fetch_remote_queue=not args.offline,
+            )
     else:
-        pack = load_app_pack(args.app_root, marketing_dir=args.marketing_dir)
+        def load_pack():
+            return load_app_pack(args.app_root, marketing_dir=args.marketing_dir)
+    pack = load_pack()
     config = pack["config"]
     slug = config.get("slug") or pack["root"].name
     pace_cfg = resolve_pace_config(config)
@@ -1500,8 +1539,10 @@ def main():
         }, indent=2))
         return
 
-    outcome = execute_publish(
-        pack,
+    outcomes = publish_batch(
+        load_pack,
+        args.count,
+        args.spacing_seconds,
         target=args.target,
         post_id=args.post_id,
         slot=args.slot,
@@ -1517,7 +1558,7 @@ def main():
         fleet_local_path=args.fleet_state,
     )
     if args.dry_run:
-        print(json.dumps(outcome, indent=2))
+        print(json.dumps(outcomes, indent=2))
 
 
 if __name__ == "__main__":

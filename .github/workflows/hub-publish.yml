@@ -2,10 +2,9 @@ name: Organic Hub Publisher
 
 on:
   schedule:
-    # Generic half-hourly dispatcher with catch-up resilience: reads per-app slot UTC hours
-    # dynamically from apps.json and catches up any overdue slot if GitHub Actions delays/drops a tick.
-    - cron: '17 * * * *'
-    - cron: '47 * * * *'
+    # GitHub skips most scheduled ticks, so ask often. Each run publishes everything overdue
+    # at the app's current pace (up to max_posts_per_run), so skipped ticks do not lose posts.
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
     inputs:
       app:
@@ -76,7 +75,7 @@ jobs:
     needs: resolve
     if: needs.resolve.outputs.has_apps == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -111,6 +110,15 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           fi
 
+      - name: Cut new gameplay recordings into clips
+        env:
+          APP_SLUG: ${{ matrix.slug }}
+          SOURCE_REPO: ${{ matrix.source_repo }}
+        run: |
+          if [ -n "$SOURCE_REPO" ]; then
+            python3 -m engine.clips --registry apps.json --app "$APP_SLUG" --media-root "app_media/$APP_SLUG"
+          fi
+
       - name: Lint registered app
         env:
           ORGANIC_APPS_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN }}
@@ -140,6 +148,7 @@ jobs:
           ORGANIC_WEBHOOK_URL: ${{ secrets.ORGANIC_WEBHOOK_URL }}
           APP_SLUG: ${{ matrix.slug }}
           SLOT: ${{ matrix.slot }}
+          POST_COUNT: ${{ matrix.count }}
           SOURCE_REPO: ${{ matrix.source_repo }}
           EVENT_NAME: ${{ github.event_name }}
           INPUT_POST_ID: ${{ inputs.post_id }}
@@ -150,9 +159,9 @@ jobs:
         run: |
           jitter=0
           if [ "$EVENT_NAME" = "schedule" ]; then
-            jitter=300
+            jitter=60
           fi
-          args=(--registry apps.json --app "$APP_SLUG" --target auto --jitter-max-seconds "$jitter")
+          args=(--registry apps.json --app "$APP_SLUG" --target auto --jitter-max-seconds "$jitter" --count "$POST_COUNT")
           if [ -n "$SOURCE_REPO" ]; then
             args+=(--media-root "app_media/$APP_SLUG")
           fi
@@ -194,6 +203,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "state/${APP_SLUG}" state/fleet-status.json 2>/dev/null || true
+          if [ -f "queues/${APP_SLUG}.json" ]; then
+            git add "queues/${APP_SLUG}.json"
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "chore(${APP_SLUG}): update organic state"
             git pull --rebase

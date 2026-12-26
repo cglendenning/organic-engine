@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2026-12-26T02:29:52.702080+00:00",
+  "updated_at": "2026-12-26T15:35:24.719743+00:00",
   "policy": "legacy",
   "policy_version": "v1-thompson-2026-12:legacy",
   "arm_granularity": "archetype",

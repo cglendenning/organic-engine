@@ -2,10 +2,11 @@ import json
 import os
 import subprocess
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 from engine.config import lint_pack, load_json
-from engine.pace import resolve_pace_config
+from engine.pace import normalize_pace_state, resolve_pace_config
 
 DEFAULT_REGISTRY_FILE = "apps.json"
 
@@ -179,13 +180,13 @@ def load_registered_pack(
     }
 
 
-def _cron_matches_utc_hour(cron_key, utc_hour):
+def _cron_hours(cron_key):
     parts = str(cron_key or "").strip().split()
     if len(parts) < 2:
-        return False
+        return set()
     hour_field = parts[1]
     if hour_field == "*":
-        return True
+        return set(range(24))
     hours = set()
     for token in hour_field.split(","):
         token = token.strip()
@@ -209,11 +210,111 @@ def _cron_matches_utc_hour(cron_key, utc_hour):
                 hours.add(int(token))
             except ValueError:
                 continue
-    return int(utc_hour) in hours
+    return {h for h in hours if 0 <= h <= 23}
 
 
-def resolve_matrix_for_schedule(registry_path, cron_expr=None, app_slug=None, utc_hour=None):
+def _cron_matches_utc_hour(cron_key, utc_hour):
+    return int(utc_hour) in _cron_hours(cron_key)
+
+
+def _parse_utc_day(ts):
+    if not ts or not isinstance(ts, str):
+        return None
+    raw = ts.strip()
+    if raw.endswith("Z"):
+        raw = raw[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).date()
+
+
+def _select_due_slot_for_utc_hour(reg, slug, cfg, pace_cfg, utc_hour, now=None):
+    """Return the earliest overdue active slot for today UTC, or None if caught up/paused."""
+    slots = pace_cfg.get("slots") or {}
+    if not slots:
+        return None
+    state_rel = cfg.get("state_dir") or f"state/{slug}"
+    state_dir = (reg["dir"] / state_rel).resolve()
+    history = load_json(state_dir / "history.json", [])
+    if not isinstance(history, list):
+        history = []
+    pace_raw = load_json(state_dir / "pace.json", {})
+    if not isinstance(pace_raw, dict):
+        pace_raw = {}
+
+    now_utc = (now or datetime.now(timezone.utc))
+    if now_utc.tzinfo is None:
+        now_utc = now_utc.replace(tzinfo=timezone.utc)
+    else:
+        now_utc = now_utc.astimezone(timezone.utc)
+    today_utc = now_utc.date()
+
+    pace_state = normalize_pace_state(pace_raw, pace_cfg, history=history, now=now_utc)
+    if pace_state.get("paused"):
+        return None
+
+    if pace_cfg.get("enabled"):
+        rate = int(pace_state.get("rate") or (pace_cfg.get("rates") or [1])[0])
+    else:
+        rate = int(pace_cfg.get("max_daily_youtube") or len(slots))
+
+    active = [
+        (k, info) for k, info in slots.items()
+        if int(info.get("order", 999)) <= rate
+    ]
+    if not active:
+        return None
+
+    published_today = [
+        h for h in history
+        if isinstance(h, dict)
+        and h.get("target") == "youtube"
+        and _parse_utc_day(h.get("published_at")) == today_utc
+    ]
+    if len(published_today) >= rate:
+        return None
+
+    target_hour = int(utc_hour)
+    elapsed = []
+    for k, info in active:
+        hrs = _cron_hours(k)
+        if not hrs:
+            continue
+        due_hrs = [h for h in hrs if h <= target_hour]
+        if due_hrs:
+            elapsed.append((min(due_hrs), int(info.get("order", 999)), k, info))
+    if not elapsed:
+        return None
+    elapsed.sort(key=lambda item: (item[0], item[1], item[2]))
+
+    has_lang_slots = any(bool(str(info.get("language") or "").strip()) for _, info in active)
+    if has_lang_slots:
+        published_by_lang = {}
+        for h in published_today:
+            lang = str(h.get("language") or "").strip().lower()
+            published_by_lang[lang] = published_by_lang.get(lang, 0) + 1
+        needed_by_lang = {}
+        for _, _, k, info in elapsed:
+            lang = str(info.get("language") or "").strip().lower()
+            needed_by_lang[lang] = needed_by_lang.get(lang, 0) + 1
+            if needed_by_lang[lang] > published_by_lang.get(lang, 0):
+                return k
+        return None
+
+    if len(elapsed) > len(published_today):
+        return elapsed[len(published_today)][2]
+    return None
+
+
+def resolve_matrix_for_schedule(
+    registry_path, cron_expr=None, app_slug=None, utc_hour=None, catch_up=False, now=None
+):
     """Build GitHub Actions matrix entries for apps matching a schedule cron, UTC hour, or manual app selection."""
+    reg = load_registry(registry_path)
     entries = []
     for slug, cfg in list_registered_apps(registry_path, enabled_only=True):
         if app_slug and app_slug != "all" and slug != app_slug:
@@ -226,13 +327,19 @@ def resolve_matrix_for_schedule(registry_path, cron_expr=None, app_slug=None, ut
                 continue
             matched_slot = cron_expr
         elif utc_hour is not None:
-            matched_keys = [
-                k for k in sorted(slots.keys(), key=lambda x: slots[x].get("order", 999))
-                if _cron_matches_utc_hour(k, utc_hour)
-            ]
-            if not matched_keys:
-                continue
-            matched_slot = matched_keys[0]
+            if catch_up:
+                due = _select_due_slot_for_utc_hour(reg, slug, cfg, pace_cfg, utc_hour, now=now)
+                if not due:
+                    continue
+                matched_slot = due
+            else:
+                matched_keys = [
+                    k for k in sorted(slots.keys(), key=lambda x: slots[x].get("order", 999))
+                    if _cron_matches_utc_hour(k, utc_hour)
+                ]
+                if not matched_keys:
+                    continue
+                matched_slot = matched_keys[0]
         src_repo = cfg.get("source_repo") if isinstance(cfg.get("source_repo"), dict) else {}
         entries.append({
             "slug": slug,

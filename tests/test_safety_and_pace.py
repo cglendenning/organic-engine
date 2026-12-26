@@ -713,6 +713,101 @@ class SafetyAndPaceTests(unittest.TestCase):
             self.assertTrue(out_mp4.is_file())
             self.assertGreater(out_mp4.stat().st_size, 5000)
 
+    def test_catch_up_schedule_resilience(self):
+        now = datetime(2026, 12, 26, 15, 47, tzinfo=timezone.utc)
+        today_ts = "2026-12-26T05:30:00+00:00"
+        with tempfile.TemporaryDirectory(prefix="oe-catchup-") as tmp:
+            root = Path(tmp)
+            reg_path = root / "apps.json"
+            reg_path.write_text(json.dumps({
+                "schema_version": 2,
+                "apps": {
+                    "fixed-app": {
+                        "slug": "fixed-app",
+                        "name": "Fixed App",
+                        "enabled": True,
+                        "environment": "fixed-app",
+                        "state_dir": "state/fixed-app",
+                        "queue": "queues/fixed.json",
+                        "cadence": {
+                            "max_daily_youtube": 3,
+                            "slots": [
+                                {"cron": "0 2 * * *", "order": 1},
+                                {"cron": "0 16 * * *", "order": 2},
+                                {"cron": "0 21 * * *", "order": 3},
+                            ],
+                        },
+                    },
+                    "bilingual-app": {
+                        "slug": "bilingual-app",
+                        "name": "Bilingual App",
+                        "enabled": True,
+                        "environment": "bilingual-app",
+                        "state_dir": "state/bilingual-app",
+                        "queue": "queues/bilingual.json",
+                        "cadence": {
+                            "max_daily_youtube": 6,
+                            "adaptive": {
+                                "enabled": True,
+                                "rates": [2, 4, 6],
+                                "slots": [
+                                    {"cron": "17 23 * * *", "order": 1, "language": "en"},
+                                    {"cron": "17 11 * * *", "order": 2, "language": "ja"},
+                                    {"cron": "17 17 * * *", "order": 3, "language": "en"},
+                                ],
+                            },
+                        },
+                    },
+                    "paused-app": {
+                        "slug": "paused-app",
+                        "name": "Paused App",
+                        "enabled": True,
+                        "environment": "paused-app",
+                        "state_dir": "state/paused-app",
+                        "queue": "queues/paused.json",
+                        "cadence": {
+                            "max_daily_youtube": 2,
+                            "adaptive": {
+                                "enabled": True,
+                                "rates": [2],
+                                "slots": [{"cron": "17 10 * * *", "order": 1, "language": "en"}],
+                            },
+                        },
+                    },
+                },
+            }), encoding="utf-8")
+
+            for slug in ("fixed-app", "bilingual-app", "paused-app"):
+                (root / "state" / slug).mkdir(parents=True, exist_ok=True)
+                (root / "state" / slug / "history.json").write_text("[]", encoding="utf-8")
+            (root / "state" / "paused-app" / "pace.json").write_text(
+                json.dumps({"rate": 2, "paused": "manual-test"}), encoding="utf-8"
+            )
+
+            # At UTC hour 15 with nothing published today:
+            # fixed-app catches up 02:00, bilingual-app catches up ja 11:00, paused-app skipped.
+            m15 = resolve_matrix_for_schedule(reg_path, utc_hour=15, catch_up=True, now=now)
+            by_slug = {e["slug"]: e["slot"] for e in m15}
+            self.assertEqual(by_slug, {"fixed-app": "0 2 * * *", "bilingual-app": "17 11 * * *"})
+
+            # After fixed-app publishes 1 and bilingual-app publishes 1 ja today:
+            (root / "state" / "fixed-app" / "history.json").write_text(
+                json.dumps([{"target": "youtube", "published_at": today_ts, "post_id": "p1"}]),
+                encoding="utf-8",
+            )
+            (root / "state" / "bilingual-app" / "history.json").write_text(
+                json.dumps([{"target": "youtube", "language": "ja", "published_at": today_ts, "post_id": "ja-1"}]),
+                encoding="utf-8",
+            )
+            # At hour 15, both are caught up -> empty!
+            self.assertEqual(resolve_matrix_for_schedule(reg_path, utc_hour=15, catch_up=True, now=now), [])
+            # At hour 18, fixed-app's 16:00 slot is due; bilingual-app's order-3 17:00 slot is inactive at rate=2.
+            m18 = resolve_matrix_for_schedule(reg_path, utc_hour=18, catch_up=True, now=now)
+            self.assertEqual({e["slug"]: e["slot"] for e in m18}, {"fixed-app": "0 16 * * *"})
+            # At hour 23, bilingual-app's order-1 en 23:00 slot becomes due.
+            m23 = resolve_matrix_for_schedule(reg_path, utc_hour=23, catch_up=True, now=now)
+            self.assertEqual({e["slug"]: e["slot"] for e in m23}["bilingual-app"], "17 23 * * *")
+
 
 if __name__ == "__main__":
     unittest.main()

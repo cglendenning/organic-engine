@@ -2,9 +2,10 @@ name: Organic Hub Publisher
 
 on:
   schedule:
-    # Generic hourly dispatcher: reads per-app slot UTC hours dynamically from apps.json
-    # so onboarding a new app requires ONLY editing apps.json (zero workflow edits).
+    # Generic half-hourly dispatcher with catch-up resilience: reads per-app slot UTC hours
+    # dynamically from apps.json and catches up any overdue slot if GitHub Actions delays/drops a tick.
     - cron: '17 * * * *'
+    - cron: '47 * * * *'
   workflow_dispatch:
     inputs:
       app:
@@ -62,7 +63,7 @@ jobs:
           args=(--registry apps.json --resolve-matrix)
           if [ "$EVENT_NAME" = "schedule" ]; then
             utc_hour=$((10#$(date -u +%H)))
-            args+=(--utc-hour "$utc_hour")
+            args+=(--utc-hour "$utc_hour" --catch-up)
           elif [ -n "$INPUT_APP" ]; then
             args+=(--app "$INPUT_APP")
           fi

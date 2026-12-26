@@ -1193,6 +1193,7 @@ def main():
     parser.add_argument("--media-root", help="Optional override directory containing checked-out app media assets")
     parser.add_argument("--resolve-matrix", action="store_true", help="Print GitHub Actions matrix JSON for matching apps")
     parser.add_argument("--utc-hour", type=int, help="UTC hour (0-23) for hourly hub dispatcher matrix resolution")
+    parser.add_argument("--catch-up", action="store_true", help="Include overdue active slots from earlier today UTC with --resolve-matrix --utc-hour")
     parser.add_argument("--offline", action="store_true", help="Do not fetch remote release queue manifests")
     parser.add_argument("--app-root", "--game-root", dest="app_root", default=".")
     parser.add_argument("--marketing-dir", default="marketing")
@@ -1236,7 +1237,11 @@ def main():
     if args.resolve_matrix:
         reg_file = registry_path or str(Path(__file__).resolve().parent.parent / DEFAULT_REGISTRY_FILE)
         matrix = resolve_matrix_for_schedule(
-            reg_file, cron_expr=args.slot, app_slug=args.app, utc_hour=args.utc_hour
+            reg_file,
+            cron_expr=args.slot,
+            app_slug=args.app,
+            utc_hour=args.utc_hour,
+            catch_up=args.catch_up,
         )
         print(json.dumps({"include": matrix}))
         return

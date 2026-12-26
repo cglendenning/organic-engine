@@ -15,7 +15,7 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from engine import bot_status
+from engine import bot_history, bot_status
 from engine.analytics import count_remaining_stock
 from engine.clips import build_posts, titled
 from engine.config import load_json
@@ -264,6 +264,7 @@ def record(
     keep, stale = tidy_posted(load_json(path, {"posts": []})["posts"], pack["history"], now)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"posts": keep + posts}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    bot_history.add_run(pack, posts, now)
     delete_videos(stale, clip_repo)
     return posts
 

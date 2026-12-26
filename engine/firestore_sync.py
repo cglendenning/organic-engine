@@ -11,8 +11,9 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from engine.bot_history import bot_details
 from engine.dashboard import collect_dashboard_data
-from engine.registry import DEFAULT_REGISTRY_FILE
+from engine.registry import DEFAULT_REGISTRY_FILE, list_registered_apps, load_registered_pack
 
 FIRESTORE_SCOPE = "https://www.googleapis.com/auth/datastore"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -175,6 +176,7 @@ def sync_registry_to_firestore(
         "fleet": snapshot["fleet"],
         "volume": snapshot["volume"],
         "apps": snapshot["apps"],
+        "apps_in_setup": snapshot["apps_in_setup"],
         "top_posts": snapshot["top_posts"],
         "recent_posts": snapshot["recent_posts"],
     }
@@ -197,6 +199,20 @@ def sync_registry_to_firestore(
     }
 
 
+def sync_bot_details(registry_path, project_id=None, service_account_path=None):
+    """Write each gameplay bot's page for the iPhone app, switched-off apps included."""
+    account = load_service_account(path=service_account_path)
+    token = mint_service_account_token(account)
+    project = project_id or os.environ.get("FIREBASE_PROJECT_ID") or account["project_id"]
+    synced = []
+    for slug, cfg in list_registered_apps(registry_path, enabled_only=False):
+        if cfg.get("bot"):
+            pack = load_registered_pack(registry_path, slug, fetch_remote_queue=False, include_bot_posts=True)
+            write_firestore_document(project, f"organic_engine_feeds/{load_read_key()}-bot-{slug}", bot_details(pack), token)
+            synced.append(slug)
+    return synced
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sync Organic Engine registry state into Cloud Firestore")
     parser.add_argument("--registry", default=DEFAULT_REGISTRY_FILE)
@@ -209,6 +225,7 @@ def main():
         project_id=args.project_id,
         service_account_path=args.service_account,
     )
+    result["bots_synced"] = sync_bot_details(args.registry, args.project_id, args.service_account)
     print(json.dumps(result, indent=2))
 
 

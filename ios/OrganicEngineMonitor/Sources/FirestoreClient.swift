@@ -49,6 +49,24 @@ final class MonitorStore: ObservableObject {
         }
     }
 
+    /// GitHub serves clips as downloads, which the player cannot stream, so fetch the file first.
+    func downloadClip(_ clip: BotClip, from url: URL) async throws -> URL {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(clip.id).mp4")
+        if FileManager.default.fileExists(atPath: file.path) { return file }
+        let (download, response) = try await URLSession.shared.download(from: url)
+        let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200...299).contains(code) else {
+            throw NSError(domain: "Clip", code: code, userInfo: [NSLocalizedDescriptionKey: "The clip could not be downloaded (HTTP \(code))."])
+        }
+        try FileManager.default.moveItem(at: download, to: file)
+        return file
+    }
+
+    /// One bot's page, or nil when it has not been written yet.
+    func botDetail(_ slug: String) async throws -> BotDetail? {
+        try await document("\(readKey)-bot-\(slug)").map(FirestoreDecoder.decodeBotDetail)
+    }
+
     /// Returns nil when the document does not exist yet.
     private func document(_ name: String) async throws -> [String: Any]? {
         let url = URL(string: "https://firestore.googleapis.com/v1/projects/\(projectId)/databases/(default)/documents/organic_engine_feeds/\(name)")!

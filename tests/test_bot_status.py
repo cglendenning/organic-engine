@@ -61,6 +61,18 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(self._retry({"a": CRASHED}, attempt="3")[0], "")
 
 
+class IdleTests(unittest.TestCase):
+    APPS = {"a": {"bot": {}, "x": 1}, "b": {"bot": {"repo": "r"}}, "c": {"bot": {"repo": "r"}, "enabled": False}}
+
+    def test_checked_apps_with_enough_clips_say_so(self):
+        self.assertEqual(bot_status.idle_apps(self.APPS, {}), ["b"])
+        self.assertEqual(bot_status.idle_apps(self.APPS, {"b": 3}), [])
+
+    def test_a_named_app_is_reported_alone(self):
+        self.assertEqual(bot_status.idle_apps(self.APPS, {}, "c"), ["c"])
+        self.assertEqual(bot_status.idle_apps(self.APPS, {"c": 3}, "c"), [])
+
+
 class LiveTests(unittest.TestCase):
     def test_only_changes_are_reported(self):
         sent, texts, seen = [], iter(["one", "one", "two"]), threading.Event()

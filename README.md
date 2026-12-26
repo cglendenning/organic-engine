@@ -36,19 +36,16 @@ cglendenning/organic-engine/
     └── ci.yml                   # Registry lint + unit, safety, dashboard & render tests
 ```
 
-## Live Monitoring Web App
+## Cloud Firestore & Native iPhone Monitor App
 
-Inspect all registered apps in one browser dashboard (health, lint & safety posture, pace, queue runway, fleet alerts, top-performing hooks, persona breakdown, and recent publishes):
+Nothing runs locally. After every scheduled publish (`hub-publish.yml`) and nightly metrics sync (`hub-sync-metrics.yml`), GitHub Actions automatically syncs the full fleet snapshot into **Cloud Firestore** (`organic-engine-hub`) via [`engine/firestore_sync.py`](engine/firestore_sync.py).
 
-```bash
-python3 -m engine.dashboard --port 8787 --open
-```
-
-Export a self-contained static HTML snapshot:
-
-```bash
-python3 -m engine.dashboard --export monitor-snapshot.html
-```
+- **Native iOS App**: [`ios/OrganicEngineMonitor`](ios/OrganicEngineMonitor) (`com.cglendenning.organicengine`) — SwiftUI app with Overview, Apps, Learning (Thompson Sampling posteriors & objective/proxy status), and Activity (with 1-tap YouTube & YouTube Studio links).
+- **OTA Install Page**: Hosted permanently over HTTPS on Firebase Hosting at `https://organic-engine-hub.web.app/`.
+- **Manual Firestore Sync**:
+  ```bash
+  python3 -m engine.firestore_sync --registry apps.json
+  ```
 
 ## Registering a New App
 

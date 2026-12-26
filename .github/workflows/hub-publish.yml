@@ -175,6 +175,16 @@ jobs:
           fi
           python3 -m engine.publish "${args[@]}"
 
+      - name: Sync state to Cloud Firestore
+        if: always() && inputs.dry_run != true
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
+        run: |
+          if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            python3 -m engine.firestore_sync --registry apps.json
+          fi
+
       - name: Commit updated state and fleet status
         if: always() && inputs.dry_run != true
         env:

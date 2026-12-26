@@ -1,0 +1,395 @@
+import Foundation
+
+struct DashboardSnapshot: Identifiable {
+    let id = "snapshot"
+    let generatedAt: String
+    let summary: SummaryMetrics
+    let fleetAlerts: [String]
+    let fleetPauseAll: Bool
+    let fleetPauseReason: String?
+    let apps: [AppSnapshot]
+    let topPosts: [PostMetric]
+    let recentPosts: [RecentPost]
+}
+
+struct SummaryMetrics {
+    let totalApps: Int
+    let healthyApps: Int
+    let attentionApps: Int
+    let totalViews: Int
+    let totalLikes: Int
+    let totalComments: Int
+    let engagementRate: Double
+    let totalPublished: Int
+    let totalRemaining: Int
+}
+
+struct AppSnapshot: Identifiable {
+    var id: String { slug }
+    let slug: String
+    let name: String
+    let status: String
+    let mediaMode: String
+    let lintOk: Bool
+    let lintErrors: [String]
+    let channelIdConfigured: Bool
+    let channelId: String?
+    let repeatPolicy: String
+    let adaptivePace: Bool
+    let paceRate: Int
+    let paceCeiling: Int
+    let pacePaused: String?
+    let youtubeTodayUtc: Int
+    let youtubeDailyCap: Int
+    let stockTotal: Int
+    let stockPublished: Int
+    let stockRemaining: Int
+    let stockRunwayDays: Double
+    let stockByLanguage: [(String, Int)]
+    let views: Int
+    let likes: Int
+    let comments: Int
+    let avgViewPct: Double?
+    let retentionAvailable: Bool
+    let installsTotal: Int?
+    let nextPostId: String?
+    let nextPostPersona: String?
+    let learning: LearningSnapshot
+    let personas: [PersonaMetric]
+    let topPosts: [PostMetric]
+    let recentPosts: [RecentPost]
+    let incidents: [IncidentRecord]
+}
+
+struct LearningSnapshot {
+    let policy: String
+    let policyVersion: String
+    let configuredObjective: String
+    let activeObjective: String
+    let usingProxy: Bool
+    let modelType: String
+    let armGranularity: String
+    let eligiblePublicationCount: Int
+    let dataCompleteness: Double
+    let arms: [ArmPosterior]
+}
+
+struct ArmPosterior: Identifiable {
+    var id: String { "\(slug):\(armId)" }
+    let slug: String
+    let appName: String
+    let armId: String
+    let n: Int
+    let expectedReward: Double?
+    let uncertainty: Double?
+    let recentReward: Double?
+    let olderReward: Double?
+}
+
+struct PersonaMetric: Identifiable {
+    var id: String { "\(language):\(persona)" }
+    let language: String
+    let persona: String
+    let clipsLeft: Int
+    let views: Int
+    let likes: Int
+    let avgViewPct: Double?
+    let settledScore: Double?
+}
+
+struct PostMetric: Identifiable {
+    var id: String { "\(slug):\(postId)" }
+    let slug: String
+    let appName: String
+    let postId: String
+    let title: String
+    let persona: String
+    let views: Int
+    let likes: Int
+    let avgViewPct: Double?
+    let scoreMultiplier: Double
+    let url: String?
+    let studioUrl: String?
+}
+
+struct RecentPost: Identifiable {
+    var id: String { "\(slug):\(postId):\(publishedAt)" }
+    let slug: String
+    let appName: String
+    let postId: String
+    let title: String
+    let target: String
+    let publishedAt: String
+    let views: Int?
+    let avgViewPct: Double?
+    let url: String?
+    let studioUrl: String?
+}
+
+struct IncidentRecord: Identifiable {
+    var id: String { "\(at):\(problem)" }
+    let at: String
+    let rate: Int
+    let problem: String
+}
+
+// MARK: - Firestore REST Document Decoder
+
+enum FirestoreDecoder {
+    static func unwrap(_ raw: Any?) -> Any? {
+        guard let dict = raw as? [String: Any] else { return raw }
+        if dict["nullValue"] != nil { return nil }
+        if let v = dict["stringValue"] as? String { return v }
+        if let v = dict["booleanValue"] as? Bool { return v }
+        if let v = dict["integerValue"] as? String { return Int(v) ?? 0 }
+        if let v = dict["integerValue"] as? Int { return v }
+        if let v = dict["doubleValue"] as? Double { return v }
+        if let v = dict["doubleValue"] as? NSNumber { return v.doubleValue }
+        if let arr = dict["arrayValue"] as? [String: Any] {
+            let values = arr["values"] as? [Any] ?? []
+            return values.map { unwrap($0) as Any }
+        }
+        if let map = dict["mapValue"] as? [String: Any] {
+            let fields = map["fields"] as? [String: Any] ?? [:]
+            return unwrapFields(fields)
+        }
+        return nil
+    }
+
+    static func unwrapFields(_ fields: [String: Any]) -> [String: Any] {
+        var out: [String: Any] = [:]
+        for (k, v) in fields {
+            if let decoded = unwrap(v) {
+                out[k] = decoded
+            }
+        }
+        return out
+    }
+
+    static func intVal(_ obj: [String: Any], _ key: String, default fallback: Int = 0) -> Int {
+        if let i = obj[key] as? Int { return i }
+        if let d = obj[key] as? Double { return Int(d) }
+        if let s = obj[key] as? String, let i = Int(s) { return i }
+        return fallback
+    }
+
+    static func optInt(_ obj: [String: Any], _ key: String) -> Int? {
+        if let i = obj[key] as? Int { return i }
+        if let d = obj[key] as? Double { return Int(d) }
+        if let s = obj[key] as? String, let i = Int(s) { return i }
+        return nil
+    }
+
+    static func dblVal(_ obj: [String: Any], _ key: String, default fallback: Double = 0.0) -> Double {
+        if let d = obj[key] as? Double { return d }
+        if let i = obj[key] as? Int { return Double(i) }
+        if let s = obj[key] as? String, let d = Double(s) { return d }
+        return fallback
+    }
+
+    static func optDbl(_ obj: [String: Any], _ key: String) -> Double? {
+        if let d = obj[key] as? Double { return d }
+        if let i = obj[key] as? Int { return Double(i) }
+        if let s = obj[key] as? String, let d = Double(s) { return d }
+        return nil
+    }
+
+    static func strVal(_ obj: [String: Any], _ key: String, default fallback: String = "") -> String {
+        (obj[key] as? String) ?? fallback
+    }
+
+    static func optStr(_ obj: [String: Any], _ key: String) -> String? {
+        guard let s = obj[key] as? String, !s.isEmpty else { return nil }
+        return s
+    }
+
+    static func boolVal(_ obj: [String: Any], _ key: String, default fallback: Bool = false) -> Bool {
+        (obj[key] as? Bool) ?? fallback
+    }
+
+    static func decodeSnapshot(from document: [String: Any]) -> DashboardSnapshot? {
+        guard let rawFields = document["fields"] as? [String: Any] else { return nil }
+        let root = unwrapFields(rawFields)
+        let summaryObj = root["summary"] as? [String: Any] ?? [:]
+        let fleetObj = root["fleet"] as? [String: Any] ?? [:]
+        let fleetStateObj = fleetObj["state"] as? [String: Any] ?? [:]
+        let alerts = (fleetObj["alerts"] as? [Any])?.compactMap { $0 as? String } ?? []
+
+        let summary = SummaryMetrics(
+            totalApps: intVal(summaryObj, "total_apps"),
+            healthyApps: intVal(summaryObj, "healthy_apps"),
+            attentionApps: intVal(summaryObj, "attention_apps"),
+            totalViews: intVal(summaryObj, "total_views"),
+            totalLikes: intVal(summaryObj, "total_likes"),
+            totalComments: intVal(summaryObj, "total_comments"),
+            engagementRate: dblVal(summaryObj, "engagement_rate"),
+            totalPublished: intVal(summaryObj, "total_published"),
+            totalRemaining: intVal(summaryObj, "total_remaining")
+        )
+
+        let rawApps = root["apps"] as? [Any] ?? []
+        let apps: [AppSnapshot] = rawApps.compactMap { item in
+            guard let a = item as? [String: Any] else { return nil }
+            let slug = strVal(a, "slug")
+            let name = strVal(a, "name", default: slug)
+            let lint = a["lint"] as? [String: Any] ?? [:]
+            let safety = a["safety"] as? [String: Any] ?? [:]
+            let pace = a["pace"] as? [String: Any] ?? [:]
+            let stock = a["stock"] as? [String: Any] ?? [:]
+            let perf = a["performance"] as? [String: Any] ?? [:]
+            let learn = a["learning"] as? [String: Any] ?? [:]
+            let nextPost = a["next_post"] as? [String: Any]
+
+            let langMap = stock["by_language"] as? [String: Any] ?? [:]
+            let stockByLang = langMap.keys.sorted().map { k in (k, intVal(langMap, k)) }
+
+            let rawArms = learn["arms"] as? [Any] ?? []
+            let arms: [ArmPosterior] = rawArms.compactMap { r in
+                guard let m = r as? [String: Any] else { return nil }
+                return ArmPosterior(
+                    slug: slug,
+                    appName: name,
+                    armId: strVal(m, "arm_id"),
+                    n: intVal(m, "n"),
+                    expectedReward: optDbl(m, "expected_reward"),
+                    uncertainty: optDbl(m, "uncertainty"),
+                    recentReward: optDbl(m, "recent_reward"),
+                    olderReward: optDbl(m, "older_reward")
+                )
+            }
+
+            let learningSnap = LearningSnapshot(
+                policy: strVal(learn, "policy", default: "legacy"),
+                policyVersion: strVal(learn, "policy_version"),
+                configuredObjective: strVal(learn, "configured_objective", default: "downloads"),
+                activeObjective: strVal(learn, "active_objective", default: "views"),
+                usingProxy: boolVal(learn, "using_proxy", default: true),
+                modelType: strVal(learn, "model_type", default: "log_nig"),
+                armGranularity: strVal(learn, "arm_granularity", default: "archetype"),
+                eligiblePublicationCount: intVal(learn, "eligible_publication_count"),
+                dataCompleteness: dblVal(learn, "data_completeness"),
+                arms: arms
+            )
+
+            let personas: [PersonaMetric] = (a["personas"] as? [Any] ?? []).compactMap { p in
+                guard let m = p as? [String: Any] else { return nil }
+                return PersonaMetric(
+                    language: strVal(m, "language", default: "-"),
+                    persona: strVal(m, "persona", default: "default"),
+                    clipsLeft: intVal(m, "clips_left"),
+                    views: intVal(m, "views"),
+                    likes: intVal(m, "likes"),
+                    avgViewPct: optDbl(m, "avg_view_pct"),
+                    settledScore: optDbl(m, "settled_score")
+                )
+            }
+
+            let appTop: [PostMetric] = (a["top_posts"] as? [Any] ?? []).compactMap { p in
+                guard let m = p as? [String: Any] else { return nil }
+                return decodePostMetric(m, fallbackSlug: slug, fallbackApp: name)
+            }
+
+            let appRecent: [RecentPost] = (a["recent_posts"] as? [Any] ?? []).compactMap { p in
+                guard let m = p as? [String: Any] else { return nil }
+                return decodeRecentPost(m, fallbackSlug: slug, fallbackApp: name)
+            }
+
+            let incidents: [IncidentRecord] = (a["incidents"] as? [Any] ?? []).compactMap { inc in
+                guard let m = inc as? [String: Any] else { return nil }
+                return IncidentRecord(
+                    at: strVal(m, "at"),
+                    rate: intVal(m, "rate"),
+                    problem: strVal(m, "problem")
+                )
+            }
+
+            return AppSnapshot(
+                slug: slug,
+                name: name,
+                status: strVal(a, "status", default: "unknown"),
+                mediaMode: strVal(a, "media_mode", default: "unknown"),
+                lintOk: boolVal(lint, "ok", default: true),
+                lintErrors: (lint["errors"] as? [Any])?.compactMap { $0 as? String } ?? [],
+                channelIdConfigured: boolVal(safety, "channel_id_configured"),
+                channelId: optStr(safety, "channel_id"),
+                repeatPolicy: strVal(safety, "repeat_policy", default: "never"),
+                adaptivePace: boolVal(pace, "adaptive"),
+                paceRate: intVal(pace, "rate"),
+                paceCeiling: intVal(pace, "ceiling"),
+                pacePaused: optStr(pace, "paused"),
+                youtubeTodayUtc: intVal(pace, "youtube_today_utc"),
+                youtubeDailyCap: intVal(pace, "youtube_daily_cap"),
+                stockTotal: intVal(stock, "total"),
+                stockPublished: intVal(stock, "published"),
+                stockRemaining: intVal(stock, "remaining_total"),
+                stockRunwayDays: dblVal(stock, "runway_days"),
+                stockByLanguage: stockByLang,
+                views: intVal(perf, "views"),
+                likes: intVal(perf, "likes"),
+                comments: intVal(perf, "comments"),
+                avgViewPct: optDbl(perf, "avg_view_pct"),
+                retentionAvailable: boolVal(perf, "retention_available"),
+                installsTotal: optInt(perf, "installs_total"),
+                nextPostId: nextPost.flatMap { optStr($0, "id") },
+                nextPostPersona: nextPost.flatMap { optStr($0, "persona") },
+                learning: learningSnap,
+                personas: personas,
+                topPosts: appTop,
+                recentPosts: appRecent,
+                incidents: incidents
+            )
+        }
+
+        let topPosts: [PostMetric] = (root["top_posts"] as? [Any] ?? []).compactMap { item in
+            guard let m = item as? [String: Any] else { return nil }
+            return decodePostMetric(m, fallbackSlug: strVal(m, "slug"), fallbackApp: strVal(m, "app_name"))
+        }
+
+        let recentPosts: [RecentPost] = (root["recent_posts"] as? [Any] ?? []).compactMap { item in
+            guard let m = item as? [String: Any] else { return nil }
+            return decodeRecentPost(m, fallbackSlug: strVal(m, "slug"), fallbackApp: strVal(m, "app_name"))
+        }
+
+        return DashboardSnapshot(
+            generatedAt: strVal(root, "generated_at"),
+            summary: summary,
+            fleetAlerts: alerts,
+            fleetPauseAll: boolVal(fleetStateObj, "pause_all"),
+            fleetPauseReason: optStr(fleetStateObj, "pause_reason"),
+            apps: apps,
+            topPosts: topPosts,
+            recentPosts: recentPosts
+        )
+    }
+
+    private static func decodePostMetric(_ m: [String: Any], fallbackSlug: String, fallbackApp: String) -> PostMetric {
+        PostMetric(
+            slug: strVal(m, "slug", default: fallbackSlug),
+            appName: strVal(m, "app_name", default: fallbackApp),
+            postId: strVal(m, "post_id"),
+            title: strVal(m, "title"),
+            persona: strVal(m, "persona", default: "-"),
+            views: intVal(m, "views"),
+            likes: intVal(m, "likes"),
+            avgViewPct: optDbl(m, "avg_view_pct"),
+            scoreMultiplier: dblVal(m, "score_multiplier", default: 1.0),
+            url: optStr(m, "url"),
+            studioUrl: optStr(m, "studio_url")
+        )
+    }
+
+    private static func decodeRecentPost(_ m: [String: Any], fallbackSlug: String, fallbackApp: String) -> RecentPost {
+        RecentPost(
+            slug: strVal(m, "slug", default: fallbackSlug),
+            appName: strVal(m, "app_name", default: fallbackApp),
+            postId: strVal(m, "post_id"),
+            title: strVal(m, "title"),
+            target: strVal(m, "target"),
+            publishedAt: strVal(m, "published_at"),
+            views: optInt(m, "views"),
+            avgViewPct: optDbl(m, "avg_view_pct"),
+            url: optStr(m, "url"),
+            studioUrl: optStr(m, "studio_url")
+        )
+    }
+}

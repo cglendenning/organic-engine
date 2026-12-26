@@ -421,11 +421,12 @@
         "id_tag_prefix": "organic-id:"
       },
       "store_links": {
-        "ios": "https://apps.apple.com/us/app/id1399835710"
+        "ios": "https://apps.apple.com/us/app/id1399835710",
+        "android": "https://play.google.com/store/apps/details?id=com.tgts.skyvortex"
       },
       "brand": {
         "title": "SKY SWIRL",
-        "cta": "FREE ON THE APP STORE",
+        "cta": "FREE ON IOS & ANDROID",
         "search_cta": "TAP CHANNEL FOR DOWNLOAD LINK",
         "default_badge": "PLAY FREE NOW",
         "bg": "#05070F",

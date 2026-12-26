@@ -1,0 +1,39 @@
+name: Posting Timer
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Restarts the timer if it ever stops. GitHub skips most scheduled ticks, so posting does not depend on this.
+    - cron: '43 * * * *'
+
+permissions:
+  actions: write
+
+# One timer runs and at most one waits behind it, so restarts never stack up.
+concurrency:
+  group: posting-timer
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # This environment holds the job for 30 minutes before it starts, without using a machine.
+    environment: posting-timer
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start the next timer
+        run: gh workflow run posting-timer.yml --ref main
+
+      - name: Publish what is due
+        if: always()
+        run: gh workflow run hub-publish.yml --ref main -f app=all -f due_only=true
+
+      - name: Record new clips every two hours
+        if: always()
+        run: |
+          if [ $((10#$(date -u +%H) % 2)) -eq 0 ] && [ $((10#$(date -u +%M))) -lt 31 ]; then
+            gh workflow run record-gameplay.yml --ref main -f app=all
+          fi

@@ -60,6 +60,10 @@ python3 -m engine.publish --registry apps.json --app <slug> --status
 python3 -m engine.publish --registry apps.json --app <slug> --check
 ```
 
+## Posting Timer
+
+`posting-timer.yml` starts the publisher every 30 minutes for whatever is due, starts the gameplay bots every two hours, then starts itself again. It exists because GitHub skips most scheduled runs. The 30 minutes come from the wait timer on the `posting-timer` environment, which uses no machine time. To stop it, disable the workflow in the Actions tab.
+
 ## Gameplay Bots
 
 `record-gameplay.yml` runs every two hours on a free GitHub Mac. For each enabled app that is short of fresh clips, it plays the game, renders finished Shorts, stores them in this repo's `gameplay-clips` release and queues them in `queues/bot/<slug>.json`. Posted videos are deleted after a day.

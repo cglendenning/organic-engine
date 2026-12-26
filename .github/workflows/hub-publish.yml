@@ -11,6 +11,11 @@ on:
         description: Registered app slug from apps.json (e.g. tread-shred, neon-connect, or all)
         required: true
         default: 'all'
+      due_only:
+        description: Publish only what is due, like a scheduled run
+        required: false
+        type: boolean
+        default: false
       post_id:
         description: Optional specific post id
         required: false
@@ -58,9 +63,10 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
           INPUT_APP: ${{ inputs.app }}
+          DUE_ONLY: ${{ inputs.due_only }}
         run: |
           args=(--registry apps.json --resolve-matrix)
-          if [ "$EVENT_NAME" = "schedule" ]; then
+          if [ "$EVENT_NAME" = "schedule" ] || [ "$DUE_ONLY" = "true" ]; then
             utc_hour=$((10#$(date -u +%H)))
             args+=(--utc-hour "$utc_hour" --catch-up)
           elif [ -n "$INPUT_APP" ]; then

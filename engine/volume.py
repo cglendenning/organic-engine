@@ -149,7 +149,9 @@ def _find_constraint(config, queue, history, posted_items, publish_times, pace_s
     top = pace_cfg["rates"][-1]
     if rate >= top:
         return _constraint(
-            "top_pace", "This channel is at its top pace", f"It posts {rate} a day, the most this engine allows.",
+            "top_pace", "This channel is at its top pace",
+            f"It posts {rate} a day. YouTube bans high volumes of similar clips made with automated tools, and losing one "
+            "channel can cost all of them.",
             "Add a second platform for this app.",
         )
 

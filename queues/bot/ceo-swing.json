@@ -835,6 +835,50 @@
    "release_asset": "bot-ceo-swing-34-014.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine"
+  },
+  {
+   "language": "en",
+   "persona": "commuter-arcade",
+   "hook_angle": "clean-landscape-hud",
+   "description": "Or search \"Skyline CEO\" on the App Store / Google Play.\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+   "tags": [
+    "Skyline CEO",
+    "Suit and Swing",
+    "rope swing game",
+    "physics arcade",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+   "id": "bot-ceo-swing-36-001",
+   "template_id": "commuter-smooth-landscape-05",
+   "title": "Clean arcade gameplay with zero screen clutter - Level 19 #Shorts",
+   "character": "woman",
+   "release_asset": "bot-ceo-swing-36-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine"
+  },
+  {
+   "language": "en",
+   "persona": "ragdoll-spectacle",
+   "hook_angle": "raised-fist-grip-launch",
+   "description": "Or search \"Skyline CEO\" on the App Store / Google Play.\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+   "tags": [
+    "Skyline CEO",
+    "Suit and Swing",
+    "rope swing game",
+    "physics arcade",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+   "id": "bot-ceo-swing-36-002",
+   "template_id": "ragdoll-midair-pose-05",
+   "title": "Suit flying through the skyline like a superhero - Level 18 #Shorts",
+   "character": "woman",
+   "release_asset": "bot-ceo-swing-36-002.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine"
   }
  ]
 }

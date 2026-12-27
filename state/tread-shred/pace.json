@@ -2,7 +2,7 @@
   "schema_version": 1,
   "rate": 4,
   "since": "2026-12-26T18:55:52.823124+00:00",
-  "ceiling": 24,
+  "ceiling": 4,
   "paused": null,
   "long_uploads": "allowed",
   "posts": [
@@ -40,6 +40,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-27T16:34:53.407385+00:00"
+    },
+    {
+      "video_id": "BbWuZSUtoZY",
+      "post_id": "desert-alpine-biomes-15s",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-27T22:38:40.758649+00:00"
     }
   ],
   "handled": [],

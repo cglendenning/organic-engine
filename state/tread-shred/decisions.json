@@ -112,5 +112,38 @@
     "reason": "thompson_sample",
     "video_id": "N-rJVEYUTXw",
     "publication_id": "yt:N-rJVEYUTXw"
+  },
+  {
+    "decision_id": "c5400fb9-a4f8-4b2b-859f-bd025c8a3230",
+    "decided_at": "2026-12-27T22:38:40.758649+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "candidate_arms": [
+      "ad-hating-buyer",
+      "arcade-nostalgia",
+      "commuter-traveler",
+      "hardcore-competitor",
+      "upgrade-grinder",
+      "visual-spectacle"
+    ],
+    "sampled_scores": {
+      "ad-hating-buyer": 3.709874,
+      "arcade-nostalgia": 3.919312,
+      "commuter-traveler": 1.835136,
+      "hardcore-competitor": 5.158058,
+      "upgrade-grinder": 4.046553,
+      "visual-spectacle": 5.205699
+    },
+    "chosen_arm": "visual-spectacle",
+    "chosen_post_id": "desert-alpine-biomes-15s",
+    "reason": "thompson_sample",
+    "video_id": "BbWuZSUtoZY",
+    "publication_id": "yt:BbWuZSUtoZY"
   }
 ]

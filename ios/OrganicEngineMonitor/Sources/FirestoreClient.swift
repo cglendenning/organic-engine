@@ -12,6 +12,9 @@ final class MonitorStore: ObservableObject {
     @Published var bots: [BotStatus] = []
     @Published var clicks: DownloadClicks?
     private var ledger = ClickLedger()
+    @Published private(set) var postList = PostList()
+    @Published private(set) var postsError: String?
+    private var loadingPosts = false
     @Published var isLoading = false
     @Published var errorMessage: String?
     /// What a refresh is doing right now, in words, and briefly how it ended.
@@ -42,6 +45,21 @@ final class MonitorStore: ObservableObject {
         Task {
             try? await Task.sleep(nanoseconds: 3_000_000_000)
             if refreshNote == last { refreshNote = nil }
+        }
+    }
+
+    /// Fetches the next page of posts. `fromTop` starts the list again with fresh view counts.
+    func loadPosts(fromTop: Bool = false) async {
+        guard !loadingPosts, fromTop || postList.hasMore else { return }
+        loadingPosts = true
+        defer { loadingPosts = false }
+        do {
+            var list = fromTop ? PostList() : postList
+            list.add(FirestoreDecoder.decodePostPage(from: try await document("\(readKey)-posts-\(list.pagesLoaded)") ?? [:]))
+            postList = list
+            postsError = nil
+        } catch {
+            postsError = error.localizedDescription
         }
     }
 

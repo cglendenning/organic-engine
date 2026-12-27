@@ -18,8 +18,8 @@ struct ContentView: View {
             AppsTab()
                 .tabItem { Label("Apps", systemImage: "square.grid.2x2.fill") }
 
-            ActivityTab()
-                .tabItem { Label("Activity", systemImage: "play.rectangle.on.rectangle.fill") }
+            PostsTab()
+                .tabItem { Label("Posts", systemImage: "play.rectangle.on.rectangle.fill") }
         }
         .tint(accentTeal)
     }
@@ -27,8 +27,11 @@ struct ContentView: View {
 
 private extension View {
     /// Pull down to refresh, with a line at the top saying what is being refreshed.
-    func pullToRefresh(_ store: MonitorStore) -> some View {
-        refreshable { await store.refresh(pulled: true) }
+    func pullToRefresh(_ store: MonitorStore, also reload: @escaping () async -> Void = {}) -> some View {
+        refreshable {
+            await store.refresh(pulled: true)
+            await Task { await reload() }.value
+        }
             .safeAreaInset(edge: .top, spacing: 0) {
                 if let note = store.refreshNote {
                     HStack(spacing: 8) {
@@ -216,44 +219,56 @@ struct AppDetailView: View {
     }
 }
 
-// MARK: - Activity Tab
+// MARK: - Posts Tab
 
-struct ActivityTab: View {
+struct PostsTab: View {
     @EnvironmentObject var store: MonitorStore
 
     var body: some View {
         NavigationStack {
             List {
-                if let snap = store.snapshot {
-                    Section {
-                        ForEach(snap.recentPosts) { post in
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(post.title).font(.subheadline)
-                                Text("\(post.appName) • \(post.viewsText)").font(.caption).foregroundStyle(.secondary)
-                                HStack(spacing: 16) {
-                                    if let u = post.url, let url = URL(string: u) {
-                                        Link("Open", destination: url).font(.caption).foregroundStyle(accentTeal)
-                                    }
-                                    if let s = post.studioUrl, let url = URL(string: s) {
-                                        Link("Studio", destination: url).font(.caption).foregroundStyle(amberColor)
-                                    }
-                                }
-                            }
-                            .padding(.vertical, 2)
-                            .listRowBackground(cardColor)
-                        }
-                    } header: {
-                        Text("Recent Publishes")
-                    } footer: {
-                        Text("YouTube does not say which video a download click came from, so conversion is per game, on the Apps tab.")
-                    }
+                if let problem = store.postsError {
+                    AlertBanner(title: "Posts could not load", message: problem, isError: true)
                 }
+                Section {
+                    ForEach(store.postList.posts) { PostRow(post: $0) }
+                    if store.postList.hasMore, store.postsError == nil {
+                        ProgressView()
+                            .frame(maxWidth: .infinity)
+                            // Scrolling this row away cancels its task, so the request runs in a separate one.
+                            .task(id: store.postList.pagesLoaded) { await Task { await store.loadPosts() }.value }
+                    }
+                } header: {
+                    Text("\(store.postList.total) posts, most viewed first")
+                }
+                .listRowBackground(cardColor)
             }
             .scrollContentBackground(.hidden)
             .background(bgColor.ignoresSafeArea())
-            .navigationTitle("Activity")
-            .pullToRefresh(store)
+            .navigationTitle("Posts")
+            .pullToRefresh(store) { await store.loadPosts(fromTop: true) }
         }
+    }
+}
+
+private struct PostRow: View {
+    let post: RecentPost
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(post.title).font(.subheadline)
+            Text(post.appName).font(.caption).foregroundStyle(.secondary)
+            Text("\(post.viewsText) • YouTube gives no conversion per post").font(.caption).foregroundStyle(.secondary)
+            HStack(spacing: 16) {
+                if let u = post.url, let url = URL(string: u) {
+                    Link("Open", destination: url).font(.caption).foregroundStyle(accentTeal)
+                }
+                if let s = post.studioUrl, let url = URL(string: s) {
+                    Link("Studio", destination: url).font(.caption).foregroundStyle(amberColor)
+                }
+            }
+        }
+        .padding(.vertical, 2)
     }
 }
 

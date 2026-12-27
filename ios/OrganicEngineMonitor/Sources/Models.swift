@@ -238,6 +238,7 @@ struct LearningSnapshot {
     let armGranularity: String
     let eligiblePublicationCount: Int
     let dataCompleteness: Double
+    let scoreAfterHours: Int
     let nextScoreAt: String?
 
     /// What the engine is doing now when it picks the next clip.
@@ -250,7 +251,7 @@ struct LearningSnapshot {
         guard policy == "thompson" else { return "Clips are picked without learning from results." }
         let measure = usingProxy ? "views" : "installs"
         guard eligiblePublicationCount > 0 else {
-            return "Every style is getting a turn. A clip is scored on its \(measure) 7 days after it goes up. After the first score, the engine starts posting more of what wins."
+            return "Every style is getting a turn. A clip is scored on its \(measure) \(scoreAfterHours) hours after it goes up. After the first score, the engine starts posting more of what wins."
         }
         return "Clips scored so far: \(eligiblePublicationCount), on their \(measure). Styles that score higher get more of the posts."
     }
@@ -563,6 +564,7 @@ enum FirestoreDecoder {
                 armGranularity: strVal(learn, "arm_granularity", default: "archetype"),
                 eligiblePublicationCount: intVal(learn, "eligible_publication_count"),
                 dataCompleteness: dblVal(learn, "data_completeness"),
+                scoreAfterHours: intVal(learn, "score_after_hours", default: 24),
                 nextScoreAt: optStr(learn, "next_score_at")
             )
 

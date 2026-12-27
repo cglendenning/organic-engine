@@ -132,13 +132,10 @@
       "learning": {
         "policy": "thompson",
         "objective": "downloads",
-        "proxy_objective": "retention_weighted_views",
+        "proxy_objective": "views",
         "arm_granularity": "auto",
-        "checkpoints_hours": [
-          48,
-          168
-        ],
-        "mature_checkpoint": "7d",
+        "checkpoints_hours": [24],
+        "mature_checkpoint": "24h",
         "cold_start_min_per_arm": 1,
         "exploration_floor": 0.1,
         "discount": 0.95,
@@ -241,13 +238,10 @@
       "learning": {
         "policy": "thompson",
         "objective": "downloads",
-        "proxy_objective": "retention_weighted_views",
+        "proxy_objective": "views",
         "arm_granularity": "auto",
-        "checkpoints_hours": [
-          48,
-          168
-        ],
-        "mature_checkpoint": "7d",
+        "checkpoints_hours": [24],
+        "mature_checkpoint": "24h",
         "cold_start_min_per_arm": 1,
         "exploration_floor": 0.1,
         "discount": 0.95,
@@ -394,13 +388,10 @@
       "learning": {
         "policy": "thompson",
         "objective": "downloads",
-        "proxy_objective": "retention_weighted_views",
+        "proxy_objective": "views",
         "arm_granularity": "auto",
-        "checkpoints_hours": [
-          48,
-          168
-        ],
-        "mature_checkpoint": "7d",
+        "checkpoints_hours": [24],
+        "mature_checkpoint": "24h",
         "cold_start_min_per_arm": 1,
         "exploration_floor": 0.1,
         "discount": 0.95,
@@ -470,13 +461,10 @@
       "learning": {
         "policy": "thompson",
         "objective": "downloads",
-        "proxy_objective": "retention_weighted_views",
+        "proxy_objective": "views",
         "arm_granularity": "auto",
-        "checkpoints_hours": [
-          48,
-          168
-        ],
-        "mature_checkpoint": "7d",
+        "checkpoints_hours": [24],
+        "mature_checkpoint": "24h",
         "cold_start_min_per_arm": 1,
         "exploration_floor": 0.1,
         "discount": 0.95,
@@ -570,13 +558,10 @@
       "learning": {
         "policy": "thompson",
         "objective": "downloads",
-        "proxy_objective": "retention_weighted_views",
+        "proxy_objective": "views",
         "arm_granularity": "auto",
-        "checkpoints_hours": [
-          48,
-          168
-        ],
-        "mature_checkpoint": "7d",
+        "checkpoints_hours": [24],
+        "mature_checkpoint": "24h",
         "cold_start_min_per_arm": 1,
         "exploration_floor": 0.1,
         "discount": 0.95,

@@ -602,9 +602,14 @@ def select_post_with_learning(
     else:
         # Thompson Sampling with cold-start protection and exploration floor
         min_exp = learning_cfg["cold_start_min_per_arm"]
+        # A result takes days to mature. Count posts still waiting for one, or a new arm would take every post until then.
+        posted_by_arm = {}
+        for p in posts:
+            arm = arm_id_for_post(p, granularity=granularity)
+            posted_by_arm[arm] = posted_by_arm.get(arm, 0) + posted_counts.get(p["id"], 0)
         underexposed = [
             arm for arm in candidate_arms
-            if int((arm_states.get(arm) or {}).get("n", 0)) < min_exp
+            if max(int((arm_states.get(arm) or {}).get("n", 0)), posted_by_arm[arm]) < min_exp
         ]
         if underexposed:
             chosen_arm = rand.choice(underexposed)

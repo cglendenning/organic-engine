@@ -266,8 +266,8 @@ struct LearningTab: View {
                                 HStack {
                                     Text(app.name).font(.headline)
                                     Spacer()
-                                    Text(app.learning.policy.uppercased())
-                                        .font(.caption.bold().monospaced())
+                                    Text(app.learning.stage)
+                                        .font(.caption.bold())
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 3)
                                         .background(accentTeal.opacity(0.2))
@@ -275,12 +275,8 @@ struct LearningTab: View {
                                         .clipShape(Capsule())
                                 }
 
-                                Text("Objective: \(app.learning.configuredObjective) • Active: \(app.learning.activeObjective)\(app.learning.usingProxy ? " (proxy)" : "") • Model: \(app.learning.modelType)")
+                                Text(app.learning.explanation)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
-
-                                Text("Mature 7d observations: \(app.learning.eligiblePublicationCount) • Arms: \(app.learning.armGranularity)")
-                                    .font(.caption.monospaced())
                                     .foregroundStyle(.secondary)
 
                                 Divider()
@@ -289,7 +285,7 @@ struct LearningTab: View {
                                     HStack {
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(arm.armId).font(.subheadline.bold().monospaced())
-                                            Text("Mature N=\(arm.n)").font(.caption).foregroundStyle(.secondary)
+                                            Text("Posts scored: \(arm.n)").font(.caption).foregroundStyle(.secondary)
                                         }
                                         Spacer()
                                         VStack(alignment: .trailing, spacing: 2) {
@@ -475,7 +471,7 @@ struct AppSummaryCard: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(app.name).font(.headline)
-                    Text("\(app.views) views • \(app.paceRate)/day • \(app.learning.policy)")
+                    Text("\(app.views) views • \(app.paceRate)/day • \(app.learning.stage)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

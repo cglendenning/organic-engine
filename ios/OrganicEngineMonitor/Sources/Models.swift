@@ -181,6 +181,21 @@ struct LearningSnapshot {
     let eligiblePublicationCount: Int
     let dataCompleteness: Double
     let arms: [ArmPosterior]
+
+    /// What the engine is doing now when it picks the next clip.
+    var stage: String {
+        guard policy == "thompson" else { return "Not learning" }
+        return eligiblePublicationCount == 0 ? "Testing every style" : "Favoring winners"
+    }
+
+    var explanation: String {
+        guard policy == "thompson" else { return "Clips are picked without learning from results." }
+        let measure = usingProxy ? "views, because installs per post are not measured" : "installs per post"
+        let results = eligiblePublicationCount == 0
+            ? "No results yet. Each post is scored 7 days after it goes up."
+            : "Posts scored so far: \(eligiblePublicationCount). Each is scored 7 days after it goes up."
+        return "Learning from \(measure). \(results)"
+    }
 }
 
 struct ArmPosterior: Identifiable {

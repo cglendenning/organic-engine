@@ -2,7 +2,7 @@
   "schema_version": 1,
   "rate": 4,
   "since": "2026-12-26T18:55:00.179216+00:00",
-  "ceiling": 24,
+  "ceiling": 4,
   "paused": null,
   "long_uploads": "eligible",
   "posts": [
@@ -47,6 +47,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-27T16:34:10.767348+00:00"
+    },
+    {
+      "video_id": "YVPNG6FQvFQ",
+      "post_id": "bot-neon-connect-10-003",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-27T22:37:40.211615+00:00"
     }
   ],
   "handled": [],

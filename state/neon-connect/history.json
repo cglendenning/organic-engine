@@ -70,5 +70,17 @@
     "url": "https://youtube.com/shorts/dlk-DMINOO0",
     "video_id": "dlk-DMINOO0",
     "published_at": "2026-12-27T16:34:10.767348+00:00"
+  },
+  {
+    "post_id": "bot-neon-connect-10-003",
+    "persona": "brain",
+    "hook_angle": null,
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/YVPNG6FQvFQ",
+    "video_id": "YVPNG6FQvFQ",
+    "published_at": "2026-12-27T22:37:40.211615+00:00"
   }
 ]

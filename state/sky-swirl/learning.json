@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "sky-swirl",
-  "updated_at": "2026-12-27T03:27:08.207805+00:00",
+  "updated_at": "2026-12-27T04:28:34.150473+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,7 +13,7 @@
   "mature_checkpoint": "7d",
   "discount": 0.95,
   "eligible_publication_count": 0,
-  "total_youtube_publications": 1,
+  "total_youtube_publications": 2,
   "missing_observations": 0,
   "data_completeness": 0.0,
   "arms": {

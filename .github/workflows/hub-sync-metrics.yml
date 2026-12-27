@@ -9,12 +9,20 @@ on:
         description: Registered app slug from apps.json (or all)
         required: false
         default: 'all'
+  # The publisher calls this after posting, so counts stay current without two runs competing.
+  workflow_call:
+    inputs:
+      older_than_minutes:
+        description: Count only apps last counted at least this long ago
+        type: number
+        default: 0
 
 permissions:
   contents: write
 
 concurrency:
-  group: organic-hub
+  # A called run already sits inside the publisher's turn, so it must not wait for that same group.
+  group: ${{ github.workflow == 'Organic Hub Metrics Sync' && 'organic-hub' || format('views-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
@@ -33,8 +41,9 @@ jobs:
       - id: pick
         env:
           INPUT_APP: ${{ inputs.app || 'all' }}
+          OLDER_THAN: ${{ inputs.older_than_minutes || 0 }}
         run: |
-          matrix=$(python3 -m engine.publish --registry apps.json --app "$INPUT_APP" --resolve-matrix)
+          matrix=$(python3 -m engine.publish --registry apps.json --app "$INPUT_APP" --resolve-matrix --views-older-than "$OLDER_THAN")
           has_apps=$(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print("true" if d.get("include") else "false")' "$matrix")
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "has_apps=$has_apps" >> "$GITHUB_OUTPUT"

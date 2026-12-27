@@ -233,6 +233,8 @@ struct RecentPost: Identifiable {
     let avgViewPct: Double?
     let url: String?
     let studioUrl: String?
+
+    var viewsText: String { views.map { "\($0) views" } ?? "Views not counted yet" }
 }
 
 struct IncidentRecord: Identifiable {

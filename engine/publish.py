@@ -1227,6 +1227,8 @@ def main():
     parser.add_argument("--media-root", help="Optional override directory containing checked-out app media assets")
     parser.add_argument("--resolve-matrix", action="store_true", help="Print GitHub Actions matrix JSON for matching apps")
     parser.add_argument("--utc-hour", type=int, help="UTC hour (0-23) for hourly hub dispatcher matrix resolution")
+    parser.add_argument("--views-older-than", type=parse_non_negative_int, metavar="MINUTES",
+                        help="With --resolve-matrix, only apps whose YouTube counts are at least this old")
     parser.add_argument("--catch-up", action="store_true", help="Include overdue active slots from earlier today UTC with --resolve-matrix --utc-hour")
     parser.add_argument("--offline", action="store_true", help="Do not fetch remote release queue manifests")
     parser.add_argument("--app-root", "--game-root", dest="app_root", default=".")
@@ -1278,6 +1280,7 @@ def main():
             app_slug=args.app,
             utc_hour=args.utc_hour,
             catch_up=args.catch_up,
+            views_older_than=args.views_older_than,
         )
         print(json.dumps({"include": matrix}))
         return

@@ -503,6 +503,24 @@
    "release_asset": "bot-squeaky-movers-30-003.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine"
+  },
+  {
+   "id": "bot-squeaky-movers-36-001",
+   "level": 50,
+   "language": "en",
+   "persona": "satisfying",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "308 blocks, one tidy room - Level 50 #Shorts",
+   "description": "308 blocks, carried home by very small movers.\n\nSqueaky Movers is a cozy puzzle game for iPhone and Android.\n\n#cozygames #satisfying #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-36-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine"
   }
  ]
 }

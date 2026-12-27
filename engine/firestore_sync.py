@@ -8,10 +8,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from engine.bot_history import bot_details
+from engine.clicks import WINDOW_DAYS, open_store_links, read_clicks, summarize_clicks
 from engine.dashboard import collect_dashboard_data
 from engine.registry import DEFAULT_REGISTRY_FILE, list_registered_apps, load_registered_pack
 
@@ -213,6 +214,21 @@ def sync_bot_details(registry_path, project_id=None, service_account_path=None):
     return synced
 
 
+def sync_clicks(registry_path, project_id=None, service_account_path=None, now=None):
+    """Tell the download page which stores each game is in, and the iPhone app how many download clicks came."""
+    account = load_service_account(path=service_account_path)
+    token = mint_service_account_token(account)
+    project = project_id or os.environ.get("FIREBASE_PROJECT_ID") or account["project_id"]
+    apps = list_registered_apps(registry_path, enabled_only=True)
+    write_firestore_document(project, "organic_engine_links/games", open_store_links(apps), token)
+    now = now or datetime.now(timezone.utc)
+    counts = read_clicks(project, token, now.date() - timedelta(days=2 * WINDOW_DAYS))
+    clicks = summarize_clicks(counts, {slug: app["name"] for slug, app in apps}, now.date())
+    write_firestore_document(
+        project, f"organic_engine_feeds/{load_read_key()}-clicks", {**clicks, "measured_at": now.isoformat()}, token)
+    return clicks["this_week"]
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sync Organic Engine registry state into Cloud Firestore")
     parser.add_argument("--registry", default=DEFAULT_REGISTRY_FILE)
@@ -226,6 +242,7 @@ def main():
         service_account_path=args.service_account,
     )
     result["bots_synced"] = sync_bot_details(args.registry, args.project_id, args.service_account)
+    result["download_clicks_this_week"] = sync_clicks(args.registry, args.project_id, args.service_account)
     print(json.dumps(result, indent=2))
 
 

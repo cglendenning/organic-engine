@@ -3,33 +3,22 @@
     "rules": "firestore.rules"
   },
   "hosting": {
+    "site": "tgtsgames",
     "public": "public",
     "ignore": [
       "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
+      "**/.*"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
     ],
     "headers": [
       {
-        "source": "**/*.plist",
+        "source": "**",
         "headers": [
-          {
-            "key": "Content-Type",
-            "value": "application/xml"
-          },
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
-      },
-      {
-        "source": "**/*.ipa",
-        "headers": [
-          {
-            "key": "Content-Type",
-            "value": "application/octet-stream"
-          },
           {
             "key": "Cache-Control",
             "value": "no-cache"

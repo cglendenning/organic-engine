@@ -66,7 +66,7 @@ from engine.pace import (
     resume_pace,
     step_back,
 )
-from engine.store import with_channel_route, with_store_pages
+from engine.store import screen_route, with_channel_route, with_store_pages
 from engine.volume import footage_hold, footage_hold_note
 from engine.youtube import (
     DEFAULT_ID_TAG_PREFIX,
@@ -237,6 +237,15 @@ def build_youtube_client(slug):
         client_secret=creds["client_secret"],
         refresh_token=creds["refresh_token"],
     )
+
+
+def _with_route_on_screen(pack, post, video_path, temp_dir):
+    """The video to upload to YouTube: it says how to get the game the whole time, once the channel has its link."""
+    lines = screen_route(_youtube_config(pack).get("linked_handle"), _resolve_post_language(pack, post))
+    if not lines:
+        return video_path
+    from engine.render import stamp_route
+    return stamp_route(video_path, lines, Path(temp_dir) / f"{post['id']}-route.mp4")
 
 
 def _youtube_description(pack, post):
@@ -1071,7 +1080,7 @@ def execute_publish(
             else:
                 try:
                     youtube_url, video_id, yt_video = upload_to_youtube(
-                        pack, slug, post, video_path, privacy,
+                        pack, slug, post, _with_route_on_screen(pack, post, video_path, temp_dir), privacy,
                         youtube_client=yt_client,
                         language=effective_language,
                     )

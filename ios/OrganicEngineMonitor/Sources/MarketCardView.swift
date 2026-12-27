@@ -77,12 +77,14 @@ private struct MarketMoveView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("The one thing to do").font(.title3.bold())
             VStack(alignment: .leading, spacing: 6) {
-                Text(move.target).font(.caption.bold()).foregroundStyle(accentTeal)
+                Text("What's holding you back: \(move.constraint)").font(.caption.bold()).foregroundStyle(amberColor)
+                Text(move.diagnosis).font(.subheadline)
+                Text(move.target).font(.caption.bold()).foregroundStyle(accentTeal).padding(.top, 6)
                 Text(move.headline).font(.headline)
                 Text(move.why).font(.subheadline).foregroundStyle(.secondary)
                 Text(move.footnote).font(.caption).foregroundStyle(move.isWeak ? amberColor : .secondary)
             }
-            Text("What it must have").font(.headline).padding(.top, 4)
+            Text(move.partsTitle).font(.headline).padding(.top, 4)
             ForEach(move.attributes) { attribute in
                 VStack(alignment: .leading, spacing: 3) {
                     Text(attribute.name).font(.caption.bold()).foregroundStyle(accentTeal)
@@ -92,6 +94,20 @@ private struct MarketMoveView: View {
             }
             Text("Prove it first").font(.headline).padding(.top, 4)
             Text(move.proof).font(.subheadline)
+            DisclosureGroup("What else was considered") {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(move.considered) { other in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(other.option).font(.caption.bold())
+                            Text(other.lost).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 6)
+            }
+            .font(.caption)
+            .tint(accentTeal)
             MarketSources(sources: move.sources)
         }
     }

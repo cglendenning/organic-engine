@@ -108,6 +108,13 @@ def reviews(app_id, get=fetch):
             for e in entries if "im:rating" in e]
 
 
+def play_downloads(package, get=fetch):
+    """The download band Google Play shows in public, such as "100+"."""
+    page = get(f"https://play.google.com/store/apps/details?id={package}&hl=en&gl=US")
+    match = re.search(r">([\d,.]+[KMB]?\+)</div><div[^>]*>Downloads", page)
+    return match.group(1) if match else None
+
+
 def rival_ids(searches, own_id, get=fetch):
     """The most-rated games that come up for a game's own search words."""
     found = {}

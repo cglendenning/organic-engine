@@ -16,9 +16,11 @@ FACTS = [
 def answer(**move):
     attribute = {"name": "Core play", "build": "One-thumb drag race of 20 seconds.", "seen_in": "The racer ranks 6.", "evidence": ["F1"]}
     base = {
-        "keep": False, "kind": "new_game", "game": "", "headline": "Build a one-thumb drag racing game.",
+        "keep": False, "kind": "new_game", "game": "", "constraint": "product",
+        "diagnosis": "Mine has 4 ratings.", "headline": "Build a one-thumb drag racing game.",
         "why": "It ranks 6 after 16 days. Mine has 4 ratings and 180 levels.", "evidence": ["F1", "F2"],
-        "attributes": [dict(attribute) for _ in range(5)], "proof": "Stop under 500 views.", "strength": "weak",
+        "attributes": [dict(attribute) for _ in range(5)],
+        "considered": [{"option": "Sell hints", "lost": "Too few players."}] * 3, "proof": "Stop under 500 views.", "strength": "weak",
     }
     return {"findings": [{"text": "A racer ranks 6.", "evidence": ["F1"]}] * 3, "move": dict(copy.deepcopy(base), **move)}
 
@@ -32,6 +34,9 @@ class MoveTests(unittest.TestCase):
         bad = dict(answer()["move"]["attributes"][0], seen_in="It earns 90 dollars.")
         for move, expected in (
             ({"why": "It has 77 fans."}, "reason for the move uses numbers"),
+            ({"diagnosis": "It has 55 players."}, "diagnosis uses numbers"),
+            ({"considered": []}, "0 considered"),
+            ({"kind": "business", "attributes": []}, "0 attributes instead of 3"),
             ({"evidence": []}, "cites nothing"),
             ({"attributes": [bad] * 5}, "Attribute 'Core play' uses numbers"),
             ({"attributes": []}, "0 attributes"),
@@ -58,14 +63,26 @@ class MoveTests(unittest.TestCase):
         self.assertIn("numbers", "; ".join(market_report.problems(kept, FACTS, PROFILES)))
 
 
-class OwnSizeTests(unittest.TestCase):
-    def test_own_games_are_described_by_their_real_audience(self):
-        rows = market_report.own_facts(
-            {"a": "A", "b": "B"}, {"a": "1", "b": "2"}, {"1": {"ratings": 4}}, {"a": [{"views": 5}, {"views": 9}], "b": []}, 7)
-        self.assertEqual([r["id"] for r in rows], ["F7", "F8"])
-        self.assertIn("4 US App Store ratings. Its 2 Shorts have 14 views in total, and the best has 9.", rows[0]["text"])
-        self.assertIn("not found on the US App Store", rows[1]["text"])
+class OwnNumbersTests(unittest.TestCase):
+    def test_our_own_funnel_is_described_by_its_real_numbers(self):
+        game = {"name": "A", "apple_id": "1", "listing": {"ratings": 4}, "downloads": "100+", "rate": 4, "ceiling": 24,
+                "videos": [{"views": 5, "published_at": "2026-12-25T01:00:00Z"}, {"views": 9, "published_at": "2026-12-24T01:00:00Z"}], "recent": ["2026-12-26 Submitted to Apple"]}
+        rows = market_report.own_facts({"a": game, "b": dict(game, listing=None, downloads=None, videos=[], recent=[])}, 7)
+        self.assertEqual([r["id"] for r in rows], ["F7", "F8", "F9", "F10"])
+        self.assertIn("4 US App Store ratings. Android: Google Play shows 100+ downloads. Its 2 Shorts since 2026-12-24 have 14 views", rows[0]["text"])
+        self.assertIn("Submitted to Apple", rows[1]["text"])
+        self.assertIn("not found on the US App Store", rows[2]["text"])
         self.assertTrue(all(r["ours"] for r in rows))
+
+    def test_the_public_download_band_is_read(self):
+        page = '<div class="x">100+</div><div class="y">Downloads</div>'
+        self.assertEqual(market.play_downloads("a.b", lambda _: page), "100+")
+        self.assertIsNone(market.play_downloads("a.b", lambda _: "<p>nothing</p>"))
+
+    def test_recent_work_keeps_the_date_and_first_line(self):
+        commits = json.dumps([{"commit": {"author": {"date": "2026-12-26T01:00:00Z"}, "message": "Ship it\n\nmore"}}])
+        done = type("Done", (), {"stdout": commits})
+        self.assertEqual(market_report.recent_work("o/r", lambda *_, **__: done), ["2026-12-26 Ship it"])
 
 
 class BreakoutTests(unittest.TestCase):

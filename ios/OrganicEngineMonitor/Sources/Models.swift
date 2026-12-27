@@ -102,19 +102,29 @@ struct MarketFinding: Identifiable {
     let sources: [MarketSource]
 }
 
-/// The single thing worth doing next: a new game, or a change to one we have.
+/// The single thing worth doing next: a new game, a change to one we have, or something else in the business.
 struct MarketMove {
     let kind: String
     let game: String
+    let constraint: String
+    let diagnosis: String
     let headline: String
     let why: String
     let attributes: [MarketAttribute]
+    let considered: [MarketOption]
     let proof: String
     let strength: String
     let since: String
     let sources: [MarketSource]
 
-    var target: String { kind == "new_game" ? "Build a new game" : "Change \(game)" }
+    var target: String {
+        switch kind {
+        case "new_game": return "Build a new game"
+        case "change_game": return "Change \(game)"
+        default: return "Do this"
+        }
+    }
+    var partsTitle: String { kind == "new_game" ? "What it must have" : "How to do it" }
     var isWeak: Bool { strength == "weak" }
     var footnote: String { "\(strength.capitalized) evidence. Suggested \(MarketCard.readable(since))." }
 }
@@ -124,6 +134,12 @@ struct MarketAttribute: Identifiable {
     let name: String
     let build: String
     let seenIn: String
+}
+
+struct MarketOption: Identifiable {
+    let id: Int
+    let option: String
+    let lost: String
 }
 
 struct MarketSource: Identifiable {
@@ -412,10 +428,15 @@ enum FirestoreDecoder {
                 MarketMove(
                     kind: strVal(move, "kind"),
                     game: strVal(move, "game"),
+                    constraint: strVal(move, "constraint"),
+                    diagnosis: strVal(move, "diagnosis"),
                     headline: strVal(move, "headline"),
                     why: strVal(move, "why"),
                     attributes: items(move, "attributes").enumerated().map { index, item in
                         MarketAttribute(id: index, name: strVal(item, "name"), build: strVal(item, "build"), seenIn: strVal(item, "seen_in"))
+                    },
+                    considered: items(move, "considered").enumerated().map { index, item in
+                        MarketOption(id: index, option: strVal(item, "option"), lost: strVal(item, "lost"))
                     },
                     proof: strVal(move, "proof"),
                     strength: strVal(move, "strength"),

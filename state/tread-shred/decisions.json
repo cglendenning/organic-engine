@@ -30,5 +30,21 @@
     "reason": "legacy_selector",
     "video_id": "CdmzuX6MZKY",
     "publication_id": "yt:CdmzuX6MZKY"
+  },
+  {
+    "decided_at": "2026-12-27T00:59:19.952027+00:00",
+    "policy": "legacy",
+    "policy_version": "v1-thompson-2026-12:legacy",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "chosen_arm": "visual-spectacle",
+    "chosen_post_id": "snow-capped-peaks-horizon-15s",
+    "reason": "legacy_selector",
+    "video_id": "M2B2IMSEPDY",
+    "publication_id": "yt:M2B2IMSEPDY"
   }
 ]

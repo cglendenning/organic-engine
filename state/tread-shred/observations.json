@@ -1,5 +1,33 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T18:55:52.823124+00:00",
-  "entries": {}
+  "updated_at": "2026-12-27T00:59:19.952027+00:00",
+  "entries": {
+    "yt:-H62kA02wEs@48h": {
+      "observation_key": "yt:-H62kA02wEs@48h",
+      "publication_id": "yt:-H62kA02wEs",
+      "video_id": "-H62kA02wEs",
+      "post_id": "no-ads-offline-tank-combat-15s",
+      "arm_id": "ad-hating-buyer",
+      "checkpoint": "48h",
+      "checkpoint_hours": 48,
+      "published_at": "2026-12-24T20:02:16+00:00",
+      "first_observed_at": "2026-12-27T00:59:19.952027+00:00",
+      "last_observed_at": "2026-12-27T00:59:19.952027+00:00",
+      "age_hours": 52.95,
+      "views": 113,
+      "likes": 1,
+      "comments": 0,
+      "avg_view_duration_s": 6.0,
+      "avg_view_pct": 39.31,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 63.4576,
+      "proxy_name": "retention_weighted_views",
+      "measurement_status": "diagnostic",
+      "revisions": 0
+    }
+  }
 }

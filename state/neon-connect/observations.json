@@ -1,5 +1,33 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:03:53.149800+00:00",
-  "entries": {}
+  "updated_at": "2026-12-27T15:56:59.718896+00:00",
+  "entries": {
+    "yt:0UjPRda-IOI@48h": {
+      "observation_key": "yt:0UjPRda-IOI@48h",
+      "publication_id": "yt:0UjPRda-IOI",
+      "video_id": "0UjPRda-IOI",
+      "post_id": "en-brain-01",
+      "arm_id": "en:brain",
+      "checkpoint": "48h",
+      "checkpoint_hours": 48,
+      "published_at": "2026-12-25T15:27:47+00:00",
+      "first_observed_at": "2026-12-27T15:56:59.718896+00:00",
+      "last_observed_at": "2026-12-27T15:56:59.718896+00:00",
+      "age_hours": 48.49,
+      "views": 85,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 85.0,
+      "proxy_name": "views",
+      "measurement_status": "diagnostic",
+      "revisions": 0
+    }
+  }
 }

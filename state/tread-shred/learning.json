@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2026-12-27T22:38:40.758649+00:00",
+  "updated_at": "2026-12-27T23:39:25.701611+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 6,
-  "total_youtube_publications": 9,
+  "total_youtube_publications": 10,
   "missing_observations": 0,
-  "data_completeness": 0.6667,
+  "data_completeness": 0.6,
   "arms": {
     "ad-hating-buyer": {
       "n": 2,
@@ -48,15 +48,15 @@
     "commuter-traveler": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 77.1984,
-      "uncertainty": 0.8424,
+      "expected_reward": 77.5467,
+      "uncertainty": 0.8431,
       "posterior": {
-        "mu": 4.359249,
+        "mu": 4.363694,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.12906
+        "beta": 2.132273
       },
-      "recent_reward": 111.0,
+      "recent_reward": 112.0,
       "older_reward": null
     },
     "hardcore-competitor": {

@@ -131,7 +131,10 @@ struct AppsTab: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(app.name).font(.headline)
-                                    Text("\(app.views) views • \(app.stockRemaining) clips left • \(app.paceRate)/day")
+                                    Text("\(app.views) views • \(app.conversionText(clicks: store.clicks?.allTime[app.slug] ?? 0))")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                    Text("\(app.stockRemaining) clips left • \(app.paceRate)/day")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
@@ -222,11 +225,11 @@ struct ActivityTab: View {
         NavigationStack {
             List {
                 if let snap = store.snapshot {
-                    Section("Recent Publishes") {
-                        ForEach(snap.recentPosts.sorted { $0.publishedAt > $1.publishedAt }) { post in
+                    Section {
+                        ForEach(snap.recentPosts) { post in
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(post.title).font(.subheadline)
-                                Text("\(post.appName) • \(post.target)").font(.caption).foregroundStyle(.secondary)
+                                Text("\(post.appName) • \(post.viewsText)").font(.caption).foregroundStyle(.secondary)
                                 HStack(spacing: 16) {
                                     if let u = post.url, let url = URL(string: u) {
                                         Link("Open", destination: url).font(.caption).foregroundStyle(accentTeal)
@@ -239,6 +242,10 @@ struct ActivityTab: View {
                             .padding(.vertical, 2)
                             .listRowBackground(cardColor)
                         }
+                    } header: {
+                        Text("Recent Publishes")
+                    } footer: {
+                        Text("YouTube does not say which video a download click came from, so conversion is per game, on the Apps tab.")
                     }
                 }
             }

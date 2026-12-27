@@ -26,6 +26,7 @@
       "youtube": {
         "channel_id": "UCoGe6Tzeh6RRx-sGa2cIqIg",
         "linked_handle": "TreadShred",
+        "views_before_counting": 783,
         "category_id": "20",
         "made_for_kids": false
       },
@@ -163,6 +164,7 @@
       "youtube": {
         "channel_id": "UC4LsIhm9hsXnGKDYVjJrfMg",
         "linked_handle": "NeonConnectGame",
+        "views_before_counting": 960,
         "category_id": "20",
         "made_for_kids": false,
         "id_tag_prefix": "clip-"
@@ -274,6 +276,7 @@
       "youtube": {
         "channel_id": "UCsMLBcsQzX4SdgqzB3Kus3A",
         "linked_handle": "SkylineCEOGame",
+        "views_before_counting": 3646,
         "category_id": "20",
         "made_for_kids": false,
         "default_language": "en",
@@ -402,6 +405,7 @@
       "youtube": {
         "channel_id": "UC7Ay8FSBoRhsDJJHx66CPJA",
         "linked_handle": "SkySwirlGame",
+        "views_before_counting": 380,
         "category_id": "20",
         "made_for_kids": false,
         "default_language": "en",
@@ -543,7 +547,8 @@
         "default_language": "en",
         "id_tag_prefix": "organic-id:",
         "channel_id": "UCjwtULEQPauThT8p-GtJPhA",
-        "linked_handle": "squeakymovers"
+        "linked_handle": "squeakymovers",
+        "views_before_counting": 1609
       },
       "media": {
         "github_repo": "cglendenning/squeaky-movers",

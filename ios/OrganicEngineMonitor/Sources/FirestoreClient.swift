@@ -61,7 +61,9 @@ final class MonitorStore: ObservableObject {
             snapshot = decoded
             let now = Date()
             ledger.add(try await clickCounts(from: ledger.firstDayToRead(now: now)))
-            clicks = ledger.summary(names: Dictionary(uniqueKeysWithValues: decoded.apps.map { ($0.slug, $0.name) }), now: now)
+            let totals = FirestoreDecoder.decodeClickTotals(from: try await document("\(readKey)-clicks") ?? [:])
+            let names = Dictionary(uniqueKeysWithValues: decoded.apps.map { ($0.slug, $0.name) })
+            clicks = ledger.summary(names: names, now: now, totals: totals)
             announce("Refreshing gameplay bot activity")
             bots = FirestoreDecoder.decodeBots(from: try await document("\(readKey)-bot") ?? [:])
             errorMessage = nil

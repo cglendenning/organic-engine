@@ -439,6 +439,8 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
         },
         "performance": {
             "views": total_views,
+            # Views from before the channel's download link was counted could not lead to a counted click.
+            "views_since_counting": max(0, total_views - int(yt_cfg.get("views_before_counting", 0))),
             "likes": total_likes,
             "comments": total_comments,
             "subscribers_gained": total_subs,

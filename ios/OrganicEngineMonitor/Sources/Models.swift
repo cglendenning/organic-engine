@@ -20,7 +20,15 @@ struct DownloadClicks {
     let thisWeek: Int
     let weekBefore: Int
     let apps: [ClickCount]
+    /// Every click since counting began, by game slug.
+    let allTime: [String: Int]
     let checkedAt: Date
+}
+
+/// Each game's clicks up to the end of a day, added up by the engine.
+struct ClickTotals {
+    var through = ""
+    var games: [String: Int] = [:]
 }
 
 struct ClickCount: Identifiable {
@@ -43,13 +51,16 @@ struct ClickLedger {
     }
 
     /// The last seven days beside the seven before, by game, most clicks first.
-    func summary(names: [String: String], now: Date) -> DownloadClicks {
+    func summary(names: [String: String], now: Date, totals: ClickTotals = ClickTotals()) -> DownloadClicks {
         let (weekStart, start) = (Self.day(now, back: 6), Self.day(now, back: 13))
         var before = 0
         var games = names.mapValues { _ in 0 }
+        var allTime = totals.games
         for (name, clicks) in counts {
             let parts = name.components(separatedBy: "__")
-            guard parts.count == 4, names[parts[1]] != nil, parts[0] >= start else { continue }
+            guard parts.count == 4, names[parts[1]] != nil else { continue }
+            if parts[0] > totals.through { allTime[parts[1], default: 0] += clicks }
+            guard parts[0] >= start else { continue }
             if parts[0] < weekStart {
                 before += clicks
             } else {
@@ -60,7 +71,7 @@ struct ClickLedger {
             thisWeek: games.values.reduce(0, +), weekBefore: before,
             apps: games.map { ClickCount(name: names[$0.key] ?? $0.key, clicks: $0.value) }
                 .sorted { $0.clicks == $1.clicks ? $0.name < $1.name : $0.clicks > $1.clicks },
-            checkedAt: now)
+            allTime: allTime, checkedAt: now)
     }
 
     /// Days are counted in UTC, as the download page writes them.
@@ -129,6 +140,14 @@ extension Sequence where Element: ViewCounted {
 }
 
 extension AppSnapshot: ViewCounted { var viewCount: Int? { views } }
+
+extension AppSnapshot {
+    /// Download clicks for every hundred views since clicks were counted. Too few views say nothing.
+    func conversionText(clicks: Int) -> String {
+        guard viewsSinceCounting >= 100 else { return "conversion not known yet" }
+        return String(format: "%.2f%% conversion", 100 * Double(clicks) / Double(viewsSinceCounting))
+    }
+}
 extension PersonaMetric: ViewCounted { var viewCount: Int? { views } }
 extension PostMetric: ViewCounted { var viewCount: Int? { views } }
 extension RecentPost: ViewCounted { var viewCount: Int? { views } }
@@ -268,6 +287,7 @@ struct AppSnapshot: Identifiable {
     let stockRunwayDays: Double
     let stockByLanguage: [(String, Int)]
     let views: Int
+    let viewsSinceCounting: Int
     let likes: Int
     let comments: Int
     let avgViewPct: Double?
@@ -479,6 +499,11 @@ enum FirestoreDecoder {
         (obj[key] as? Bool) ?? fallback
     }
 
+    static func decodeClickTotals(from document: [String: Any]) -> ClickTotals {
+        let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
+        return ClickTotals(through: strVal(root, "through"), games: root["totals"] as? [String: Int] ?? [:])
+    }
+
     /// A database query's reply: each count by its document name, such as "2026-12-27__tread-shred__youtube__ios".
     static func decodeCounts(from reply: [[String: Any]]) -> [String: Int] {
         reply.compactMap { $0["document"] as? [String: Any] }.reduce(into: [:]) { counts, document in
@@ -685,6 +710,7 @@ enum FirestoreDecoder {
                 stockRunwayDays: dblVal(stock, "runway_days"),
                 stockByLanguage: stockByLang,
                 views: intVal(perf, "views"),
+                viewsSinceCounting: intVal(perf, "views_since_counting"),
                 likes: intVal(perf, "likes"),
                 comments: intVal(perf, "comments"),
                 avgViewPct: optDbl(perf, "avg_view_pct"),

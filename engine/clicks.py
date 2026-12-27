@@ -75,3 +75,30 @@ def summarize_clicks(counts, names, today):
         "channels": [{"name": CHANNEL_NAMES.get(channel, channel.capitalize()), "clicks": clicks}
                      for channel, clicks in channels.most_common()],
     }
+
+
+def read_totals(project_id, access_token, path, urlopen=urllib.request.urlopen):
+    """What `add_finished_days` last saved at `path`, or an empty start."""
+    url = f"https://firestore.googleapis.com/v1/projects/{project_id}/databases/(default)/documents/{path}"
+    try:
+        with urlopen(urllib.request.Request(url, headers={"Authorization": f"Bearer {access_token}"}), timeout=30) as reply:
+            fields = json.loads(reply.read().decode("utf-8")).get("fields", {})
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            raise
+        fields = {}
+    totals = fields.get("totals", {}).get("mapValue", {}).get("fields", {})
+    return {
+        "through": fields.get("through", {}).get("stringValue", ""),
+        "totals": {slug: int(count["integerValue"]) for slug, count in totals.items()},
+    }
+
+
+def add_finished_days(saved, counts, names, today):
+    """Every click a game ever had, up to yesterday, so nobody has to read the old days again."""
+    totals = Counter(saved["totals"])
+    for name, clicks in counts.items():
+        day, slug, _, _ = name.split("__")
+        if slug in names and saved["through"] < day < today.isoformat():
+            totals[slug] += clicks
+    return {"through": (today - timedelta(days=1)).isoformat(), "totals": dict(totals)}

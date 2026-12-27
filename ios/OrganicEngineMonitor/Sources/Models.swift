@@ -416,7 +416,26 @@ struct RecentPost: Identifiable {
     let url: String?
     let studioUrl: String?
 
-    var viewsText: String { views.map { "\($0) views" } ?? "Views not counted yet" }
+    var viewsText: String { views.map { "\($0.formatted()) views" } ?? "Views not counted yet" }
+}
+
+/// The posts loaded so far, most viewed first as the engine ranks them.
+struct PostList {
+    private(set) var posts: [RecentPost] = []
+    private(set) var total = 0
+    private(set) var pagesLoaded = 0
+    private var ended = false
+
+    var hasMore: Bool { pagesLoaded == 0 || (!ended && posts.count < total) }
+
+    /// The ranking can move between two pages, so a post already listed is not listed twice.
+    mutating func add(_ page: (total: Int, posts: [RecentPost])) {
+        let known = Set(posts.map(\.id))
+        posts += page.posts.filter { !known.contains($0.id) }
+        total = page.total
+        pagesLoaded += 1
+        ended = page.posts.isEmpty
+    }
 }
 
 struct IncidentRecord: Identifiable {
@@ -498,6 +517,14 @@ enum FirestoreDecoder {
 
     static func boolVal(_ obj: [String: Any], _ key: String, default fallback: Bool = false) -> Bool {
         (obj[key] as? Bool) ?? fallback
+    }
+
+    static func decodePostPage(from document: [String: Any]) -> (total: Int, posts: [RecentPost]) {
+        let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
+        let posts = (root["posts"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }
+        return (intVal(root, "total"), posts.map {
+            decodeRecentPost($0, fallbackSlug: strVal($0, "slug"), fallbackApp: strVal($0, "app_name"))
+        })
     }
 
     static func decodeClickTotals(from document: [String: Any]) -> ClickTotals {

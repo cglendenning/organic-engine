@@ -16,6 +16,7 @@ from engine.clicks import (
     WINDOW_DAYS, add_finished_days, open_store_links, read_clicks, read_totals, summarize_clicks,
 )
 from engine.dashboard import collect_dashboard_data
+from engine.post_list import post_pages, published_posts
 from engine.registry import DEFAULT_REGISTRY_FILE, list_registered_apps, load_registered_pack
 
 FIRESTORE_SCOPE = "https://www.googleapis.com/auth/datastore"
@@ -216,6 +217,19 @@ def sync_bot_details(registry_path, project_id=None, service_account_path=None):
     return synced
 
 
+def sync_posts(registry_path, project_id=None, service_account_path=None):
+    """Write every game's posts for the iPhone app, a page to a document."""
+    account = load_service_account(path=service_account_path)
+    token = mint_service_account_token(account)
+    project = project_id or os.environ.get("FIREBASE_PROJECT_ID") or account["project_id"]
+    posts = []
+    for slug, _ in list_registered_apps(registry_path, enabled_only=True):
+        posts += published_posts(load_registered_pack(registry_path, slug, fetch_remote_queue=False, include_bot_posts=True))
+    for number, page in enumerate(post_pages(posts)):
+        write_firestore_document(project, f"organic_engine_feeds/{load_read_key()}-posts-{number}", page, token)
+    return len(posts)
+
+
 def sync_clicks(registry_path, project_id=None, service_account_path=None, now=None):
     """Tell the download page which stores each game is in, and the iPhone app how many download clicks came."""
     account = load_service_account(path=service_account_path)
@@ -246,6 +260,7 @@ def main():
         service_account_path=args.service_account,
     )
     result["bots_synced"] = sync_bot_details(args.registry, args.project_id, args.service_account)
+    result["posts_synced"] = sync_posts(args.registry, args.project_id, args.service_account)
     result["download_clicks_this_week"] = sync_clicks(args.registry, args.project_id, args.service_account)
     print(json.dumps(result, indent=2))
 

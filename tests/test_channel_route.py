@@ -6,7 +6,7 @@ from engine.publish import _youtube_description
 from engine.registry import load_registered_pack
 
 REGISTRY = Path(__file__).resolve().parents[1] / "apps.json"
-ROUTE = "TAP @cozygame TO PLAY FREE. Then tap the link under our channel name, then tap the download link."
+ROUTE = "TAP @cozygame TO PLAY FREE. Then tap the link under our channel name."
 
 
 def description(language="en", **youtube):

@@ -23,5 +23,30 @@
     "reason": "cold_start_underexposed",
     "video_id": "aQKmRY4T-ns",
     "publication_id": "yt:aQKmRY4T-ns"
+  },
+  {
+    "decision_id": "ea77b976-1c35-4d6b-ba84-ce923f1352ee",
+    "decided_at": "2026-12-27T13:32:45.601136+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:before-after",
+      "en:choice",
+      "en:mistake",
+      "en:mystery",
+      "en:satisfying"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:choice",
+    "chosen_post_id": "bot-squeaky-movers-20-005",
+    "reason": "cold_start_underexposed",
+    "video_id": "MTbjYWDN-Rw",
+    "publication_id": "yt:MTbjYWDN-Rw"
   }
 ]

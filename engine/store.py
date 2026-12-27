@@ -9,15 +9,17 @@ def availability(links):
     return f"Free on {' and '.join(places)}" if places else None
 
 
-def with_store_pages(description, name, links):
+def with_store_pages(description, name, links, linked_handle=None):
     """Add the game's store pages above the hashtags, unless the description already has one of them.
 
-    Links in a Short's description cannot be tapped, so the name to search for comes first.
+    Links in a Short's description cannot be tapped, so the name to search for comes first. `linked_handle` is the
+    channel's handle once the store pages are links on its channel page, where they can be tapped.
     """
     pages = [links[store] for store in PLACES if (links or {}).get(store)]
     if not pages or any(page in description for page in pages):
         return description
-    where = "\n".join([f'{availability(links)}. Search "{name}".', *pages])
+    tap = [f"Or tap @{linked_handle}, then the link on the channel page."] if linked_handle else []
+    where = "\n".join([f'{availability(links)}. Search "{name}".', *tap, *pages])
     text, gap, hashtags = description.rpartition("\n\n")
     if hashtags.startswith("#"):
         return f"{text}{gap}{where}\n\n{hashtags}"

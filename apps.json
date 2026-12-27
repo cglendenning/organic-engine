@@ -559,7 +559,8 @@
         "made_for_kids": false,
         "default_language": "en",
         "id_tag_prefix": "organic-id:",
-        "channel_id": "UCjwtULEQPauThT8p-GtJPhA"
+        "channel_id": "UCjwtULEQPauThT8p-GtJPhA",
+        "linked_handle": "squeakymovers"
       },
       "media": {
         "github_repo": "cglendenning/squeaky-movers",

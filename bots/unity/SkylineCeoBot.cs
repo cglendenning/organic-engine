@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using SuperheroSwing.Runtime;
 using UnityEngine;
@@ -8,6 +9,8 @@ public sealed class SkylineCeoBot : GameplayBot
     private const float NearestSwing = 2.5f;
     private const float LongestHold = 5f;
 
+    // The CEO of each clip in turn, such as "man,woman".
+    private readonly string[] cast = Argument("-botCharacters", nameof(CeoCharacter.Man)).Split(',');
     private SwingGameplayController controller;
     private int level;
     private float releaseLead;
@@ -44,6 +47,7 @@ public sealed class SkylineCeoBot : GameplayBot
 
         level = Dice.Next(1, SwingGameRules.LevelCount + 1);
         controller.Session.State.maxLevelNumber = SwingGameRules.FreeStyleLevel;
+        controller.Session.State.SelectedCeo = (CeoCharacter)Enum.Parse(typeof(CeoCharacter), cast[ClipIndex % cast.Length], true);
         reattachAt = 0f;
         if (!controller.StartLevel(level))
         {

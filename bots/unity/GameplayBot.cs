@@ -21,6 +21,9 @@ public abstract class GameplayBot : MonoBehaviour
 
     protected System.Random Dice { get; private set; }
 
+    /// <summary>Which clip of this recording is being filmed, from 0.</summary>
+    protected int ClipIndex { get; private set; }
+
     private int width;
     private int height;
     private int framesWanted;
@@ -80,6 +83,7 @@ public abstract class GameplayBot : MonoBehaviour
         var clips = IntArgument("-botClips", 1);
         for (var clip = 0; clip < clips; clip++)
         {
+            ClipIndex = clip;
             var name = Path.Combine(output, "clip" + clip.ToString("D3"));
             var attempt = 0;
             while (!File.Exists(name + ".txt"))

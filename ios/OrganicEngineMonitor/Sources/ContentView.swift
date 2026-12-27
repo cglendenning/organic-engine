@@ -131,7 +131,7 @@ struct AppsTab: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(app.name).font(.headline)
-                                    Text("\(app.stockRemaining) clips left • \(app.paceRate)/day")
+                                    Text("\(app.views) views • \(app.stockRemaining) clips left • \(app.paceRate)/day")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }

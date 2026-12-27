@@ -298,24 +298,11 @@
       "sources": {
         "default": "store-submissions/gameplay-capture.mp4"
       },
-      "footage": [
-        "store-submissions/footage/*.mp4"
-      ],
-      "footage_hooks": [
-        "office-traffic-skip-02",
-        "office-executive-exit-05",
-        "physics-pendulum-01",
-        "physics-release-arc-02",
-        "commuter-one-tap-01",
-        "commuter-30sec-run-02",
-        "commuter-instant-retry-03",
-        "commuter-pick-up-play-04",
-        "commuter-smooth-landscape-05",
-        "ragdoll-midair-pose-05"
-      ],
       "bot": {
         "repo": "cglendenning/superhero-game",
         "recorder": "recipes",
+        "templates": "queues/ceo-swing-hooks.json",
+        "characters": ["man", "woman"],
         "sparse_paths": [
           "unity/Assets/Legacy/Fonts/",
           "unity/Assets/Resources/LegacyAudio/skyline_ceo_theme.wav"

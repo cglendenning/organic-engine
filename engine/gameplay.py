@@ -12,6 +12,7 @@ import os
 import random
 import subprocess
 import tempfile
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -106,12 +107,24 @@ def unique_title(title, label, taken):
     return candidate
 
 
+def cast_clips(characters, posts, count):
+    """Who stars in each new clip, so that clips of every character even out."""
+    clips = Counter(p.get("character") for p in posts)
+    cast = []
+    for _ in range(count):
+        cast.append(min(characters, key=lambda name: clips[name]))
+        clips[cast[-1]] += 1
+    return cast
+
+
 def record_recipes(pack, player, count, seed, work, videos):
     """Film raw runs, then dress each one with the app's own captions, end card and music."""
     root = Path(pack["root"]).resolve()
     raw = Path(work).resolve() / "raw"
-    play(player, raw, count, seed)
     config = pack["config"]
+    characters = config["bot"].get("characters")
+    cast = cast_clips(characters, pack["queue"]["posts"], count) if characters else []
+    play(player, raw, count, seed, extra=("-botCharacters", ",".join(cast)) if cast else ())
     slug = config["slug"]
     brand = config.get("brand") or {}
     templates = []
@@ -129,6 +142,8 @@ def record_recipes(pack, player, count, seed, work, videos):
         post["title"] = unique_title(
             by_id[post["template_id"]]["title"], label_file.read_text(encoding="utf-8").strip(), taken
         )
+        if cast:
+            post["character"] = cast[index]
         render_short(pack, post, videos / f"{post['id']}.mp4")
         known.append(post)
         created.append(post)

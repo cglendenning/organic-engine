@@ -603,6 +603,19 @@ def _settled_persona_scores(metrics, candidate_ids_by_persona, now_dt, settling_
     }
 
 
+def balance_characters(unposted, posts, posted_counts):
+    """For a game filmed with several characters, keep the unposted clips of the one posted least so far."""
+    posted = {}
+    for post in posts:
+        if post.get("character"):
+            posted[post["character"]] = posted.get(post["character"], 0) + posted_counts[post["id"]]
+    waiting = sorted({p["character"] for p in unposted if p.get("character")})
+    if not waiting:
+        return unposted
+    least = min(waiting, key=posted.get)
+    return [p for p in unposted if p.get("character") in (None, least)]
+
+
 def select_next_post(
     queue,
     history,
@@ -653,6 +666,7 @@ def select_next_post(
         last_persona = _post_persona(post_by_id[last_posted_id])
 
     unposted = [p for p in candidates if posted_counts[p["id"]] == 0]
+    unposted = balance_characters(unposted, candidates, posted_counts)
     if unposted:
         # Group unposted candidates by persona/angle and alternate + explore/exploit using settled metrics
         personas_available = sorted({_post_persona(p) or "" for p in unposted})

@@ -1,0 +1,464 @@
+{
+  "posts": [
+    {
+      "id": "office-traffic-skip-02",
+      "language": "en",
+      "persona": "office-comedy",
+      "hook_angle": "skip-downtown-traffic",
+      "title": "POV: You skipped downtown traffic in a tailored suit #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 2.0,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "SKIP DOWNTOWN TRAFFIC",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "NO TRAFFIC JAMS"
+        },
+        {
+          "source": "default",
+          "start": 8.5,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "SUIT + ROPE = COMMUTE",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "NO TRAFFIC JAMS"
+        },
+        {
+          "source": "default",
+          "start": 16.5,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    },
+    {
+      "id": "office-executive-exit-05",
+      "language": "en",
+      "persona": "office-comedy",
+      "hook_angle": "corporate-commute-chaos",
+      "title": "Normal commute vs. Skyline CEO commute #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 3.5,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "UPGRADE YOUR COMMUTE",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "SUIT & SWING"
+        },
+        {
+          "source": "default",
+          "start": 10.5,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "GRAPPLE THE SKYLINE",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "SUIT & SWING"
+        },
+        {
+          "source": "default",
+          "start": 18.0,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    },
+    {
+      "id": "physics-pendulum-01",
+      "language": "en",
+      "persona": "physics-skill",
+      "hook_angle": "fixed-rope-pendulum",
+      "title": "Pure pendulum physics — one tap to attach, one to fly #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 1.0,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "TRUE PENDULUM PHYSICS",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "PURE MOMENTUM"
+        },
+        {
+          "source": "default",
+          "start": 7.5,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "TAP TO ATTACH & LAUNCH",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "PURE MOMENTUM"
+        },
+        {
+          "source": "default",
+          "start": 15.5,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    },
+    {
+      "id": "physics-release-arc-02",
+      "language": "en",
+      "persona": "physics-skill",
+      "hook_angle": "perfect-release-timing",
+      "title": "That split-second release at the top of the arc #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 3.0,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "TIME THE RELEASE",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "CLEAN ARC"
+        },
+        {
+          "source": "default",
+          "start": 10.0,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "CARRY YOUR MOMENTUM",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "CLEAN ARC"
+        },
+        {
+          "source": "default",
+          "start": 18.5,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    },
+    {
+      "id": "commuter-one-tap-01",
+      "language": "en",
+      "persona": "commuter-arcade",
+      "hook_angle": "simple-one-tap-controls",
+      "title": "One control. Instant arcade flow. #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 1.0,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "NO CLUTTERED BUTTONS",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "ONE-TAP FLOW"
+        },
+        {
+          "source": "default",
+          "start": 6.5,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "JUST TAP A BUILDING",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "ONE-TAP FLOW"
+        },
+        {
+          "source": "default",
+          "start": 14.0,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    },
+    {
+      "id": "commuter-30sec-run-02",
+      "language": "en",
+      "persona": "commuter-arcade",
+      "hook_angle": "quick-session-runs",
+      "title": "Built for 60-second coffee break runs #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 2.2,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "GOT 60 SECONDS?",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "QUICK RUNS"
+        },
+        {
+          "source": "default",
+          "start": 8.8,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "ONE MORE SWING",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "QUICK RUNS"
+        },
+        {
+          "source": "default",
+          "start": 16.2,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    },
+    {
+      "id": "commuter-instant-retry-03",
+      "language": "en",
+      "persona": "commuter-arcade",
+      "hook_angle": "fast-retry-loop",
+      "title": "Crash, tap Retry Plan, swing again in 1 second #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 4.8,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "CRASH? RETRY IN 1 SEC.",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "ONE MORE TRY"
+        },
+        {
+          "source": "default",
+          "start": 11.8,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "PURE ARCADE LOOP",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "ONE MORE TRY"
+        },
+        {
+          "source": "default",
+          "start": 19.2,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    },
+    {
+      "id": "commuter-pick-up-play-04",
+      "language": "en",
+      "persona": "commuter-arcade",
+      "hook_angle": "zero-tutorial-bloat",
+      "title": "Learn the controls in 3 seconds flat #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 0.5,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "TAP BUILDING = ATTACH",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "EASY TO LEARN"
+        },
+        {
+          "source": "default",
+          "start": 7.2,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "TAP AGAIN = RELEASE",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "EASY TO LEARN"
+        },
+        {
+          "source": "default",
+          "start": 15.2,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    },
+    {
+      "id": "commuter-smooth-landscape-05",
+      "language": "en",
+      "persona": "commuter-arcade",
+      "hook_angle": "clean-landscape-hud",
+      "title": "Clean arcade gameplay with zero screen clutter #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 3.2,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "ZERO HUD CLUTTER",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "PURE ARCADE"
+        },
+        {
+          "source": "default",
+          "start": 9.8,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "ALL EYES ON THE SKYLINE",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "PURE ARCADE"
+        },
+        {
+          "source": "default",
+          "start": 17.8,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    },
+    {
+      "id": "ragdoll-midair-pose-05",
+      "language": "en",
+      "persona": "ragdoll-spectacle",
+      "hook_angle": "raised-fist-grip-launch",
+      "title": "Suit flying through the skyline like a superhero #Shorts",
+      "description": "DOWNLOAD FREE (iPhone & Android): Tap @skylineceogame at the bottom of this video, then tap \"Get it on iPhone\" or \"Get it on Android\" at the top of our channel page! (Or search \"Skyline CEO\" on the App Store / Google Play.)\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 0.9,
+          "dur": 4.2,
+          "mode": "punch_in",
+          "top": "WHO NEEDS A CAPE?",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "SUIT & SWING"
+        },
+        {
+          "source": "default",
+          "start": 8.2,
+          "dur": 4.5,
+          "mode": "zoom_right",
+          "top": "WHEN YOU HAVE A ROPE",
+          "bottom": "TAP TO ATTACH - TAP TO LAUNCH",
+          "badge": "SUIT & SWING"
+        },
+        {
+          "source": "default",
+          "start": 14.8,
+          "dur": 3.5,
+          "mode": "fit_wide",
+          "top": "SKYLINE CEO",
+          "bottom": "FREE ON IOS & ANDROID",
+          "badge": "PLAY FREE NOW"
+        }
+      ]
+    }
+  ]
+}

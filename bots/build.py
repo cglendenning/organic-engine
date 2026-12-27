@@ -30,7 +30,6 @@ GAMES = {
     },
     "ceo-swing": {
         "project": "unity",
-        "branch": "worktree-two-ceos",
         "editor": "6000.3.24f1-arm64",
         "bot": "SkylineCeoBot.cs",
         "scripts": "Assets/Scripts/Runtime",

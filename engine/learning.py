@@ -3,7 +3,7 @@ import random
 import uuid
 from datetime import datetime, timedelta, timezone
 
-from engine.analytics import correlate_installs
+from engine.analytics import balance_characters, correlate_installs
 from engine.config import save_json
 from engine.youtube import parse_iso_timestamp
 
@@ -522,7 +522,7 @@ def _filter_eligible_posts(queue, history, language=None, repeat_policy="never",
     policy = str(repeat_policy or "never").strip().lower()
     if policy == "never":
         eligible = [p for p in posts if posted_counts[p["id"]] == 0]
-        return eligible, posted_counts
+        return balance_characters(eligible, posts, posted_counts), posted_counts
 
     eligible = []
     cooldown_delta = timedelta(hours=max(0, int(cooldown_hours)))

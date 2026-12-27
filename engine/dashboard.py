@@ -462,7 +462,7 @@ def collect_apps_in_setup(registry_path):
         waiting.append({
             "slug": slug,
             "name": cfg.get("name") or slug,
-            "needs": "Waiting for permission to post to its YouTube channel." if has_channel else "Waiting for its YouTube channel.",
+            "needs": "Its YouTube channel is connected. Not switched on yet." if has_channel else "Waiting for its YouTube channel.",
             "clips_ready": sum(count_remaining_stock(pack["queue"], pack["history"]).values()),
         })
     return waiting

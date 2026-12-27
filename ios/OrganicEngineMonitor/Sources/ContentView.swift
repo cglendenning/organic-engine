@@ -28,6 +28,28 @@ struct ContentView: View {
     }
 }
 
+private extension View {
+    /// Pull down to refresh, with a line at the top saying what is being refreshed.
+    func pullToRefresh(_ store: MonitorStore) -> some View {
+        refreshable { await store.refresh(pulled: true) }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let note = store.refreshNote {
+                    HStack(spacing: 8) {
+                        if note.spins { ProgressView().controlSize(.small) }
+                        Text(note.text).font(.subheadline).multilineTextAlignment(.center)
+                    }
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity)
+                    .background(bgColor)
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .animation(.default, value: store.refreshNote)
+    }
+}
+
 // MARK: - Overview Tab
 
 struct OverviewTab: View {
@@ -100,18 +122,8 @@ struct OverviewTab: View {
                     }
                     .accessibilityLabel("Menu")
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        Task { await store.refresh() }
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                    .disabled(store.isLoading)
-                }
             }
-            .refreshable {
-                await store.refresh()
-            }
+            .pullToRefresh(store)
         }
     }
 }
@@ -151,7 +163,7 @@ struct AppsTab: View {
             .scrollContentBackground(.hidden)
             .background(bgColor.ignoresSafeArea())
             .navigationTitle("Registered Apps")
-            .refreshable { await store.refresh() }
+            .pullToRefresh(store)
         }
     }
 }
@@ -300,7 +312,7 @@ struct LearningTab: View {
             }
             .background(bgColor.ignoresSafeArea())
             .navigationTitle("Self-Learning")
-            .refreshable { await store.refresh() }
+            .pullToRefresh(store)
         }
     }
 }
@@ -369,7 +381,7 @@ struct ActivityTab: View {
             .scrollContentBackground(.hidden)
             .background(bgColor.ignoresSafeArea())
             .navigationTitle("Activity")
-            .refreshable { await store.refresh() }
+            .pullToRefresh(store)
         }
     }
 }

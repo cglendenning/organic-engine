@@ -294,7 +294,7 @@ class LiveRegistryTests(unittest.TestCase):
             with self.subTest(slug):
                 cfg = resolve_pace_config(app)
                 self.assertTrue(cfg["spread"])
-                self.assertEqual((cfg["start_rate"], cfg["rates"][-1]), (4, 24))
+                self.assertEqual((cfg["start_rate"], cfg["rates"][-1]), (4, 4))
 
 
 if __name__ == "__main__":

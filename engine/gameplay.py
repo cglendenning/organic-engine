@@ -15,7 +15,7 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from engine import bot_history, bot_status
+from engine import bot_history, bot_status, rooms
 from engine.analytics import count_remaining_stock
 from engine.clips import build_posts, titled
 from engine.config import load_json
@@ -198,7 +198,30 @@ def record_puzzles(pack, player, count, seed, work, videos):
     return [dict({k: clip[k] for k in fields}, persona=clip["angle"]) for clip in clips]
 
 
-RECORDERS = {"recipes": record_recipes, "puzzles": record_puzzles}
+def record_rooms(pack, player, count, seed, work, videos):
+    """Film Squeaky Movers rooms. The game's own film recorder finishes them, words and sound included."""
+    slug = pack["config"]["slug"]
+    known = pack["queue"]["posts"]
+    hooks = load_json(Path(pack["registry_dir"]) / pack["config"]["bot"]["templates"], {"posts": []})["posts"]
+    taken = {p.get("title") for p in known}
+    posts, orders = [], []
+    for index, clip in enumerate(rooms.plan_clips(rooms.load_levels(pack["root"]), hooks, known, count, seed)):
+        post = {"id": clip_id(slug, seed, index), "level": clip["level"]}
+        post.update({k: clip["hook"][k] for k in ("language", "persona", "tags")})
+        post["title"] = unique_title(clip["title"], f"Level {clip['level']}", taken)
+        post["description"] = clip["hook"]["description"].format(blocks=clip["blocks"])
+        posts.append(post)
+        orders.append({"id": post["id"], **{k: clip[k] for k in ("text", "level", "seed", "style")}})
+    listing = Path(work) / "clips.json"
+    listing.write_text(json.dumps({**rooms.closing_words(pack["root"]), "clips": orders}), encoding="utf-8")
+    raw = Path(work) / "raw"
+    play(player, raw, count, seed, extra=("-botCatalogue", str(listing)))
+    for post in posts:
+        (raw / f"{post['id']}.mp4").replace(videos / f"{post['id']}.mp4")
+    return posts
+
+
+RECORDERS = {"recipes": record_recipes, "puzzles": record_puzzles, "rooms": record_rooms}
 
 
 def upload_clips(videos, repo, runner=subprocess.run):
@@ -238,7 +261,11 @@ def delete_videos(names, repo, runner=subprocess.run):
 
 def progress(work, videos, count):
     """What the recorder is on, read from the files it has written so far."""
-    filmed = sum(1 for _ in Path(work).glob("raw/clip*.txt")) or sum(1 for _ in Path(work).glob("frames/*/"))
+    filmed = (
+        sum(1 for _ in Path(work).glob("raw/clip*.txt"))
+        or sum(1 for _ in Path(work).glob("frames/*/"))
+        or sum(1 for p in Path(work).glob("raw/bot-*.mp4") if not p.name.endswith(".pictures.mp4"))
+    )
     return bot_status.progress_text(filmed, sum(1 for _ in Path(videos).glob("*.mp4")), count)
 
 

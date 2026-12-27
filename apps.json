@@ -607,6 +607,17 @@
           "ceiling_retry_days": 7,
           "max_footage_reuse": 3
         }
+      },
+      "app_store_id": "6852663462",
+      "bot": {
+        "repo": "cglendenning/squeaky-movers",
+        "recorder": "rooms",
+        "templates": "queues/squeaky-movers-hooks.json",
+        "sparse_paths": [
+          "marketing/clips.json",
+          "Assets/Game/Resources/MoreLevels/",
+          "Assets/Game/Resources/OvertimeLevels/"
+        ]
       }
     }
   }

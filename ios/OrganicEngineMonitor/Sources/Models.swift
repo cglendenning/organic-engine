@@ -20,13 +20,53 @@ struct DownloadClicks {
     let thisWeek: Int
     let weekBefore: Int
     let apps: [ClickCount]
-    let channels: [ClickCount]
+    let checkedAt: Date
 }
 
 struct ClickCount: Identifiable {
     var id: String { name }
     let name: String
     let clicks: Int
+}
+
+/// Every count seen so far, by document name. The counts of past days no longer change, so only recent ones are read again.
+struct ClickLedger {
+    private var counts: [String: Int] = [:]
+
+    /// The day to read from: two weeks back at first, then yesterday, in case a tap landed just before midnight.
+    func firstDayToRead(now: Date) -> String {
+        Self.day(now, back: counts.isEmpty ? 13 : 1)
+    }
+
+    mutating func add(_ latest: [String: Int]) {
+        counts.merge(latest) { $1 }
+    }
+
+    /// The last seven days beside the seven before, by game, most clicks first.
+    func summary(names: [String: String], now: Date) -> DownloadClicks {
+        let (weekStart, start) = (Self.day(now, back: 6), Self.day(now, back: 13))
+        var before = 0
+        var games = names.mapValues { _ in 0 }
+        for (name, clicks) in counts {
+            let parts = name.components(separatedBy: "__")
+            guard parts.count == 4, names[parts[1]] != nil, parts[0] >= start else { continue }
+            if parts[0] < weekStart {
+                before += clicks
+            } else {
+                games[parts[1], default: 0] += clicks
+            }
+        }
+        return DownloadClicks(
+            thisWeek: games.values.reduce(0, +), weekBefore: before,
+            apps: games.map { ClickCount(name: names[$0.key] ?? $0.key, clicks: $0.value) }
+                .sorted { $0.clicks == $1.clicks ? $0.name < $1.name : $0.clicks > $1.clicks },
+            checkedAt: now)
+    }
+
+    /// Days are counted in UTC, as the download page writes them.
+    private static func day(_ now: Date, back days: Int) -> String {
+        String(ISO8601DateFormatter().string(from: now.addingTimeInterval(Double(-days) * 86_400)).prefix(10))
+    }
 }
 
 struct VolumeConstraint {
@@ -439,15 +479,12 @@ enum FirestoreDecoder {
         (obj[key] as? Bool) ?? fallback
     }
 
-    static func decodeClicks(from document: [String: Any]) -> DownloadClicks {
-        let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
-        func counts(_ key: String) -> [ClickCount] {
-            (root[key] as? [Any] ?? []).compactMap { $0 as? [String: Any] }
-                .map { ClickCount(name: strVal($0, "name"), clicks: intVal($0, "clicks")) }
+    /// A database query's reply: each count by its document name, such as "2026-12-27__tread-shred__youtube__ios".
+    static func decodeCounts(from reply: [[String: Any]]) -> [String: Int] {
+        reply.compactMap { $0["document"] as? [String: Any] }.reduce(into: [:]) { counts, document in
+            guard let name = (document["name"] as? String)?.split(separator: "/").last else { return }
+            counts[String(name)] = intVal(unwrapFields(document["fields"] as? [String: Any] ?? [:]), "n")
         }
-        return DownloadClicks(
-            thisWeek: intVal(root, "this_week"), weekBefore: intVal(root, "week_before"),
-            apps: counts("apps"), channels: counts("channels"))
     }
 
     static func decodeBots(from document: [String: Any]) -> [BotStatus] {

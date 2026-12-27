@@ -6,6 +6,7 @@ Run again after a game update that changes how it looks: python3 bots/build.py -
 
 import argparse
 import importlib.util
+import json
 import os
 import subprocess
 import sys
@@ -52,6 +53,14 @@ GAMES = {
         "scenes": None,
         "defines": [],
     },
+    "squeaky-movers": {
+        "project": ".",
+        "editor": "6000.3.27f2",
+        "bot": "SqueakyMoversBot.cs",
+        "scripts": "Assets/Filming",
+        "scenes": None,
+        "defines": [],
+    },
 }
 
 
@@ -91,6 +100,21 @@ def prepare_neon_connect(work):
     render.prepare(work)
 
 
+def prepare_squeaky_movers(work):
+    """Let the game's film recorder run in a player, with the font and shader it otherwise loads in the editor."""
+    filming = work / "Assets" / "Filming"
+    assembly = filming / "SqueakyMovers.Filming.asmdef"
+    settings = json.loads(assembly.read_text(encoding="utf-8"))
+    settings["defineConstraints"] = []
+    assembly.write_text(json.dumps(settings, indent=4), encoding="utf-8")
+    resources = filming / "Resources"
+    resources.mkdir()
+    font = work / json.loads((work / "marketing" / "clips.json").read_text(encoding="utf-8"))["font"]
+    for source, name in ((filming / "FilmText.shader", "FilmText.shader"), (font, f"BotFont{font.suffix}")):
+        source.rename(resources / name)
+        source.with_name(f"{source.name}.meta").rename(resources / f"{name}.meta")
+
+
 def enabled_scenes(project):
     scenes, enabled = [], False
     for line in (project / "ProjectSettings" / "EditorBuildSettings.asset").read_text(encoding="utf-8").splitlines():
@@ -109,6 +133,8 @@ def build(slug, checkout, work):
     scripts = project / game["scripts"]
     if slug == "neon-connect":
         prepare_neon_connect(work)
+    elif slug == "squeaky-movers":
+        prepare_squeaky_movers(work)
     else:
         use_game_time(scripts)
     for name in ("GameplayBot.cs", game["bot"]):

@@ -3,6 +3,7 @@
 import json
 import os
 import platform
+from datetime import datetime
 from pathlib import Path
 
 from engine.analytics import count_remaining_stock
@@ -45,6 +46,11 @@ def add_run(pack, posts, now):
     })
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(runs, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def clips_recorded_since(pack, start):
+    runs = load_json(log_path(pack), []) if pack.get("state_dir") else []
+    return sum(len(run["clips"]) for run in runs if datetime.fromisoformat(run["recorded_at"]) >= start)
 
 
 def bot_details(pack):

@@ -66,7 +66,7 @@ struct OverviewTab: View {
 
                     if let snap = store.snapshot {
                         if let volume = snap.volume {
-                            VolumeConstraintPanel(volume: volume)
+                            VolumeConstraintPanel(volume: volume, measuredAt: snap.generatedAt)
                         }
 
                         if !store.bots.isEmpty {
@@ -275,27 +275,34 @@ struct LearningTab: View {
                                         .clipShape(Capsule())
                                 }
 
-                                Text(app.learning.explanation)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                Text(app.leader).font(.subheadline.bold())
+                                if let clip = app.bestClip {
+                                    Text("Best clip: \(clip.title), \(clip.views) views").font(.subheadline)
+                                    if let link = clip.url, let url = URL(string: link) {
+                                        Link("Watch it", destination: url).font(.caption.bold()).foregroundStyle(accentTeal)
+                                    }
+                                }
 
                                 Divider()
 
-                                ForEach(app.learning.arms.prefix(12)) { arm in
+                                ForEach(app.styles) { style in
                                     HStack {
                                         VStack(alignment: .leading, spacing: 2) {
-                                            Text(arm.armId).font(.subheadline.bold().monospaced())
-                                            Text("Posts scored: \(arm.n)").font(.caption).foregroundStyle(.secondary)
+                                            Text(style.name).font(.subheadline)
+                                            Text(style.countText).font(.caption).foregroundStyle(.secondary)
                                         }
                                         Spacer()
-                                        VStack(alignment: .trailing, spacing: 2) {
-                                            Text(arm.expectedReward.map { String(format: "%.1f", $0) } ?? "-")
-                                                .font(.subheadline.bold().monospaced())
-                                            Text(arm.uncertainty.map { String(format: "±%.2f", $0) } ?? "-")
-                                                .font(.caption.monospaced())
-                                                .foregroundStyle(.secondary)
-                                        }
+                                        Text(style.viewsText)
+                                            .font(.subheadline)
+                                            .foregroundStyle(style.viewCount == nil ? .secondary : .primary)
                                     }
+                                }
+
+                                Divider()
+
+                                Text(app.learning.explanation).font(.caption).foregroundStyle(.secondary)
+                                if let next = app.learning.nextScoreAt {
+                                    Text("Next score: \(shortDate(next))").font(.caption.bold())
                                 }
                             }
                             .padding()
@@ -384,6 +391,7 @@ struct ActivityTab: View {
 
 struct VolumeConstraintPanel: View {
     let volume: VolumeConstraint
+    let measuredAt: String
 
     private var tint: Color { volume.needsYou ? amberColor : greenColor }
 
@@ -391,9 +399,13 @@ struct VolumeConstraintPanel: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Can we do more volume?").font(.caption.bold()).foregroundStyle(.secondary)
             Text(volume.title).font(.title3.bold())
-            Text("\(volume.appNames.joined(separator: ", ")): \(volume.detail)").font(.subheadline)
+            Text("\(volume.who): \(volume.detail)").font(.subheadline)
+            Text("Evidence").font(.caption.bold()).foregroundStyle(.secondary)
+            ForEach(volume.evidence) { fact in
+                Text(fact.at.map { "\(fact.text) \(shortDate($0))." } ?? fact.text).font(.subheadline)
+            }
             Text("Fix: \(volume.fix)").font(.subheadline.bold())
-            Text("Now \(volume.postsPerDay) posts a day, built for \(volume.maxPostsPerDay).")
+            Text("Now \(volume.postsPerDay) posts a day, built for \(volume.maxPostsPerDay). Measured \(shortDate(measuredAt)).")
                 .font(.caption).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

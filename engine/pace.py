@@ -258,6 +258,12 @@ def is_slot_due(state, pace_cfg, slot_key):
     return slot["order"] <= int(state["rate"])
 
 
+def raise_ready_at(state, pace_cfg):
+    """When the current pace has run long enough to go faster."""
+    since = parse_iso_timestamp(state.get("since"))
+    return since + timedelta(days=pace_cfg["clean_days"]) if since else None
+
+
 def posts_owed(rate, publish_times, now):
     """Posts owed since the last one, uncapped by batch size, at `rate` posts per rolling 24 hours."""
     if not publish_times:

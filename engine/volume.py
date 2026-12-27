@@ -1,7 +1,10 @@
 """Answers one question for every app: can we do more volume, and if not, what is the ONE thing stopping it?"""
 
+from datetime import timedelta
+
 from engine.analytics import count_remaining_stock
-from engine.pace import advance_pace, last_incident_was_platform_limit, posts_owed
+from engine.pace import advance_pace, last_incident_was_platform_limit, posts_owed, raise_ready_at
+from engine.youtube import parse_iso_timestamp
 
 FINISHED_CLIP_SECONDS = 12.0
 BOT_WORKFLOW = "Record Gameplay"
@@ -165,13 +168,60 @@ def _find_constraint(config, queue, history, posted_items, publish_times, pace_s
             "content_incident", "An earlier incident capped the pace", problem,
             f"Review that video, then run Organic Hub Publisher for {slug} with resume checked.",
         )
+    ready_at = raise_ready_at(pace_state, pace_cfg)
+    if pace_cfg["enabled"] and ready_at and now < ready_at:
+        note = (
+            f"This is our own safety rule, not a YouTube limit. A channel keeps one pace for {pace_cfg['clean_days']} "
+            "days before going faster, so trouble shows up while few clips are at risk."
+        )
     return _constraint(
-        "proving", "Proving the current pace is safe", note,
+        "proving", "Waiting out our own safety check", note,
         "Nothing to do. The engine raises the pace by itself when the channel stays healthy.", needs_you=False,
     )
 
 
-def diagnose_app(config, queue, history, posted_items, publish_times, pace_state, pace_cfg, lint_errors, now):
+def _clips_showing(history, metrics, since):
+    """(clips YouTube still shows, clips posted) since `since`, as of the last time view counts were read."""
+    checked_at = parse_iso_timestamp((metrics or {}).get("updated_at"))
+    if not since or not checked_at:
+        return 0, 0
+    posted = [
+        e["video_id"] for e in history or []
+        if isinstance(e, dict) and e.get("video_id") and e.get("target") == "youtube"
+        and since <= (parse_iso_timestamp(e.get("published_at")) or checked_at) < checked_at
+    ]
+    # Reading the counts returns no entry for a removed video.
+    videos = [(metrics.get("videos") or {}).get(video_id) or {} for video_id in posted]
+    showing = [
+        v for v in videos
+        if v.get("privacy_status") == "public" and v.get("upload_status") not in ("rejected", "failed", "deleted")
+    ]
+    return len(showing), len(posted)
+
+
+def _evidence_facts(queue, history, publish_times, pace_state, pace_cfg, metrics, clips_recorded, now):
+    """The numbers behind an app's diagnosis, measured fresh every time."""
+    rate = int(pace_state["rate"])
+    since, ready_at = parse_iso_timestamp(pace_state.get("since")), raise_ready_at(pace_state, pace_cfg)
+    next_rate = min((r for r in pace_cfg["rates"] if r > rate), default=None)
+    showing, checked = _clips_showing(history, metrics, since)
+    return {
+        "next_rate": next_rate,
+        "ready_at": ready_at.isoformat() if ready_at and ready_at > now else None,
+        "posted_24h": sum(1 for t in publish_times if now - t < timedelta(hours=24)),
+        "clips_showing": showing,
+        "clips_checked": checked,
+        "checked_at": (metrics or {}).get("updated_at"),
+        "clips_left": sum(count_remaining_stock(queue, history).values()),
+        "clips_needed": pace_cfg["stock_days"] * next_rate if next_rate else None,
+        "clips_recorded_24h": clips_recorded,
+    }
+
+
+def diagnose_app(
+    config, queue, history, posted_items, publish_times, pace_state, pace_cfg, lint_errors, now,
+    metrics=None, clips_recorded=0,
+):
     found = _find_constraint(
         config, queue, history, posted_items, publish_times, pace_state, pace_cfg, lint_errors, now
     )
@@ -181,7 +231,50 @@ def diagnose_app(config, queue, history, posted_items, publish_times, pace_state
         app_name=config.get("name") or config.get("slug"),
         posts_per_day=0 if found["kind"] in ("paused", "setup", "out_of_clips") else int(pace_state["rate"]),
         max_posts_per_day=int(pace_cfg["rates"][-1]),
+        facts=_evidence_facts(queue, history, publish_times, pace_state, pace_cfg, metrics, clips_recorded, now),
     )
+
+
+def _evidence(held, kind):
+    """Say in plain words what was measured across the apps held back by one constraint."""
+    def add(text, at=None):
+        lines.append({"text": text, "at": at})
+
+    lines = []
+    facts = [d["facts"] for d in held]
+    if kind == "proving":
+        checked = [f for f in facts if f["clips_checked"]]
+        if checked:
+            add(
+                f"YouTube is still showing {sum(f['clips_showing'] for f in checked)} of the "
+                f"{sum(f['clips_checked'] for f in checked)} clips posted at this pace. Checked",
+                min(f["checked_at"] for f in checked),
+            )
+    add(f"{sum(f['posted_24h'] for f in facts)} clips went out in the last 24 hours.")
+
+    growing = [d for d in held if d["facts"]["clips_needed"]]
+    if growing:
+        short = [d for d in growing if d["facts"]["clips_left"] < d["facts"]["clips_needed"]]
+        low = min(growing, key=lambda d: d["facts"]["clips_left"] / d["facts"]["clips_needed"])
+        opening = "Clips are also short." if short else "Clips are not what is stopping us."
+        add(
+            f"{opening} {low['app_name']} has the fewest for its next step: {low['facts']['clips_left']} ready, "
+            f"{low['facts']['clips_needed']} needed."
+        )
+        add(
+            f"The bots recorded {sum(f['clips_recorded_24h'] for f in facts)} clips in the last 24 hours. "
+            f"The next step uses {sum(d['facts']['next_rate'] for d in growing)} a day."
+        )
+    waiting = sorted((d for d in growing if d["facts"]["ready_at"]), key=lambda d: d["facts"]["ready_at"])
+    if kind == "proving" and waiting:
+        first, last = waiting[0], waiting[-1]
+        add(
+            f"{first['app_name']} can go from {first['posts_per_day']} to {first['facts']['next_rate']} a day on",
+            first["facts"]["ready_at"],
+        )
+        if last is not first:
+            add(f"{last['app_name']} is the last, on", last["facts"]["ready_at"])
+    return lines
 
 
 def diagnose_fleet(app_diagnoses, fleet_state=None):
@@ -195,7 +288,7 @@ def diagnose_fleet(app_diagnoses, fleet_state=None):
             "paused", "All posting is paused", str(fleet_state.get("pause_reason") or "Fleet-wide pause is active"),
             "Fix the reported channel, then clear the fleet pause.",
         )
-        affected = [d["app_name"] for d in app_diagnoses]
+        held = app_diagnoses
         per_day = 0
     else:
         first = min(
@@ -203,5 +296,12 @@ def diagnose_fleet(app_diagnoses, fleet_state=None):
             key=lambda d: (CONSTRAINT_ORDER.index(d["kind"]), d["posts_per_day"] - d["max_posts_per_day"], d["slug"]),
         )
         chosen = {k: first[k] for k in ("kind", "title", "detail", "fix", "needs_you")}
-        affected = [first["app_name"]]  # The detail and fix describe this app only.
-    return dict(chosen, apps=affected, posts_per_day=per_day, max_posts_per_day=top)
+        # Only apps the same words describe: some details and fixes are about one app.
+        held = [d for d in app_diagnoses if all(d[k] == chosen[k] for k in ("kind", "detail", "fix"))]
+    return dict(
+        chosen,
+        apps=[d["app_name"] for d in held],
+        posts_per_day=per_day,
+        max_posts_per_day=top,
+        evidence=_evidence(held, chosen["kind"]),
+    )

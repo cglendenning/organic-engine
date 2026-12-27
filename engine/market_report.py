@@ -55,8 +55,15 @@ The constraint is where that answer is largest, given the other steps as they re
 earns is worth almost nothing with almost no players. More traffic is worth little to a game people do not install
 or keep. A better version of a weak product may have a lower ceiling than a new one built on proven attributes.
 
-Then weigh at least four real options against each other, always including the best new game, the best change to an
-existing game, and the best move that is not about a game's design. Judge each on its realistic revenue ceiling,
+Judge the size of the money before the rank. Genres differ hugely: a high place in a small genre can be worth far
+less than a modest place in a large one. Use how many of the top-grossing games of every kind carry a genre, and
+where a new game ranks among games of every kind, to judge how much money is really there. The largest pool is not
+automatically best, because its leaders buy most of their players with ads the owner cannot afford, so look for
+small makers' new games that have broken into it. Weigh who plays: how many people a game could appeal to and how
+readily they pay. Do not narrow the audience to mostly men or mostly women without saying so and why it pays.
+
+Then weigh at least four real options against each other, always including the best new game in the
+largest money pool, the best new game elsewhere, the best change to an existing game, and the best move that is not about a game's design. Judge each on its realistic revenue ceiling,
 its odds, and the owner's weeks of work. Pick one. Do not favour a new game because it is exciting, or an existing
 one because it exists. An owner's task of an hour that unblocks real revenue beats a month of building, but a small
 fix that leaves revenue near zero is not the constraint. Never pick work the owner's system already does by itself,
@@ -69,7 +76,9 @@ advertising. A new game must be understandable and striking in a silent fifteen-
 is how players find it, and must combine proven attributes into something original. Never copy a game's name, art,
 characters or levels.
 
-findings: exactly three things OTHER games are doing well right now, most useful to a small studio first. Never
+findings: exactly three things OTHER games are doing well right now. The first is always the big picture: which kinds
+of game fill the top-grossing chart of every kind and what they do to earn, so the card is steady from day to day.
+The other two are the most useful to a small studio, and say so when a game's success is only within its genre. Never
 describe the owner's games here. One or two plain sentences each, at most 35 words.
 
 move, the one thing:
@@ -79,7 +88,7 @@ kind: new_game, change_game, or business for anything that is not a game's desig
 slug, otherwise leave game empty.
 headline: the move in one sentence of at most 25 words. For a new game, say what the player does.
 why: at most 60 words. Why this relieves the constraint and has the highest ceiling.
-attributes: for a new game, five to seven, covering the core play, the look, why people keep playing, why a clip of
+attributes: for a new game, five to seven, covering who it is for, the core play, the look, why people keep playing, why a clip of
 it spreads, and how it earns with starting prices. For anything else, three to seven parts of the work. For each:
 name of at most four words; build, exactly what to make or do, at most 35 words; seen_in, the evidence that this
 works, naming the games, at most 35 words.

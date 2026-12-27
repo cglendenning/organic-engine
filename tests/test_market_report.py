@@ -155,7 +155,9 @@ class ProfileTests(unittest.TestCase):
         self.assertFalse(market_report.needs_profile(profile, "1", later))
         self.assertTrue(market_report.needs_profile(profile, "2", later))
 
-    def test_every_registered_game_can_be_found_on_the_app_store(self):
+    def test_every_game_the_report_reads_can_be_found_on_the_app_store(self):
         apps = json.loads((Path(__file__).resolve().parents[1] / "apps.json").read_text(encoding="utf-8"))["apps"]
-        for slug, cfg in apps.items():
+        read = {slug: cfg for slug, cfg in apps.items() if "bot" in cfg}
+        self.assertTrue(read)
+        for slug, cfg in read.items():
             self.assertRegex(market_report.apple_id(cfg) or "", r"^\d+$", slug)

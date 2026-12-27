@@ -38,6 +38,7 @@ NEW_DAYS = 365
 SMALL_MAKER_APPS = 5
 SMALL_BREAKOUTS = 28
 OTHER_BREAKOUTS = 10
+LEADERS = 30
 OFFER_KINDS = {
     "a pass, membership or subscription": r"\bpass\b|season|\bvip\b|premium|member|subscri|monthly|weekly|\bclub\b",
     "ad removal": r"\b(no|remove|disable|without)\b.{0,8}\bads?\b|\bad.?(free|removal)\b",
@@ -127,8 +128,23 @@ def rival_ids(searches, own_id, get=fetch):
     return sorted(found, key=found.get, reverse=True)[:RIVALS_PER_APP]
 
 
-def breakouts(now, get=fetch):
-    """Games under a year old that already rank on a genre's top-grossing chart, small makers first."""
+def leaders(ids, get=fetch):
+    """The biggest earners in detail: what they are, how long they have been out and what players say."""
+    raw = {str(r["trackId"]): r for r in json.loads(get("https://itunes.apple.com/lookup?country=us&id=" + ",".join(ids)))["results"]}
+    ids = [i for i in ids if i in raw]
+    with ThreadPoolExecutor(6) as pool:
+        said = list(pool.map(lambda i: _try(f"reviews {i}", lambda: reviews(i, get), []), ids))
+    return [{"id": i, "maker": raw[i]["artistName"], "released": raw[i]["releaseDate"][:10],
+             "about": plain_text(raw[i].get("description") or "")[:420], "reviews": opinions[:50]}
+            for i, opinions in zip(ids, said)]
+
+
+def breakouts(now, get=fetch, overall=()):
+    """Games under a year old that already rank on a genre's top-grossing chart, small makers first.
+
+    Genres differ hugely in money, so games on the `overall` top-grossing chart come before the rest.
+    """
+    place = {app_id: rank for rank, app_id in enumerate(overall, 1)}
     with ThreadPoolExecutor(6) as pool:
         charts = {g: list(pool.map(lambda c, g=g: _try(f"{GENRES[c]} {g} chart", lambda: chart_ids(g, get, c), []), GENRES))
                   for g in CHARTS}
@@ -142,7 +158,7 @@ def breakouts(now, get=fetch):
         raw = [r for page in pool.map(lambda n: json.loads(get(url + ",".join(ids[n:n + 100])))["results"], range(0, len(ids), 100))
                for r in page]
         new = [r for r in raw if (now - datetime.fromisoformat(r["releaseDate"].replace("Z", "+00:00"))).days <= NEW_DAYS]
-        new.sort(key=lambda r: min(ranks["grossing"][str(r["trackId"])]))
+        new.sort(key=lambda r: (place.get(str(r["trackId"]), len(place) + 1), min(ranks["grossing"][str(r["trackId"])])))
         makers = list(dict.fromkeys(str(r["artistId"]) for r in new))
         apps = Counter(
             str(r["artistId"])
@@ -213,7 +229,8 @@ def collect(rival_searches, own_ids, now=None, get=fetch):
     return {
         "date": now.date().isoformat(), "charts": charts, "rivals": rivals, "games": listings(ids, get),
         "offers": sold, "reviews": opinions, "news": news(now, get=get),
-        "breakouts": _try("new games", lambda: breakouts(now, get), None),
+        "leaders": _try("top earners", lambda: leaders(charts["grossing"][:LEADERS], get), []),
+        "breakouts": _try("new games", lambda: breakouts(now, get, charts["grossing"]), None),
     }
 
 
@@ -246,13 +263,33 @@ def facts(today, earlier=None):
             continue
         add(f"At least {count} of the {len(top)} top-grossing games checked sell {kind}.",
             "Store pages of the top-grossing games", chart_page)
+    _add_leaders(add, today)
     _add_movers(add, today, earlier)
-    _add_breakouts(add, today.get("breakouts"), today["date"])
+    _add_breakouts(add, today.get("breakouts"), today["date"], today)
     for slug, ids in today["rivals"].items():
         _add_rivals(add, slug, [i for i in ids if i in games], today, earlier)
     for item in today["news"]:
         add(f"{item['source']}, {item['date']}: {item['title']}. {item['text']}", item["source"], item["url"])
     return rows
+
+
+def _add_leaders(add, today):
+    for leader in today.get("leaders", []):
+        game = today["games"].get(leader["id"])
+        if not game:
+            continue
+        rank = today["charts"]["grossing"].index(leader["id"]) + 1
+        text = (f"Top earner {rank} of every kind: {game['name']} by {leader['maker']}, out since {leader['released']}. "
+                f"{', '.join(game['genres'])}. {game['ratings']} ratings, {game['stars']} stars. Store text: {leader['about']}")
+        if today["offers"].get(leader["id"]):
+            text += f" Its store page lists: {_offer_text(today['offers'][leader['id']])}."
+        add(text + _quotes(leader["reviews"]), game["name"], store_url(leader["id"]))
+
+
+def _quotes(opinions):
+    liked, disliked = ([r["text"] for r in opinions if ok(r["stars"])][:2] for ok in (lambda s: s >= 4, lambda s: s <= 2))
+    text = f" Players who like it: {' | '.join(liked)}." if liked else ""
+    return text + (f" Players who do not: {' | '.join(disliked)}." if disliked else "")
 
 
 def _add_movers(add, today, earlier):
@@ -276,12 +313,17 @@ def _add_movers(add, today, earlier):
         add(text, game["name"], store_url(i))
 
 
-def _add_breakouts(add, found, date):
+def _add_breakouts(add, found, date, today=None):
     if not found:
         return
+    today = today or {"charts": {"grossing": []}, "games": {}}
+    overall = today["charts"]["grossing"]
+    # Apple spells one genre two ways, so spaces and case are ignored.
+    spread = Counter(g.replace(" ", "").lower() for i in overall for g in today["games"].get(i, {}).get("genres", []))
     for genre, n in found["genres"].items():
         add(f"{genre}: {n['new']} of the {n['ranked']} games on its US top-grossing chart came out in the last year, "
-            f"{n['small']} of them from makers with {SMALL_MAKER_APPS} apps or fewer.",
+            f"{n['small']} of them from makers with {SMALL_MAKER_APPS} apps or fewer. "
+            f"{spread[genre.replace(' ', '').lower()]} of the {len(overall)} top-grossing games of every kind carry this genre.",
             f"App Store top-grossing {genre} games", "https://apps.apple.com/us/charts/iphone")
     for game in found["games"]:
         age = (datetime.fromisoformat(date) - datetime.fromisoformat(game["released"])).days
@@ -289,14 +331,12 @@ def _add_breakouts(add, found, date):
         text = (f"New game: {game['name']} by {game['maker']}, whose App Store page shows {game['maker_apps']} app(s). "
                 f"Out for {age} days, it ranks {ranks} on the top-grossing charts")
         text += "".join(f" and {rank} in {genre} for free downloads" for rank, genre in game["free"])
+        text += (f". Among games of every kind it ranks {overall.index(game['id']) + 1} by earnings" if game["id"] in overall
+                 else f". It is not among the {len(overall)} top-grossing games of every kind")
         text += f". {game['ratings']} ratings, {game['stars']} stars, {game['price']}. Store text: {game['about']}"
         if game["offers"]:
             text += f" Its store page lists: {_offer_text(game['offers'])}."
-        liked = [r["text"] for r in game["reviews"] if r["stars"] >= 4][:2]
-        disliked = [r["text"] for r in game["reviews"] if r["stars"] <= 2][:2]
-        text += f" Players who like it: {' | '.join(liked)}." if liked else ""
-        text += f" Players who do not: {' | '.join(disliked)}." if disliked else ""
-        add(text, game["name"], store_url(game["id"]))
+        add(text + _quotes(game["reviews"]), game["name"], store_url(game["id"]))
 
 
 def _new_offers(app_id, today, earlier):

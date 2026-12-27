@@ -55,21 +55,32 @@ The constraint is where that answer is largest, given the other steps as they re
 earns is worth almost nothing with almost no players. More traffic is worth little to a game people do not install
 or keep. A better version of a weak product may have a lower ceiling than a new one built on proven attributes.
 
-Then weigh at least four real options against each other, always including the best new game, the best change to an
-existing game, and the best move that is not about a game's design. Judge each on its realistic revenue ceiling,
-its odds, and the owner's weeks of work. Pick one. Do not favour a new game because it is exciting, or an existing
+Aim at the very top. The owner has decided to build what is truly making the most money, and rejects small niches.
+Judge the size of the money before the rank: use how many of the top-grossing games of every kind carry a genre, and
+where a game ranks among games of every kind. A high place in a small genre can be worth far less than a modest
+place in a large one. Study the top earners themselves: what the player does, the look and feeling, who it is for,
+what keeps people playing for years and what they pay for. Find the attributes the top earners share, then use new
+games that recently reached the chart of every kind to see which of those attributes still let a newcomer in. Be
+honest that the leaders also buy players with ads and add content all the time, and say how the move deals with it.
+Say who it is for, women, men or both, and why those people pay.
+
+Then weigh at least four real options against each other, always including at least two different new
+games built on what the top earners share, the best change to an existing game, and the best move that is not about a game's design. Judge each on its realistic revenue ceiling,
+its odds, and the owner's time. Pick one. Do not favour a new game because it is exciting, or an existing
 one because it exists. An owner's task of an hour that unblocks real revenue beats a month of building, but a small
 fix that leaves revenue near zero is not the constraint. Never pick work the owner's system already does by itself,
 such as making, posting or pacing Shorts, or work already done or waiting on someone else.
 
-The owner is one person using AI coding tools in Unity, able to ship a simple game's first version in about four
-weeks. No ad budget until a game earns more per player than an install costs. No live-events team, licensed music,
-brand, sport or celebrity. Prefer what works for new games by small makers over what needs a large publisher's
-advertising. A new game must be understandable and striking in a silent fifteen-second vertical clip, because that
+The owner is one person using AI coding tools in Unity. Size alone is no reason to reject a game: name the smallest
+first version that proves the idea in about four weeks, and it can grow for months if it works. There is no ad
+budget until a game earns more per player than an install costs, and no licensed music, brand, sport or celebrity,
+so a top earner that lives on a famous brand proves less. A new game must be understandable and striking in a silent fifteen-second vertical clip, because that
 is how players find it, and must combine proven attributes into something original. Never copy a game's name, art,
 characters or levels.
 
-findings: exactly three things OTHER games are doing well right now, most useful to a small studio first. Never
+findings: exactly three things OTHER games are doing well right now. The first is always the big picture: which kinds
+of game fill the top-grossing chart of every kind and what they do to earn, so the card is steady from day to day.
+The other two are the most useful to a small studio, and say so when a game's success is only within its genre. Never
 describe the owner's games here. One or two plain sentences each, at most 35 words.
 
 move, the one thing:
@@ -79,7 +90,7 @@ kind: new_game, change_game, or business for anything that is not a game's desig
 slug, otherwise leave game empty.
 headline: the move in one sentence of at most 25 words. For a new game, say what the player does.
 why: at most 60 words. Why this relieves the constraint and has the highest ceiling.
-attributes: for a new game, five to seven, covering the core play, the look, why people keep playing, why a clip of
+attributes: for a new game, five to seven, covering who it is for, the core play, the look, why people keep playing, why a clip of
 it spreads, and how it earns with starting prices. For anything else, three to seven parts of the work. For each:
 name of at most four words; build, exactly what to make or do, at most 35 words; seen_in, the evidence that this
 works, naming the games, at most 35 words.

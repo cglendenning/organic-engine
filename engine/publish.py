@@ -66,7 +66,7 @@ from engine.pace import (
     resume_pace,
     step_back,
 )
-from engine.store import with_store_pages
+from engine.store import with_channel_route, with_store_pages
 from engine.volume import footage_hold, footage_hold_note
 from engine.youtube import (
     DEFAULT_ID_TAG_PREFIX,
@@ -241,10 +241,11 @@ def build_youtube_client(slug):
 
 def _youtube_description(pack, post):
     config = pack.get("config") or {}
-    return with_store_pages(
-        post["description"], config.get("name") or config.get("slug"), config.get("store_links"),
-        _youtube_config(pack).get("linked_handle"),
+    handle = _youtube_config(pack).get("linked_handle")
+    description = with_store_pages(
+        post["description"], config.get("name") or config.get("slug"), config.get("store_links"), handle
     )
+    return with_channel_route(description, handle, _resolve_post_language(pack, post))
 
 
 def upload_to_youtube(pack, slug, post, video_path, privacy, youtube_client=None, language=None):

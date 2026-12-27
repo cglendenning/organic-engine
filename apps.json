@@ -25,6 +25,7 @@
       },
       "youtube": {
         "channel_id": "UCoGe6Tzeh6RRx-sGa2cIqIg",
+        "linked_handle": "TreadShred",
         "category_id": "20",
         "made_for_kids": false
       },
@@ -157,6 +158,7 @@
       "state_dir": "state/neon-connect",
       "youtube": {
         "channel_id": "UC4LsIhm9hsXnGKDYVjJrfMg",
+        "linked_handle": "NeonConnectGame",
         "category_id": "20",
         "made_for_kids": false,
         "id_tag_prefix": "clip-"
@@ -267,6 +269,7 @@
       },
       "youtube": {
         "channel_id": "UCsMLBcsQzX4SdgqzB3Kus3A",
+        "linked_handle": "SkylineCEOGame",
         "category_id": "20",
         "made_for_kids": false,
         "default_language": "en",
@@ -394,6 +397,7 @@
       "state_dir": "state/sky-swirl",
       "youtube": {
         "channel_id": "UC7Ay8FSBoRhsDJJHx66CPJA",
+        "linked_handle": "SkySwirlGame",
         "category_id": "20",
         "made_for_kids": false,
         "default_language": "en",

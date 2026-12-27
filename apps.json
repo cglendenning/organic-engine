@@ -146,6 +146,10 @@
     "neon-connect": {
       "slug": "neon-connect",
       "name": "Neon Connect",
+      "store_links": {
+        "ios": "https://apps.apple.com/app/id1398082362",
+        "android": "https://play.google.com/store/apps/details?id=com.tgts.oneline"
+      },
       "app_store_id": "1398082362",
       "enabled": true,
       "environment": "neon-connect",

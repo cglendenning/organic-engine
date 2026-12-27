@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play free</title>
+<style>
+  body { margin: 0; min-height: 100vh; background: #0b1020; color: #eef2ff; font: 17px/1.4 system-ui, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+  h1 { font-size: 30px; margin: 0 0 24px; }
+  h2 { font-size: 17px; margin: 48px 0 12px; color: #9aa7c7; }
+  a { display: block; margin: 12px 0; padding: 18px; border-radius: 14px; font-weight: 700; text-decoration: none; background: #19233d; color: #eef2ff; }
+  a.main { background: #4fd1c5; color: #06131a; font-size: 21px; }
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script>
+// Addresses look like /game or /game/channel. The YouTube channel page uses the short one.
+const DOCUMENTS = 'projects/organic-engine-hub/databases/(default)/documents';
+const API = 'https://firestore.googleapis.com/v1/';
+const STORES = { ios: 'the App Store', android: 'Google Play' };
+const [slug = '', channel = 'youtube'] = location.pathname.split('/').filter(Boolean);
+const agent = navigator.userAgent;
+const device = /android/i.test(agent) ? 'android' : /iphone|ipad|ipod/i.test(agent) ? 'ios' : null;
+const robot = navigator.webdriver || /bot|crawl|spider|preview/i.test(agent);
+const page = document.getElementById('page');
+
+// One more download click for this game, channel and store today. Resolves either way: a viewer is never held up.
+async function count(game, store) {
+  if (robot) return;
+  const day = new Date().toISOString().slice(0, 10);
+  const write = {
+    update: { name: `${DOCUMENTS}/organic_engine_clicks/${day}__${game}__${channel}__${store}`, fields: {} },
+    updateMask: { fieldPaths: [] },
+    updateTransforms: [{ fieldPath: 'n', increment: { integerValue: '1' } }],
+  };
+  try {
+    const reply = await fetch(`${API}${DOCUMENTS}:commit`, {
+      method: 'POST', body: JSON.stringify({ writes: [write] }), signal: AbortSignal.timeout(1500),
+    });
+    if (!reply.ok) console.error('Click not counted', reply.status, await reply.text());
+  } catch (error) {
+    console.error('Click not counted', error);
+  }
+}
+
+function add(tag, text, parent = page) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  return parent.appendChild(element);
+}
+
+function button(game, store, url, text, main) {
+  const link = add('a', text);
+  link.href = url;
+  if (main) link.className = 'main';
+  link.addEventListener('click', async event => {
+    event.preventDefault();
+    await count(game, store);
+    location.href = url;
+  });
+}
+
+async function open() {
+  const reply = await fetch(`${API}${DOCUMENTS}/organic_engine_links/games`);
+  if (!reply.ok) throw new Error(`Games not found: ${reply.status}`);
+  const games = {};
+  for (const [key, value] of Object.entries((await reply.json()).fields)) {
+    games[key] = Object.fromEntries(Object.entries(value.mapValue.fields).map(([k, v]) => [k, v.stringValue]));
+  }
+  const game = games[slug];
+  const stores = Object.keys(STORES).filter(store => !device || store === device);
+  const here = game ? stores.filter(store => game[store]) : [];
+  if (game) {
+    document.title = `${game.name}: play free`;
+    add('h1', game.name);
+    here.forEach(store => button(slug, store, game[store], device ? 'Download free' : `Free on ${STORES[store]}`, true));
+    if (!here.length) add('p', device ? `Coming soon to ${STORES[device]}.` : 'Coming soon.');
+  }
+  const others = Object.entries(games).filter(([key, other]) => key !== slug && stores.some(store => other[store]));
+  if (others.length) add('h2', game ? 'More free games' : 'Free games');
+  for (const [key, other] of others) {
+    const store = stores.find(name => other[name]);
+    button(key, store, other[store], other.name, false);
+  }
+  // A viewer coming from YouTube has already asked for the download twice.
+  if (channel === 'youtube' && device && here.length && !robot) {
+    await count(slug, device);
+    location.replace(game[device]);
+  }
+}
+
+open().catch(error => {
+  console.error(error);
+  add('p', 'This page could not load. Please try again.');
+});
+</script>
+</body>
+</html>

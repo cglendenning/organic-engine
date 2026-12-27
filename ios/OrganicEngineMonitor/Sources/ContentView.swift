@@ -262,9 +262,11 @@ struct DownloadClicksCard: View {
             if let clicks {
                 Text("\(clicks.thisWeek)").font(.system(size: 56, weight: .bold))
                 Text("Last 7 days. \(clicks.weekBefore) in the 7 before.").font(.subheadline).foregroundStyle(.secondary)
-                ForEach(clicks.apps + clicks.channels) { DetailRow(label: $0.name, value: "\($0.clicks)") }
+                ForEach(clicks.apps) { DetailRow(label: $0.name, value: "\($0.clicks)") }
+                Text("Live. Checked at \(clicks.checkedAt.formatted(date: .omitted, time: .standard)).")
+                    .font(.caption).foregroundStyle(.secondary)
             } else {
-                Text("Not counted yet").font(.title2.bold())
+                Text("Checking").font(.title2.bold())
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

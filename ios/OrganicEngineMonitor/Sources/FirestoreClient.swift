@@ -10,8 +10,8 @@ struct RefreshNote: Equatable {
 final class MonitorStore: ObservableObject {
     @Published var snapshot: DashboardSnapshot?
     @Published var bots: [BotStatus] = []
-    /// Nil until the download page has been counting.
     @Published var clicks: DownloadClicks?
+    private var ledger = ClickLedger()
     @Published var isLoading = false
     @Published var errorMessage: String?
     /// What a refresh is doing right now, in words, and briefly how it ended.
@@ -54,12 +54,14 @@ final class MonitorStore: ObservableObject {
                 throw NSError(domain: "OrganicEngine", code: 1, userInfo: [NSLocalizedDescriptionKey: "Missing FirebaseReadKey in app bundle"])
             }
             announce("Refreshing download clicks and posts")
-            clicks = try await document("\(readKey)-clicks").map(FirestoreDecoder.decodeClicks)
             guard let decoded = FirestoreDecoder.decodeSnapshot(from: try await document(readKey) ?? [:]) else {
                 errorMessage = "Could not decode Firestore snapshot."
                 return
             }
             snapshot = decoded
+            let now = Date()
+            ledger.add(try await clickCounts(from: ledger.firstDayToRead(now: now)))
+            clicks = ledger.summary(names: Dictionary(uniqueKeysWithValues: decoded.apps.map { ($0.slug, $0.name) }), now: now)
             announce("Refreshing gameplay bot activity")
             bots = FirestoreDecoder.decodeBots(from: try await document("\(readKey)-bot") ?? [:])
             errorMessage = nil
@@ -91,10 +93,31 @@ final class MonitorStore: ObservableObject {
         try await document("\(readKey)-market").map(FirestoreDecoder.decodeMarketCard)
     }
 
+    /// The taps themselves, from `day` on, as the download page counts them.
+    private func clickCounts(from day: String) async throws -> [String: Int] {
+        let collection = "organic_engine_clicks"
+        var req = URLRequest(url: URL(string: "https://firestore.googleapis.com/v1/\(documents):runQuery")!)
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try JSONSerialization.data(withJSONObject: ["structuredQuery": [
+            "from": [["collectionId": collection]],
+            "orderBy": [["field": ["fieldPath": "__name__"]]],
+            "startAt": ["values": [["referenceValue": "\(documents)/\(collection)/\(day)"]], "before": true],
+            "limit": 1000,
+        ] as [String: Any]])
+        return FirestoreDecoder.decodeCounts(from: try await json(req) as? [[String: Any]] ?? [])
+    }
+
+    private var documents: String { "projects/\(projectId)/databases/(default)/documents" }
+
     /// Returns nil when the document does not exist yet.
     private func document(_ name: String) async throws -> [String: Any]? {
-        let url = URL(string: "https://firestore.googleapis.com/v1/projects/\(projectId)/databases/(default)/documents/organic_engine_feeds/\(name)")!
-        var req = URLRequest(url: url)
+        try await json(URLRequest(url: URL(string: "https://firestore.googleapis.com/v1/\(documents)/organic_engine_feeds/\(name)")!)) as? [String: Any]
+    }
+
+    /// The database's reply, or nil when there is nothing at that address.
+    private func json(_ request: URLRequest) async throws -> Any? {
+        var req = request
         req.cachePolicy = .reloadIgnoringLocalCacheData
         let (data, response) = try await URLSession.shared.data(for: req)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
@@ -103,6 +126,6 @@ final class MonitorStore: ObservableObject {
             let body = String(data: data, encoding: .utf8) ?? ""
             throw NSError(domain: "Firestore", code: code, userInfo: [NSLocalizedDescriptionKey: "Firestore HTTP \(code): \(body)"])
         }
-        return try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        return try JSONSerialization.jsonObject(with: data)
     }
 }

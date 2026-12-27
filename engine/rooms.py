@@ -1,12 +1,14 @@
 """Orders for Squeaky Movers' gameplay bot: which levels to film, how, and with what words.
 
-The words live in queues/squeaky-movers-hooks.json. The closing line comes from the game's own clip book, so it
-changes from "Coming soon" when the game does.
+The words live in queues/squeaky-movers-hooks.json. The closing line names the stores that have the game, and is the
+one in the game's own clip book until there is one.
 """
 
 import json
 import random
 from pathlib import Path
+
+from engine.store import availability
 
 LEVELS = "Assets/Game/Resources/*Levels/level-*.json"
 CLIP_BOOK = "marketing/clips.json"
@@ -23,9 +25,9 @@ def load_levels(root):
     return levels
 
 
-def closing_words(root):
+def closing_words(root, store_links=None):
     book = json.loads((Path(root) / CLIP_BOOK).read_text(encoding="utf-8"))
-    return {"closingName": book["closingName"], "closingLine": book["closingLine"]}
+    return {"closingName": book["closingName"], "closingLine": availability(store_links) or book["closingLine"]}
 
 
 def plan_clips(levels, hooks, posts, count, seed):

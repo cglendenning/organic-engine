@@ -213,7 +213,7 @@ def record_rooms(pack, player, count, seed, work, videos):
         posts.append(post)
         orders.append({"id": post["id"], **{k: clip[k] for k in ("text", "level", "seed", "style")}})
     listing = Path(work) / "clips.json"
-    listing.write_text(json.dumps({**rooms.closing_words(pack["root"]), "clips": orders}), encoding="utf-8")
+    listing.write_text(json.dumps({**rooms.closing_words(pack["root"], pack["config"].get("store_links")), "clips": orders}), encoding="utf-8")
     raw = Path(work) / "raw"
     play(player, raw, count, seed, extra=("-botCatalogue", str(listing)))
     for post in posts:

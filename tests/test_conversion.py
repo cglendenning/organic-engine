@@ -61,7 +61,7 @@ class ConversionTests(unittest.TestCase):
         self.assertEqual(self.lines[0], "0.25% conversion")
 
     def test_a_handful_of_views_gives_no_rate(self):
-        self.assertEqual(self.lines[1], "conversion not known yet")
+        self.assertEqual(self.lines[1], "99 of 100 new views needed for conversion")
 
     def test_all_clicks_are_the_saved_days_plus_the_live_ones(self):
         self.assertEqual(self.lines[2], "32 1")

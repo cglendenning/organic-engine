@@ -144,7 +144,8 @@ extension AppSnapshot: ViewCounted { var viewCount: Int? { views } }
 extension AppSnapshot {
     /// Download clicks for every hundred views since clicks were counted. Too few views say nothing.
     func conversionText(clicks: Int) -> String {
-        guard viewsSinceCounting >= 100 else { return "conversion not known yet" }
+        let needed = 100
+        guard viewsSinceCounting >= needed else { return "\(viewsSinceCounting) of \(needed) new views needed for conversion" }
         return String(format: "%.2f%% conversion", 100 * Double(clicks) / Double(viewsSinceCounting))
     }
 }

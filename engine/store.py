@@ -4,13 +4,13 @@ PLACES = {"ios": "the App Store", "android": "Google Play"}
 
 # The one route to a store that can be tapped from a Short, in the order a viewer meets it on screen.
 CHANNEL_ROUTE = {
-    "en": "TAP @{handle} TO PLAY FREE. Then tap the link under our channel name, then tap the download link.",
-    "ja": "@{handle} をタップして無料でプレイ！次にチャンネル名の下のリンク、最後にダウンロードリンクをタップ。",
+    "en": "TAP @{handle} TO PLAY FREE. Then tap the link under our channel name.",
+    "ja": "@{handle} をタップして無料でプレイ！次にチャンネル名の下のリンクをタップ。",
 }
 
 
 def with_channel_route(description, linked_handle, language=None):
-    """Open with the taps that lead to the download, for a channel that has its store pages as links."""
+    """Open with the taps that lead to the download, for a channel whose one link is its counted download page."""
     if not linked_handle:
         return description
     route = CHANNEL_ROUTE.get(language, CHANNEL_ROUTE["en"]).format(handle=linked_handle)

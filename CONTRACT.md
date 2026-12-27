@@ -17,7 +17,7 @@ In the **centralized hub architecture**, app repositories need **zero knowledge 
 | **`organic-engine`** | `.github/workflows/hub-publish.yml`, `hub-sync-metrics.yml` | Central scheduled & manual workflows running each app in its own isolated **GitHub Environment** (`tread-shred`, `neon-connect`, etc.). |
 | **App Repository** | App code + media outputs only | Either raw source media (trailer/font/music in the repo, fetched via sparse checkout) OR a GitHub Release of pre-rendered `.mp4` clips + `queue.json` manifest (e.g., `shorts-library`). Zero publishing code or engine config. |
 
-> **Contract Rule:** App repos NEVER import or call `organic-engine`. Registering a new app requires only adding an entry to `apps.json` and creating its GitHub Environment with its isolated secrets (`hub-publish.yml` dispatches hourly from `apps.json` with zero workflow edits).
+> **Contract Rule:** App repos NEVER import or call `organic-engine`. `python3 -m engine.onboard --checkout <game folder>` registers a new app: it adds the `apps.json` entry switched off, creates the GitHub Environment and stores its secrets, with zero workflow edits. The channel's owner only creates the YouTube channel and allows posting to it. `--enable` switches the app on, and only works once the channel, permission and clips are all in place.
 
 ---
 
@@ -97,7 +97,7 @@ Each app registered in `apps.json` maps to a **GitHub Environment** inside `cgle
 | Scope | Secret | Purpose |
 | --- | --- | --- |
 | **Repo-level** (`organic-engine`) | `ORGANIC_APPS_TOKEN` | Read-only GitHub PAT for downloading releases/media from **private** app repos (e.g. `cglendenning/neonconnect`). Not needed for public repos. |
-| **Per-App Environment** (`tread-shred`, `neon-connect`, ...) | `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, `YOUTUBE_CHANNEL_ID` | Isolated YouTube Data API v3 credentials (`youtube.upload` + `youtube.readonly`) and fail-closed channel ID for that app. |
+| **Per-App Environment** (`tread-shred`, `neon-connect`, ...) | `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, `YOUTUBE_CHANNEL_ID` | YouTube Data API v3 credentials (`youtube.upload` + `youtube.readonly`) and fail-closed channel ID for that app. The refresh token only reaches that app's channel. New apps share the engine's one OAuth client, because Google allows one project per tool; the four oldest apps keep their own. |
 | **Per-App Environment** *(optional)* | `BSKY_HANDLE`, `BSKY_APP_PASSWORD`, `TIKTOK_ACCESS_TOKEN`, `IG_USER_ID`, `IG_ACCESS_TOKEN`, `ORGANIC_WEBHOOK_URL` | Optional secondary publishing platforms for that app. |
 
 ---

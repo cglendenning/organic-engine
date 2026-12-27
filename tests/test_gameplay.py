@@ -207,10 +207,13 @@ class DiagnosisTests(unittest.TestCase):
 
 
 class RegisteredBotTests(unittest.TestCase):
-    def test_every_registered_app_has_a_bot(self):
+    def test_every_registered_app_has_a_bot_or_brings_its_own_clips(self):
         apps = json.loads((ENGINE_ROOT / "apps.json").read_text(encoding="utf-8"))["apps"]
         for slug, app in apps.items():
             with self.subTest(slug):
+                if "bot" not in app:
+                    self.assertTrue(app["queue"]["github_release"] and app["media"]["github_release"])
+                    continue
                 self.assertIn(app["bot"]["recorder"], gameplay.RECORDERS)
                 self.assertTrue((ENGINE_ROOT / "bots" / "unity" / bot_build.GAMES[slug]["bot"]).is_file())
 

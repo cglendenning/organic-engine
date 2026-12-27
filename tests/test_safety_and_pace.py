@@ -618,7 +618,9 @@ class SafetyAndPaceTests(unittest.TestCase):
         self.assertEqual(nc_matrix[0]["source_repo"], "")
 
         all_matrix = resolve_matrix_for_schedule(registry_file, app_slug="all")
-        self.assertEqual({m["slug"] for m in all_matrix}, {"tread-shred", "neon-connect", "ceo-swing", "sky-swirl"})
+        switched_on = {slug for slug, app in json.loads(registry_file.read_text(encoding="utf-8"))["apps"].items() if app["enabled"]}
+        self.assertEqual({m["slug"] for m in all_matrix}, switched_on)
+        self.assertLessEqual({"tread-shred", "neon-connect", "ceo-swing", "sky-swirl"}, switched_on)
 
         nc_pack = load_registered_pack(registry_file, "neon-connect", fetch_remote_queue=False)
         self.assertEqual(len(nc_pack["queue"]["posts"]), 180)

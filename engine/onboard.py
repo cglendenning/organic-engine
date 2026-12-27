@@ -283,7 +283,17 @@ def enable(registry_path, slug):
     left = [step for step, done in progress(registry_path, slug)[:-1] if not done]
     if left:
         raise SystemExit("Not switched on. Still to do: " + ", ".join(left).lower() + ".")
+    keep_clip_list(registry_path, slug)
     update_entry(registry_path, slug, lambda e, _: dict(e, enabled=True))
+
+
+def keep_clip_list(registry_path, slug):
+    """Save a copy of the clip list a game publishes, for when GitHub cannot be reached."""
+    if not isinstance(load_registry(registry_path)["apps"][slug].get("queue"), dict):
+        return
+    copy = f"queues/{slug}.json"
+    save_json(Path(registry_path).resolve().parent / copy, load_registered_pack(registry_path, slug)["queue"])
+    update_entry(registry_path, slug, lambda e, _: dict(e, queue=dict(e["queue"], fallback_path=copy)))
 
 
 def main():

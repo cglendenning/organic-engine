@@ -94,5 +94,28 @@
     "reason": "thompson_sample",
     "video_id": "W1zZsE7ZT7Y",
     "publication_id": "yt:W1zZsE7ZT7Y"
+  },
+  {
+    "decision_id": "2836d64a-b002-4b4d-a4b6-d3c0aee27ddc",
+    "decided_at": "2026-12-27T21:36:54.953735+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:quick-break",
+      "en:space-explorer"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:arcade-reflex",
+    "chosen_post_id": "bot-sky-swirl-11-002",
+    "reason": "exploration_floor",
+    "video_id": "oG1gbTWHc_E",
+    "publication_id": "yt:oG1gbTWHc_E"
   }
 ]

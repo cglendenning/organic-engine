@@ -2,7 +2,7 @@
   "schema_version": 1,
   "rate": 4,
   "since": "2026-12-26T21:02:59.155670+00:00",
-  "ceiling": 24,
+  "ceiling": 4,
   "paused": null,
   "long_uploads": "eligible",
   "posts": [
@@ -33,6 +33,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-27T15:33:44.593650+00:00"
+    },
+    {
+      "video_id": "oG1gbTWHc_E",
+      "post_id": "bot-sky-swirl-11-002",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-27T21:36:54.953735+00:00"
     }
   ],
   "handled": [],

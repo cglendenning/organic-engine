@@ -38,6 +38,7 @@ NEW_DAYS = 365
 SMALL_MAKER_APPS = 5
 SMALL_BREAKOUTS = 28
 OTHER_BREAKOUTS = 10
+LEADERS = 30
 OFFER_KINDS = {
     "a pass, membership or subscription": r"\bpass\b|season|\bvip\b|premium|member|subscri|monthly|weekly|\bclub\b",
     "ad removal": r"\b(no|remove|disable|without)\b.{0,8}\bads?\b|\bad.?(free|removal)\b",
@@ -125,6 +126,17 @@ def rival_ids(searches, own_id, get=fetch):
             if "Games" in raw.get("genres", []) and str(raw["trackId"]) != str(own_id):
                 found[str(raw["trackId"])] = raw.get("userRatingCount", 0)
     return sorted(found, key=found.get, reverse=True)[:RIVALS_PER_APP]
+
+
+def leaders(ids, get=fetch):
+    """The biggest earners in detail: what they are, how long they have been out and what players say."""
+    raw = {str(r["trackId"]): r for r in json.loads(get("https://itunes.apple.com/lookup?country=us&id=" + ",".join(ids)))["results"]}
+    ids = [i for i in ids if i in raw]
+    with ThreadPoolExecutor(6) as pool:
+        said = list(pool.map(lambda i: _try(f"reviews {i}", lambda: reviews(i, get), []), ids))
+    return [{"id": i, "maker": raw[i]["artistName"], "released": raw[i]["releaseDate"][:10],
+             "about": plain_text(raw[i].get("description") or "")[:420], "reviews": opinions[:50]}
+            for i, opinions in zip(ids, said)]
 
 
 def breakouts(now, get=fetch, overall=()):
@@ -217,6 +229,7 @@ def collect(rival_searches, own_ids, now=None, get=fetch):
     return {
         "date": now.date().isoformat(), "charts": charts, "rivals": rivals, "games": listings(ids, get),
         "offers": sold, "reviews": opinions, "news": news(now, get=get),
+        "leaders": _try("top earners", lambda: leaders(charts["grossing"][:LEADERS], get), []),
         "breakouts": _try("new games", lambda: breakouts(now, get, charts["grossing"]), None),
     }
 
@@ -250,6 +263,7 @@ def facts(today, earlier=None):
             continue
         add(f"At least {count} of the {len(top)} top-grossing games checked sell {kind}.",
             "Store pages of the top-grossing games", chart_page)
+    _add_leaders(add, today)
     _add_movers(add, today, earlier)
     _add_breakouts(add, today.get("breakouts"), today["date"], today)
     for slug, ids in today["rivals"].items():
@@ -257,6 +271,25 @@ def facts(today, earlier=None):
     for item in today["news"]:
         add(f"{item['source']}, {item['date']}: {item['title']}. {item['text']}", item["source"], item["url"])
     return rows
+
+
+def _add_leaders(add, today):
+    for leader in today.get("leaders", []):
+        game = today["games"].get(leader["id"])
+        if not game:
+            continue
+        rank = today["charts"]["grossing"].index(leader["id"]) + 1
+        text = (f"Top earner {rank} of every kind: {game['name']} by {leader['maker']}, out since {leader['released']}. "
+                f"{', '.join(game['genres'])}. {game['ratings']} ratings, {game['stars']} stars. Store text: {leader['about']}")
+        if today["offers"].get(leader["id"]):
+            text += f" Its store page lists: {_offer_text(today['offers'][leader['id']])}."
+        add(text + _quotes(leader["reviews"]), game["name"], store_url(leader["id"]))
+
+
+def _quotes(opinions):
+    liked, disliked = ([r["text"] for r in opinions if ok(r["stars"])][:2] for ok in (lambda s: s >= 4, lambda s: s <= 2))
+    text = f" Players who like it: {' | '.join(liked)}." if liked else ""
+    return text + (f" Players who do not: {' | '.join(disliked)}." if disliked else "")
 
 
 def _add_movers(add, today, earlier):
@@ -303,11 +336,7 @@ def _add_breakouts(add, found, date, today=None):
         text += f". {game['ratings']} ratings, {game['stars']} stars, {game['price']}. Store text: {game['about']}"
         if game["offers"]:
             text += f" Its store page lists: {_offer_text(game['offers'])}."
-        liked = [r["text"] for r in game["reviews"] if r["stars"] >= 4][:2]
-        disliked = [r["text"] for r in game["reviews"] if r["stars"] <= 2][:2]
-        text += f" Players who like it: {' | '.join(liked)}." if liked else ""
-        text += f" Players who do not: {' | '.join(disliked)}." if disliked else ""
-        add(text, game["name"], store_url(game["id"]))
+        add(text + _quotes(game["reviews"]), game["name"], store_url(game["id"]))
 
 
 def _new_offers(app_id, today, earlier):

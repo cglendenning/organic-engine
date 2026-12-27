@@ -9,6 +9,20 @@ CHANNEL_ROUTE = {
 }
 
 
+# The same route, short enough to read while the video plays. A Short shows the channel's name just below it.
+SCREEN_ROUTE = {
+    "en": ("TAP @{handle} BELOW", "THEN THE LINK TO PLAY FREE"),
+    "ja": ("下の @{handle} をタップ", "次にリンクから無料でプレイ"),
+}
+
+
+def screen_route(linked_handle, language=None):
+    """The two lines shown over a whole video, for a channel whose one link is its counted download page."""
+    if not linked_handle:
+        return None
+    return [line.format(handle=linked_handle) for line in SCREEN_ROUTE.get(language, SCREEN_ROUTE["en"])]
+
+
 def with_channel_route(description, linked_handle, language=None):
     """Open with the taps that lead to the download, for a channel whose one link is its counted download page."""
     if not linked_handle:

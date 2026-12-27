@@ -16,6 +16,11 @@ DEFAULT_PALETTE = {
     "muted": (199, 219, 224),
 }
 
+# English and Japanese letters only, so the band looks the same on every computer that posts.
+ROUTE_FONT = Path(__file__).resolve().parent / "fonts" / "route.ttf"
+ROUTE_BOX = (48, 1322, 900, 1450)
+ROUTE_YELLOW = (255, 214, 10)
+
 ENCODE_ARGS = [
     "-c:v", "libx264",
     "-profile:v", "high",
@@ -197,6 +202,37 @@ def build_endcard_mp4(work_dir, w, h, dur, subtitle, out_path, brand):
         ],
         check=True,
     )
+
+
+def build_route_png(out_path, lines):
+    """Draw the way to the download on a dark band, above the channel name and left of the buttons of a Short."""
+    img = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    left, top, right, bottom = ROUTE_BOX
+    draw.rounded_rectangle(ROUTE_BOX, radius=24, fill=(0, 0, 0, 215))
+    slot = (bottom - top - 12) // len(lines)
+    for index, (line, color) in enumerate(zip(lines, (ROUTE_YELLOW, (255, 255, 255)))):
+        font, box = fit_font(str(ROUTE_FONT), line, right - left - 48, slot - 6, 60)
+        x = left + (right - left - (box[2] - box[0])) // 2 - box[0]
+        y = top + 6 + slot * index + (slot - (box[3] - box[1])) // 2 - box[1]
+        draw.text((x, y), line, font=font, fill=color + (255,))
+    img.save(out_path, "PNG")
+
+
+def stamp_route(video_path, lines, out_path):
+    """Copy a finished Short with the way to the download on screen from its first frame to its last."""
+    with tempfile.TemporaryDirectory(prefix="route-") as folder:
+        band = Path(folder) / "route.png"
+        build_route_png(band, lines)
+        subprocess.run(
+            [
+                "ffmpeg", "-loglevel", "error", "-y", "-i", str(video_path), "-i", str(band),
+                "-filter_complex", "[1:v][0:v]scale2ref[band][video];[video][band]overlay=0:0,setsar=1[v]",
+                "-map", "[v]", "-map", "0:a?", *ENCODE_ARGS, "-c:a", "copy", "-movflags", "+faststart", str(out_path),
+            ],
+            check=True,
+        )
+    return Path(out_path)
 
 
 def crop_filter_for_mode(mode, w, h):

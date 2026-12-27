@@ -49,6 +49,27 @@ struct BotStatus: Identifiable {
     var isInTrouble: Bool { state == "failed" }
 }
 
+/// Anything the app lists with its view count.
+protocol ViewCounted {
+    var viewCount: Int? { get }
+}
+
+extension Sequence where Element: ViewCounted {
+    /// Most views first. Whatever has no count yet comes last, in the order it already had.
+    func mostViewedFirst() -> [Element] {
+        enumerated().sorted {
+            let (left, right) = ($0.element.viewCount ?? -1, $1.element.viewCount ?? -1)
+            return left == right ? $0.offset < $1.offset : left > right
+        }.map(\.element)
+    }
+}
+
+extension AppSnapshot: ViewCounted { var viewCount: Int? { views } }
+extension PersonaMetric: ViewCounted { var viewCount: Int? { views } }
+extension PostMetric: ViewCounted { var viewCount: Int? { views } }
+extension RecentPost: ViewCounted { var viewCount: Int? { views } }
+extension BotClip: ViewCounted { var viewCount: Int? { views } }
+
 /// One gameplay bot's page: its stock, recording runs and every clip it made.
 struct BotDetail {
     let enabled: Bool
@@ -362,7 +383,7 @@ enum FirestoreDecoder {
 
     static func decodeBots(from document: [String: Any]) -> [BotStatus] {
         let bots = unwrapFields(document["fields"] as? [String: Any] ?? [:])
-        return bots.keys.sorted().compactMap { slug in
+        let statuses: [BotStatus] = bots.keys.sorted().compactMap { slug in
             guard let bot = bots[slug] as? [String: Any] else { return nil }
             return BotStatus(
                 slug: slug,
@@ -374,6 +395,8 @@ enum FirestoreDecoder {
                 runURL: url(bot, "run_url")
             )
         }
+        // The dates are all written the same way in UTC, so they sort as text.
+        return statuses.sorted { $0.updatedAt > $1.updatedAt }
     }
 
     static func decodeBotDetail(from document: [String: Any]) -> BotDetail {
@@ -404,7 +427,7 @@ enum FirestoreDecoder {
                     youtubeURL: url($0, "url"),
                     videoURL: url($0, "video_url")
                 )
-            }
+            }.mostViewedFirst()
         )
     }
 
@@ -577,7 +600,7 @@ enum FirestoreDecoder {
                 nextPostId: nextPost.flatMap { optStr($0, "id") },
                 nextPostPersona: nextPost.flatMap { optStr($0, "persona") },
                 learning: learningSnap,
-                personas: personas,
+                personas: personas.mostViewedFirst(),
                 topPosts: appTop,
                 recentPosts: appRecent,
                 incidents: incidents
@@ -613,7 +636,7 @@ enum FirestoreDecoder {
             fleetPauseAll: boolVal(fleetStateObj, "pause_all"),
             fleetPauseReason: optStr(fleetStateObj, "pause_reason"),
             volume: volume,
-            apps: apps,
+            apps: apps.mostViewedFirst(),
             appsInSetup: (root["apps_in_setup"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }.map {
                 AppInSetup(
                     slug: strVal($0, "slug"),
@@ -622,8 +645,8 @@ enum FirestoreDecoder {
                     clipsReady: intVal($0, "clips_ready")
                 )
             },
-            topPosts: topPosts,
-            recentPosts: recentPosts
+            topPosts: topPosts.mostViewedFirst(),
+            recentPosts: recentPosts.mostViewedFirst()
         )
     }
 

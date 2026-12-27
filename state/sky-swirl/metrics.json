@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T19:36:46.972366+00:00",
+  "updated_at": "2026-12-27T19:38:45.237507+00:00",
   "settling_days": 4,
   "retention_available": false,
   "installs_total": null,
@@ -43,7 +43,7 @@
       "persona": "arcade-reflex",
       "language": "en",
       "published_at": "2026-12-27T09:31:28Z",
-      "views": 72,
+      "views": 71,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

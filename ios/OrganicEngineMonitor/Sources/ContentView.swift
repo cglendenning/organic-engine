@@ -66,6 +66,7 @@ struct OverviewTab: View {
 
                     if let snap = store.snapshot {
                         DownloadClicksCard(clicks: store.clicks)
+                        TotalViewsCard(views: snap.summary.totalViews)
 
                         if let volume = snap.volume {
                             VolumeConstraintPanel(volume: volume, measuredAt: snap.generatedAt)
@@ -292,6 +293,24 @@ struct DownloadClicksCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardColor)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+struct TotalViewsCard: View {
+    let views: Int
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Total views").font(.caption.bold()).foregroundStyle(.secondary)
+                Text("All posts, all games").font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(views.formatted()).font(.title2.bold())
+        }
         .padding(14)
         .background(cardColor)
         .clipShape(RoundedRectangle(cornerRadius: 12))

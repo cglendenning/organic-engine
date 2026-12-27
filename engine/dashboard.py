@@ -403,6 +403,7 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "model_type": learning_state.get("model_type") or "log_nig",
             "arm_granularity": learning_state.get("arm_granularity") or learning_cfg["effective_granularity"],
             "eligible_publication_count": learning_state.get("eligible_publication_count", 0),
+            "score_after_hours": learning_cfg["mature_hours"],
             "next_score_at": score_due.isoformat() if score_due else None,
             "data_completeness": learning_state.get("data_completeness", 0.0),
             "decisions_logged": len(pack.get("decisions") or []),

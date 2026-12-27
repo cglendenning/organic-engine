@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// What is working in other games, and one change for each of ours. Refreshed daily.
+/// What is working in other games, and the one move worth making next. Refreshed daily.
 struct MarketCardView: View {
     @EnvironmentObject private var store: MonitorStore
     @State private var card: MarketCard?
@@ -52,18 +52,9 @@ struct MarketCardView: View {
                     MarketSources(sources: finding.sources)
                 }
             }
-            if !card.suggestions.isEmpty {
-                Text("One change for each game").font(.title3.bold()).padding(.top, 6)
-            }
-            ForEach(card.suggestions) { suggestion in
-                Divider()
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(suggestion.name).font(.caption.bold()).foregroundStyle(accentTeal)
-                    Text(suggestion.change).font(.headline)
-                    Text(suggestion.reason).font(.subheadline).foregroundStyle(.secondary)
-                    Text(suggestion.footnote).font(.caption).foregroundStyle(suggestion.isWeak ? amberColor : .secondary)
-                    MarketSources(sources: suggestion.sources)
-                }
+            if let move = card.move {
+                Divider().padding(.vertical, 4)
+                MarketMoveView(move: move)
             }
         }
     }
@@ -76,6 +67,33 @@ struct MarketCardView: View {
             problem = error.localizedDescription
         }
         hasLoaded = true
+    }
+}
+
+private struct MarketMoveView: View {
+    let move: MarketMove
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("The one thing to do").font(.title3.bold())
+            VStack(alignment: .leading, spacing: 6) {
+                Text(move.target).font(.caption.bold()).foregroundStyle(accentTeal)
+                Text(move.headline).font(.headline)
+                Text(move.why).font(.subheadline).foregroundStyle(.secondary)
+                Text(move.footnote).font(.caption).foregroundStyle(move.isWeak ? amberColor : .secondary)
+            }
+            Text("What it must have").font(.headline).padding(.top, 4)
+            ForEach(move.attributes) { attribute in
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(attribute.name).font(.caption.bold()).foregroundStyle(accentTeal)
+                    Text(attribute.build).font(.subheadline)
+                    Text("Working in: \(attribute.seenIn)").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Text("Prove it first").font(.headline).padding(.top, 4)
+            Text(move.proof).font(.subheadline)
+            MarketSources(sources: move.sources)
+        }
     }
 }
 

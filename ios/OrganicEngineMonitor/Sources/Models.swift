@@ -84,7 +84,7 @@ struct MarketCard {
     let date: String
     let note: String
     let findings: [MarketFinding]
-    let suggestions: [MarketSuggestion]
+    let move: MarketMove?
 
     var day: String { MarketCard.readable(date) }
 
@@ -102,17 +102,28 @@ struct MarketFinding: Identifiable {
     let sources: [MarketSource]
 }
 
-struct MarketSuggestion: Identifiable {
-    let id: String
-    let name: String
-    let change: String
-    let reason: String
+/// The single thing worth doing next: a new game, or a change to one we have.
+struct MarketMove {
+    let kind: String
+    let game: String
+    let headline: String
+    let why: String
+    let attributes: [MarketAttribute]
+    let proof: String
     let strength: String
     let since: String
     let sources: [MarketSource]
 
+    var target: String { kind == "new_game" ? "Build a new game" : "Change \(game)" }
     var isWeak: Bool { strength == "weak" }
     var footnote: String { "\(strength.capitalized) evidence. Suggested \(MarketCard.readable(since))." }
+}
+
+struct MarketAttribute: Identifiable {
+    let id: Int
+    let name: String
+    let build: String
+    let seenIn: String
 }
 
 struct MarketSource: Identifiable {
@@ -397,15 +408,19 @@ enum FirestoreDecoder {
             findings: items(root, "findings").enumerated().map { index, item in
                 MarketFinding(id: index, text: strVal(item, "text"), sources: sources(item))
             },
-            suggestions: items(root, "suggestions").map {
-                MarketSuggestion(
-                    id: strVal($0, "slug"),
-                    name: strVal($0, "name"),
-                    change: strVal($0, "change"),
-                    reason: strVal($0, "reason"),
-                    strength: strVal($0, "strength"),
-                    since: strVal($0, "since"),
-                    sources: sources($0)
+            move: (root["move"] as? [String: Any]).map { move in
+                MarketMove(
+                    kind: strVal(move, "kind"),
+                    game: strVal(move, "game"),
+                    headline: strVal(move, "headline"),
+                    why: strVal(move, "why"),
+                    attributes: items(move, "attributes").enumerated().map { index, item in
+                        MarketAttribute(id: index, name: strVal(item, "name"), build: strVal(item, "build"), seenIn: strVal(item, "seen_in"))
+                    },
+                    proof: strVal(move, "proof"),
+                    strength: strVal(move, "strength"),
+                    since: strVal(move, "since"),
+                    sources: sources(move)
                 )
             }
         )

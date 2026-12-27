@@ -30,5 +30,21 @@
     "reason": "legacy_selector",
     "video_id": "Ffy-eioKK8k",
     "publication_id": "yt:Ffy-eioKK8k"
+  },
+  {
+    "decided_at": "2026-12-27T00:56:27.799322+00:00",
+    "policy": "legacy",
+    "policy_version": "v1-thompson-2026-12:legacy",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "chosen_arm": "en:challenge",
+    "chosen_post_id": "en-challenge-01",
+    "reason": "legacy_selector",
+    "video_id": "q6uFd7vTc9I",
+    "publication_id": "yt:q6uFd7vTc9I"
   }
 ]

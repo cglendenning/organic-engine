@@ -1,9 +1,26 @@
 {
-  "updated_at": "2026-12-27T19:08:36.038457+00:00",
+  "updated_at": "2026-12-27T19:09:50.868464+00:00",
   "settling_days": 4,
   "retention_available": false,
   "installs_total": null,
   "videos": {
+    "CI06bv3Rmuo": {
+      "post_id": "bot-ceo-swing-34-001",
+      "persona": "commuter-arcade",
+      "language": "en",
+      "published_at": "2026-12-27T19:09:01Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "engagement_rate": 0.0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "privacy_status": "public",
+      "upload_status": "processed"
+    },
     "vyd12AJGWvQ": {
       "post_id": "bot-ceo-swing-34-009",
       "persona": "physics-skill",

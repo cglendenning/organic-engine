@@ -759,6 +759,26 @@
    "release_asset": "bot-sky-swirl-15-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine"
+  },
+  {
+   "language": "en",
+   "persona": "quick-break",
+   "hook_angle": "one-more-run",
+   "description": "DOWNLOAD FREE: Search \"Sky Swirl\" on the App Store or Google Play, or use the links below.\n\nStart in a second, fly until you crash, then go again.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id1399835710\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.skyvortex\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-21-001",
+   "template_id": "hook-one-more-run",
+   "title": "The one more run game for a two minute break - Solar Corona #Shorts",
+   "release_asset": "bot-sky-swirl-21-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine"
   }
  ]
 }

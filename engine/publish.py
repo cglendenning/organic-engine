@@ -66,6 +66,7 @@ from engine.pace import (
     resume_pace,
     step_back,
 )
+from engine.store import with_store_pages
 from engine.volume import footage_hold, footage_hold_note
 from engine.youtube import (
     DEFAULT_ID_TAG_PREFIX,
@@ -238,6 +239,11 @@ def build_youtube_client(slug):
     )
 
 
+def _youtube_description(pack, post):
+    config = pack.get("config") or {}
+    return with_store_pages(post["description"], config.get("name") or config.get("slug"), config.get("store_links"))
+
+
 def upload_to_youtube(pack, slug, post, video_path, privacy, youtube_client=None, language=None):
     client = youtube_client or build_youtube_client(slug)
     config = pack.get("config") if isinstance(pack.get("config"), dict) else {}
@@ -260,7 +266,7 @@ def upload_to_youtube(pack, slug, post, video_path, privacy, youtube_client=None
     video = client.upload_video(
         video_path=video_path,
         title=post["title"],
-        description=post["description"],
+        description=_youtube_description(pack, post),
         tags=tags,
         category_id=category_id,
         privacy=privacy,
@@ -1441,7 +1447,7 @@ def main():
             if not vid or not post:
                 continue
             snippet = v.get("snippet") or {}
-            desired_desc = post["description"]
+            desired_desc = _youtube_description(pack, post)
             if snippet.get("description") == desired_desc:
                 skipped.append(vid)
                 continue

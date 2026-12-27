@@ -69,5 +69,28 @@
     "reason": "cold_start_underexposed",
     "video_id": "e4oXtFQ51D0",
     "publication_id": "yt:e4oXtFQ51D0"
+  },
+  {
+    "decision_id": "08fd83fb-3f14-40d9-a060-4314cc9e1066",
+    "decided_at": "2026-12-27T16:34:10.767348+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "ja",
+    "candidate_arms": [
+      "ja:brain",
+      "ja:calm",
+      "ja:challenge"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "ja:challenge",
+    "chosen_post_id": "ja-challenge-01",
+    "reason": "cold_start_underexposed",
+    "video_id": "dlk-DMINOO0",
+    "publication_id": "yt:dlk-DMINOO0"
   }
 ]

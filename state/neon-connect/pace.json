@@ -40,6 +40,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-27T06:59:54.381910+00:00"
+    },
+    {
+      "video_id": "dlk-DMINOO0",
+      "post_id": "ja-challenge-01",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-27T16:34:10.767348+00:00"
     }
   ],
   "handled": [],

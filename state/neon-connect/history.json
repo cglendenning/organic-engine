@@ -58,5 +58,17 @@
     "url": "https://youtube.com/shorts/e4oXtFQ51D0",
     "video_id": "e4oXtFQ51D0",
     "published_at": "2026-12-27T06:59:54.381910+00:00"
+  },
+  {
+    "post_id": "ja-challenge-01",
+    "persona": "challenge",
+    "hook_angle": null,
+    "language": "ja",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/dlk-DMINOO0",
+    "video_id": "dlk-DMINOO0",
+    "published_at": "2026-12-27T16:34:10.767348+00:00"
   }
 ]

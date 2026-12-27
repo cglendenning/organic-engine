@@ -10,6 +10,8 @@ struct RefreshNote: Equatable {
 final class MonitorStore: ObservableObject {
     @Published var snapshot: DashboardSnapshot?
     @Published var bots: [BotStatus] = []
+    /// Nil until the download page has been counting.
+    @Published var clicks: DownloadClicks?
     @Published var isLoading = false
     @Published var errorMessage: String?
     /// What a refresh is doing right now, in words, and briefly how it ended.
@@ -51,7 +53,8 @@ final class MonitorStore: ObservableObject {
             guard !readKey.isEmpty else {
                 throw NSError(domain: "OrganicEngine", code: 1, userInfo: [NSLocalizedDescriptionKey: "Missing FirebaseReadKey in app bundle"])
             }
-            announce("Refreshing views, posts and posting pace")
+            announce("Refreshing download clicks and posts")
+            clicks = try await document("\(readKey)-clicks").map(FirestoreDecoder.decodeClicks)
             guard let decoded = FirestoreDecoder.decodeSnapshot(from: try await document(readKey) ?? [:]) else {
                 errorMessage = "Could not decode Firestore snapshot."
                 return

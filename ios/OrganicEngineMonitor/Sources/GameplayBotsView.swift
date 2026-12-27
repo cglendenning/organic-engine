@@ -98,7 +98,7 @@ struct BotDetailView: View {
 
                 Section("Every clip") {
                     if detail.clips.isEmpty { Text("None yet").foregroundStyle(.secondary) }
-                    ForEach(detail.clips) { clip in
+                    ForEach(detail.clips.sorted { $0.recordedAt > $1.recordedAt }) { clip in
                         BotClipRow(clip: clip) { playing = clip }
                     }
                 }
@@ -137,7 +137,7 @@ private struct BotClipRow: View {
             Text(clip.title).font(.subheadline)
             Text("Recorded \(shortDate(clip.recordedAt))").font(.caption).foregroundStyle(.secondary)
             if let postedAt = clip.postedAt {
-                Text("Posted \(shortDate(postedAt))" + (clip.views.map { ", \($0) views" } ?? ""))
+                Text("Posted \(shortDate(postedAt))")
                     .font(.caption).foregroundStyle(greenColor)
             } else {
                 Text("Waiting to post").font(.caption).foregroundStyle(amberColor)

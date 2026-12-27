@@ -431,6 +431,60 @@
    "release_asset": "bot-squeaky-movers-20-024.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine"
+  },
+  {
+   "id": "bot-squeaky-movers-21-001",
+   "level": 80,
+   "language": "en",
+   "persona": "mystery",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "kitchen",
+    "mice"
+   ],
+   "title": "There is a kettle in here somewhere - Level 80 #Shorts",
+   "description": "A kitchen packed with toy blocks, and a crew of mice to clear it.\n\nSqueaky Movers is a cozy puzzle game for iPhone and Android.\n\n#cozygames #satisfying #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-21-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine"
+  },
+  {
+   "id": "bot-squeaky-movers-21-002",
+   "level": 121,
+   "language": "en",
+   "persona": "mystery",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "What's buried in this room? - Level 121 #Shorts",
+   "description": "Tiny mice, a very full room, and something cozy underneath.\n\nSqueaky Movers is a cozy puzzle game for iPhone and Android.\n\n#cozygames #satisfying #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-21-002.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine"
+  },
+  {
+   "id": "bot-squeaky-movers-21-003",
+   "level": 141,
+   "language": "en",
+   "persona": "satisfying",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "Wait for the last block - Level 141 #Shorts",
+   "description": "The last block goes, and the whole room comes alive.\n\nSqueaky Movers is a cozy puzzle game for iPhone and Android.\n\n#cozygames #satisfying #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-21-003.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine"
   }
  ]
 }

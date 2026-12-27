@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-27T15:33:44.593650+00:00",
+  "updated_at": "2026-12-27T15:57:17.086195+00:00",
   "settling_days": 4,
   "retention_available": false,
   "installs_total": null,
   "videos": {
-    "vffZ9_l_M-4": {
-      "post_id": "bot-sky-swirl-11-001",
-      "persona": "arcade-reflex",
+    "C6O_7OuSTtA": {
+      "post_id": "bot-sky-swirl-6-004",
+      "persona": "space-explorer",
       "language": "en",
-      "published_at": "2026-12-27T09:31:28Z",
-      "views": 65,
+      "published_at": "2026-12-26T21:03:25Z",
+      "views": 187,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -38,12 +38,29 @@
       "privacy_status": "public",
       "upload_status": "processed"
     },
-    "C6O_7OuSTtA": {
-      "post_id": "bot-sky-swirl-6-004",
-      "persona": "space-explorer",
+    "vffZ9_l_M-4": {
+      "post_id": "bot-sky-swirl-11-001",
+      "persona": "arcade-reflex",
       "language": "en",
-      "published_at": "2026-12-26T21:03:25Z",
-      "views": 187,
+      "published_at": "2026-12-27T09:31:28Z",
+      "views": 65,
+      "likes": 0,
+      "comments": 0,
+      "engagement_rate": 0.0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "privacy_status": "public",
+      "upload_status": "processed"
+    },
+    "W1zZsE7ZT7Y": {
+      "post_id": "bot-sky-swirl-11-008",
+      "persona": "quick-break",
+      "language": "en",
+      "published_at": "2026-12-27T15:34:17Z",
+      "views": 5,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

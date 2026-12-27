@@ -98,5 +98,30 @@
     "reason": "cold_start_underexposed",
     "video_id": "XXS2rZNHwjA",
     "publication_id": "yt:XXS2rZNHwjA"
+  },
+  {
+    "decision_id": "de944f38-a6c8-47b2-9f32-4bfff1db0359",
+    "decided_at": "2026-12-27T06:59:12.522695+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:challenge-hook",
+      "en:commuter-arcade",
+      "en:office-comedy",
+      "en:physics-skill",
+      "en:ragdoll-spectacle"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:ragdoll-spectacle",
+    "chosen_post_id": "bot-ceo-swing-3-010",
+    "reason": "cold_start_underexposed",
+    "video_id": "LzwdZFv6n9Y",
+    "publication_id": "yt:LzwdZFv6n9Y"
   }
 ]

@@ -28,6 +28,7 @@ cglendenning/organic-engine/
 │   ├── learning.py              # Idempotent 48h/7d observation ledger & Thompson Sampling bandit
 │   ├── render.py                # Pillow RGBA overlays + ffmpeg 1080x1920 vertical renderer
 │   ├── analytics.py             # Settled scoring, history reconciliation, language-aware selection
+│   ├── onboard.py               # One command that sets up a new game
 │   ├── publish.py               # CLI entrypoint, OAuth helper, resilient multi-platform publisher
 │   └── dashboard.py             # Live monitoring web app (auto-loads apps.json & state/)
 └── .github/workflows/
@@ -49,16 +50,21 @@ Nothing runs locally. After every scheduled publish (`hub-publish.yml`) and hour
 
 ## Registering a New App
 
-1. Add an entry under `"apps"` in [`apps.json`](apps.json) (see [`CONTRACT.md`](CONTRACT.md)).
-2. Create a matching **GitHub Environment** in `cglendenning/organic-engine` (`Settings -> Environments`) and add that app's isolated secrets (`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, `YOUTUBE_CHANNEL_ID`, plus any optional Bluesky/TikTok/Instagram/Webhook secrets).
-   - If the app's media or release clips live in a **private** GitHub repo, set the repo-level secret `ORGANIC_APPS_TOKEN` (read-only PAT for that repo).
-3. Validate locally (`hub-publish.yml` dispatches hourly from `apps.json` automatically — **no workflow YAML edits required**):
+One command does it, and is safe to run again at any time:
 
 ```bash
-python3 -m engine.publish --registry apps.json --lint --offline
-python3 -m engine.publish --registry apps.json --app <slug> --status
-python3 -m engine.publish --registry apps.json --app <slug> --check
+python3 -m engine.onboard --checkout ~/games/<game>            # set up everything possible
+python3 -m engine.onboard --checkout ~/games/<game> --check    # show what is done and what is left
+python3 -m engine.onboard --checkout ~/games/<game> --enable   # start posting, once everything is ready
 ```
+
+It reads the game's name, app identifiers and repo from its folder, finds its store pages, adds it to `apps.json` switched off, creates its GitHub Environment and stores its secrets there.
+
+The channel's owner does two things, both on one page the command opens: create the YouTube channel, and allow posting to it. Any channel other than the game's own is refused.
+
+- **Clips**: the game's repo needs a `shorts-library` release with `queue.json` and one `{id}.mp4` per post. A game can have a gameplay bot instead (below).
+- **Private repos**: `ORGANIC_APPS_TOKEN` must be able to read the game's repo. A read-only token for all repositories never needs changing again.
+- **Google project**: Google's [rules](https://developers.google.com/youtube/terms/developer-policies) allow one project per tool, so new apps share the engine's, saved in `~/.config/organic-engine/youtube-client.json`. The four oldest apps keep their own sign-ins.
 
 ## Posting Timer
 
@@ -99,9 +105,11 @@ python3 bots/build.py --app <slug> --checkout <game checkout> --work <new empty 
 
 ## YouTube Quota & Rate-Limit Rules
 
-YouTube Data API v3 grants a default quota of **10,000 units/day per Google Cloud Project**:
+Every Google Cloud project gets these [daily limits](https://developers.google.com/youtube/v3/determine_quota_cost):
 
-- **Video upload (`videos.insert`)**: **100 units** per upload ([YouTube Quota Calculator](https://developers.google.com/youtube/v3/determine_quota_cost)) — up to 100 API uploads/day on default quota.
-- **Metrics & status checks (`videos.list`, `channels.list`, `playlistItems.list`)**: **1 unit** per call.
+- **Uploads (`videos.insert`)**: 100 a day, counted separately from everything else.
+- **Metrics and status checks**: 10,000 units a day, 1 unit per call.
 
-Even though API quota allows up to 100 uploads/day, YouTube enforces **separate per-channel daily upload limits (`uploadLimitExceeded`)** and spam/repetitive-content reviews. Always keep one Google Cloud Project per app, use adaptive pacing or conservative daily caps, and keep `repeat_policy: "never"` unless you explicitly opt into recycling.
+Apps that share a project share its 100 uploads. That is 25 apps at the starting 4 posts a day, or 4 at the top pace of 24. Ask Google for more before then, rather than adding projects.
+
+YouTube also enforces **separate per-channel daily upload limits (`uploadLimitExceeded`)** and spam/repetitive-content reviews. Use adaptive pacing or conservative daily caps, and keep `repeat_policy: "never"` unless you explicitly opt into recycling.

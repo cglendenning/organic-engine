@@ -526,7 +526,8 @@ def load_client_secrets_file(game_root):
     return None, None, None
 
 
-def exchange_youtube_auth_code(slug, client_id, client_secret, auth_code, redirect_uri, expected_channel_id=None):
+def request_youtube_grant(client_id, client_secret, auth_code, redirect_uri):
+    """Trade a sign-in code for a lasting refresh token and a client that acts as the chosen channel."""
     body = urllib.parse.urlencode({
         "code": auth_code,
         "client_id": client_id,
@@ -544,8 +545,39 @@ def exchange_youtube_auth_code(slug, client_id, client_secret, auth_code, redire
         token_data = json.loads(resp.read().decode("utf-8"))
     if "refresh_token" not in token_data:
         raise SystemExit("OAuth response did not include refresh_token; re-run with prompt=consent.")
+    return token_data["refresh_token"], YouTubeClient(access_token=token_data.get("access_token"))
 
-    client = YouTubeClient(access_token=token_data.get("access_token"))
+
+def save_youtube_creds(slug, client_id, client_secret, refresh_token, channel_id):
+    cred_path = youtube_cred_path(slug)
+    save_json(cred_path, {
+        "client_id": client_id,
+        "client_secret": client_secret,
+        "refresh_token": refresh_token,
+        "channel_id": channel_id,
+    })
+    try:
+        os.chmod(cred_path, 0o600)
+    except OSError as error:
+        print(f"::warning::Could not restrict access to {cred_path}: {error}", flush=True)
+    return cred_path
+
+
+def youtube_consent_url(client_id, redirect_uri, **extra):
+    params = urllib.parse.urlencode({
+        "client_id": client_id,
+        "redirect_uri": redirect_uri,
+        "response_type": "code",
+        "scope": YOUTUBE_SCOPE,
+        "access_type": "offline",
+        "prompt": "consent",
+        **extra,
+    })
+    return f"https://accounts.google.com/o/oauth2/v2/auth?{params}"
+
+
+def exchange_youtube_auth_code(slug, client_id, client_secret, auth_code, redirect_uri, expected_channel_id=None):
+    refresh_token, client = request_youtube_grant(client_id, client_secret, auth_code, redirect_uri)
     channel_info = client.get_channel()
     if expected_channel_id and channel_info["id"] != expected_channel_id:
         raise SystemExit(
@@ -553,17 +585,7 @@ def exchange_youtube_auth_code(slug, client_id, client_secret, auth_code, redire
             "Credentials were NOT saved."
         )
 
-    cred_path = youtube_cred_path(slug)
-    save_json(cred_path, {
-        "client_id": client_id,
-        "client_secret": client_secret,
-        "refresh_token": token_data["refresh_token"],
-        "channel_id": channel_info["id"],
-    })
-    try:
-        os.chmod(cred_path, 0o600)
-    except OSError:
-        pass
+    cred_path = save_youtube_creds(slug, client_id, client_secret, refresh_token, channel_info["id"])
     print(f"Saved YouTube OAuth refresh token to {cred_path}", flush=True)
     print(f"Verified YouTube Channel ID: {channel_info['id']}", flush=True)
     print(f"Set repository secret YOUTUBE_CHANNEL_ID={channel_info['id']}", flush=True)
@@ -611,15 +633,7 @@ def run_youtube_oauth_setup(pack, client_id=None, client_secret=None, auth_code=
     server = http.server.HTTPServer(("127.0.0.1", loopback_port), CallbackHandler)
     actual_port = server.server_address[1]
     redirect_uri = f"http://127.0.0.1:{actual_port}"
-    params = urllib.parse.urlencode({
-        "client_id": client_id,
-        "redirect_uri": redirect_uri,
-        "response_type": "code",
-        "scope": YOUTUBE_SCOPE,
-        "access_type": "offline",
-        "prompt": "consent",
-    })
-    consent_url = f"https://accounts.google.com/o/oauth2/v2/auth?{params}"
+    consent_url = youtube_consent_url(client_id, redirect_uri)
     print(f"AUTH_URL={consent_url}", flush=True)
     server.timeout = 300
     while received["code"] is None and received["error"] is None:

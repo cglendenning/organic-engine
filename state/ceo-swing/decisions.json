@@ -123,5 +123,53 @@
     "reason": "cold_start_underexposed",
     "video_id": "LzwdZFv6n9Y",
     "publication_id": "yt:LzwdZFv6n9Y"
+  },
+  {
+    "decision_id": "16c7a9d6-0334-4d01-8e91-412396233643",
+    "decided_at": "2026-12-27T19:05:32.020932+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:commuter-arcade",
+      "en:office-comedy",
+      "en:physics-skill",
+      "en:ragdoll-spectacle"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:physics-skill",
+    "chosen_post_id": "bot-ceo-swing-34-009",
+    "reason": "cold_start_underexposed",
+    "video_id": "vyd12AJGWvQ",
+    "publication_id": "yt:vyd12AJGWvQ"
+  },
+  {
+    "decision_id": "4b5d01ea-767e-492d-a9a3-6537bde6aa61",
+    "decided_at": "2026-12-27T19:08:36.038457+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:commuter-arcade",
+      "en:office-comedy",
+      "en:physics-skill",
+      "en:ragdoll-spectacle"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:commuter-arcade",
+    "chosen_post_id": "bot-ceo-swing-34-001",
+    "reason": "cold_start_underexposed",
+    "video_id": "CI06bv3Rmuo",
+    "publication_id": "yt:CI06bv3Rmuo"
   }
 ]

@@ -58,5 +58,29 @@
     "url": "https://youtube.com/shorts/LzwdZFv6n9Y",
     "video_id": "LzwdZFv6n9Y",
     "published_at": "2026-12-27T06:59:12.522695+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-34-009",
+    "persona": "physics-skill",
+    "hook_angle": "fixed-rope-pendulum",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/vyd12AJGWvQ",
+    "video_id": "vyd12AJGWvQ",
+    "published_at": "2026-12-27T19:05:32.020932+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-34-001",
+    "persona": "commuter-arcade",
+    "hook_angle": "simple-one-tap-controls",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/CI06bv3Rmuo",
+    "video_id": "CI06bv3Rmuo",
+    "published_at": "2026-12-27T19:08:36.038457+00:00"
   }
 ]

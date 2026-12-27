@@ -1,12 +1,19 @@
 import Foundation
 import SwiftUI
 
+struct RefreshNote: Equatable {
+    let text: String
+    let spins: Bool
+}
+
 @MainActor
 final class MonitorStore: ObservableObject {
     @Published var snapshot: DashboardSnapshot?
     @Published var bots: [BotStatus] = []
     @Published var isLoading = false
     @Published var errorMessage: String?
+    /// What a refresh is doing right now, in words, and briefly how it ended.
+    @Published private(set) var refreshNote: RefreshNote?
 
     private var projectId: String {
         (Bundle.main.object(forInfoDictionaryKey: "FirebaseProjectID") as? String) ?? "organic-engine-hub"
@@ -19,17 +26,24 @@ final class MonitorStore: ObservableObject {
     /// Keeps the screen live while the app is open.
     func keepFresh() async {
         while !Task.isCancelled {
-            await refresh()
+            await load()
             try? await Task.sleep(nanoseconds: 15_000_000_000)
         }
     }
 
+    /// Refreshes and says what is being refreshed. Pulling down already shows a spinner, so the note adds one only otherwise.
     /// Pull to refresh cancels its own task when the screen redraws, so the request runs in a separate one.
-    func refresh() async {
-        await Task { await load() }.value
+    func refresh(pulled: Bool) async {
+        await Task { await load { self.refreshNote = RefreshNote(text: $0, spins: !pulled) } }.value
+        let last = RefreshNote(text: errorMessage.map { "Could not refresh. \($0)" } ?? "Up to date", spins: false)
+        refreshNote = last
+        Task {
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            if refreshNote == last { refreshNote = nil }
+        }
     }
 
-    private func load() async {
+    private func load(announce: (String) -> Void = { _ in }) async {
         isLoading = snapshot == nil
         defer { isLoading = false }
 
@@ -37,11 +51,13 @@ final class MonitorStore: ObservableObject {
             guard !readKey.isEmpty else {
                 throw NSError(domain: "OrganicEngine", code: 1, userInfo: [NSLocalizedDescriptionKey: "Missing FirebaseReadKey in app bundle"])
             }
+            announce("Refreshing views, posts and posting pace")
             guard let decoded = FirestoreDecoder.decodeSnapshot(from: try await document(readKey) ?? [:]) else {
                 errorMessage = "Could not decode Firestore snapshot."
                 return
             }
             snapshot = decoded
+            announce("Refreshing gameplay bot activity")
             bots = FirestoreDecoder.decodeBots(from: try await document("\(readKey)-bot") ?? [:])
             errorMessage = nil
         } catch {

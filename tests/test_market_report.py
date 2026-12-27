@@ -17,8 +17,13 @@ PROFILES = {"mine": {"profile": "Hints cost one ad. 180 levels.", "searches": ["
 def answer(**changes):
     base = {
         "findings": [{"text": "4 of 5 rivals sell hints.", "evidence": ["F1"]} for _ in range(3)],
-        "suggestions": [{"slug": "mine", "keep": False, "change": "Sell 10 hints for $1.99.", "strength": "moderate",
-                         "reason": "4 of 5 rivals sell hints. This game has 180 levels.", "evidence": ["F1"]}],
+        "move": {
+            "keep": False, "kind": "change_game", "game": "mine", "constraint": "earnings",
+            "diagnosis": "This game has 180 levels.", "headline": "Sell 10 hints for $1.99.",
+            "why": "4 of 5 rivals sell hints.", "evidence": ["F1"],
+            "attributes": [{"name": "Pack", "build": "Ten hints.", "seen_in": "4 of 5 rivals.", "evidence": ["F1"]}] * 3,
+            "considered": [{"option": "New game", "lost": "Slower."}] * 3, "proof": "Stop if none sell.", "strength": "moderate",
+        },
     }
     return dict(copy.deepcopy(base), **changes)
 
@@ -67,7 +72,8 @@ class ReportTests(unittest.TestCase):
         self.store, self.client, self.log = store or Store(), Client(answers, **client), []
         return market_report.Report(
             registry, self.store, claude.Claude(self.client), collect=lambda *_: day(),
-            listings=lambda ids: {"9": {"version": "1"}}, code=lambda repo: "class Game {}", log=self.log.append)
+            listings=lambda ids: {"9": {"version": "1", "ratings": 4}}, code=lambda repo: "class Game {}",
+            downloads=lambda _: "100+", recent=lambda _: [], log=self.log.append)
 
     def finish(self, report, now=NOW):
         return market_report.run(report, minutes=5, clock=lambda: now, sleep=lambda _: None)
@@ -75,15 +81,16 @@ class ReportTests(unittest.TestCase):
     def good(self):
         return answer(
             findings=[{"text": "Games sell starter packs.", "evidence": ["F3"]}] * 3,
-            suggestions=[dict(answer()["suggestions"][0], reason="A rival sells ad removal.", evidence=["F5"])])
+            move=dict(answer()["move"], diagnosis="Players pay nothing.", why="A rival sells ad removal.", evidence=["F5"],
+                      attributes=[dict(answer()["move"]["attributes"][0], seen_in="A rival.", evidence=["F5"])] * 3))
 
     def test_reads_the_game_then_publishes_one_card_a_day(self):
         report = self.make([{"profile": "Hints cost one ad.", "searches": ["line"]}, self.good()])
         self.assertEqual(self.finish(report), "done")
         card = self.store.cards[-1]
         self.assertEqual((card["date"], len(card["findings"]), card["note"]), ("2026-12-26", 3, ""))
-        self.assertEqual(card["suggestions"][0]["change"], "Sell 10 hints for $1.99.")
-        self.assertTrue(card["suggestions"][0]["sources"][0]["url"].startswith("https://"))
+        self.assertEqual(card["move"]["headline"], "Sell 10 hints for $1.99.")
+        self.assertTrue(card["move"]["sources"][0]["url"].startswith("https://"))
         self.assertEqual(self.finish(report), "done")
         self.assertEqual(len(self.client.sent), 2)
 
@@ -116,18 +123,12 @@ class ReportTests(unittest.TestCase):
     def test_an_unsupported_report_is_retried_then_the_last_card_stays(self):
         bad = answer(findings=[{"text": "99 games win.", "evidence": ["F1"]}] * 3)
         report = self.make([{"profile": "p", "searches": ["line"]}, bad, bad])
-        report.state["card"] = {"date": "2026-12-25", "generated_at": "", "note": "", "findings": [], "suggestions": []}
+        report.state["card"] = {"date": "2026-12-25", "generated_at": "", "note": "", "findings": [], "move": None}
         with self.assertRaises(RuntimeError):
             self.finish(report)
         self.assertEqual(len(self.client.sent), 3)
         self.assertEqual(self.store.cards[-1]["date"], "2026-12-25")
         self.assertIn("tries again", self.store.cards[-1]["note"])
-
-    def test_a_kept_suggestion_keeps_its_words_and_date(self):
-        old = {"suggestions": [{"slug": "mine", "name": "Mine", "change": "Old", "since": "2026-12-01"}]}
-        kept = answer(suggestions=[dict(answer()["suggestions"][0], keep=True, change="Reworded")])
-        card = market_report.build_card(kept, FACTS, {"mine": "Mine"}, old, NOW)
-        self.assertEqual(card["suggestions"], old["suggestions"])
 
 
 class EvidenceTests(unittest.TestCase):
@@ -140,8 +141,8 @@ class EvidenceTests(unittest.TestCase):
             (answer(findings=[{"text": "Hints sell.", "evidence": ["F9"]}] * 3), "unknown facts"),
             (answer(findings=[{"text": "Hints sell.", "evidence": []}] * 3), "cites nothing"),
             (answer(findings=[]), "0 findings"),
-            (answer(suggestions=[]), "Suggestions for []"),
-            (answer(suggestions=[dict(answer()["suggestions"][0], keep=True, reason="88 do.")]), "numbers"),
+            (answer(move=dict(answer()["move"], game="other")), "change_game for game 'other'"),
+            (answer(move=dict(answer()["move"], keep=True, why="88 do.")), "numbers"),
         ):
             self.assertIn(expected, "; ".join(market_report.problems(wrong, FACTS, PROFILES)))
 

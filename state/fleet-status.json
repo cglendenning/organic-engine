@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T07:05:31.682620+00:00",
+  "updated_at": "2026-12-27T07:22:27.104016+00:00",
   "pause_all": false,
   "pause_reason": null,
   "pause_source": null,
@@ -39,6 +39,15 @@
       "rate": 4,
       "paused": null,
       "last_checked_at": "2026-12-27T03:27:08.207805+00:00",
+      "last_incident": null
+    },
+    "squeaky-movers": {
+      "slug": "squeaky-movers",
+      "channel_id": "UCjwtULEQPauThT8p-GtJPhA",
+      "status": "healthy",
+      "rate": 4,
+      "paused": null,
+      "last_checked_at": "2026-12-27T07:22:27.104016+00:00",
       "last_incident": null
     }
   }

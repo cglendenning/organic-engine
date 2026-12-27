@@ -1,0 +1,27 @@
+[
+  {
+    "decision_id": "50a3bbac-0a2b-4769-a712-3c3429525775",
+    "decided_at": "2026-12-27T07:22:27.104016+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:before-after",
+      "en:choice",
+      "en:mistake",
+      "en:mystery",
+      "en:satisfying"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:satisfying",
+    "chosen_post_id": "bedroom-336-blocks-05",
+    "reason": "cold_start_underexposed",
+    "video_id": "aQKmRY4T-ns",
+    "publication_id": "yt:aQKmRY4T-ns"
+  }
+]

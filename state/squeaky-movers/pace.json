@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "rate": 4,
+  "since": "2026-12-27T07:22:27.104016+00:00",
+  "ceiling": 24,
+  "paused": null,
+  "long_uploads": "eligible",
+  "posts": [
+    {
+      "video_id": "aQKmRY4T-ns",
+      "post_id": "bedroom-336-blocks-05",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-27T07:22:27.104016+00:00"
+    }
+  ],
+  "handled": [],
+  "events": []
+}

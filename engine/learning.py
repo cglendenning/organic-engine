@@ -84,6 +84,7 @@ def resolve_learning_config(config):
         "arm_granularity": arm_granularity,
         "effective_granularity": effective_granularity,
         "checkpoints_hours": checkpoints_hours,
+        "mature_hours": next((h for h in checkpoints_hours if _checkpoint_label(h) == mature_cp), checkpoints_hours[-1]),
         "mature_checkpoint": mature_cp,
         "cold_start_min_per_arm": max(0, int(raw.get("cold_start_min_per_arm", DEFAULT_COLD_START_MIN))),
         "exploration_floor": max(0.0, min(1.0, float(raw.get("exploration_floor", DEFAULT_EXPLORATION_FLOOR)))),
@@ -372,6 +373,12 @@ def _compute_log_nig_arm(rewards, prior, discount):
             "beta": round(beta_n, 6),
         },
     }
+
+
+def next_score_at(publish_times, learning_cfg, now):
+    """When the next posted clip is old enough to be scored, or None when none is waiting."""
+    due = (t + timedelta(hours=learning_cfg["mature_hours"]) for t in publish_times)
+    return min((t for t in due if t > now), default=None)
 
 
 def rebuild_learning_state(pack, observations_store, learning_cfg, now=None):

@@ -2,7 +2,7 @@ import argparse
 import json
 import os
 import webbrowser
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -15,9 +15,10 @@ from engine.analytics import (
     score_post,
     select_next_post,
 )
+from engine.bot_history import clips_recorded_since
 from engine.config import lint_app_pack, lint_pack, load_app_pack, load_json
 from engine.fleet import check_fleet_health, default_fleet_state, load_fleet_state, resolve_fleet_config
-from engine.learning import rebuild_learning_state, resolve_learning_config
+from engine.learning import next_score_at, rebuild_learning_state, resolve_learning_config
 from engine.pace import normalize_pace_state, resolve_pace_config
 from engine.publish import count_posts_today, daily_cap_for, resolve_expected_channel_id
 from engine.registry import (
@@ -354,8 +355,9 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "slug": slug,
             "arm_id": arm_id,
             "n": ainfo.get("n", 0),
-            "expected_reward": ainfo.get("expected_reward"),
-            "uncertainty": ainfo.get("uncertainty"),
+            # Before its first score an arm holds only the starting guess, the same for all of them.
+            "expected_reward": ainfo.get("expected_reward") if ainfo.get("n") else None,
+            "uncertainty": ainfo.get("uncertainty") if ainfo.get("n") else None,
             "recent_reward": ainfo.get("recent_reward"),
             "older_reward": ainfo.get("older_reward"),
         })
@@ -372,7 +374,10 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
         pace_cfg,
         lint_errors,
         now_dt,
+        metrics=metrics,
+        clips_recorded=clips_recorded_since(pack, now_dt - timedelta(hours=24)),
     )
+    score_due = next_score_at(publish_times, learning_cfg, now_dt)
 
     return {
         "slug": slug,
@@ -398,6 +403,7 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "model_type": learning_state.get("model_type") or "log_nig",
             "arm_granularity": learning_state.get("arm_granularity") or learning_cfg["effective_granularity"],
             "eligible_publication_count": learning_state.get("eligible_publication_count", 0),
+            "next_score_at": score_due.isoformat() if score_due else None,
             "data_completeness": learning_state.get("data_completeness", 0.0),
             "decisions_logged": len(pack.get("decisions") or []),
             "arms": learning_arms,
@@ -763,6 +769,7 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="question">Can we do more volume? Now ${v.posts_per_day} posts a day, built for ${v.max_posts_per_day}. The one constraint:</div>
         <h2>${esc(v.title)}</h2>
         <div>${esc(v.apps.join(', '))}: ${esc(v.detail)}</div>
+        <ul>${v.evidence.map(e => `<li>${esc(e.text)}${e.at ? ' ' + fmtDate(e.at) + '.' : ''}</li>`).join('')}</ul>
         <div class="fix">Fix: ${esc(v.fix)}</div>
       </div>` : '';
 

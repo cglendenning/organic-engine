@@ -23,6 +23,16 @@ struct VolumeConstraint {
     let appNames: [String]
     let postsPerDay: Int
     let maxPostsPerDay: Int
+    let evidence: [Evidence]
+
+    var who: String { appNames.count > 2 ? "\(appNames.count) games" : appNames.joined(separator: ", ") }
+}
+
+/// One measured fact, and the moment it is about when it has one.
+struct Evidence: Identifiable {
+    let id: Int
+    let text: String
+    let at: String?
 }
 
 /// A registered app that is not posting yet, and what it still needs.
@@ -228,7 +238,7 @@ struct LearningSnapshot {
     let armGranularity: String
     let eligiblePublicationCount: Int
     let dataCompleteness: Double
-    let arms: [ArmPosterior]
+    let nextScoreAt: String?
 
     /// What the engine is doing now when it picks the next clip.
     var stage: String {
@@ -238,35 +248,68 @@ struct LearningSnapshot {
 
     var explanation: String {
         guard policy == "thompson" else { return "Clips are picked without learning from results." }
-        let measure = usingProxy ? "views, because installs per post are not measured" : "installs per post"
-        let results = eligiblePublicationCount == 0
-            ? "No results yet. Each post is scored 7 days after it goes up."
-            : "Posts scored so far: \(eligiblePublicationCount). Each is scored 7 days after it goes up."
-        return "Learning from \(measure). \(results)"
+        let measure = usingProxy ? "views" : "installs"
+        guard eligiblePublicationCount > 0 else {
+            return "Every style is getting a turn. A clip is scored on its \(measure) 7 days after it goes up. After the first score, the engine starts posting more of what wins."
+        }
+        return "Clips scored so far: \(eligiblePublicationCount), on their \(measure). Styles that score higher get more of the posts."
     }
-}
-
-struct ArmPosterior: Identifiable {
-    var id: String { "\(slug):\(armId)" }
-    let slug: String
-    let appName: String
-    let armId: String
-    let n: Int
-    let expectedReward: Double?
-    let uncertainty: Double?
-    let recentReward: Double?
-    let olderReward: Double?
 }
 
 struct PersonaMetric: Identifiable {
     var id: String { "\(language):\(persona)" }
     let language: String
     let persona: String
+    let clipsPosted: Int
     let clipsLeft: Int
     let views: Int
     let likes: Int
     let avgViewPct: Double?
     let settledScore: Double?
+}
+
+/// How one style of clip is doing for one game.
+struct StyleResult: Identifiable, ViewCounted {
+    let id: String
+    let name: String
+    let posted: Int
+    let waiting: Int
+    /// Average views a clip, or nil when the style has not been tried.
+    let viewCount: Int?
+
+    var countText: String { "\(posted) posted, \(waiting) waiting" }
+    var viewsText: String { viewCount.map { "\($0) views a clip" } ?? "Not tried yet" }
+}
+
+extension AppSnapshot {
+    private static let fewestClipsToTrust = 3
+
+    /// Every style of clip, best average first.
+    var styles: [StyleResult] {
+        let severalLanguages = Set(personas.map(\.language)).count > 1
+        return personas.map { persona in
+            let words = persona.persona.replacingOccurrences(of: "-", with: " ")
+            let name = words.prefix(1).uppercased() + words.dropFirst()
+            let language = Locale(identifier: "en_US").localizedString(forLanguageCode: persona.language)
+            return StyleResult(
+                id: persona.id,
+                name: severalLanguages ? "\(name), \(language ?? persona.language)" : name,
+                posted: persona.clipsPosted,
+                waiting: persona.clipsLeft,
+                viewCount: persona.clipsPosted > 0 ? persona.views / persona.clipsPosted : nil
+            )
+        }.mostViewedFirst()
+    }
+
+    /// The style in front right now, and whether that means much yet.
+    var leader: String {
+        guard let best = styles.first, best.viewCount != nil else { return "No clips posted yet" }
+        let clips = best.posted == 1 ? "1 clip" : "\(best.posted) clips"
+        let doubt = best.posted < Self.fewestClipsToTrust ? " Too few to be sure." : ""
+        return "Ahead so far: \(best.name), \(best.viewsText) from \(clips).\(doubt)"
+    }
+
+    var bestClip: PostMetric? { topPosts.mostViewedFirst().first { $0.views > 0 } }
 }
 
 struct PostMetric: Identifiable {
@@ -510,21 +553,6 @@ enum FirestoreDecoder {
             let langMap = stock["by_language"] as? [String: Any] ?? [:]
             let stockByLang = langMap.keys.sorted().map { k in (k, intVal(langMap, k)) }
 
-            let rawArms = learn["arms"] as? [Any] ?? []
-            let arms: [ArmPosterior] = rawArms.compactMap { r in
-                guard let m = r as? [String: Any] else { return nil }
-                return ArmPosterior(
-                    slug: slug,
-                    appName: name,
-                    armId: strVal(m, "arm_id"),
-                    n: intVal(m, "n"),
-                    expectedReward: optDbl(m, "expected_reward"),
-                    uncertainty: optDbl(m, "uncertainty"),
-                    recentReward: optDbl(m, "recent_reward"),
-                    olderReward: optDbl(m, "older_reward")
-                )
-            }
-
             let learningSnap = LearningSnapshot(
                 policy: strVal(learn, "policy", default: "legacy"),
                 policyVersion: strVal(learn, "policy_version"),
@@ -535,7 +563,7 @@ enum FirestoreDecoder {
                 armGranularity: strVal(learn, "arm_granularity", default: "archetype"),
                 eligiblePublicationCount: intVal(learn, "eligible_publication_count"),
                 dataCompleteness: dblVal(learn, "data_completeness"),
-                arms: arms
+                nextScoreAt: optStr(learn, "next_score_at")
             )
 
             let personas: [PersonaMetric] = (a["personas"] as? [Any] ?? []).compactMap { p in
@@ -543,6 +571,7 @@ enum FirestoreDecoder {
                 return PersonaMetric(
                     language: strVal(m, "language", default: "-"),
                     persona: strVal(m, "persona", default: "default"),
+                    clipsPosted: intVal(m, "videos"),
                     clipsLeft: intVal(m, "clips_left"),
                     views: intVal(m, "views"),
                     likes: intVal(m, "likes"),
@@ -625,7 +654,10 @@ enum FirestoreDecoder {
                 needsYou: boolVal(v, "needs_you", default: true),
                 appNames: (v["apps"] as? [Any] ?? []).compactMap { $0 as? String },
                 postsPerDay: intVal(v, "posts_per_day"),
-                maxPostsPerDay: intVal(v, "max_posts_per_day")
+                maxPostsPerDay: intVal(v, "max_posts_per_day"),
+                evidence: (v["evidence"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }.enumerated().map {
+                    Evidence(id: $0.offset, text: strVal($0.element, "text"), at: optStr($0.element, "at"))
+                }
             )
         }
 

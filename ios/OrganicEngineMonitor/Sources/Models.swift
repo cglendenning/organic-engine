@@ -15,6 +15,20 @@ struct DashboardSnapshot: Identifiable {
 }
 
 /// The one thing stopping the fleet from posting more, and how to fix it.
+/// Taps on a download link in the last seven days, and in the seven before.
+struct DownloadClicks {
+    let thisWeek: Int
+    let weekBefore: Int
+    let apps: [ClickCount]
+    let channels: [ClickCount]
+}
+
+struct ClickCount: Identifiable {
+    var id: String { name }
+    let name: String
+    let clicks: Int
+}
+
 struct VolumeConstraint {
     let title: String
     let detail: String
@@ -423,6 +437,17 @@ enum FirestoreDecoder {
 
     static func boolVal(_ obj: [String: Any], _ key: String, default fallback: Bool = false) -> Bool {
         (obj[key] as? Bool) ?? fallback
+    }
+
+    static func decodeClicks(from document: [String: Any]) -> DownloadClicks {
+        let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
+        func counts(_ key: String) -> [ClickCount] {
+            (root[key] as? [Any] ?? []).compactMap { $0 as? [String: Any] }
+                .map { ClickCount(name: strVal($0, "name"), clicks: intVal($0, "clicks")) }
+        }
+        return DownloadClicks(
+            thisWeek: intVal(root, "this_week"), weekBefore: intVal(root, "week_before"),
+            apps: counts("apps"), channels: counts("channels"))
     }
 
     static func decodeBots(from document: [String: Any]) -> [BotStatus] {

@@ -18,9 +18,6 @@ struct ContentView: View {
             AppsTab()
                 .tabItem { Label("Apps", systemImage: "square.grid.2x2.fill") }
 
-            LearningTab()
-                .tabItem { Label("Learning", systemImage: "brain.head.profile") }
-
             ActivityTab()
                 .tabItem { Label("Activity", systemImage: "play.rectangle.on.rectangle.fill") }
         }
@@ -65,6 +62,8 @@ struct OverviewTab: View {
                     }
 
                     if let snap = store.snapshot {
+                        DownloadClicksCard(clicks: store.clicks)
+
                         if let volume = snap.volume {
                             VolumeConstraintPanel(volume: volume, measuredAt: snap.generatedAt)
                         }
@@ -83,16 +82,6 @@ struct OverviewTab: View {
                             FleetHealthyBanner(generatedAt: snap.generatedAt)
                         }
 
-                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                            KpiCard(title: "Apps", value: "\(snap.apps.count + snap.appsInSetup.count)", subtitle: "\(snap.apps.count) posting")
-                            KpiCard(title: "Total Views", value: formatNumber(snap.summary.totalViews), subtitle: "\(snap.summary.totalLikes) likes")
-                            KpiCard(title: "Engagement", value: String(format: "%.1f%%", snap.summary.engagementRate * 100), subtitle: "likes + comments")
-                            KpiCard(title: "Published", value: "\(snap.summary.totalPublished)", subtitle: "\(snap.summary.totalRemaining) clips left")
-                        }
-
-                        ForEach(snap.apps) { app in
-                            AppSummaryCard(app: app)
-                        }
                         ForEach(snap.appsInSetup) { app in
                             AppInSetupRow(app: app)
                                 .padding(14)
@@ -142,7 +131,7 @@ struct AppsTab: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(app.name).font(.headline)
-                                    Text("\(app.views) views • \(app.stockRemaining) clips left • \(app.paceRate)/day")
+                                    Text("\(app.stockRemaining) clips left • \(app.paceRate)/day")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
@@ -195,37 +184,10 @@ struct AppDetailView: View {
                     DetailRow(label: "Daily Pace", value: app.adaptivePace ? "Adaptive \(app.paceRate)/\(app.paceCeiling) per day" : "Fixed \(app.youtubeDailyCap)/day")
                     DetailRow(label: "Today (UTC)", value: "\(app.youtubeTodayUtc) / \(app.youtubeDailyCap)")
                     DetailRow(label: "Queue Runway", value: "\(app.stockRunwayDays) days (\(app.stockRemaining)/\(app.stockTotal))")
-                    DetailRow(label: "Retention Avg %", value: app.avgViewPct.map { String(format: "%.1f%%", $0) } ?? "Waiting (24–48h lag)")
-                    DetailRow(label: "Attributed Installs", value: app.installsTotal.map { "\($0)" } ?? "Unknown (proxy active)")
                 }
                 .padding()
                 .background(cardColor)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
-
-                if !app.personas.isEmpty {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("AUDIENCE BREAKDOWN").font(.caption.bold()).foregroundStyle(accentTeal)
-                        ForEach(app.personas) { p in
-                            HStack {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(p.persona).font(.subheadline.bold())
-                                    Text("Lang: \(p.language) • \(p.clipsLeft) clips left").font(.caption).foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                VStack(alignment: .trailing, spacing: 2) {
-                                    Text("\(p.views) views").font(.subheadline.monospaced())
-                                    Text(p.avgViewPct.map { String(format: "Avg %.1f%%", $0) } ?? "Settling")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                            Divider()
-                        }
-                    }
-                    .padding()
-                    .background(cardColor)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
 
                 if !app.incidents.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
@@ -251,75 +213,6 @@ struct AppDetailView: View {
     }
 }
 
-// MARK: - Learning Tab
-
-struct LearningTab: View {
-    @EnvironmentObject var store: MonitorStore
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 16) {
-                    if let snap = store.snapshot {
-                        ForEach(snap.apps) { app in
-                            VStack(alignment: .leading, spacing: 10) {
-                                HStack {
-                                    Text(app.name).font(.headline)
-                                    Spacer()
-                                    Text(app.learning.stage)
-                                        .font(.caption.bold())
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 3)
-                                        .background(accentTeal.opacity(0.2))
-                                        .foregroundStyle(accentTeal)
-                                        .clipShape(Capsule())
-                                }
-
-                                Text(app.leader).font(.subheadline.bold())
-                                if let clip = app.bestClip {
-                                    Text("Best clip: \(clip.title), \(clip.views) views").font(.subheadline)
-                                    if let link = clip.url, let url = URL(string: link) {
-                                        Link("Watch it", destination: url).font(.caption.bold()).foregroundStyle(accentTeal)
-                                    }
-                                }
-
-                                Divider()
-
-                                ForEach(app.styles) { style in
-                                    HStack {
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(style.name).font(.subheadline)
-                                            Text(style.countText).font(.caption).foregroundStyle(.secondary)
-                                        }
-                                        Spacer()
-                                        Text(style.viewsText)
-                                            .font(.subheadline)
-                                            .foregroundStyle(style.viewCount == nil ? .secondary : .primary)
-                                    }
-                                }
-
-                                Divider()
-
-                                Text(app.learning.explanation).font(.caption).foregroundStyle(.secondary)
-                                if let next = app.learning.nextScoreAt {
-                                    Text("Next score: \(shortDate(next))").font(.caption.bold())
-                                }
-                            }
-                            .padding()
-                            .background(cardColor)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-                    }
-                }
-                .padding()
-            }
-            .background(bgColor.ignoresSafeArea())
-            .navigationTitle("Self-Learning")
-            .pullToRefresh(store)
-        }
-    }
-}
-
 // MARK: - Activity Tab
 
 struct ActivityTab: View {
@@ -330,14 +223,10 @@ struct ActivityTab: View {
             List {
                 if let snap = store.snapshot {
                     Section("Recent Publishes") {
-                        ForEach(snap.recentPosts) { post in
+                        ForEach(snap.recentPosts.sorted { $0.publishedAt > $1.publishedAt }) { post in
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(post.title).font(.subheadline)
-                                HStack {
-                                    Text("\(post.appName) • \(post.target)").font(.caption).foregroundStyle(.secondary)
-                                    Spacer()
-                                    Text(post.viewsText).font(.caption.monospaced())
-                                }
+                                Text("\(post.appName) • \(post.target)").font(.caption).foregroundStyle(.secondary)
                                 HStack(spacing: 16) {
                                     if let u = post.url, let url = URL(string: u) {
                                         Link("Open", destination: url).font(.caption).foregroundStyle(accentTeal)
@@ -348,32 +237,6 @@ struct ActivityTab: View {
                                 }
                             }
                             .padding(.vertical, 2)
-                            .listRowBackground(cardColor)
-                        }
-                    }
-
-                    Section("Top Hooks") {
-                        ForEach(snap.topPosts) { post in
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(post.title).font(.subheadline.bold())
-                                HStack {
-                                    Text("\(post.appName) • \(post.persona)").font(.caption).foregroundStyle(.secondary)
-                                    Spacer()
-                                    Text("\(post.views) views").font(.caption.bold().monospaced())
-                                    if let pct = post.avgViewPct {
-                                        Text(String(format: "• %.0f%%", pct)).font(.caption.monospaced()).foregroundStyle(accentTeal)
-                                    }
-                                }
-                                HStack(spacing: 16) {
-                                    if let u = post.url, let url = URL(string: u) {
-                                        Link("Watch Short", destination: url).font(.caption.bold()).foregroundStyle(accentTeal)
-                                    }
-                                    if let s = post.studioUrl, let url = URL(string: s) {
-                                        Link("YouTube Studio", destination: url).font(.caption.bold()).foregroundStyle(amberColor)
-                                    }
-                                }
-                            }
-                            .padding(.vertical, 4)
                             .listRowBackground(cardColor)
                         }
                     }
@@ -388,6 +251,28 @@ struct ActivityTab: View {
 }
 
 // MARK: - Reusable Components
+
+/// The one result that matters.
+struct DownloadClicksCard: View {
+    let clicks: DownloadClicks?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Download link clicks").font(.caption.bold()).foregroundStyle(.secondary)
+            if let clicks {
+                Text("\(clicks.thisWeek)").font(.system(size: 56, weight: .bold))
+                Text("Last 7 days. \(clicks.weekBefore) in the 7 before.").font(.subheadline).foregroundStyle(.secondary)
+                ForEach(clicks.apps + clicks.channels) { DetailRow(label: $0.name, value: "\($0.clicks)") }
+            } else {
+                Text("Not counted yet").font(.title2.bold())
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardColor)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
 
 struct VolumeConstraintPanel: View {
     let volume: VolumeConstraint
@@ -454,60 +339,6 @@ struct AlertBanner: View {
         .background((isError ? redColor : amberColor).opacity(0.14))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke((isError ? redColor : amberColor).opacity(0.5), lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 12))
-    }
-}
-
-struct KpiCard: View {
-    let title: String
-    let value: String
-    let subtitle: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title.uppercased()).font(.caption2.bold()).foregroundStyle(.secondary)
-            Text(value).font(.title2.bold())
-            Text(subtitle).font(.caption).foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(cardColor)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-    }
-}
-
-struct AppSummaryCard: View {
-    let app: AppSnapshot
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(app.name).font(.headline)
-                    Text("\(app.views) views • \(app.paceRate)/day • \(app.learning.stage)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                StatusPill(status: app.status)
-            }
-
-            let ratio = app.stockTotal > 0 ? Double(app.stockRemaining) / Double(app.stockTotal) : 0
-            ProgressView(value: ratio)
-                .tint(accentTeal)
-
-            HStack {
-                Text("\(app.stockRemaining)/\(app.stockTotal) clips left (\(String(format: "%.0f", app.stockRunwayDays))d runway)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Spacer()
-                if let nextId = app.nextPostId {
-                    Text("Next: \(nextId)").font(.caption2.monospaced()).foregroundStyle(accentTeal).lineLimit(1)
-                }
-            }
-        }
-        .padding(14)
-        .background(cardColor)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
     }
 }
 

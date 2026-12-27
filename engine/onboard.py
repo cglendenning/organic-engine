@@ -138,12 +138,17 @@ def check_channel(slug, name, channel_id, title, apps):
         raise ChannelMismatchError(f"That channel is called {title}, not {name}.")
 
 
+# Only for the page with the steps: once connected, this server has stopped and a refresh would show an error.
+REFRESH_ON_RETURN = ("<script>document.addEventListener('visibilitychange',"
+                     "()=>{if(!document.hidden)location.replace('/')})</script>")
+
+
 class ConnectPage:
     """The one page the owner sees: create the channel, then allow posting to it."""
 
-    def __init__(self, slug, name, handle, client, apps, redirect_uri):
+    def __init__(self, slug, name, handle, client, apps, redirect_uri, get=None):
         self.slug, self.name, self.handle, self.client, self.apps = slug, name, handle, client, apps
-        self.redirect_uri = redirect_uri
+        self.redirect_uri, self.get = redirect_uri, get
         self.state = secrets.token_urlsafe(24)
         self.channel_id = None
 
@@ -172,17 +177,30 @@ class ConnectPage:
         self.channel_id = channel["id"]
         return self.wrap(f"<h1>{html.escape(self.name)} is connected</h1><p>You can close this tab. Nothing is posted yet.</p>")
 
+    def channel_exists(self):
+        """The suggested handle was free, so once it is taken the channel has been created."""
+        if not (self.get and self.handle):
+            return False
+        try:
+            return _exists(f"https://www.youtube.com/@{self.handle}", self.get)
+        except urllib.error.URLError as error:
+            print(f"::warning::Could not check for the new channel: {error}", flush=True)
+            return False
+
     def steps(self, problem=None):
         name = html.escape(self.name)
         handle = f"<li>Handle: <code>{self.handle}</code></li>" if self.handle else ""
         sign_in = html.escape(youtube_consent_url(self.client["client_id"], self.redirect_uri, state=self.state))
         warning = f"<p class='problem'>{html.escape(problem)}</p>" if problem else ""
-        return self.wrap(f"""<h1>Connect {name}</h1>{warning}
-<h2>1. Create its YouTube channel</h2>
+        create = f"<h2>1. Create its YouTube channel</h2><p>Done. The {name} channel exists.</p>"
+        if not self.channel_exists():
+            create = f"""<h2>1. Create its YouTube channel</h2>
 <p>Use the Google account that owns your other game channels. Press <b>Create a channel</b> there and enter:</p>
 <ul><li>Name: <code>{name}</code></li>{handle}</ul>
 <p><a class="button" target="_blank" href="https://www.youtube.com/channel_switcher">1. Create the channel</a></p>
-<p>Already created it? Go to step 2.</p>
+<p>If YouTube's page stays blank or keeps spinning, do not create it again: it often worked anyway.
+Come back here and look at this step, or reload YouTube's page to see your channels.</p>"""
+        return self.wrap(f"""{REFRESH_ON_RETURN}<h1>Connect {name}</h1>{warning}{create}
 <h2>2. Allow posting to it</h2>
 <p>Choose the same Google account, then <b>{name}</b> in the list of channels, and allow everything it asks for.
 If Google says the app is not verified, press <b>Advanced</b>, then the link that goes on. It is your own tool,
@@ -198,9 +216,11 @@ and Google may call it Sky Swirl Organic.</p>
                 f".problem{{background:#fdecea;color:#8c1d18;padding:12px 16px;border-radius:9px}}</style>{body}")
 
 
-def connect(slug, name, handle, client, apps, port=PORT, open_page=webbrowser.open):
+def connect(slug, name, handle, client, apps, port=PORT, open_page=webbrowser.open, get=None):
     """Show the page until the right channel is connected, and return its ID."""
     class Handler(http.server.BaseHTTPRequestHandler):
+        timeout = 5  # A browser may open a spare connection and never use it, which must not block the next one.
+
         def do_GET(self):
             url = urllib.parse.urlparse(self.path)
             if url.path != "/":
@@ -219,7 +239,7 @@ def connect(slug, name, handle, client, apps, port=PORT, open_page=webbrowser.op
 
     with http.server.HTTPServer(("127.0.0.1", port), Handler) as server:
         address = f"http://127.0.0.1:{server.server_address[1]}"
-        page = ConnectPage(slug, name, handle, client, apps, address)
+        page = ConnectPage(slug, name, handle, client, apps, address, get)
         print(f"Waiting for the two YouTube steps at {address}", flush=True)
         open_page(address)
         while page.channel_id is None:
@@ -271,7 +291,7 @@ def set_up(registry_path, game):
         client = load_json(SHARED_CLIENT, None)
         if not client:
             raise SystemExit(f"The engine's YouTube sign-in is missing: {SHARED_CLIENT}")
-        connect(slug, name, suggest_handle(name), client, apps)
+        connect(slug, name, suggest_handle(name), client, apps, get=fetch)
         creds = load_json(youtube_cred_path(slug), None)
     if channel_id and channel_id != creds["channel_id"]:
         raise SystemExit(f"{name} is registered to another channel than the one signed in. Nothing was stored.")

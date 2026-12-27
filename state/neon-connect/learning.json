@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "neon-connect",
-  "updated_at": "2026-12-27T18:06:43.708589+00:00",
+  "updated_at": "2026-12-27T18:20:04.458640+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -10,25 +10,25 @@
   "using_proxy": true,
   "attribution_level": "none",
   "model_type": "log_nig",
-  "mature_checkpoint": "7d",
+  "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 0,
+  "eligible_publication_count": 2,
   "total_youtube_publications": 6,
   "missing_observations": 0,
-  "data_completeness": 0.0,
+  "data_completeness": 0.3333,
   "arms": {
     "en:brain": {
-      "n": 0,
-      "effective_n": 0.0,
-      "expected_reward": 53.5982,
-      "uncertainty": 1.4142,
+      "n": 1,
+      "effective_n": 1.0,
+      "expected_reward": 67.5233,
+      "uncertainty": 0.827,
       "posterior": {
-        "mu": 4.0,
-        "kappa": 1.0,
-        "alpha": 2.0,
-        "beta": 2.0
+        "mu": 4.227174,
+        "kappa": 2.0,
+        "alpha": 2.5,
+        "beta": 2.051608
       },
-      "recent_reward": null,
+      "recent_reward": 85.0,
       "older_reward": null
     },
     "en:calm": {
@@ -60,17 +60,17 @@
       "older_reward": null
     },
     "ja:brain": {
-      "n": 0,
-      "effective_n": 0.0,
-      "expected_reward": 53.5982,
-      "uncertainty": 1.4142,
+      "n": 1,
+      "effective_n": 1.0,
+      "expected_reward": 97.0269,
+      "uncertainty": 0.8836,
       "posterior": {
-        "mu": 4.0,
-        "kappa": 1.0,
-        "alpha": 2.0,
-        "beta": 2.0
+        "mu": 4.585242,
+        "kappa": 2.0,
+        "alpha": 2.5,
+        "beta": 2.342508
       },
-      "recent_reward": null,
+      "recent_reward": 175.0,
       "older_reward": null
     },
     "ja:calm": {

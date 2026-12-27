@@ -32,13 +32,13 @@ cglendenning/organic-engine/
 │   └── dashboard.py             # Live monitoring web app (auto-loads apps.json & state/)
 └── .github/workflows/
     ├── hub-publish.yml          # Central scheduled/manual publisher (per-app GitHub Environments)
-    ├── hub-sync-metrics.yml     # Central nightly YouTube Data API v3 metrics sync
+    ├── hub-sync-metrics.yml     # YouTube Data API v3 metrics sync, about hourly
     └── ci.yml                   # Registry lint + unit, safety, dashboard & render tests
 ```
 
 ## Cloud Firestore & Native iPhone Monitor App
 
-Nothing runs locally. After every scheduled publish (`hub-publish.yml`) and nightly metrics sync (`hub-sync-metrics.yml`), GitHub Actions automatically syncs the full fleet snapshot into **Cloud Firestore** (`organic-engine-hub`) via [`engine/firestore_sync.py`](engine/firestore_sync.py).
+Nothing runs locally. After every scheduled publish (`hub-publish.yml`) and hourly metrics sync (`hub-sync-metrics.yml`), GitHub Actions automatically syncs the full fleet snapshot into **Cloud Firestore** (`organic-engine-hub`) via [`engine/firestore_sync.py`](engine/firestore_sync.py).
 
 - **Native iOS App**: [`ios/OrganicEngineMonitor`](ios/OrganicEngineMonitor) (`com.cglendenning.organicengine`) — SwiftUI app with Overview, Apps, Learning (Thompson Sampling posteriors & objective/proxy status), and Activity (with 1-tap YouTube & YouTube Studio links).
 - **OTA Install Page**: Hosted permanently over HTTPS on Firebase Hosting at `https://organic-engine-hub.web.app/`.

@@ -326,6 +326,29 @@ struct ActivityTab: View {
         NavigationStack {
             List {
                 if let snap = store.snapshot {
+                    Section("Recent Publishes") {
+                        ForEach(snap.recentPosts) { post in
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(post.title).font(.subheadline)
+                                HStack {
+                                    Text("\(post.appName) • \(post.target)").font(.caption).foregroundStyle(.secondary)
+                                    Spacer()
+                                    Text(post.viewsText).font(.caption.monospaced())
+                                }
+                                HStack(spacing: 16) {
+                                    if let u = post.url, let url = URL(string: u) {
+                                        Link("Open", destination: url).font(.caption).foregroundStyle(accentTeal)
+                                    }
+                                    if let s = post.studioUrl, let url = URL(string: s) {
+                                        Link("Studio", destination: url).font(.caption).foregroundStyle(amberColor)
+                                    }
+                                }
+                            }
+                            .padding(.vertical, 2)
+                            .listRowBackground(cardColor)
+                        }
+                    }
+
                     Section("Top Hooks") {
                         ForEach(snap.topPosts) { post in
                             VStack(alignment: .leading, spacing: 6) {
@@ -348,31 +371,6 @@ struct ActivityTab: View {
                                 }
                             }
                             .padding(.vertical, 4)
-                            .listRowBackground(cardColor)
-                        }
-                    }
-
-                    Section("Recent Publishes") {
-                        ForEach(snap.recentPosts) { post in
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(post.title).font(.subheadline)
-                                HStack {
-                                    Text("\(post.appName) • \(post.target)").font(.caption).foregroundStyle(.secondary)
-                                    Spacer()
-                                    if let v = post.views {
-                                        Text("\(v) views").font(.caption.monospaced())
-                                    }
-                                }
-                                HStack(spacing: 16) {
-                                    if let u = post.url, let url = URL(string: u) {
-                                        Link("Open", destination: url).font(.caption).foregroundStyle(accentTeal)
-                                    }
-                                    if let s = post.studioUrl, let url = URL(string: s) {
-                                        Link("Studio", destination: url).font(.caption).foregroundStyle(amberColor)
-                                    }
-                                }
-                            }
-                            .padding(.vertical, 2)
                             .listRowBackground(cardColor)
                         }
                     }

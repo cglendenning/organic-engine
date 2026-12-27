@@ -2,7 +2,7 @@ import json
 import os
 import subprocess
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from engine.config import lint_pack, load_json
@@ -272,6 +272,12 @@ def youtube_publish_times(history):
     return [t for t in times if t is not None]
 
 
+def _views_are_old(reg, slug, cfg, minutes, now=None):
+    metrics = load_json(reg["dir"] / (cfg.get("state_dir") or f"state/{slug}") / "metrics.json", {}) or {}
+    counted = parse_iso_timestamp(metrics.get("updated_at"))
+    return counted is None or (now or datetime.now(timezone.utc)) - counted >= timedelta(minutes=minutes)
+
+
 def _spread_posts_due(reg, slug, cfg, pace_cfg, now=None):
     """Return how many posts the next run should publish, catching up after late or skipped runs."""
     pace_state, youtube_posts, now_utc = _load_schedule_state(reg, slug, cfg, pace_cfg, now=now)
@@ -343,13 +349,18 @@ def _select_due_slot_for_utc_hour(reg, slug, cfg, pace_cfg, utc_hour, now=None):
 
 
 def resolve_matrix_for_schedule(
-    registry_path, cron_expr=None, app_slug=None, utc_hour=None, catch_up=False, now=None
+    registry_path, cron_expr=None, app_slug=None, utc_hour=None, catch_up=False, now=None, views_older_than=None
 ):
-    """Build GitHub Actions matrix entries for apps matching a schedule cron, UTC hour, or manual app selection."""
+    """Build GitHub Actions matrix entries for apps matching a schedule cron, UTC hour, or manual app selection.
+
+    With views_older_than (minutes), return only the apps whose YouTube counts are at least that old.
+    """
     reg = load_registry(registry_path)
     entries = []
     for slug, cfg in list_registered_apps(registry_path, enabled_only=True):
         if app_slug and app_slug != "all" and slug != app_slug:
+            continue
+        if views_older_than is not None and not _views_are_old(reg, slug, cfg, views_older_than, now=now):
             continue
         pace_cfg = resolve_pace_config(cfg)
         slots = pace_cfg.get("slots") or {}

@@ -218,13 +218,24 @@ jobs:
             git push
           fi
 
+  views:
+    # Posting counts only the app that posted. Count the rest about once an hour.
+    needs: [resolve, publish]
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && !inputs.dry_run }}
+    uses: ./.github/workflows/hub-sync-metrics.yml
+    with:
+      older_than_minutes: 55
+    secrets: inherit
+
   refresh:
     # Nothing was due, so no publish job synced. Keep the iPhone app current anyway.
-    needs: resolve
-    if: needs.resolve.outputs.has_apps != 'true' && !inputs.dry_run
+    needs: [resolve, views]
+    if: ${{ !cancelled() && needs.resolve.result == 'success' && needs.resolve.outputs.has_apps != 'true' && !inputs.dry_run }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

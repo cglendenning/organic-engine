@@ -21,5 +21,28 @@
     "reason": "cold_start_underexposed",
     "video_id": "C6O_7OuSTtA",
     "publication_id": "yt:C6O_7OuSTtA"
+  },
+  {
+    "decision_id": "35b6f413-c590-4e7a-8f16-99eb84c9623f",
+    "decided_at": "2026-12-27T03:27:08.207805+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:quick-break",
+      "en:space-explorer"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:quick-break",
+    "chosen_post_id": "bot-sky-swirl-11-007",
+    "reason": "cold_start_underexposed",
+    "video_id": "E_Uhnatk_OI",
+    "publication_id": "yt:E_Uhnatk_OI"
   }
 ]

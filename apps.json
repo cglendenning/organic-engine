@@ -545,12 +545,13 @@
     "squeaky-movers": {
       "slug": "squeaky-movers",
       "name": "Squeaky Movers",
-      "enabled": false,
+      "enabled": true,
       "environment": "squeaky-movers",
       "queue": {
         "github_repo": "cglendenning/squeaky-movers",
         "github_release": "shorts-library",
-        "asset": "queue.json"
+        "asset": "queue.json",
+        "fallback_path": "queues/squeaky-movers.json"
       },
       "state_dir": "state/squeaky-movers",
       "youtube": {

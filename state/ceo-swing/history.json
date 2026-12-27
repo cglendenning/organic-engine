@@ -34,5 +34,17 @@
     "url": "https://youtube.com/shorts/xftzVCI3fS8",
     "video_id": "xftzVCI3fS8",
     "published_at": "2026-12-26T18:54:14.546167+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-3-001",
+    "persona": "office-comedy",
+    "hook_angle": "skip-downtown-traffic",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/XXS2rZNHwjA",
+    "video_id": "XXS2rZNHwjA",
+    "published_at": "2026-12-27T00:55:49.370959+00:00"
   }
 ]

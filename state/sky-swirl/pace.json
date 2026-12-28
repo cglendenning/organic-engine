@@ -40,6 +40,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-27T21:36:54.953735+00:00"
+    },
+    {
+      "video_id": "iiYmU8sB1gw",
+      "post_id": "bot-sky-swirl-11-004",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-28T03:40:06.713320+00:00"
     }
   ],
   "handled": [],

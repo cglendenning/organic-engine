@@ -239,7 +239,8 @@ def sync_clicks(registry_path, project_id=None, service_account_path=None, now=N
     account = load_service_account(path=service_account_path)
     token = mint_service_account_token(account)
     project = project_id or os.environ.get("FIREBASE_PROJECT_ID") or account["project_id"]
-    apps = list_registered_apps(registry_path, enabled_only=True)
+    # A game's own invite links need the page before the game has a channel to post to.
+    apps = list_registered_apps(registry_path, enabled_only=False)
     write_firestore_document(project, "organic_engine_links/games", open_store_links(apps), token)
     now = now or datetime.now(timezone.utc)
     today = pacific_day(now)

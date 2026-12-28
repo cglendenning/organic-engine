@@ -34,6 +34,7 @@ from engine.registry import (
     load_registered_pack,
     resolve_matrix_for_schedule,
 )
+from engine.days import pacific_day
 from engine.fleet import (
     check_fleet_health,
     clear_fleet_pause,
@@ -80,6 +81,7 @@ from engine.youtube import (
     YouTubeError,
     extract_tagged_posts,
     request_access_token,
+    parse_iso_timestamp,
 )
 
 try:
@@ -100,11 +102,10 @@ def has_local_youtube_creds(slug):
 
 
 def count_posts_today(history, target, now=None):
-    today = (now or datetime.now(timezone.utc)).date().isoformat()
-    return sum(
-        1 for entry in history
-        if entry.get("target") == target and str(entry.get("published_at", "")).startswith(today)
-    )
+    """How many posts went out since midnight Pacific."""
+    today = pacific_day(now or datetime.now(timezone.utc))
+    times = (parse_iso_timestamp(entry.get("published_at")) for entry in history if entry.get("target") == target)
+    return sum(1 for when in times if when is not None and pacific_day(when) == today)
 
 
 def _youtube_config(pack):
@@ -1051,7 +1052,7 @@ def execute_publish(
             max_daily_yt = daily_cap_for(cadence, "youtube", pace_state=pace_state)
             yt_today = count_posts_today(effective_history, "youtube", now=now_dt)
             if max_daily_yt is not None and yt_today >= max_daily_yt:
-                _report(f"Skipping YouTube: reached daily safety cap ({yt_today}/{max_daily_yt} UTC)")
+                _report(f"Skipping YouTube: reached daily safety cap ({yt_today}/{max_daily_yt} today, Pacific)")
             else:
                 try:
                     youtube_url, video_id, yt_video = upload_to_youtube(
@@ -1139,7 +1140,7 @@ def execute_publish(
             bsky_cap = daily_cap_for(cadence, "bluesky")
             bsky_today = count_posts_today(history, "bluesky", now=now_dt)
             if bsky_cap is not None and bsky_today >= bsky_cap:
-                _report(f"Skipping Bluesky: reached daily safety cap ({bsky_today}/{bsky_cap} UTC)")
+                _report(f"Skipping Bluesky: reached daily safety cap ({bsky_today}/{bsky_cap} today, Pacific)")
             else:
                 try:
                     bsky_url, bsky_uri = upload_to_bluesky(pack, post, video_path)
@@ -1153,7 +1154,7 @@ def execute_publish(
             tt_cap = daily_cap_for(cadence, "tiktok")
             tt_today = count_posts_today(history, "tiktok", now=now_dt)
             if tt_cap is not None and tt_today >= tt_cap:
-                _report(f"Skipping TikTok: reached daily safety cap ({tt_today}/{tt_cap} UTC)")
+                _report(f"Skipping TikTok: reached daily safety cap ({tt_today}/{tt_cap} today, Pacific)")
             else:
                 try:
                     tt_url, publish_id = upload_to_tiktok(pack, post, video_path)
@@ -1167,7 +1168,7 @@ def execute_publish(
             ig_cap = daily_cap_for(cadence, "instagram")
             ig_today = count_posts_today(history, "instagram", now=now_dt)
             if ig_cap is not None and ig_today >= ig_cap:
-                _report(f"Skipping Instagram: reached daily safety cap ({ig_today}/{ig_cap} UTC)")
+                _report(f"Skipping Instagram: reached daily safety cap ({ig_today}/{ig_cap} today, Pacific)")
             else:
                 try:
                     ig_url, media_id = upload_to_instagram(pack, post, video_path, temp_dir)
@@ -1181,7 +1182,7 @@ def execute_publish(
             wh_cap = daily_cap_for(cadence, "webhook")
             wh_today = count_posts_today(history, "webhook", now=now_dt)
             if wh_cap is not None and wh_today >= wh_cap:
-                _report(f"Skipping Webhook: reached daily safety cap ({wh_today}/{wh_cap} UTC)")
+                _report(f"Skipping Webhook: reached daily safety cap ({wh_today}/{wh_cap} today, Pacific)")
             else:
                 try:
                     status = send_to_webhook(pack, post, video_path, webhook_url, youtube_url)
@@ -1527,7 +1528,7 @@ def main():
             "total_unique_recipes": len(queue.get("posts", [])),
             "remaining_stock": count_remaining_stock(queue, history),
             "published_count": len(history),
-            "youtube_published_today_utc": count_posts_today(history, "youtube"),
+            "youtube_published_today": count_posts_today(history, "youtube"),
             "youtube_daily_cap": daily_cap_for(cadence, "youtube", pace_state=pace_state),
             "configured_channels": active,
             "metrics_videos_tracked": len(metrics.get("videos", {})),

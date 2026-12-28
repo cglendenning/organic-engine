@@ -13,6 +13,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from engine.days import PACIFIC
 from engine import claude, market
 from engine.config import load_json
 from engine.private_store import PrivateStore
@@ -398,7 +399,7 @@ class Report:
         self.store.publish_card(dict(card, note=reason))
 
 
-def run(report, minutes, clock=lambda: datetime.now(timezone.utc), sleep=time.sleep):
+def run(report, minutes, clock=lambda: datetime.now(PACIFIC), sleep=time.sleep):
     stop = clock() + timedelta(minutes=minutes)
     while True:
         try:

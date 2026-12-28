@@ -16,6 +16,7 @@ from engine.clicks import (
     WINDOW_DAYS, add_finished_days, open_store_links, read_clicks, read_totals, summarize_clicks,
 )
 from engine.dashboard import collect_dashboard_data
+from engine.days import pacific_day
 from engine.post_list import post_pages, published_posts
 from engine.registry import DEFAULT_REGISTRY_FILE, list_registered_apps, load_registered_pack
 
@@ -241,11 +242,12 @@ def sync_clicks(registry_path, project_id=None, service_account_path=None, now=N
     apps = list_registered_apps(registry_path, enabled_only=True)
     write_firestore_document(project, "organic_engine_links/games", open_store_links(apps), token)
     now = now or datetime.now(timezone.utc)
-    counts = read_clicks(project, token, now.date() - timedelta(days=2 * WINDOW_DAYS))
+    today = pacific_day(now)
+    counts = read_clicks(project, token, today - timedelta(days=2 * WINDOW_DAYS))
     names = {slug: app["name"] for slug, app in apps}
-    clicks = summarize_clicks(counts, names, now.date())
+    clicks = summarize_clicks(counts, names, today)
     path = f"organic_engine_feeds/{load_read_key()}-clicks"
-    totals = add_finished_days(read_totals(project, token, path), counts, names, now.date())
+    totals = add_finished_days(read_totals(project, token, path), counts, names, today)
     write_firestore_document(project, path, {**clicks, **totals, "measured_at": now.isoformat()}, token)
     return clicks["this_week"]
 

@@ -189,7 +189,7 @@ struct AppDetailView: View {
                     DetailRow(label: "Lint Check", value: app.lintOk ? "Passing" : "\(app.lintErrors.count) errors")
                     DetailRow(label: "Repeat Policy", value: app.repeatPolicy)
                     DetailRow(label: "Daily Pace", value: app.adaptivePace ? "Adaptive \(app.paceRate)/\(app.paceCeiling) per day" : "Fixed \(app.youtubeDailyCap)/day")
-                    DetailRow(label: "Today (UTC)", value: "\(app.youtubeTodayUtc) / \(app.youtubeDailyCap)")
+                    DetailRow(label: "Today (Pacific)", value: "\(app.youtubeToday) / \(app.youtubeDailyCap)")
                     DetailRow(label: "Queue Runway", value: "\(app.stockRunwayDays) days (\(app.stockRemaining)/\(app.stockTotal))")
                 }
                 .padding()
@@ -286,7 +286,7 @@ struct DownloadClicksCard: View {
                 Text("\(clicks.thisWeek)").font(.system(size: 56, weight: .bold))
                 Text("Last 7 days. \(clicks.weekBefore) in the 7 before.").font(.subheadline).foregroundStyle(.secondary)
                 ForEach(clicks.apps) { DetailRow(label: $0.name, value: "\($0.clicks)") }
-                Text("Live. Checked at \(clicks.checkedAt.formatted(date: .omitted, time: .standard)).")
+                Text("Live. Checked at \(Pacific.text(clicks.checkedAt, date: .none, time: .medium)).")
                     .font(.caption).foregroundStyle(.secondary)
             } else {
                 Text("Checking").font(.title2.bold())
@@ -307,7 +307,7 @@ struct TotalViewsCard: View {
     let problem: String?
 
     private var checked: String {
-        live.map { "Live. Checked at \($0.checkedAt.formatted(date: .omitted, time: .standard))." } ?? "Counted \(shortDate(countedAt))."
+        live.map { "Live. Checked at \(Pacific.text($0.checkedAt, date: .none, time: .medium))." } ?? "Counted \(shortDate(countedAt))."
     }
 
     var body: some View {
@@ -456,10 +456,7 @@ func shortDate(_ iso: String) -> String {
     let parser = ISO8601DateFormatter()
     parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
     if let dt = parser.date(from: iso) ?? ISO8601DateFormatter().date(from: iso) {
-        let out = DateFormatter()
-        out.dateStyle = .short
-        out.timeStyle = .short
-        return out.string(from: dt)
+        return Pacific.text(dt, date: .short, time: .short)
     }
     return iso
 }

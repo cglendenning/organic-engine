@@ -426,7 +426,7 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "rates": pace_cfg["rates"],
             "paused": pace_state.get("paused"),
             "since": pace_state.get("since"),
-            "youtube_today_utc": count_posts_today(history, "youtube", now=now_dt),
+            "youtube_today": count_posts_today(history, "youtube", now=now_dt),
             "youtube_daily_cap": daily_cap_for(cadence, "youtube", pace_state=pace_state),
         },
         "stock": {
@@ -860,7 +860,7 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
         ${pauseHtml}
         <div class="meta-grid">
           <div class="meta-item"><span>Views / Likes</span><strong>${fmtNum(a.performance.views)}</strong> / ${fmtNum(a.performance.likes)}</div>
-          <div class="meta-item"><span>Today (UTC)</span><strong>${a.pace.youtube_today_utc} / ${a.pace.youtube_daily_cap}</strong></div>
+          <div class="meta-item"><span>Today (Pacific)</span><strong>${a.pace.youtube_today} / ${a.pace.youtube_daily_cap}</strong></div>
           <div class="meta-item"><span>Queue Runway</span><strong>${a.stock.runway_days}d</strong> (${a.stock.remaining_total}/${a.stock.total} left)</div>
           <div class="meta-item"><span>Stock by Language</span>${esc(langSummary || '-')}</div>
         </div>

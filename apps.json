@@ -9,6 +9,7 @@
     "tread-shred": {
       "slug": "tread-shred",
       "name": "Tread Shred",
+      "ads": false,
       "enabled": true,
       "environment": "tread-shred",
       "queue": "queues/tread-shred.json",

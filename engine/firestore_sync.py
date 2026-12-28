@@ -17,8 +17,10 @@ from engine.clicks import (
 )
 from engine.dashboard import collect_dashboard_data
 from engine.days import pacific_day
+from engine.earnings import load_credentials, read_earnings
 from engine.post_list import post_pages, published_posts
 from engine.registry import DEFAULT_REGISTRY_FILE, list_registered_apps, load_registered_pack
+from engine.youtube import YouTubeError
 
 FIRESTORE_SCOPE = "https://www.googleapis.com/auth/datastore"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -253,6 +255,26 @@ def sync_clicks(registry_path, project_id=None, service_account_path=None, now=N
     return clicks["this_week"]
 
 
+def sync_earnings(registry_path, project_id=None, service_account_path=None, now=None):
+    """Tell the iPhone app what AdMob earned. True once written; the amounts stay out of the public logs."""
+    credentials = load_credentials()
+    if not credentials:
+        return False
+    now = now or datetime.now(timezone.utc)
+    try:
+        earnings = read_earnings(credentials, list_registered_apps(registry_path, enabled_only=False), pacific_day(now))
+    except (urllib.error.URLError, YouTubeError) as error:
+        # The app shows when the amounts were read, so an old answer is plain to see. The rest must still sync.
+        print(f"::warning::Could not read AdMob: {error}", flush=True)
+        return False
+    account = load_service_account(path=service_account_path)
+    token = mint_service_account_token(account)
+    project = project_id or os.environ.get("FIREBASE_PROJECT_ID") or account["project_id"]
+    path = f"organic_engine_feeds/{load_read_key()}-earnings"
+    write_firestore_document(project, path, {**earnings, "measured_at": now.isoformat()}, token)
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sync Organic Engine registry state into Cloud Firestore")
     parser.add_argument("--registry", default=DEFAULT_REGISTRY_FILE)
@@ -268,6 +290,7 @@ def main():
     result["bots_synced"] = sync_bot_details(args.registry, args.project_id, args.service_account)
     result["posts_synced"] = sync_posts(args.registry, args.project_id, args.service_account)
     result["download_clicks_this_week"] = sync_clicks(args.registry, args.project_id, args.service_account)
+    result["earnings_synced"] = sync_earnings(args.registry, args.project_id, args.service_account)
     print(json.dumps(result, indent=2))
 
 

@@ -16,7 +16,7 @@ func row(_ name: String, _ n: Int) -> [String: Any] {
 func show(_ clicks: DownloadClicks) {
     print("\\(clicks.thisWeek) \\(clicks.weekBefore) " + clicks.apps.map { "\\($0.name)=\\($0.clicks)" }.joined(separator: ","))
 }
-let now = ISO8601DateFormatter().date(from: "2026-12-28T01:30:00Z")!
+let now = ISO8601DateFormatter().date(from: "2026-12-28T09:30:00Z")!
 let names = ["a": "Alpha", "b": "Beta", "c": "Gamma"]
 var ledger = ClickLedger()
 print(ledger.firstDayToRead(now: now))

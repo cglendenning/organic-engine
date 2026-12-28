@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T19:20:32.789504+00:00",
+  "updated_at": "2026-12-28T19:49:08.169187+00:00",
   "entries": {
     "yt:aQKmRY4T-ns@24h": {
       "observation_key": "yt:aQKmRY4T-ns@24h",
@@ -55,6 +55,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 2
+    },
+    "yt:JW9l2gGKCzw@24h": {
+      "observation_key": "yt:JW9l2gGKCzw@24h",
+      "publication_id": "yt:JW9l2gGKCzw",
+      "video_id": "JW9l2gGKCzw",
+      "post_id": "bedroom-light-03",
+      "arm_id": "en:mystery",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-27T19:36:14+00:00",
+      "first_observed_at": "2026-12-28T19:49:08.169187+00:00",
+      "last_observed_at": "2026-12-28T19:49:08.169187+00:00",
+      "age_hours": 24.22,
+      "views": 401,
+      "likes": 3,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 401.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

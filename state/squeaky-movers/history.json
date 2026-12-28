@@ -70,5 +70,17 @@
     "url": "https://youtube.com/shorts/F7jhH3sHMOM",
     "video_id": "F7jhH3sHMOM",
     "published_at": "2026-12-28T13:45:52.481296+00:00"
+  },
+  {
+    "post_id": "bot-squeaky-movers-29-002",
+    "persona": "satisfying",
+    "hook_angle": null,
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/zLxkgeq6LVI",
+    "video_id": "zLxkgeq6LVI",
+    "published_at": "2026-12-28T19:49:08.169187+00:00"
   }
 ]

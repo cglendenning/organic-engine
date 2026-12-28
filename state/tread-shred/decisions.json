@@ -178,5 +178,38 @@
     "reason": "thompson_sample",
     "video_id": "Zgrme4ESgjM",
     "publication_id": "yt:Zgrme4ESgjM"
+  },
+  {
+    "decision_id": "786784c3-763c-4b4d-8f99-96f00d24cfe0",
+    "decided_at": "2026-12-28T10:45:10.737514+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "candidate_arms": [
+      "ad-hating-buyer",
+      "arcade-nostalgia",
+      "commuter-traveler",
+      "hardcore-competitor",
+      "upgrade-grinder",
+      "visual-spectacle"
+    ],
+    "sampled_scores": {
+      "ad-hating-buyer": 4.318681,
+      "arcade-nostalgia": 4.686325,
+      "commuter-traveler": 4.332471,
+      "hardcore-competitor": 4.709655,
+      "upgrade-grinder": 4.742785,
+      "visual-spectacle": 3.731797
+    },
+    "chosen_arm": "upgrade-grinder",
+    "chosen_post_id": "armor-speed-firepower-build-20s",
+    "reason": "thompson_sample",
+    "video_id": "0uAkwyXXGPo",
+    "publication_id": "yt:0uAkwyXXGPo"
   }
 ]

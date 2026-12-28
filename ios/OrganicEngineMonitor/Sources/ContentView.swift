@@ -66,6 +66,9 @@ struct OverviewTab: View {
 
                     if let snap = store.snapshot {
                         DownloadClicksCard(clicks: store.clicks)
+                        if let earnings = store.earnings {
+                            EarningsCard(earnings: earnings, clicks: store.clicks)
+                        }
                         TotalViewsCard(live: store.totalViews, counted: snap.summary.totalViews, countedAt: snap.generatedAt, problem: store.viewsError)
 
                         if let volume = snap.volume {
@@ -291,6 +294,26 @@ struct DownloadClicksCard: View {
             } else {
                 Text("Checking").font(.title2.bold())
             }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardColor)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+struct EarningsCard: View {
+    let earnings: Earnings
+    let clicks: DownloadClicks?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("AdMob earnings").font(.caption.bold()).foregroundStyle(.secondary)
+            Text(Earnings.dollars(earnings.thisWeek)).font(.title.bold())
+            Text("Last 7 days. \(Earnings.dollars(earnings.weekBefore)) in the 7 before.").font(.subheadline).foregroundStyle(.secondary)
+            ForEach(earnings.games) { DetailRow(label: $0.name, value: Earnings.text($0, clicks: clicks)) }
+            Text("Estimated by AdMob, from all players. Read \(shortDate(earnings.measuredAt)).")
+                .font(.caption).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)

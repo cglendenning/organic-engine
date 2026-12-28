@@ -11,6 +11,7 @@ final class MonitorStore: ObservableObject {
     @Published var snapshot: DashboardSnapshot?
     @Published var bots: [BotStatus] = []
     @Published var clicks: DownloadClicks?
+    @Published var earnings: Earnings?
     @Published private(set) var totalViews: TotalViews?
     @Published private(set) var viewsError: String?
     private var ledger = ClickLedger()
@@ -88,6 +89,7 @@ final class MonitorStore: ObservableObject {
             let totals = FirestoreDecoder.decodeClickTotals(from: try await document("\(readKey)-clicks") ?? [:])
             let names = Dictionary(uniqueKeysWithValues: decoded.apps.map { ($0.slug, $0.name) })
             clicks = ledger.summary(names: names, now: now, totals: totals)
+            earnings = FirestoreDecoder.decodeEarnings(from: try await document("\(readKey)-earnings") ?? [:])
             if recountViews || YouTubeViews.isDue(totalViews, now: now) {
                 announce("Refreshing views from YouTube")
                 await countViews()

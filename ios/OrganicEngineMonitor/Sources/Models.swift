@@ -48,6 +48,30 @@ struct DownloadClicks {
     let checkedAt: Date
 }
 
+/// What AdMob estimates the ads earned in the last seven days, and in the seven before, in millionths of a dollar.
+struct Earnings {
+    let thisWeek: Int
+    let weekBefore: Int
+    let games: [GameEarnings]
+    let measuredAt: String
+
+    static func dollars(_ micros: Int) -> String {
+        (Decimal(micros) / 1_000_000).formatted(.currency(code: "USD").locale(Locale(identifier: "en_US")))
+    }
+
+    /// A game's earnings beside its download clicks from the same week. Apps the engine does not promote have no clicks.
+    static func text(_ game: GameEarnings, clicks: DownloadClicks?) -> String {
+        guard let count = clicks?.apps.first(where: { $0.name == game.name })?.clicks else { return dollars(game.micros) }
+        return "\(dollars(game.micros)) • \(count) \(count == 1 ? "click" : "clicks")"
+    }
+}
+
+struct GameEarnings: Identifiable {
+    var id: String { name }
+    let name: String
+    let micros: Int
+}
+
 /// Each game's clicks from YouTube up to the end of a day, added up by the engine.
 struct ClickTotals {
     var through = ""
@@ -556,6 +580,16 @@ enum FirestoreDecoder {
     static func decodeClickTotals(from document: [String: Any]) -> ClickTotals {
         let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
         return ClickTotals(through: strVal(root, "through"), games: root["totals"] as? [String: Int] ?? [:])
+    }
+
+    /// Nil until the engine has read AdMob once.
+    static func decodeEarnings(from document: [String: Any]) -> Earnings? {
+        let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
+        guard let games = root["apps"] as? [[String: Any]] else { return nil }
+        return Earnings(
+            thisWeek: intVal(root, "this_week"), weekBefore: intVal(root, "week_before"),
+            games: games.map { GameEarnings(name: strVal($0, "name"), micros: intVal($0, "micros")) },
+            measuredAt: strVal(root, "measured_at"))
     }
 
     /// A database query's reply: each count by its document name, such as "2026-12-27__tread-shred__youtube__ios".

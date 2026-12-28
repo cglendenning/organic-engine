@@ -211,5 +211,31 @@
     "reason": "thompson_sample",
     "video_id": "0uAkwyXXGPo",
     "publication_id": "yt:0uAkwyXXGPo"
+  },
+  {
+    "decision_id": "bac7f6e1-495c-4900-b528-dab5c330b4ab",
+    "decided_at": "2026-12-28T16:48:37.257223+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "candidate_arms": [
+      "ad-hating-buyer",
+      "arcade-nostalgia",
+      "commuter-traveler",
+      "hardcore-competitor",
+      "upgrade-grinder",
+      "visual-spectacle"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "arcade-nostalgia",
+    "chosen_post_id": "arcade-twin-stick-mastery-20s",
+    "reason": "exploration_floor",
+    "video_id": "Xx1RTw_d9vU",
+    "publication_id": "yt:Xx1RTw_d9vU"
   }
 ]

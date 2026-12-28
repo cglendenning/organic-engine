@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2026-12-28T15:48:33.662261+00:00",
+  "updated_at": "2026-12-28T16:48:37.257223+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,10 +12,10 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 8,
+  "eligible_publication_count": 9,
   "total_youtube_publications": 12,
   "missing_observations": 0,
-  "data_completeness": 0.6667,
+  "data_completeness": 0.75,
   "arms": {
     "ad-hating-buyer": {
       "n": 3,
@@ -34,43 +34,43 @@
     "arcade-nostalgia": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 80.2796,
-      "uncertainty": 0.8482,
+      "expected_reward": 79.9431,
+      "uncertainty": 0.8476,
       "posterior": {
-        "mu": 4.397895,
+        "mu": 4.393746,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.158321
+        "beta": 2.155036
       },
-      "recent_reward": 120.0,
+      "recent_reward": 119.0,
       "older_reward": null
     },
     "commuter-traveler": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 78.9249,
-      "uncertainty": 0.8456,
+      "expected_reward": 79.2657,
+      "uncertainty": 0.8463,
       "posterior": {
-        "mu": 4.381087,
+        "mu": 4.385342,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.145227
+        "beta": 2.148489
       },
-      "recent_reward": 116.0,
+      "recent_reward": 117.0,
       "older_reward": null
     },
     "hardcore-competitor": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 65.9107,
-      "uncertainty": 0.8249,
+      "expected_reward": 65.0897,
+      "uncertainty": 0.8239,
       "posterior": {
-        "mu": 4.20336,
+        "mu": 4.191013,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.041355
+        "beta": 2.036486
       },
-      "recent_reward": 81.0,
+      "recent_reward": 79.0,
       "older_reward": null
     },
     "upgrade-grinder": {
@@ -88,18 +88,18 @@
       "older_reward": null
     },
     "visual-spectacle": {
-      "n": 1,
-      "effective_n": 1.0,
-      "expected_reward": 54.2946,
-      "uncertainty": 0.8165,
+      "n": 2,
+      "effective_n": 1.95,
+      "expected_reward": 76.7116,
+      "uncertainty": 0.6329,
       "posterior": {
-        "mu": 4.012676,
-        "kappa": 2.0,
-        "alpha": 2.5,
-        "beta": 2.000161
+        "mu": 4.353005,
+        "kappa": 2.95,
+        "alpha": 2.975,
+        "beta": 2.333931
       },
-      "recent_reward": 55.0,
-      "older_reward": null
+      "recent_reward": 150.0,
+      "older_reward": 55.0
     }
   }
 }

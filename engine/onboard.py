@@ -230,7 +230,8 @@ def connect(slug, name, handle, client, apps, port=PORT, open_page=webbrowser.op
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Referrer-Policy", "no-referrer")
+            # Keeps the sign-in code out of links. With no-referrer, YouTube's channel list never finishes loading.
+            self.send_header("Referrer-Policy", "strict-origin")
             self.end_headers()
             self.wfile.write(body)
 

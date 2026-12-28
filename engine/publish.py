@@ -1,4 +1,5 @@
 import argparse
+import functools
 import http.server
 import json
 import os
@@ -66,7 +67,9 @@ from engine.pace import (
     resume_pace,
     step_back,
 )
-from engine.store import screen_route, with_channel_route, with_store_pages
+from engine.clip_store import CLIP_RELEASE, delete_videos, upload_clips
+from engine.instagram import publish_reel
+from engine.store import PROFILE_ROUTE, screen_route, with_channel_route, with_store_pages
 from engine.volume import footage_hold, footage_hold_note
 from engine.youtube import (
     DEFAULT_ID_TAG_PREFIX,
@@ -239,13 +242,18 @@ def build_youtube_client(slug):
     )
 
 
-def _with_route_on_screen(pack, post, video_path, temp_dir):
-    """The video to upload to YouTube: it says how to get the game the whole time, once the channel has its link."""
-    lines = screen_route(_youtube_config(pack).get("linked_handle"), _resolve_post_language(pack, post))
+def _with_route_on_screen(pack, post, video_path, temp_dir, handle=None, name=None):
+    """The video to upload: it says how to get the game the whole time, once the channel has its link."""
+    lines = screen_route(handle or _youtube_config(pack).get("linked_handle"), _resolve_post_language(pack, post))
     if not lines:
         return video_path
     from engine.render import stamp_route
-    return stamp_route(video_path, lines, Path(temp_dir) / f"{post['id']}-route.mp4")
+    return stamp_route(video_path, lines, Path(temp_dir) / f"{name or post['id'] + '-route'}.mp4")
+
+
+def _instagram_caption(pack, post, handle):
+    text = post["description"].replace("#Shorts", "").rstrip()
+    return with_channel_route(text, handle, _resolve_post_language(pack, post), routes=PROFILE_ROUTE)
 
 
 def _youtube_description(pack, post):
@@ -290,51 +298,19 @@ def upload_to_youtube(pack, slug, post, video_path, privacy, youtube_client=None
     return f"https://youtube.com/shorts/{video_id}", video_id, video
 
 
-def upload_to_instagram_reels(post, public_video_url):
-    ig_user_id = os.environ.get("IG_USER_ID")
-    ig_token = os.environ.get("IG_ACCESS_TOKEN")
-    if not ig_user_id or not ig_token:
-        raise SystemExit("Set IG_USER_ID and IG_ACCESS_TOKEN for Instagram Reels publishing")
-    if not public_video_url:
-        raise SystemExit("Set --public-video-url, IG_PUBLIC_VIDEO_URL, or config.public_video_url for Instagram Reels")
-    caption = f"{post['title'].replace(' #Shorts', '')}\n\n{post['description']}"[:2200]
-    create_body = urllib.parse.urlencode({
-        "media_type": "REELS",
-        "video_url": public_video_url,
-        "caption": caption,
-        "share_to_feed": "true",
-        "access_token": ig_token,
-    }).encode("utf-8")
-    create_req = urllib.request.Request(
-        f"https://graph.facebook.com/v21.0/{ig_user_id}/media",
-        data=create_body,
-        method="POST",
-    )
-    with urllib.request.urlopen(create_req, timeout=60) as resp:
-        creation_id = json.loads(resp.read().decode("utf-8"))["id"]
-
-    for _ in range(30):
-        status_url = f"https://graph.facebook.com/v21.0/{creation_id}?fields=status_code&access_token={urllib.parse.quote(ig_token)}"
-        with urllib.request.urlopen(status_url, timeout=30) as sresp:
-            code = json.loads(sresp.read().decode("utf-8")).get("status_code")
-        if code == "FINISHED":
-            break
-        if code == "ERROR":
-            raise SystemExit(f"Instagram Reels container processing failed for {creation_id}")
-        time.sleep(5)
-
-    pub_body = urllib.parse.urlencode({
-        "creation_id": creation_id,
-        "access_token": ig_token,
-    }).encode("utf-8")
-    pub_req = urllib.request.Request(
-        f"https://graph.facebook.com/v21.0/{ig_user_id}/media_publish",
-        data=pub_body,
-        method="POST",
-    )
-    with urllib.request.urlopen(pub_req, timeout=60) as presp:
-        media_id = json.loads(presp.read().decode("utf-8"))["id"]
-    return f"https://www.instagram.com/reel/{media_id}/", media_id
+def upload_to_instagram(pack, post, video_path, temp_dir):
+    """Post to the account every game shares. GitHub holds the video just while Instagram fetches it."""
+    handle, repo = os.environ["IG_HANDLE"], os.environ["GITHUB_REPOSITORY"]
+    stamped = _with_route_on_screen(pack, post, video_path, temp_dir, handle=handle, name=f"instagram-{post['id']}")
+    hub = functools.partial(subprocess.run, env={**os.environ, "GH_TOKEN": os.environ["HUB_TOKEN"]})
+    upload_clips([stamped], repo, runner=hub)
+    try:
+        return publish_reel(
+            os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"],
+            f"https://github.com/{repo}/releases/download/{CLIP_RELEASE}/{stamped.name}", _instagram_caption(pack, post, handle),
+        )
+    finally:
+        delete_videos([stamped.name], repo, runner=hub)
 
 
 def _format_tiktok_title(pack, post):
@@ -704,15 +680,17 @@ def configured_channels(slug, webhook_url):
     return channels
 
 
+# Every game posts to the one account, so one each keeps a new account's day short.
+DEFAULT_MAX_DAILY_INSTAGRAM = 1
+
+
 def daily_cap_for(cadence, target, pace_state=None):
     if target == "youtube" and isinstance(pace_state, dict) and pace_state.get("rate") is not None:
         return int(pace_state["rate"])
     key = f"max_daily_{target}"
     if key in cadence and cadence[key] is not None:
         return int(cadence[key])
-    if target == "youtube":
-        return DEFAULT_MAX_DAILY_YOUTUBE
-    return None
+    return {"youtube": DEFAULT_MAX_DAILY_YOUTUBE, "instagram": DEFAULT_MAX_DAILY_INSTAGRAM}.get(target)
 
 
 def parse_non_negative_int(value):
@@ -761,7 +739,6 @@ def execute_publish(
     privacy="public",
     jitter_max_seconds=0,
     webhook_url=None,
-    public_video_url=None,
     dry_run=False,
     check_only=False,
     resume=False,
@@ -1046,8 +1023,6 @@ def execute_publish(
             _report(f"Applying anti-spam cadence jitter: sleeping {delay}s")
             sleep_fn(delay)
 
-    resolved_public_video_url = public_video_url or config.get("public_video_url")
-
     with tempfile.TemporaryDirectory(prefix=f"{slug}-organic-") as temp_dir:
         video_path, generated = prepare_video(
             pack, post, cycle, temp_dir, release_downloader=release_downloader
@@ -1195,7 +1170,7 @@ def execute_publish(
                 _report(f"Skipping Instagram: reached daily safety cap ({ig_today}/{ig_cap} UTC)")
             else:
                 try:
-                    ig_url, media_id = upload_to_instagram_reels(post, resolved_public_video_url)
+                    ig_url, media_id = upload_to_instagram(pack, post, video_path, temp_dir)
                     record_history(pack, post, "instagram", ig_url, media_id, cycle, now=now_dt)
                     results["instagram"] = ig_url
                     _report(f"Published Instagram Reel: {ig_url}")
@@ -1286,7 +1261,6 @@ def main():
     parser.add_argument("--count", type=parse_non_negative_int, default=1, help="Posts to publish in this run")
     parser.add_argument("--spacing-seconds", type=parse_non_negative_int, default=180, help="Wait between posts in a run")
     parser.add_argument("--webhook-url", default=os.environ.get("ORGANIC_WEBHOOK_URL"))
-    parser.add_argument("--public-video-url", default=os.environ.get("IG_PUBLIC_VIDEO_URL"))
     parser.add_argument("--channel-id", help="Expected YouTube channel ID override")
     parser.add_argument("--auth-youtube", action="store_true")
     parser.add_argument("--client-id")
@@ -1588,7 +1562,6 @@ def main():
         privacy=args.privacy,
         jitter_max_seconds=args.jitter_max_seconds,
         webhook_url=args.webhook_url,
-        public_video_url=args.public_video_url,
         dry_run=args.dry_run,
         check_only=args.check,
         resume=args.resume,

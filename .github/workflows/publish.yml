@@ -63,11 +63,6 @@ on:
         required: false
         type: string
         default: 'main'
-      public_video_url:
-        description: Optional public video URL for channels requiring a hosted media URL
-        required: false
-        type: string
-        default: ''
     secrets:
       YOUTUBE_CLIENT_ID:
         required: false
@@ -82,10 +77,6 @@ on:
       BSKY_APP_PASSWORD:
         required: false
       TIKTOK_ACCESS_TOKEN:
-        required: false
-      IG_USER_ID:
-        required: false
-      IG_ACCESS_TOKEN:
         required: false
       ORGANIC_WEBHOOK_URL:
         required: false
@@ -145,8 +136,6 @@ jobs:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           ORGANIC_WEBHOOK_URL: ${{ secrets.ORGANIC_WEBHOOK_URL }}
           ORGANIC_FLEET_TOKEN: ${{ secrets.ORGANIC_FLEET_TOKEN }}
           INPUT_APP_ROOT: ${{ inputs.app_root }}
@@ -160,7 +149,6 @@ jobs:
           INPUT_CHECK_ONLY: ${{ inputs.check_only }}
           INPUT_RESUME: ${{ inputs.resume }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
-          INPUT_PUBLIC_VIDEO_URL: ${{ inputs.public_video_url }}
         run: |
           args=(--app-root "$INPUT_APP_ROOT" --marketing-dir "$INPUT_MARKETING_DIR" --target "$INPUT_TARGET" --privacy "$INPUT_PRIVACY" --jitter-max-seconds "$INPUT_JITTER_MAX_SECONDS")
           if [ -n "$INPUT_POST_ID" ]; then
@@ -171,9 +159,6 @@ jobs:
           fi
           if [ -n "$INPUT_LANGUAGE" ]; then
             args+=(--language "$INPUT_LANGUAGE")
-          fi
-          if [ -n "$INPUT_PUBLIC_VIDEO_URL" ]; then
-            args+=(--public-video-url "$INPUT_PUBLIC_VIDEO_URL")
           fi
           if [ "$INPUT_CHECK_ONLY" = "true" ]; then
             args+=(--check)

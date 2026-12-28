@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from engine import bot_history, bot_status, rooms
+from engine.clip_store import CLIP_RELEASE, delete_videos, upload_clips
 from engine.analytics import count_remaining_stock
 from engine.clips import build_posts, titled
 from engine.config import load_json
@@ -28,7 +29,6 @@ from engine.youtube import parse_iso_timestamp
 
 PLAYER_RELEASE = "gameplay-bot"
 PLAYER_ASSET = "player.zip"
-CLIP_RELEASE = "gameplay-clips"
 RAW_SECONDS = 13
 MAX_CLIPS_PER_RUN = 24
 STOCK_MARGIN = 1.5
@@ -239,16 +239,6 @@ def record_rooms(pack, player, count, seed, work, videos):
 RECORDERS = {"recipes": record_recipes, "puzzles": record_puzzles, "rooms": record_rooms}
 
 
-def upload_clips(videos, repo, runner=subprocess.run):
-    if runner(["gh", "release", "view", CLIP_RELEASE, "--repo", repo], capture_output=True).returncode:
-        runner(
-            ["gh", "release", "create", CLIP_RELEASE, "--repo", repo, "--latest=false", "--title", "Gameplay clips",
-             "--notes", "Finished clips waiting to be posted. Posted clips are deleted."],
-            check=True,
-        )
-    runner(["gh", "release", "upload", CLIP_RELEASE, *map(str, videos), "--repo", repo, "--clobber"], check=True)
-
-
 def tidy_posted(posts, history, now):
     """Split bot posts into the ones to keep listing and the videos no longer needed."""
     posted = {
@@ -267,11 +257,6 @@ def tidy_posted(posts, history, now):
         if now - when < timedelta(days=KEEP_POSTED_DAYS):
             keep.append(post)
     return keep, stale
-
-
-def delete_videos(names, repo, runner=subprocess.run):
-    for name in names:
-        runner(["gh", "release", "delete-asset", CLIP_RELEASE, name, "--repo", repo, "--yes"], check=True)
 
 
 def progress(work, videos, count):

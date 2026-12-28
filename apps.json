@@ -610,7 +610,7 @@
     "cliff-roller": {
       "slug": "cliff-roller",
       "name": "Cliff Roller",
-      "enabled": false,
+      "enabled": true,
       "environment": "cliff-roller",
       "queue": "queues/cliff-roller.json",
       "state_dir": "state/cliff-roller",

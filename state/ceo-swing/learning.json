@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2026-12-28T19:18:52.405388+00:00",
+  "updated_at": "2026-12-28T19:52:28.198768+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 7,
-  "total_youtube_publications": 9,
+  "total_youtube_publications": 10,
   "missing_observations": 0,
-  "data_completeness": 0.7778,
+  "data_completeness": 0.7,
   "arms": {
     "en:commuter-arcade": {
       "n": 1,
@@ -34,16 +34,16 @@
     "en:office-comedy": {
       "n": 4,
       "effective_n": 3.7099,
-      "expected_reward": 604.9202,
-      "uncertainty": 0.65,
+      "expected_reward": 605.11,
+      "uncertainty": 0.6501,
       "posterior": {
-        "mu": 6.406748,
+        "mu": 6.407061,
         "kappa": 4.709875,
         "alpha": 3.854938,
-        "beta": 5.681265
+        "beta": 5.682302
       },
       "recent_reward": 1106.5,
-      "older_reward": 1218.5
+      "older_reward": 1219.5
     },
     "en:physics-skill": {
       "n": 1,

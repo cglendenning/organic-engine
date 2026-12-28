@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T00:40:08.503728+00:00",
+  "updated_at": "2026-12-28T01:41:42.363136+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -162,7 +162,7 @@
       "persona": "visual-spectacle",
       "language": null,
       "published_at": "2026-12-27T22:39:56Z",
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

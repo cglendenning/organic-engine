@@ -73,5 +73,30 @@
     "reason": "cold_start_underexposed",
     "video_id": "JW9l2gGKCzw",
     "publication_id": "yt:JW9l2gGKCzw"
+  },
+  {
+    "decision_id": "0071e50d-58f7-4114-be84-5909bde83366",
+    "decided_at": "2026-12-28T01:39:56.470819+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:before-after",
+      "en:choice",
+      "en:mistake",
+      "en:mystery",
+      "en:satisfying"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:before-after",
+    "chosen_post_id": "bedroom-before-after-09",
+    "reason": "cold_start_underexposed",
+    "video_id": "mkcMG3v-NyI",
+    "publication_id": "yt:mkcMG3v-NyI"
   }
 ]

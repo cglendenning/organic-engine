@@ -60,6 +60,14 @@ GAMES = {
         "scenes": None,
         "defines": [],
     },
+    "cliff-roller": {
+        "project": ".",
+        "editor": "6000.3.27f2",
+        "bot": "CliffRollerBot.cs",
+        "scripts": "Assets/Game",
+        "scenes": None,
+        "defines": [],
+    },
 }
 
 

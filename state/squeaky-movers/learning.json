@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "squeaky-movers",
-  "updated_at": "2026-12-28T15:16:27.393619+00:00",
+  "updated_at": "2026-12-28T16:18:03.361437+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -34,15 +34,15 @@
     "en:choice": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 208.5159,
-      "uncertainty": 1.1267,
+      "expected_reward": 206.6837,
+      "uncertainty": 1.1232,
       "posterior": {
-        "mu": 5.3448,
+        "mu": 5.336016,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 3.808486
+        "beta": 3.78494
       },
-      "recent_reward": 803.0,
+      "recent_reward": 789.0,
       "older_reward": null
     },
     "en:mistake": {
@@ -76,15 +76,15 @@
     "en:satisfying": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 235.6806,
-      "uncertainty": 1.1763,
+      "expected_reward": 235.5652,
+      "uncertainty": 1.1761,
       "posterior": {
-        "mu": 5.466712,
+        "mu": 5.466224,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 4.151243
+        "beta": 4.149813
       },
-      "recent_reward": 1025.0,
+      "recent_reward": 1024.0,
       "older_reward": null
     }
   }

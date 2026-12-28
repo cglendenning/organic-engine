@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T00:38:56.275236+00:00",
+  "updated_at": "2026-12-28T01:40:55.841357+00:00",
   "entries": {
     "yt:0UjPRda-IOI@48h": {
       "observation_key": "yt:0UjPRda-IOI@48h",
@@ -93,9 +93,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-26T18:55:21+00:00",
       "first_observed_at": "2026-12-27T19:36:28.241254+00:00",
-      "last_observed_at": "2026-12-28T00:38:56.275236+00:00",
-      "age_hours": 29.73,
-      "views": 283,
+      "last_observed_at": "2026-12-28T01:40:55.841357+00:00",
+      "age_hours": 30.76,
+      "views": 326,
       "likes": 5,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -105,10 +105,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 283.0,
+      "reward_proxy": 326.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 2
+      "revisions": 3
+    },
+    "yt:q6uFd7vTc9I@24h": {
+      "observation_key": "yt:q6uFd7vTc9I@24h",
+      "publication_id": "yt:q6uFd7vTc9I",
+      "video_id": "q6uFd7vTc9I",
+      "post_id": "en-challenge-01",
+      "arm_id": "en:challenge",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-27T00:56:45+00:00",
+      "first_observed_at": "2026-12-28T01:40:55.841357+00:00",
+      "last_observed_at": "2026-12-28T01:40:55.841357+00:00",
+      "age_hours": 24.74,
+      "views": 73,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 73.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

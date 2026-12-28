@@ -18,6 +18,7 @@ def published_posts(pack):
             "title": titles.get(entry["post_id"]) or entry["post_id"],
             "target": entry["target"],
             "url": entry.get("url"),
+            "video_id": video,
             "studio_url": f"https://studio.youtube.com/video/{video}/edit" if video else None,
             "published_at": entry["published_at"],
             "views": videos.get(video, {}).get("views"),

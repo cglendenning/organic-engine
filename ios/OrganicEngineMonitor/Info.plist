@@ -40,5 +40,7 @@
   <string>$(FIREBASE_PROJECT_ID)</string>
   <key>FirebaseReadKey</key>
   <string>$(FIREBASE_READ_KEY)</string>
+  <key>YouTubeKey</key>
+  <string>$(YOUTUBE_KEY)</string>
 </dict>
 </plist>

@@ -527,6 +527,10 @@ enum FirestoreDecoder {
         })
     }
 
+    static func decodeVideoIds(from document: [String: Any]) -> [String] {
+        unwrapFields(document["fields"] as? [String: Any] ?? [:])["ids"] as? [String] ?? []
+    }
+
     static func decodeClickTotals(from document: [String: Any]) -> ClickTotals {
         let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
         return ClickTotals(through: strVal(root, "through"), games: root["totals"] as? [String: Int] ?? [:])

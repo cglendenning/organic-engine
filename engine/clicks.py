@@ -77,16 +77,21 @@ def summarize_clicks(counts, names, today):
     }
 
 
-def read_totals(project_id, access_token, path, urlopen=urllib.request.urlopen):
-    """What `add_finished_days` last saved at `path`, or an empty start."""
+def read_fields(project_id, access_token, path, urlopen=urllib.request.urlopen):
+    """A Firestore document's fields as Firestore writes them. Empty when there is no such document."""
     url = f"https://firestore.googleapis.com/v1/projects/{project_id}/databases/(default)/documents/{path}"
     try:
         with urlopen(urllib.request.Request(url, headers={"Authorization": f"Bearer {access_token}"}), timeout=30) as reply:
-            fields = json.loads(reply.read().decode("utf-8")).get("fields", {})
+            return json.loads(reply.read().decode("utf-8")).get("fields", {})
     except urllib.error.HTTPError as exc:
         if exc.code != 404:
             raise
-        fields = {}
+        return {}
+
+
+def read_totals(project_id, access_token, path, urlopen=urllib.request.urlopen):
+    """What `add_finished_days` last saved at `path`, or an empty start."""
+    fields = read_fields(project_id, access_token, path, urlopen)
     totals = fields.get("totals", {}).get("mapValue", {}).get("fields", {})
     return {
         "through": fields.get("through", {}).get("stringValue", ""),

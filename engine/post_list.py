@@ -10,7 +10,8 @@ def published_posts(pack):
     videos = pack["metrics"].get("videos") or {}
     posts = []
     for entry in pack["history"]:
-        video = entry.get("video_id") or extract_youtube_video_id(entry.get("url"))
+        on_youtube = entry["target"] == "youtube"
+        video = (entry.get("video_id") or extract_youtube_video_id(entry.get("url"))) if on_youtube else None
         posts.append({
             "slug": pack["config"]["slug"],
             "app_name": pack["config"]["name"],

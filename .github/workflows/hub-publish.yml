@@ -138,6 +138,13 @@ jobs:
           fi
           python3 -m engine.publish "${args[@]}"
 
+      - name: Get the shared Instagram account
+        # Without it the run still posts to YouTube.
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: python3 -m engine.instagram_account env
+
       - name: Run publisher
         env:
           ORGANIC_APPS_TOKEN: ${{ secrets.ORGANIC_APPS_TOKEN }}
@@ -149,8 +156,7 @@ jobs:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          HUB_TOKEN: ${{ github.token }}
           ORGANIC_WEBHOOK_URL: ${{ secrets.ORGANIC_WEBHOOK_URL }}
           APP_SLUG: ${{ matrix.slug }}
           SLOT: ${{ matrix.slot }}

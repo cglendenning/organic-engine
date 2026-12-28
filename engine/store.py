@@ -16,6 +16,13 @@ SCREEN_ROUTE = {
 }
 
 
+# Instagram's one link is on the account's profile, which a tap on its name opens.
+PROFILE_ROUTE = {
+    "en": "TAP @{handle} TO PLAY FREE. Then tap the link in our profile.",
+    "ja": "@{handle} をタップして無料でプレイ！次にプロフィールのリンクをタップ。",
+}
+
+
 def screen_route(linked_handle, language=None):
     """The two lines shown over a whole video, for a channel whose one link is its counted download page."""
     if not linked_handle:
@@ -23,11 +30,11 @@ def screen_route(linked_handle, language=None):
     return [line.format(handle=linked_handle) for line in SCREEN_ROUTE.get(language, SCREEN_ROUTE["en"])]
 
 
-def with_channel_route(description, linked_handle, language=None):
+def with_channel_route(description, linked_handle, language=None, routes=CHANNEL_ROUTE):
     """Open with the taps that lead to the download, for a channel whose one link is its counted download page."""
     if not linked_handle:
         return description
-    route = CHANNEL_ROUTE.get(language, CHANNEL_ROUTE["en"]).format(handle=linked_handle)
+    route = routes.get(language, routes["en"]).format(handle=linked_handle)
     return f"{route}\n\n{description}"
 
 

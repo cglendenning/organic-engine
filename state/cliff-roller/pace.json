@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "rate": 4,
+  "since": "2026-12-28T17:25:17.114890+00:00",
+  "ceiling": 4,
+  "paused": null,
+  "long_uploads": "eligible",
+  "posts": [
+    {
+      "video_id": "uhsttC7x8Ms",
+      "post_id": "bot-cliff-roller-900001-005",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-28T17:25:17.114890+00:00"
+    }
+  ],
+  "handled": [],
+  "events": []
+}

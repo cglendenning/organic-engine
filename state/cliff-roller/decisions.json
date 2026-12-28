@@ -1,0 +1,25 @@
+[
+  {
+    "decision_id": "98d60ba3-a3d7-4b34-a463-bb9953f2aff3",
+    "decided_at": "2026-12-28T17:25:17.114890+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:film-noir",
+      "en:satisfying-path"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:film-noir",
+    "chosen_post_id": "bot-cliff-roller-900001-005",
+    "reason": "cold_start_underexposed",
+    "video_id": "uhsttC7x8Ms",
+    "publication_id": "yt:uhsttC7x8Ms"
+  }
+]

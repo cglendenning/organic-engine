@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:48:37.257223+00:00",
+  "updated_at": "2026-12-28T17:25:17.114890+00:00",
   "pause_all": false,
   "pause_reason": null,
   "pause_source": null,
@@ -48,6 +48,15 @@
       "rate": 4,
       "paused": null,
       "last_checked_at": "2026-12-28T13:45:52.481296+00:00",
+      "last_incident": null
+    },
+    "cliff-roller": {
+      "slug": "cliff-roller",
+      "channel_id": "UCJMe7wVEI4u22-X1vGCEbzg",
+      "status": "healthy",
+      "rate": 4,
+      "paused": null,
+      "last_checked_at": "2026-12-28T17:25:17.114890+00:00",
       "last_incident": null
     }
   }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T06:41:53.162838+00:00",
+  "updated_at": "2026-12-28T07:42:56.946333+00:00",
   "entries": {
     "yt:ryXl3aebzF0@24h": {
       "observation_key": "yt:ryXl3aebzF0@24h",
@@ -39,9 +39,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-26T18:51:40+00:00",
       "first_observed_at": "2026-12-27T19:05:32.020932+00:00",
-      "last_observed_at": "2026-12-27T22:39:50.603897+00:00",
-      "age_hours": 27.8,
-      "views": 999,
+      "last_observed_at": "2026-12-28T07:42:56.946333+00:00",
+      "age_hours": 36.85,
+      "views": 1220,
       "likes": 5,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -51,10 +51,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 999.0,
+      "reward_proxy": 1220.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 1
+      "revisions": 2
     },
     "yt:xftzVCI3fS8@24h": {
       "observation_key": "yt:xftzVCI3fS8@24h",
@@ -66,10 +66,10 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-26T18:55:04+00:00",
       "first_observed_at": "2026-12-27T19:05:32.020932+00:00",
-      "last_observed_at": "2026-12-27T20:23:27.585884+00:00",
-      "age_hours": 25.47,
-      "views": 8,
-      "likes": 0,
+      "last_observed_at": "2026-12-28T07:42:56.946333+00:00",
+      "age_hours": 36.8,
+      "views": 312,
+      "likes": 2,
       "comments": 0,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
@@ -78,10 +78,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 8.0,
+      "reward_proxy": 312.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 2
+      "revisions": 3
     },
     "yt:XXS2rZNHwjA@24h": {
       "observation_key": "yt:XXS2rZNHwjA@24h",
@@ -109,6 +109,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 2
+    },
+    "yt:LzwdZFv6n9Y@24h": {
+      "observation_key": "yt:LzwdZFv6n9Y@24h",
+      "publication_id": "yt:LzwdZFv6n9Y",
+      "video_id": "LzwdZFv6n9Y",
+      "post_id": "bot-ceo-swing-3-010",
+      "arm_id": "en:ragdoll-spectacle",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-27T06:59:44+00:00",
+      "first_observed_at": "2026-12-28T07:42:56.946333+00:00",
+      "last_observed_at": "2026-12-28T07:42:56.946333+00:00",
+      "age_hours": 24.72,
+      "views": 1148,
+      "likes": 7,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 1148.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

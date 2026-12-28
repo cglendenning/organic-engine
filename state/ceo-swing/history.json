@@ -94,5 +94,17 @@
     "url": "https://youtube.com/shorts/zceumY-XZ7M",
     "video_id": "zceumY-XZ7M",
     "published_at": "2026-12-28T01:38:59.821102+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-34-007",
+    "persona": "office-comedy",
+    "hook_angle": "corporate-commute-chaos",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/9Gyr2EyRUCc",
+    "video_id": "9Gyr2EyRUCc",
+    "published_at": "2026-12-28T07:42:56.946333+00:00"
   }
 ]

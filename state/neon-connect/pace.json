@@ -68,6 +68,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-28T10:44:10.882146+00:00"
+    },
+    {
+      "video_id": "gYUNBvwS1es",
+      "post_id": "ja-brain-02",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-28T16:47:32.218169+00:00"
     }
   ],
   "handled": [],

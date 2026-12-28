@@ -98,5 +98,30 @@
     "reason": "cold_start_underexposed",
     "video_id": "mkcMG3v-NyI",
     "publication_id": "yt:mkcMG3v-NyI"
+  },
+  {
+    "decision_id": "641e6fe8-0593-44e4-bafc-d299f62d3739",
+    "decided_at": "2026-12-28T07:44:00.259681+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:before-after",
+      "en:choice",
+      "en:mistake",
+      "en:mystery",
+      "en:satisfying"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:mistake",
+    "chosen_post_id": "living-room-mistake-07",
+    "reason": "cold_start_underexposed",
+    "video_id": "ac1t5tF4mFM",
+    "publication_id": "yt:ac1t5tF4mFM"
   }
 ]

@@ -1,9 +1,27 @@
 {
-  "updated_at": "2026-12-28T17:25:17.114890+00:00",
+  "updated_at": "2026-12-28T18:48:29.001354+00:00",
   "settling_days": 4,
   "retention_available": false,
   "installs_total": null,
-  "videos": {},
+  "videos": {
+    "uhsttC7x8Ms": {
+      "post_id": "bot-cliff-roller-900001-005",
+      "persona": "film-noir",
+      "language": "en",
+      "published_at": "2026-12-28T17:26:09Z",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "engagement_rate": 0.0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "privacy_status": "public",
+      "upload_status": "processed"
+    }
+  },
   "post_scores": {},
   "persona_scores": {}
 }

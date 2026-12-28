@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2026-12-28T17:25:17.114890+00:00",
+  "updated_at": "2026-12-28T18:48:29.001861+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,7 +13,7 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 0,
-  "total_youtube_publications": 0,
+  "total_youtube_publications": 1,
   "missing_observations": 0,
   "data_completeness": 0.0,
   "arms": {

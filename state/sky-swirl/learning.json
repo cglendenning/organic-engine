@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "sky-swirl",
-  "updated_at": "2026-12-28T19:53:30.135145+00:00",
+  "updated_at": "2026-12-28T20:50:29.847712+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -34,15 +34,15 @@
     "en:quick-break": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 55.7447,
-      "uncertainty": 0.6367,
+      "expected_reward": 56.3397,
+      "uncertainty": 0.6343,
       "posterior": {
-        "mu": 4.038563,
+        "mu": 4.048994,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 2.361545
+        "beta": 2.344231
       },
-      "recent_reward": 31.0,
+      "recent_reward": 32.0,
       "older_reward": 107.0
     },
     "en:space-explorer": {

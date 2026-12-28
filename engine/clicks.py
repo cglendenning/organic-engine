@@ -100,10 +100,10 @@ def read_totals(project_id, access_token, path, urlopen=urllib.request.urlopen):
 
 
 def add_finished_days(saved, counts, names, today):
-    """Every click a game ever had, up to yesterday, so nobody has to read the old days again."""
+    """Every click a game's YouTube channel ever brought, up to yesterday, to set beside its YouTube views."""
     totals = Counter(saved["totals"])
     for name, clicks in counts.items():
-        day, slug, _, _ = name.split("__")
-        if slug in names and saved["through"] < day < today.isoformat():
+        day, slug, channel, _ = name.split("__")
+        if channel == "youtube" and slug in names and saved["through"] < day < today.isoformat():
             totals[slug] += clicks
     return {"through": (today - timedelta(days=1)).isoformat(), "totals": dict(totals)}

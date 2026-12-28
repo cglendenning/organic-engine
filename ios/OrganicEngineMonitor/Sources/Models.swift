@@ -43,12 +43,12 @@ struct DownloadClicks {
     let thisWeek: Int
     let weekBefore: Int
     let apps: [ClickCount]
-    /// Every click since counting began, by game slug.
+    /// Every click from YouTube since counting began, by game slug, to set beside its YouTube views.
     let allTime: [String: Int]
     let checkedAt: Date
 }
 
-/// Each game's clicks up to the end of a day, added up by the engine.
+/// Each game's clicks from YouTube up to the end of a day, added up by the engine.
 struct ClickTotals {
     var through = ""
     var games: [String: Int] = [:]
@@ -82,7 +82,7 @@ struct ClickLedger {
         for (name, clicks) in counts {
             let parts = name.components(separatedBy: "__")
             guard parts.count == 4, names[parts[1]] != nil else { continue }
-            if parts[0] > totals.through { allTime[parts[1], default: 0] += clicks }
+            if parts[0] > totals.through, parts[2] == "youtube" { allTime[parts[1], default: 0] += clicks }
             guard parts[0] >= start else { continue }
             if parts[0] < weekStart {
                 before += clicks

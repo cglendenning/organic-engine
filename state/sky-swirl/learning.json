@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "sky-swirl",
-  "updated_at": "2026-12-28T15:47:45.670497+00:00",
+  "updated_at": "2026-12-28T16:17:00.883281+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",

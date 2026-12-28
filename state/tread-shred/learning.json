@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2026-12-28T05:42:54.034542+00:00",
+  "updated_at": "2026-12-28T06:43:24.583535+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -20,29 +20,29 @@
     "ad-hating-buyer": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 57.0747,
-      "uncertainty": 0.6484,
+      "expected_reward": 57.2301,
+      "uncertainty": 0.6491,
       "posterior": {
-        "mu": 4.06173,
+        "mu": 4.064403,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 2.449133
+        "beta": 2.454877
       },
       "recent_reward": 30.0,
-      "older_reward": 119.0
+      "older_reward": 120.0
     },
     "arcade-nostalgia": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 79.2657,
-      "uncertainty": 0.8463,
+      "expected_reward": 79.9431,
+      "uncertainty": 0.8476,
       "posterior": {
-        "mu": 4.385342,
+        "mu": 4.393746,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.148489
+        "beta": 2.155036
       },
-      "recent_reward": 117.0,
+      "recent_reward": 119.0,
       "older_reward": null
     },
     "commuter-traveler": {
@@ -90,15 +90,15 @@
     "visual-spectacle": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 53.2983,
+      "expected_reward": 54.2946,
       "uncertainty": 0.8165,
       "posterior": {
-        "mu": 3.994492,
+        "mu": 4.012676,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.00003
+        "beta": 2.000161
       },
-      "recent_reward": 53.0,
+      "recent_reward": 55.0,
       "older_reward": null
     }
   }

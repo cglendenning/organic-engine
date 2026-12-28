@@ -11,6 +11,8 @@ final class MonitorStore: ObservableObject {
     @Published var snapshot: DashboardSnapshot?
     @Published var bots: [BotStatus] = []
     @Published var clicks: DownloadClicks?
+    @Published private(set) var totalViews: TotalViews?
+    @Published private(set) var viewsError: String?
     private var ledger = ClickLedger()
     @Published private(set) var postList = PostList()
     @Published private(set) var postsError: String?
@@ -28,6 +30,10 @@ final class MonitorStore: ObservableObject {
         (Bundle.main.object(forInfoDictionaryKey: "FirebaseReadKey") as? String) ?? ""
     }
 
+    private var youtube: YouTubeViews {
+        YouTubeViews(key: (Bundle.main.object(forInfoDictionaryKey: "YouTubeKey") as? String) ?? "", bundleId: Bundle.main.bundleIdentifier ?? "")
+    }
+
     /// Keeps the screen live while the app is open.
     func keepFresh() async {
         while !Task.isCancelled {
@@ -39,7 +45,7 @@ final class MonitorStore: ObservableObject {
     /// Refreshes and says what is being refreshed. Pulling down already shows a spinner, so the note adds one only otherwise.
     /// Pull to refresh cancels its own task when the screen redraws, so the request runs in a separate one.
     func refresh(pulled: Bool) async {
-        await Task { await load { self.refreshNote = RefreshNote(text: $0, spins: !pulled) } }.value
+        await Task { await load(recountViews: true) { self.refreshNote = RefreshNote(text: $0, spins: !pulled) } }.value
         let last = RefreshNote(text: errorMessage.map { "Could not refresh. \($0)" } ?? "Up to date", spins: false)
         refreshNote = last
         Task {
@@ -63,7 +69,7 @@ final class MonitorStore: ObservableObject {
         }
     }
 
-    private func load(announce: (String) -> Void = { _ in }) async {
+    private func load(recountViews: Bool = false, announce: (String) -> Void = { _ in }) async {
         isLoading = snapshot == nil
         defer { isLoading = false }
 
@@ -82,11 +88,26 @@ final class MonitorStore: ObservableObject {
             let totals = FirestoreDecoder.decodeClickTotals(from: try await document("\(readKey)-clicks") ?? [:])
             let names = Dictionary(uniqueKeysWithValues: decoded.apps.map { ($0.slug, $0.name) })
             clicks = ledger.summary(names: names, now: now, totals: totals)
+            if recountViews || YouTubeViews.isDue(totalViews, now: now) {
+                announce("Refreshing views from YouTube")
+                await countViews()
+            }
             announce("Refreshing gameplay bot activity")
             bots = FirestoreDecoder.decodeBots(from: try await document("\(readKey)-bot") ?? [:])
             errorMessage = nil
         } catch {
             self.errorMessage = error.localizedDescription
+        }
+    }
+
+    private func countViews() async {
+        do {
+            let ids = FirestoreDecoder.decodeVideoIds(from: try await document("\(readKey)-videos") ?? [:])
+            guard !ids.isEmpty else { return }
+            totalViews = try await youtube.total(of: ids)
+            viewsError = nil
+        } catch {
+            viewsError = error.localizedDescription
         }
     }
 

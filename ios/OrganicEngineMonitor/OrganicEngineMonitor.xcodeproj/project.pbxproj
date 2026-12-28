@@ -13,6 +13,7 @@
 		5C020E2F4074CC9938AC2611 /* GameplayBotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 176AD3BE0527604051B3D244 /* GameplayBotsView.swift */; };
 		7D13AF405185DDAA49BD3722 /* MarketCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287BE4CF1638715162C4E355 /* MarketCardView.swift */; };
 		86B2D6A929E6204BD4FD937A /* FirestoreClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B4F63D4FA1217C00FBE274 /* FirestoreClient.swift */; };
+		86B2D6A929E6204BD4FD937B /* YouTubeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1B4F63D4FA1217C00FBE275 /* YouTubeViews.swift */; };
 		F2B65AF8518DFCDFD25B9CBD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE2936E34DAFF000DDDFCC30 /* Assets.xcassets */; };
 		FB2DF7767B8EF9CEAD7A45C5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2FBB3160BD218814BC2FF03 /* Foundation.framework */; };
 /* End PBXBuildFile section */
@@ -28,6 +29,7 @@
 		B2FBB3160BD218814BC2FF03 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		CE2936E34DAFF000DDDFCC30 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D1B4F63D4FA1217C00FBE274 /* FirestoreClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FirestoreClient.swift; sourceTree = "<group>"; };
+		D1B4F63D4FA1217C00FBE275 /* YouTubeViews.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = YouTubeViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -83,6 +85,7 @@
 				19959494C9509163A59968E0 /* OrganicEngineMonitorApp.swift */,
 				618CD829D74FB1D7FA2607D5 /* Models.swift */,
 				D1B4F63D4FA1217C00FBE274 /* FirestoreClient.swift */,
+				D1B4F63D4FA1217C00FBE275 /* YouTubeViews.swift */,
 				176AD3BE0527604051B3D243 /* ContentView.swift */,
 				176AD3BE0527604051B3D244 /* GameplayBotsView.swift */,
 				287BE4CF1638715162C4E355 /* MarketCardView.swift */,
@@ -159,6 +162,7 @@
 				2AE0C49F68BC4C76F8446D41 /* OrganicEngineMonitorApp.swift in Sources */,
 				55F91CD56041695E70DFB237 /* Models.swift in Sources */,
 				86B2D6A929E6204BD4FD937A /* FirestoreClient.swift in Sources */,
+				86B2D6A929E6204BD4FD937B /* YouTubeViews.swift in Sources */,
 				5C020E2F4074CC9938AC2610 /* ContentView.swift in Sources */,
 				5C020E2F4074CC9938AC2611 /* GameplayBotsView.swift in Sources */,
 				7D13AF405185DDAA49BD3722 /* MarketCardView.swift in Sources */,
@@ -176,10 +180,11 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = 66F1F59CE546829AA563FE01BF325E9BC197584A;
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = MCALPSQ5P5;
 				FIREBASE_PROJECT_ID = "organic-engine-hub";
 				FIREBASE_READ_KEY = "";
+				YOUTUBE_KEY = "";
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -201,10 +206,11 @@
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_IDENTITY = 66F1F59CE546829AA563FE01BF325E9BC197584A;
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = MCALPSQ5P5;
 				FIREBASE_PROJECT_ID = "organic-engine-hub";
 				FIREBASE_READ_KEY = "";
+				YOUTUBE_KEY = "";
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";

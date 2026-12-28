@@ -66,7 +66,7 @@ struct OverviewTab: View {
 
                     if let snap = store.snapshot {
                         DownloadClicksCard(clicks: store.clicks)
-                        TotalViewsCard(views: snap.summary.totalViews)
+                        TotalViewsCard(live: store.totalViews, counted: snap.summary.totalViews, countedAt: snap.generatedAt, problem: store.viewsError)
 
                         if let volume = snap.volume {
                             VolumeConstraintPanel(volume: volume, measuredAt: snap.generatedAt)
@@ -300,16 +300,26 @@ struct DownloadClicksCard: View {
 }
 
 struct TotalViewsCard: View {
-    let views: Int
+    let live: TotalViews?
+    /// The engine's last hourly count, shown until YouTube answers.
+    let counted: Int
+    let countedAt: String
+    let problem: String?
+
+    private var checked: String {
+        live.map { "Live. Checked at \($0.checkedAt.formatted(date: .omitted, time: .standard))." } ?? "Counted \(shortDate(countedAt))."
+    }
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Total views").font(.caption.bold()).foregroundStyle(.secondary)
                 Text("All posts, all games").font(.caption).foregroundStyle(.secondary)
+                Text(checked).font(.caption).foregroundStyle(.secondary)
+                if let problem { Text(problem).font(.caption).foregroundStyle(amberColor) }
             }
             Spacer()
-            Text(views.formatted()).font(.title2.bold())
+            Text((live?.views ?? counted).formatted()).font(.title2.bold())
         }
         .padding(14)
         .background(cardColor)

@@ -227,6 +227,9 @@ def sync_posts(registry_path, project_id=None, service_account_path=None):
         posts += published_posts(load_registered_pack(registry_path, slug, fetch_remote_queue=False, include_bot_posts=True))
     for number, page in enumerate(post_pages(posts)):
         write_firestore_document(project, f"organic_engine_feeds/{load_read_key()}-posts-{number}", page, token)
+    # The app asks YouTube for the live views of exactly these.
+    videos = [post["video_id"] for post in posts if post["video_id"]]
+    write_firestore_document(project, f"organic_engine_feeds/{load_read_key()}-videos", {"ids": videos}, token)
     return len(posts)
 
 

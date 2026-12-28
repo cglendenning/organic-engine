@@ -82,5 +82,17 @@
     "url": "https://youtube.com/shorts/CI06bv3Rmuo",
     "video_id": "CI06bv3Rmuo",
     "published_at": "2026-12-27T19:08:36.038457+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-34-006",
+    "persona": "ragdoll-spectacle",
+    "hook_angle": "raised-fist-grip-launch",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/zceumY-XZ7M",
+    "video_id": "zceumY-XZ7M",
+    "published_at": "2026-12-28T01:38:59.821102+00:00"
   }
 ]

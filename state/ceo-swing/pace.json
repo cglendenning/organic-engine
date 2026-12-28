@@ -2,7 +2,7 @@
   "schema_version": 1,
   "rate": 4,
   "since": "2026-12-26T18:50:56.382898+00:00",
-  "ceiling": 24,
+  "ceiling": 4,
   "paused": null,
   "long_uploads": "allowed",
   "posts": [
@@ -54,6 +54,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-27T19:08:36.038457+00:00"
+    },
+    {
+      "video_id": "zceumY-XZ7M",
+      "post_id": "bot-ceo-swing-34-006",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-28T01:38:59.821102+00:00"
     }
   ],
   "handled": [],

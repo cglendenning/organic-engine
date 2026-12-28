@@ -70,5 +70,17 @@
     "url": "https://youtube.com/shorts/iiYmU8sB1gw",
     "video_id": "iiYmU8sB1gw",
     "published_at": "2026-12-28T03:40:06.713320+00:00"
+  },
+  {
+    "post_id": "bot-sky-swirl-11-005",
+    "persona": "space-explorer",
+    "hook_angle": "ship-hangar",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/7RzhxKqZNrs",
+    "video_id": "7RzhxKqZNrs",
+    "published_at": "2026-12-28T09:49:01.875900+00:00"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T08:44:16.612375+00:00",
+  "updated_at": "2026-12-28T09:49:01.875900+00:00",
   "entries": {
     "yt:C6O_7OuSTtA@24h": {
       "observation_key": "yt:C6O_7OuSTtA@24h",
@@ -52,6 +52,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 107.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:vffZ9_l_M-4@24h": {
+      "observation_key": "yt:vffZ9_l_M-4@24h",
+      "publication_id": "yt:vffZ9_l_M-4",
+      "video_id": "vffZ9_l_M-4",
+      "post_id": "bot-sky-swirl-11-001",
+      "arm_id": "en:arcade-reflex",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-27T09:31:28+00:00",
+      "first_observed_at": "2026-12-28T09:49:01.875900+00:00",
+      "last_observed_at": "2026-12-28T09:49:01.875900+00:00",
+      "age_hours": 24.29,
+      "views": 75,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 75.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

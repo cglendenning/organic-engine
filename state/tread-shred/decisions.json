@@ -237,5 +237,38 @@
     "reason": "exploration_floor",
     "video_id": "Xx1RTw_d9vU",
     "publication_id": "yt:Xx1RTw_d9vU"
+  },
+  {
+    "decision_id": "6d9ac5fc-472e-4e15-b832-eaedfe9eafac",
+    "decided_at": "2026-12-28T22:52:47.435844+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "candidate_arms": [
+      "ad-hating-buyer",
+      "arcade-nostalgia",
+      "commuter-traveler",
+      "hardcore-competitor",
+      "upgrade-grinder",
+      "visual-spectacle"
+    ],
+    "sampled_scores": {
+      "ad-hating-buyer": 4.010021,
+      "arcade-nostalgia": 3.744199,
+      "commuter-traveler": 3.730936,
+      "hardcore-competitor": 4.658623,
+      "upgrade-grinder": 3.690585,
+      "visual-spectacle": 4.609881
+    },
+    "chosen_arm": "hardcore-competitor",
+    "chosen_post_id": "high-score-no-damage-run-15s",
+    "reason": "thompson_sample",
+    "video_id": "EvVwfdPDsZE",
+    "publication_id": "yt:EvVwfdPDsZE"
   }
 ]

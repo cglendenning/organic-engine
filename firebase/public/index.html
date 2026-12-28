@@ -26,10 +26,17 @@ const device = /android/i.test(agent) ? 'android' : /iphone|ipad|ipod/i.test(age
 const robot = navigator.webdriver || /bot|crawl|spider|preview/i.test(agent);
 const page = document.getElementById('page');
 
+// Days start at midnight Pacific, as the engine and the iPhone app count them.
+function pacificDay(moment) {
+  const writer = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const { year, month, day } = Object.fromEntries(writer.formatToParts(moment).map(part => [part.type, part.value]));
+  return `${year}-${month}-${day}`;
+}
+
 // One more download click for this game, channel and store today. Resolves either way: a viewer is never held up.
 async function count(game, store) {
   if (robot) return;
-  const day = new Date().toISOString().slice(0, 10);
+  const day = pacificDay(new Date());
   const write = {
     update: { name: `${DOCUMENTS}/organic_engine_clicks/${day}__${game}__${channel}__${store}`, fields: {} },
     updateMask: { fieldPaths: [] },

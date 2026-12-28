@@ -1,5 +1,28 @@
 import Foundation
 
+/// Every time and day in the app is Pacific, wherever the phone is.
+enum Pacific {
+    static let calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Los_Angeles")!
+        return calendar
+    }()
+
+    /// The day as the download page writes it, such as "2026-12-27".
+    static func day(_ moment: Date) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: moment)
+        return String(format: "%04d-%02d-%02d", parts.year!, parts.month!, parts.day!)
+    }
+
+    static func text(_ moment: Date, date: DateFormatter.Style, time: DateFormatter.Style) -> String {
+        let writer = DateFormatter()
+        writer.timeZone = calendar.timeZone
+        writer.dateStyle = date
+        writer.timeStyle = time
+        return writer.string(from: moment)
+    }
+}
+
 struct DashboardSnapshot: Identifiable {
     let id = "snapshot"
     let generatedAt: String
@@ -74,9 +97,8 @@ struct ClickLedger {
             allTime: allTime, checkedAt: now)
     }
 
-    /// Days are counted in UTC, as the download page writes them.
     private static func day(_ now: Date, back days: Int) -> String {
-        String(ISO8601DateFormatter().string(from: now.addingTimeInterval(Double(-days) * 86_400)).prefix(10))
+        Pacific.day(Pacific.calendar.date(byAdding: .day, value: -days, to: now)!)
     }
 }
 
@@ -280,7 +302,7 @@ struct AppSnapshot: Identifiable {
     let paceRate: Int
     let paceCeiling: Int
     let pacePaused: String?
-    let youtubeTodayUtc: Int
+    let youtubeToday: Int
     let youtubeDailyCap: Int
     let stockTotal: Int
     let stockPublished: Int
@@ -734,7 +756,7 @@ enum FirestoreDecoder {
                 paceRate: intVal(pace, "rate"),
                 paceCeiling: intVal(pace, "ceiling"),
                 pacePaused: optStr(pace, "paused"),
-                youtubeTodayUtc: intVal(pace, "youtube_today_utc"),
+                youtubeToday: intVal(pace, "youtube_today"),
                 youtubeDailyCap: intVal(pace, "youtube_daily_cap"),
                 stockTotal: intVal(stock, "total"),
                 stockPublished: intVal(stock, "published"),

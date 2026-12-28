@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T06:42:18.012543+00:00",
+  "updated_at": "2026-12-28T07:45:07.061351+00:00",
   "entries": {
     "yt:0UjPRda-IOI@48h": {
       "observation_key": "yt:0UjPRda-IOI@48h",
@@ -133,6 +133,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 73.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:e4oXtFQ51D0@24h": {
+      "observation_key": "yt:e4oXtFQ51D0@24h",
+      "publication_id": "yt:e4oXtFQ51D0",
+      "video_id": "e4oXtFQ51D0",
+      "post_id": "bot-neon-connect-10-002",
+      "arm_id": "ja:calm",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-27T07:00:15+00:00",
+      "first_observed_at": "2026-12-28T07:45:07.061351+00:00",
+      "last_observed_at": "2026-12-28T07:45:07.061351+00:00",
+      "age_hours": 24.75,
+      "views": 235,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 235.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

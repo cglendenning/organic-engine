@@ -10,5 +10,17 @@
     "url": "https://youtube.com/shorts/uhsttC7x8Ms",
     "video_id": "uhsttC7x8Ms",
     "published_at": "2026-12-28T17:25:17.114890+00:00"
+  },
+  {
+    "post_id": "bot-cliff-roller-54-001",
+    "persona": "arcade-reflex",
+    "hook_angle": "speed-ramp",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/NRyG6wuXl9A",
+    "video_id": "NRyG6wuXl9A",
+    "published_at": "2026-12-28T23:51:55.645427+00:00"
   }
 ]

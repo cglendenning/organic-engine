@@ -119,5 +119,32 @@
     "reason": "thompson_sample",
     "video_id": "YVPNG6FQvFQ",
     "publication_id": "yt:YVPNG6FQvFQ"
+  },
+  {
+    "decision_id": "e0583302-bb65-4fe1-8be8-83bf810e1d55",
+    "decided_at": "2026-12-28T04:40:52.229604+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:brain",
+      "en:calm",
+      "en:challenge"
+    ],
+    "sampled_scores": {
+      "en:brain": 2.00836,
+      "en:calm": 4.665829,
+      "en:challenge": 3.666643
+    },
+    "chosen_arm": "en:calm",
+    "chosen_post_id": "en-calm-02",
+    "reason": "thompson_sample",
+    "video_id": "wsOhNcsV1w0",
+    "publication_id": "yt:wsOhNcsV1w0"
   }
 ]

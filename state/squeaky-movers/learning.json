@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "squeaky-movers",
-  "updated_at": "2026-12-29T06:56:14.028406+00:00",
+  "updated_at": "2026-12-29T07:55:56.368869+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,23 +12,23 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 4,
+  "eligible_publication_count": 5,
   "total_youtube_publications": 8,
   "missing_observations": 0,
-  "data_completeness": 0.5,
+  "data_completeness": 0.625,
   "arms": {
     "en:before-after": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 182.689,
-      "uncertainty": 1.0758,
+      "expected_reward": 184.0217,
+      "uncertainty": 1.0785,
       "posterior": {
-        "mu": 5.213244,
+        "mu": 5.220473,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 3.471962
+        "beta": 3.489555
       },
-      "recent_reward": 617.0,
+      "recent_reward": 626.0,
       "older_reward": null
     },
     "en:choice": {
@@ -46,17 +46,17 @@
       "older_reward": null
     },
     "en:mistake": {
-      "n": 0,
-      "effective_n": 0.0,
-      "expected_reward": 53.5982,
-      "uncertainty": 1.4142,
+      "n": 1,
+      "effective_n": 1.0,
+      "expected_reward": 127.6205,
+      "uncertainty": 0.9547,
       "posterior": {
-        "mu": 4.0,
-        "kappa": 1.0,
-        "alpha": 2.0,
-        "beta": 2.0
+        "mu": 4.856866,
+        "kappa": 2.0,
+        "alpha": 2.5,
+        "beta": 2.73422
       },
-      "recent_reward": null,
+      "recent_reward": 302.0,
       "older_reward": null
     },
     "en:mystery": {
@@ -76,15 +76,15 @@
     "en:satisfying": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 235.5652,
-      "uncertainty": 1.1761,
+      "expected_reward": 235.6806,
+      "uncertainty": 1.1763,
       "posterior": {
-        "mu": 5.466224,
+        "mu": 5.466712,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 4.149813
+        "beta": 4.151243
       },
-      "recent_reward": 1024.0,
+      "recent_reward": 1025.0,
       "older_reward": null
     }
   }

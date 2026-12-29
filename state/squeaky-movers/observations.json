@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:57:28.066105+00:00",
+  "updated_at": "2026-12-29T09:57:41.870416+00:00",
   "entries": {
     "yt:aQKmRY4T-ns@24h": {
       "observation_key": "yt:aQKmRY4T-ns@24h",
@@ -12,9 +12,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-27T07:23:17+00:00",
       "first_observed_at": "2026-12-28T07:44:00.259681+00:00",
-      "last_observed_at": "2026-12-29T08:57:28.066105+00:00",
-      "age_hours": 49.57,
-      "views": 1041,
+      "last_observed_at": "2026-12-29T09:57:41.870416+00:00",
+      "age_hours": 50.57,
+      "views": 1052,
       "likes": 7,
       "comments": 1,
       "avg_view_duration_s": 5.0,
@@ -24,10 +24,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 1041.0,
+      "reward_proxy": 1052.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 6
+      "revisions": 7
     },
     "yt:MTbjYWDN-Rw@24h": {
       "observation_key": "yt:MTbjYWDN-Rw@24h",
@@ -93,9 +93,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T01:40:29+00:00",
       "first_observed_at": "2026-12-29T01:52:28.840053+00:00",
-      "last_observed_at": "2026-12-29T08:57:28.066105+00:00",
-      "age_hours": 31.28,
-      "views": 634,
+      "last_observed_at": "2026-12-29T09:57:41.870416+00:00",
+      "age_hours": 32.29,
+      "views": 640,
       "likes": 1,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -105,10 +105,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 634.0,
+      "reward_proxy": 640.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 7
+      "revisions": 8
     },
     "yt:ac1t5tF4mFM@24h": {
       "observation_key": "yt:ac1t5tF4mFM@24h",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T18:04:11.930259+00:00",
+  "updated_at": "2026-12-29T19:04:16.864288+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -196,7 +196,7 @@
       "persona": "upgrade-grinder",
       "language": null,
       "published_at": "2026-12-28T10:45:54Z",
-      "views": 25,
+      "views": 28,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -264,7 +264,7 @@
       "persona": "arcade-nostalgia",
       "language": null,
       "published_at": "2026-12-29T10:59:48Z",
-      "views": 32,
+      "views": 31,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -295,9 +295,11 @@
     }
   },
   "post_scores": {
-    "no-ads-offline-tank-combat-15s": 229.64
+    "no-ads-offline-tank-combat-15s": 229.64,
+    "60fps-power-fantasy-30s": 85.6743
   },
   "persona_scores": {
-    "ad-hating-buyer": 229.64
+    "ad-hating-buyer": 229.64,
+    "upgrade-grinder": 85.6743
   }
 }

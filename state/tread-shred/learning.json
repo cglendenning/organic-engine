@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2026-12-29T15:00:54.858573+00:00",
+  "updated_at": "2026-12-29T16:01:30.877482+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -48,15 +48,15 @@
     "commuter-traveler": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 80.6148,
-      "uncertainty": 0.8488,
+      "expected_reward": 82.5976,
+      "uncertainty": 0.8527,
       "posterior": {
-        "mu": 4.402011,
+        "mu": 4.426015,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.161612
+        "beta": 2.181489
       },
-      "recent_reward": 121.0,
+      "recent_reward": 127.0,
       "older_reward": null
     },
     "hardcore-competitor": {

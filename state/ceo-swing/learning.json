@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2026-12-29T14:29:45.656735+00:00",
+  "updated_at": "2026-12-29T15:29:59.538618+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -20,15 +20,15 @@
     "en:commuter-arcade": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 247.6063,
-      "uncertainty": 1.1969,
+      "expected_reward": 247.1667,
+      "uncertainty": 1.1962,
       "posterior": {
-        "mu": 5.515871,
+        "mu": 5.514101,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 4.297864
+        "beta": 4.292501
       },
-      "recent_reward": 1131.0,
+      "recent_reward": 1127.0,
       "older_reward": null
     },
     "en:office-comedy": {
@@ -62,16 +62,16 @@
     "en:ragdoll-spectacle": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 188.959,
-      "uncertainty": 0.8821,
+      "expected_reward": 190.5879,
+      "uncertainty": 0.8807,
       "posterior": {
-        "mu": 5.246808,
+        "mu": 5.255347,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 4.533161
+        "beta": 4.518673
       },
-      "recent_reward": 113.0,
-      "older_reward": 1207.0
+      "recent_reward": 116.0,
+      "older_reward": 1206.0
     }
   }
 }

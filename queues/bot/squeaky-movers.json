@@ -35,7 +35,8 @@
    "description": "Send the right team, or a door gets stuck. Which color would you send?\n\nSqueaky Movers is a cozy puzzle game for iPhone and Android.\n\n#cozygames #puzzle #choose #Shorts",
    "release_asset": "bot-squeaky-movers-29-001.mp4",
    "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine"
+   "github_repo": "cglendenning/organic-engine",
+   "video_deleted": true
   },
   {
    "id": "bot-squeaky-movers-29-002",
@@ -1265,6 +1266,25 @@
    "title": "Who's asleep behind the blocks? - Level 43 #Shorts",
    "description": "Somebody has been napping back there the whole time.\n\nSqueaky Movers is a cozy puzzle game for Android.\n\n#cozygames #cat #puzzle #Shorts",
    "release_asset": "bot-squeaky-movers-75-018.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "9ddde65b076a70ef18f728271804493ca72b754f"
+  },
+  {
+   "id": "bot-squeaky-movers-87-001",
+   "level": 27,
+   "language": "en",
+   "persona": "before-after",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "From buried to beautiful - Level 27 #Shorts",
+   "description": "The same room, before and after a crew of mice.\n\nSqueaky Movers is a cozy puzzle game for Android.\n\n#cozygames #beforeandafter #tidy #Shorts",
+   "release_asset": "bot-squeaky-movers-87-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "9ddde65b076a70ef18f728271804493ca72b754f"

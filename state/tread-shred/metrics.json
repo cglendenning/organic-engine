@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T05:56:35.387453+00:00",
+  "updated_at": "2026-12-29T06:56:32.428275+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -9,10 +9,10 @@
       "persona": "ad-hating-buyer",
       "language": null,
       "published_at": "2026-12-24T20:02:16Z",
-      "views": 125,
+      "views": 127,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.008,
+      "engagement_rate": 0.007874,
       "avg_view_duration_s": 18.0,
       "avg_view_pct": 114.82,
       "subscribers_gained": 0,
@@ -261,9 +261,9 @@
     }
   },
   "post_scores": {
-    "no-ads-offline-tank-combat-15s": 224.7191
+    "no-ads-offline-tank-combat-15s": 227.9997
   },
   "persona_scores": {
-    "ad-hating-buyer": 224.7191
+    "ad-hating-buyer": 227.9997
   }
 }

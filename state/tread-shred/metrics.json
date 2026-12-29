@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T02:54:13.638663+00:00",
+  "updated_at": "2026-12-29T03:54:41.106413+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -9,10 +9,10 @@
       "persona": "ad-hating-buyer",
       "language": null,
       "published_at": "2026-12-24T20:02:16Z",
-      "views": 124,
+      "views": 123,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.008065,
+      "engagement_rate": 0.00813,
       "avg_view_duration_s": 18.0,
       "avg_view_pct": 114.82,
       "subscribers_gained": 0,
@@ -60,10 +60,10 @@
       "persona": "commuter-traveler",
       "language": null,
       "published_at": "2026-12-25T19:20:25Z",
-      "views": 118,
+      "views": 121,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.008475,
+      "engagement_rate": 0.008264,
       "avg_view_duration_s": 13.0,
       "avg_view_pct": 89.08,
       "subscribers_gained": 0,
@@ -244,9 +244,9 @@
     }
   },
   "post_scores": {
-    "no-ads-offline-tank-combat-15s": 223.0789
+    "no-ads-offline-tank-combat-15s": 221.4386
   },
   "persona_scores": {
-    "ad-hating-buyer": 223.0789
+    "ad-hating-buyer": 221.4386
   }
 }

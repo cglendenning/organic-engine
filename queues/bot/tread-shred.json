@@ -919,6 +919,28 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+  },
+  {
+   "persona": "ad-hating-buyer",
+   "hook_angle": "indie-passion-zero-bloat",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nNo ad networks. No tracking pop-ups. Just crisp 60 FPS offline tank battles across 8 biomes with snow-capped mountains, permanent upgrades, and Game Center / Google Play leaderboards.\n\nTry it free:\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #IndieGame #SoloDev #MobileGameDev #OfflineGames #Shorts",
+   "tags": [
+    "TreadShred",
+    "indie mobile game",
+    "solo dev game",
+    "no ads game",
+    "tank game",
+    "Unity game dev",
+    "Shorts"
+   ],
+   "end_subtitle": "PLAY FREE. ZERO ADS.",
+   "id": "bot-tread-shred-87-001",
+   "template_id": "solo-dev-tank-game-20s",
+   "title": "Built an Offline Tank Game With Zero Ads & 120 Missions - Mission 70 #Shorts",
+   "release_asset": "bot-tread-shred-87-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
   }
  ],
  "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"

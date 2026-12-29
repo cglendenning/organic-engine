@@ -889,6 +889,25 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "5bb0383d63c0bba83beed539f639b1e1789dac9f"
+  },
+  {
+   "id": "bot-squeaky-movers-70-001",
+   "level": 5,
+   "language": "en",
+   "persona": "satisfying",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "Tiny movers, big mess - Level 5 #Shorts",
+   "description": "Every mouse carries one block. It adds up.\n\nSqueaky Movers is a cozy puzzle game for Android.\n\n#cozygames #satisfying #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-70-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5bb0383d63c0bba83beed539f639b1e1789dac9f"
   }
  ],
  "build": "5bb0383d63c0bba83beed539f639b1e1789dac9f"

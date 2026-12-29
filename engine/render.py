@@ -1,5 +1,6 @@
 import argparse
 import hashlib
+import math
 import shutil
 import subprocess
 import tempfile
@@ -29,6 +30,8 @@ ENCODE_ARGS = [
     "-crf", "19",
     "-preset", "medium",
 ]
+# Share of the letter height. Below this, words are hard to tell apart on a phone.
+NARROWEST_SPACE = 0.15
 
 
 def _resolve_brand_asset(root, rel_path):
@@ -102,6 +105,12 @@ def fit_font(font_path, text, max_w, max_h, start_size):
     return font, font.getbbox(text)
 
 
+def space_words(font_path, text):
+    """Widen the spaces of a font whose words would otherwise run together."""
+    width = _load_font(font_path, 100).getlength(" ")
+    return text.replace(" ", " " * max(1, math.ceil(NARROWEST_SPACE * 100 / width)))
+
+
 def wrap_lines(text, max_chars=22):
     words = text.split()
     lines = []
@@ -123,6 +132,7 @@ def draw_centered_block(draw, font_path, lines, w, box_y, box_h, color, max_size
     slot_h = box_h // max(1, total_lines)
     rendered = []
     for line in lines:
+        line = space_words(font_path, line)
         font, bb = fit_font(font_path, line, int(w * 0.90), int(slot_h * 0.80), max_size)
         rendered.append((line, font, bb))
     total_h = sum(bb[3] - bb[1] for _, _, bb in rendered) + (total_lines - 1) * 14
@@ -152,11 +162,12 @@ def build_overlay_png(out_path, w, h, top_text, bottom_text, badge_text, brand):
         px = (w - pill_w) // 2
         py = 1455
         draw.rounded_rectangle([px, py, px + pill_w, py + pill_h], radius=14, fill=brand["accent"] + (235,))
-        font, bb = fit_font(font_path, badge_text.upper(), pill_w - 40, pill_h - 18, 42)
+        badge = space_words(font_path, badge_text.upper())
+        font, bb = fit_font(font_path, badge, pill_w - 40, pill_h - 18, 42)
         tw, th = bb[2] - bb[0], bb[3] - bb[1]
         draw.text(
             (px + (pill_w - tw) // 2 - bb[0], py + (pill_h - th) // 2 - bb[1]),
-            badge_text.upper(),
+            badge,
             font=font,
             fill=brand["text"] + (255,),
         )

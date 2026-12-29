@@ -459,6 +459,180 @@
           "badge": "PLAY FREE NOW"
         }
       ]
+    },
+    {
+      "id": "meet-ms-ceo-01",
+      "language": "en",
+      "persona": "meet-the-ceo",
+      "opening": "woman",
+      "hook_angle": "meet-ms-ceo",
+      "title": "Meet Ms. CEO. She swings to every meeting #Shorts",
+      "description": "Or search \"Skyline CEO\" on the App Store / Google Play.\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "MEET MS. CEO",
+          "bottom": "SHE SWINGS TO EVERY MEETING",
+          "badge": "CHOOSE YOUR CEO"
+        }
+      ]
+    },
+    {
+      "id": "ms-ceo-elevator-02",
+      "language": "en",
+      "persona": "meet-the-ceo",
+      "opening": "woman",
+      "hook_angle": "ms-ceo-elevator",
+      "title": "Ms. CEO never takes the elevator #Shorts",
+      "description": "Or search \"Skyline CEO\" on the App Store / Google Play.\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "SHE NEVER TAKES THE ELEVATOR",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "CHOOSE YOUR CEO"
+        }
+      ]
+    },
+    {
+      "id": "ms-ceo-late-03",
+      "language": "en",
+      "persona": "meet-the-ceo",
+      "opening": "woman",
+      "hook_angle": "ms-ceo-late",
+      "title": "The boss is running late. Watch her commute #Shorts",
+      "description": "Or search \"Skyline CEO\" on the App Store / Google Play.\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "THE BOSS IS RUNNING LATE",
+          "bottom": "WATCH HER COMMUTE",
+          "badge": "CHOOSE YOUR CEO"
+        }
+      ]
+    },
+    {
+      "id": "meet-mr-ceo-01",
+      "language": "en",
+      "persona": "meet-the-ceo",
+      "opening": "man",
+      "hook_angle": "meet-mr-ceo",
+      "title": "Meet Mr. CEO. He swings to every meeting #Shorts",
+      "description": "Or search \"Skyline CEO\" on the App Store / Google Play.\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "MEET MR. CEO",
+          "bottom": "HE SWINGS TO EVERY MEETING",
+          "badge": "CHOOSE YOUR CEO"
+        }
+      ]
+    },
+    {
+      "id": "mr-ceo-company-car-02",
+      "language": "en",
+      "persona": "meet-the-ceo",
+      "opening": "man",
+      "hook_angle": "mr-ceo-company-car",
+      "title": "Mr. CEO left the company car at home #Shorts",
+      "description": "Or search \"Skyline CEO\" on the App Store / Google Play.\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "NO COMPANY CAR TODAY",
+          "bottom": "SKYLINE CEO: SUIT & SWING",
+          "badge": "CHOOSE YOUR CEO"
+        }
+      ]
+    },
+    {
+      "id": "mr-ceo-late-03",
+      "language": "en",
+      "persona": "meet-the-ceo",
+      "opening": "man",
+      "hook_angle": "mr-ceo-late",
+      "title": "The boss is running late. Watch his commute #Shorts",
+      "description": "Or search \"Skyline CEO\" on the App Store / Google Play.\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+      "tags": [
+        "Skyline CEO",
+        "Suit and Swing",
+        "rope swing game",
+        "physics arcade",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+      "segments": [
+        {
+          "source": "default",
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "THE BOSS IS RUNNING LATE",
+          "bottom": "WATCH HIS COMMUTE",
+          "badge": "CHOOSE YOUR CEO"
+        }
+      ]
     }
   ]
 }

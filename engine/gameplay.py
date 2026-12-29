@@ -119,6 +119,18 @@ def cast_clips(characters, posts, count):
     return cast
 
 
+def plan_openings(cast, posts, share):
+    """Which new clips open on their character, so that `share` of every character's clips do."""
+    clips = Counter(p.get("character") for p in posts if "opening" in p)
+    opened = Counter(p.get("character") for p in posts if p.get("opening"))
+    openings = []
+    for name in cast:
+        clips[name] += 1
+        openings.append(opened[name] < round(share * clips[name]))
+        opened[name] += openings[-1]
+    return openings
+
+
 def record_recipes(pack, player, count, seed, work, videos):
     """Film raw runs, then dress each one with the app's own captions, end card and music."""
     root = Path(pack["root"]).resolve()
@@ -126,26 +138,37 @@ def record_recipes(pack, player, count, seed, work, videos):
     config = pack["config"]
     characters = config["bot"].get("characters")
     cast = cast_clips(characters, pack["queue"]["posts"], count) if characters else []
-    play(player, raw, count, seed, extra=("-botCharacters", ",".join(cast)) if cast else ())
+    extra = ("-botCharacters", ",".join(cast)) if cast else ()
+    share = config["bot"].get("opening_share")
+    openings = plan_openings(cast, pack["queue"]["posts"], share) if share else []
+    if openings:
+        extra += ("-botOpenings", ",".join(str(int(opens)) for opens in openings))
+    play(player, raw, count, seed, extra=extra)
     slug = config["slug"]
     brand = config.get("brand") or {}
     templates = []
     if config["bot"].get("templates"):
         templates = load_json(Path(pack["registry_dir"]) / config["bot"]["templates"], {"posts": []})["posts"]
-    hook_ids = set(config.get("footage_hooks") or []) | {t["id"] for t in templates}
+    # A hook with an `opening` speaks about that character, so it only fits clips that open on them.
+    hook_ids = set(config.get("footage_hooks") or []) | {t["id"] for t in templates if not t.get("opening")}
     known = pack["queue"]["posts"] + templates
     by_id = {p["id"]: p for p in known}
     taken = {p.get("title") for p in known}
     created = []
     for index, label_file in enumerate(sorted(raw.glob("clip*.txt"))):
         video = label_file.with_suffix(".mp4")
-        post = build_posts(video.relative_to(root).as_posix(), RAW_SECONDS, known, brand, hook_ids)[0]
+        hooks = hook_ids
+        if openings and openings[index]:
+            hooks = {t["id"] for t in templates if t.get("opening") == cast[index]}
+        post = build_posts(video.relative_to(root).as_posix(), RAW_SECONDS, known, brand, hooks)[0]
         post["id"] = clip_id(slug, seed, index)
         post["title"] = unique_title(
             by_id[post["template_id"]]["title"], label_file.read_text(encoding="utf-8").strip(), taken
         )
         if cast:
             post["character"] = cast[index]
+        if openings:
+            post["opening"] = openings[index]
         render_short(pack, post, videos / f"{post['id']}.mp4")
         known.append(post)
         created.append(post)

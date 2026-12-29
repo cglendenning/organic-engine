@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T16:00:40.797683+00:00",
+  "updated_at": "2026-12-29T17:00:36.331376+00:00",
   "entries": {
     "yt:0UjPRda-IOI@48h": {
       "observation_key": "yt:0UjPRda-IOI@48h",
@@ -271,6 +271,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 1
+    },
+    "yt:gYUNBvwS1es@24h": {
+      "observation_key": "yt:gYUNBvwS1es@24h",
+      "publication_id": "yt:gYUNBvwS1es",
+      "video_id": "gYUNBvwS1es",
+      "post_id": "ja-brain-02",
+      "arm_id": "ja:brain",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-28T16:48:13+00:00",
+      "first_observed_at": "2026-12-29T17:00:36.331376+00:00",
+      "last_observed_at": "2026-12-29T17:00:36.331376+00:00",
+      "age_hours": 24.21,
+      "views": 94,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 94.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

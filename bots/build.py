@@ -1,24 +1,39 @@
 """Build a game's recording player and publish it for the Record Gameplay workflow.
 
 Works on a disposable copy of the game, so the game's own checkout is never touched.
-Run again after a game update that changes how it looks: python3 bots/build.py --app tread-shred --publish
+With --changed it finds every game updated since its bot was built, rebuilds and tries the bot, publishes it and has
+the waiting clips replaced. bots/com.organicengine.bots.plist runs that every hour.
 """
 
 import argparse
 import importlib.util
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import time
+import traceback
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
+from engine import bot_status, gameplay
+from engine.config import load_json
 from engine.gameplay import PLAYER_ASSET, PLAYER_RELEASE
-from engine.registry import load_registry
+from engine.registry import list_registered_apps, load_registry
 
+ENGINE_REPO = "cglendenning/organic-engine"
 EDITORS = Path.home() / "Unity" / "Hub" / "Editor"
+FAILED_BUILDS = Path.home() / ".cache" / "organic-engine" / "failed-bots.json"
+# An evening of updates should lead to one new bot, not one for each update.
+SETTLE_SECONDS = 3600
+FREE_BYTES_NEEDED = 15 * 10**9
+MAX_TRIES = 3
 GAMES = {
     "tread-shred": {
         "project": ".",
@@ -184,14 +199,151 @@ def publish(repo, app, commit):
         f"Recording build used by the organic engine. Not for players. Built from {commit}.")
 
 
+def git(checkout, *args):
+    return subprocess.run(["git", "-C", str(checkout), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def game_paths(game):
+    """What changes the footage: the game itself, without its tests and editor tools."""
+    folders = [f"{game['project']}/{name}" for name in ("Assets", "Packages", "ProjectSettings")]
+    return [*folders, ":(exclude,glob)**/Tests/**", ":(exclude,glob)**/Editor/**"]
+
+
+def update_since(checkout, game, built):
+    """(commit, seconds since the last change) when the game changed after `built`, else None."""
+    branch = game.get("branch", "main")
+    git(checkout, "fetch", "--quiet", "origin", branch)
+    commit = git(checkout, "rev-parse", f"origin/{branch}")
+    if built and not git(checkout, "diff", "--name-only", built, commit, "--", *game_paths(game)):
+        return None
+    changed_at = int(git(checkout, "log", "-1", "--format=%ct", commit, "--", *game_paths(game)))
+    return commit, time.time() - changed_at
+
+
+def built_from(repo):
+    """The game commit the published bot plays, or None for a bot from before that was written down."""
+    notes = subprocess.run(
+        ["gh", "release", "view", PLAYER_RELEASE, "--repo", repo, "--json", "body", "--jq", ".body"],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    found = re.search(r"[0-9a-f]{40}", notes)
+    return found.group() if found else None
+
+
+def in_use(checkout):
+    """True while Unity has this checkout open, when its import cache cannot be copied safely."""
+    running = subprocess.run(["ps", "-axo", "args="], check=True, capture_output=True, text=True).stdout.lower()
+    pattern = rf"-projectpath {re.escape(str(checkout).lower())}(/unity)?/?( |$)"
+    return any(re.search(pattern, line) for line in running.splitlines())
+
+
+def try_out(registry, slug, app, work):
+    """Film and finish one clip, exactly as the Record Gameplay workflow does."""
+    videos = work / "trial"
+    gameplay.record(registry, slug, app, 1, int(time.time()) % 10**6, ENGINE_REPO, media_root=work, videos=videos)
+    if not any(videos.glob("*.mp4")):
+        raise RuntimeError("the new bot filmed nothing")
+
+
+def queue_build(slug):
+    """The game version of the clips waiting to be posted, as the publisher sees them now."""
+    text = subprocess.run(
+        ["gh", "api", f"repos/{ENGINE_REPO}/contents/queues/bot/{slug}.json", "-H", "Accept: application/vnd.github.raw"],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    return json.loads(text).get("build")
+
+
+def recording_now():
+    """True while GitHub is recording clips. Another request would record them twice."""
+    runs = subprocess.run(
+        ["gh", "run", "list", "--workflow", "record-gameplay.yml", "--repo", ENGINE_REPO, "--limit", "5",
+         "--json", "status", "--jq", ".[].status"],
+        check=True, capture_output=True, text=True,
+    ).stdout.split()
+    return any(status != "completed" for status in runs)
+
+
+def refresh(registry, slug, repo, checkout, failed, settle=SETTLE_SECONDS):
+    """Bring one bot up to date. Returns the version its clips should show, or None while that is not decided."""
+    built = built_from(repo)
+    update = update_since(checkout, GAMES[slug], built)
+    if not update:
+        return built
+    commit, age = update
+    tries = failed.get(slug, {}).get(commit, 0)
+    if tries >= MAX_TRIES:
+        raise RuntimeError(f"the bot cannot play version {commit[:7]} and needs a fix")
+    if age < settle:
+        print(f"{slug}: changed {int(age // 60)} minutes ago, waiting for it to settle")
+        return None
+    if in_use(checkout):
+        print(f"{slug}: open in Unity, trying again later")
+        return None
+    if shutil.disk_usage(Path.home()).free < FREE_BYTES_NEEDED:
+        raise RuntimeError("less than 15 GB of disk space is free")
+    with tempfile.TemporaryDirectory(prefix=f"organic-engine-{slug}-") as folder:
+        work = Path(folder).resolve() / "game"
+        try:
+            app, commit = build(slug, checkout, work)
+            try_out(registry, slug, app, work)
+        except (Exception, SystemExit):
+            failed[slug] = {commit: tries + 1}
+            raise
+        publish(repo, app, commit)
+    failed.pop(slug, None)
+    print(f"{slug}: new bot published from {commit[:7]}")
+    return commit
+
+
+def refresh_changed(registry, games, settle=SETTLE_SECONDS):
+    """Update every bot whose game changed and have outdated clips replaced. Returns the games that need a fix."""
+    failed = load_json(FAILED_BUILDS, {})
+    outdated, broken = [], {}
+    for slug, cfg in list_registered_apps(registry):
+        if slug not in GAMES:
+            continue
+        try:
+            version = refresh(registry, slug, cfg["bot"]["repo"], games / slug, failed, settle)
+            if version and queue_build(slug) != version:
+                outdated.append(slug)
+        except (Exception, SystemExit) as error:
+            traceback.print_exc()
+            broken[slug] = bot_status.status(
+                cfg["name"], "failed", "The game changed and its bot needs a fix. New clips still show the old version.",
+                where=bot_status.this_machine(),
+            )
+            print(f"{slug}: {error}")
+    FAILED_BUILDS.parent.mkdir(parents=True, exist_ok=True)
+    FAILED_BUILDS.write_text(json.dumps(failed), encoding="utf-8")
+    if outdated and recording_now():
+        print(f"clips are being recorded; {', '.join(outdated)} will be checked again")
+    elif outdated:
+        run("gh", "workflow", "run", "record-gameplay.yml", "--repo", ENGINE_REPO, "--ref", "main",
+            "-f", f"app={','.join(outdated)}", "-f", "restock=true")
+        print(f"recording new clips for {', '.join(outdated)}")
+    if broken:
+        bot_status.report(broken)
+    return sorted(broken)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build a game's recording player")
+    parser.add_argument("--changed", action="store_true", help="Update every bot whose game has changed")
+    parser.add_argument("--games", type=Path, default=Path.home() / "games", help="With --changed: folder of the games")
+    parser.add_argument("--settle", type=int, default=SETTLE_SECONDS, help="With --changed: seconds a game must be unchanged")
     parser.add_argument("--registry", default=str(HERE.parent / "apps.json"))
-    parser.add_argument("--app", required=True, choices=sorted(GAMES))
-    parser.add_argument("--checkout", type=Path, required=True, help="Local clone of the game")
-    parser.add_argument("--work", type=Path, required=True, help="New folder for the disposable copy")
+    parser.add_argument("--app", choices=sorted(GAMES))
+    parser.add_argument("--checkout", type=Path, help="Local clone of the game")
+    parser.add_argument("--work", type=Path, help="New folder for the disposable copy")
     parser.add_argument("--publish", action="store_true", help="Upload the player to the game repo's release")
     args = parser.parse_args()
+    if args.changed:
+        print(f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC: checking the games for changes", flush=True)
+        broken = refresh_changed(args.registry, args.games.expanduser().resolve(), args.settle)
+        raise SystemExit(f"needs a fix: {', '.join(broken)}" if broken else 0)
+    if not (args.app and args.checkout and args.work):
+        parser.error("building one bot needs --app, --checkout and --work")
     app, commit = build(args.app, args.checkout.expanduser().resolve(), args.work.resolve())
     print(f"built {app}")
     if args.publish:

@@ -64,6 +64,7 @@ public abstract class GameplayBot : MonoBehaviour
 
     private void Start()
     {
+        Application.logMessageReceived += StopOnOwnError;
         width = IntArgument("-botWidth", 1080);
         height = IntArgument("-botHeight", 880);
         framesWanted = IntArgument("-botSeconds", 13) * FramesPerSecond;
@@ -111,6 +112,13 @@ public abstract class GameplayBot : MonoBehaviour
         }
         Debug.Log("[BOT] finished");
         Application.Quit(0);
+    }
+
+    /// <summary>After an update the bot may no longer fit the game. Say so at once instead of waiting forever.</summary>
+    private void StopOnOwnError(string message, string stackTrace, LogType type)
+    {
+        if (type == LogType.Exception && stackTrace.Contains(GetType().Name))
+            Fail("the bot no longer fits the game: " + message);
     }
 
     protected static void Fail(string reason)

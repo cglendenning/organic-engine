@@ -7,13 +7,18 @@ on:
   workflow_dispatch:
     inputs:
       app:
-        description: Registered app slug from apps.json, or all
+        description: Registered app slugs from apps.json, separated by commas, or all
         required: true
         default: 'all'
       count:
         description: Clips to record per app. Leave empty to record what is needed.
         required: false
         default: ''
+      restock:
+        description: Replace every waiting clip, because the game has changed
+        required: false
+        type: boolean
+        default: false
       test_only:
         description: Record and attach the clips to this run without queueing them
         required: false
@@ -51,6 +56,7 @@ jobs:
         env:
           INPUT_APP: ${{ inputs.app }}
           INPUT_COUNT: ${{ inputs.count }}
+          RESTOCK: ${{ inputs.restock && 'true' || 'false' }}
         run: |
           python3 -m pip install --quiet pillow
           args=(--plan)
@@ -59,6 +65,9 @@ jobs:
           fi
           if [ -n "$INPUT_COUNT" ]; then
             args+=(--count "$INPUT_COUNT")
+          fi
+          if [ "$RESTOCK" = "true" ]; then
+            args+=(--restock)
           fi
           matrix=$(python3 -m engine.gameplay "${args[@]}")
           echo "$matrix"
@@ -124,6 +133,8 @@ jobs:
         run: |
           gh release download gameplay-bot --repo "$GAME_REPO" --pattern player.zip --dir player
           ditto -x -k player/player.zip player
+          build=$(gh release view gameplay-bot --repo "$GAME_REPO" --json body --jq .body | grep -oE '[0-9a-f]{40}' || true)
+          echo "BOT_BUILD=$build" >> "$GITHUB_ENV"
 
       - name: Record new clips
         env:
@@ -136,6 +147,9 @@ jobs:
           FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
         run: |
           args=(--app "$APP_SLUG" --count "$CLIP_COUNT" --seed "$SEED" --player player/Game.app --media-root "app_media/$APP_SLUG")
+          if [ -n "$BOT_BUILD" ]; then
+            args+=(--build "$BOT_BUILD")
+          fi
           if [ "$TEST_ONLY" = "true" ]; then
             args+=(--videos "$RUNNER_TEMP/clips")
           else

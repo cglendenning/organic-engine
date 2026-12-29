@@ -38,12 +38,14 @@ SECONDS_PER_CLIP_LIMIT = 240
 NO_NETWORK = "(version 1)(allow default)(deny network* (remote ip))"
 
 
-def clips_wanted(pack, now):
-    """How many clips to record so the next pace step is never held up by stock."""
+def clips_wanted(pack, now, restock=False):
+    """How many clips to record so the next pace step is never held up by stock. `restock` replaces them all."""
     pace_cfg = resolve_pace_config(pack["config"])
     rate = int(normalize_pace_state(pack["pace"], pace_cfg, history=pack["history"], now=now)["rate"])
     next_rate = min((r for r in pace_cfg["rates"] if r > rate), default=rate)
     target = math.ceil(next_rate * pace_cfg["stock_days"] * STOCK_MARGIN)
+    if restock:
+        return min(MAX_CLIPS_PER_RUN, target)
     queue = pack["queue"]
     if footage_hold(queue, pack["history"], pack["config"], pace_cfg):
         # Clips cut from the same few seconds do not count as stock.
@@ -52,17 +54,17 @@ def clips_wanted(pack, now):
     return max(0, min(MAX_CLIPS_PER_RUN, target - stock))
 
 
-def recording_plan(registry_path, now, app_slug=None, count=None):
+def recording_plan(registry_path, now, app_slug=None, count=None, restock=False):
     """GitHub Actions matrix entries for every app whose bot has clips to record."""
     entries = []
     # Naming a switched-off app records it too, so it has clips the day its channel is connected.
-    named = app_slug if app_slug != "all" else None
+    named = app_slug.split(",") if app_slug and app_slug != "all" else None
     for slug, cfg in list_registered_apps(registry_path, enabled_only=not named):
         bot = cfg.get("bot")
-        if not bot or (named and slug != named):
+        if not bot or (named and slug not in named):
             continue
         pack = load_registered_pack(registry_path, slug, fetch_remote_queue=False, include_bot_posts=True)
-        wanted = count or clips_wanted(pack, now)
+        wanted = count or clips_wanted(pack, now, restock)
         if wanted:
             entries.append({
                 "slug": slug, "count": wanted, "repo": bot["repo"], "sparse_paths": "\n".join(bot["sparse_paths"]),
@@ -259,6 +261,22 @@ def tidy_posted(posts, history, now):
     return keep, stale
 
 
+def retire_outdated(posts, history, build, now):
+    """Split bot posts into the ones to keep listing and the videos of outdated clips nobody can still be posting."""
+    posted = {e.get("post_id") for e in history if isinstance(e, dict)}
+    keep, stale = [], []
+    for post in posts:
+        if post.get("build") == build or post["id"] in posted:
+            keep.append(post)
+        elif "retired_at" not in post:
+            keep.append(dict(post, retired_at=now.isoformat()))
+        elif now - parse_iso_timestamp(post["retired_at"]) < timedelta(days=1):
+            keep.append(post)
+        else:
+            stale.append(post["release_asset"])
+    return keep, stale
+
+
 def progress(work, videos, count):
     """What the recorder is on, read from the files it has written so far."""
     filmed = (
@@ -270,11 +288,15 @@ def progress(work, videos, count):
 
 
 def record(
-    registry_path, slug, player, count, seed, clip_repo, media_root=None, videos=None, now=None, live_status=False
+    registry_path, slug, player, count, seed, clip_repo, media_root=None, videos=None, now=None, live_status=False,
+    build=None,
 ):
-    """Record, publish and queue `count` new clips. With `videos` set, only write the clips there."""
+    """Record, publish and queue `count` new clips. With `videos` set, only write the clips there.
+
+    `build` is the game version the player was built from. Queued clips of any other version are retired.
+    """
     now = now or datetime.now(timezone.utc)
-    pack = load_registered_pack(registry_path, slug, media_root_override=media_root, include_bot_posts=True)
+    pack = load_registered_pack(registry_path, slug, media_root_override=media_root, include_bot_posts=True, keep_outdated=True)
     recorder = RECORDERS[pack["config"]["bot"]["recorder"]]
     with tempfile.TemporaryDirectory(prefix=".gameplay-bot-", dir=pack["root"]) as work:
         folder = Path(videos) if videos else Path(work) / "videos"
@@ -288,9 +310,16 @@ def record(
             return posts
         upload_clips([folder / p["release_asset"] for p in posts], clip_repo)
     path = bot_queue_path(pack["registry_dir"], slug)
-    keep, stale = tidy_posted(load_json(path, {"posts": []})["posts"], pack["history"], now)
+    queue = load_json(path, {"posts": []})
+    keep, stale = tidy_posted(queue["posts"], pack["history"], now)
+    if build:
+        posts = [dict(p, build=build) for p in posts]
+        keep, retired = retire_outdated(keep, pack["history"], build, now)
+        stale += retired
+        queue["build"] = build
+    queue["posts"] = keep + posts
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"posts": keep + posts}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(queue, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     bot_history.add_run(pack, posts, now)
     delete_videos(stale, clip_repo)
     return posts
@@ -301,8 +330,10 @@ def main():
     parser.add_argument("--registry", default=DEFAULT_REGISTRY_FILE)
     parser.add_argument("--app")
     parser.add_argument("--plan", action="store_true", help="Print the apps that need clips, as a workflow matrix")
+    parser.add_argument("--restock", action="store_true", help="With --plan: replace every waiting clip")
     parser.add_argument("--count", type=int)
     parser.add_argument("--player", type=Path, help="Path of the bot's .app")
+    parser.add_argument("--build", help="Commit of the game the bot was built from")
     parser.add_argument("--media-root")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--videos", type=Path, help="Only write clips to this folder; upload and queue nothing")
@@ -310,13 +341,13 @@ def main():
     parser.add_argument("--clip-repo", default=os.environ.get("GITHUB_REPOSITORY"))
     args = parser.parse_args()
     if args.plan:
-        print(json.dumps({"include": recording_plan(args.registry, datetime.now(timezone.utc), args.app, args.count)}))
+        print(json.dumps({"include": recording_plan(args.registry, datetime.now(timezone.utc), args.app, args.count, args.restock)}))
         return
     if not (args.app and args.player and args.count and args.seed is not None and args.clip_repo):
         parser.error("recording needs --app, --player, --count, --seed and --clip-repo")
     posts = record(
         args.registry, args.app, args.player, args.count, args.seed, args.clip_repo,
-        media_root=args.media_root, videos=args.videos, live_status=args.live_status,
+        media_root=args.media_root, videos=args.videos, live_status=args.live_status, build=args.build,
     )
     print(json.dumps({"app": args.app, "recorded": [p["title"] for p in posts]}, indent=2, ensure_ascii=False))
 

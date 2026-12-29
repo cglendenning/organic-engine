@@ -125,6 +125,14 @@ def bot_queue_path(registry_dir, slug):
     return Path(registry_dir) / "queues" / "bot" / f"{slug}.json"
 
 
+def without_outdated(posts, history, build):
+    """Drop unposted clips that were not filmed from `build`, the game version the bot films now."""
+    if not build:
+        return posts
+    posted = {e.get("post_id") for e in history if isinstance(e, dict)}
+    return [p for p in posts if p.get("build") == build or p.get("id") in posted]
+
+
 def load_registered_pack(
     registry_path,
     slug,
@@ -132,8 +140,12 @@ def load_registered_pack(
     fetch_remote_queue=True,
     runner=subprocess.run,
     include_bot_posts=False,
+    keep_outdated=False,
 ):
-    """Load one app. `include_bot_posts` adds the clips its gameplay bot has recorded to the queue."""
+    """Load one app. `include_bot_posts` adds the clips its gameplay bot has recorded to the queue.
+
+    Unposted clips that show an older version of the game are left out, unless `keep_outdated` is set.
+    """
     reg = load_registry(registry_path)
     if slug not in reg["apps"]:
         raise KeyError(f"App '{slug}' is not registered in {reg['path']}")
@@ -157,8 +169,11 @@ def load_registered_pack(
         reg, app_cfg, fetch_remote_queue=fetch_remote_queue, runner=runner
     )
     if include_bot_posts:
-        bot_posts = load_json(bot_queue_path(reg["dir"], slug), {"posts": []})["posts"]
-        queue_data = dict(queue_data, posts=list(queue_data.get("posts") or []) + bot_posts)
+        bot_queue = load_json(bot_queue_path(reg["dir"], slug), {"posts": []})
+        posts = list(queue_data.get("posts") or []) + bot_queue["posts"]
+        if not keep_outdated:
+            posts = without_outdated(posts, load_json(state_dir / "history.json", []), bot_queue.get("build"))
+        queue_data = dict(queue_data, posts=posts)
 
     paths = {
         "config": reg["path"],

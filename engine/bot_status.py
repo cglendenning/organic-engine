@@ -100,7 +100,7 @@ def live(slug, name, describe, send=report, every=REPORT_EVERY_SECONDS):
 def idle_apps(apps, planned, asked="all"):
     """Apps whose bot was checked and has nothing to record."""
     if asked != "all":
-        return [asked] if asked not in planned else []
+        return [s for s in asked.split(",") if s not in planned]
     return [s for s, cfg in apps.items() if cfg.get("bot") and cfg.get("enabled", True) and s not in planned]
 
 

@@ -74,7 +74,22 @@ The channel's owner does two things, both on one page the command opens: create 
 
 `record-gameplay.yml` runs every two hours on a free GitHub Mac. For each enabled app that is short of fresh clips, it plays the game, renders finished Shorts, stores them in this repo's `gameplay-clips` release and queues them in `queues/bot/<slug>.json`. Posted videos are deleted after a day.
 
-The bot is a separate recording build of the game, never shipped to players. After a game update, rebuild it on a Mac with Unity:
+The bot is a separate recording build of the game, never shipped to players. It keeps up with the games by itself:
+
+1. Every hour a Mac with Unity runs `python3 bots/build.py --changed`. It compares each game's `main` in `~/games/<slug>` with the version its bot plays.
+2. A game that changed, and has been left alone for an hour, gets a new bot. The bot must film and finish one clip before it is published to the game repo's `gameplay-bot` release.
+3. The workflow then records a full stock of clips. Each clip carries the game version it shows. When the new clips are queued, waiting clips of any other version are never posted, and their videos are deleted a day later.
+
+A bot that cannot play the new version is not published: posting goes on with the clips there are, and the iPhone app says the bot needs a fix. The file to fix is the game's bot in `bots/unity/`.
+
+Set up the hourly run once per Mac; it logs to `~/Library/Logs/organic-engine-bots.log`:
+
+```bash
+cp bots/com.organicengine.bots.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.organicengine.bots.plist
+```
+
+To build one bot by hand, as for a new game:
 
 ```bash
 python3 bots/build.py --app <slug> --checkout <game checkout> --work <new empty folder> --publish

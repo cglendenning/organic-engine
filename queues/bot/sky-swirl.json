@@ -626,7 +626,8 @@
    "title": "Fall into the most hypnotic tunnel on your phone - Gaseous Nebula #Shorts",
    "release_asset": "bot-sky-swirl-11-006.mp4",
    "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine"
+   "github_repo": "cglendenning/organic-engine",
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1232,6 +1233,27 @@
    "template_id": "hook-gets-faster",
    "title": "It gets faster every sector you survive - Solar Corona, Run 2 #Shorts",
    "release_asset": "bot-sky-swirl-78-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "db78f1aefde30f34cf37b2534a8725c49756a2e4"
+  },
+  {
+   "language": "en",
+   "persona": "space-explorer",
+   "hook_angle": "ten-sectors",
+   "description": "Or search \"Sky Swirl\" on the App Store or Google Play.\n\nFly from the Deep Space Conduit through wormholes, nebulae and supernova remnants.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id1399835710\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.skyvortex\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-94-001",
+   "template_id": "hook-ten-sectors",
+   "title": "10 cosmic sectors inside one endless tunnel - Cryogenic Ice Rift #Shorts",
+   "release_asset": "bot-sky-swirl-94-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "db78f1aefde30f34cf37b2534a8725c49756a2e4"

@@ -118,5 +118,17 @@
     "url": "https://youtube.com/shorts/ubB2kXkXx2U",
     "video_id": "ubB2kXkXx2U",
     "published_at": "2026-12-28T19:18:52.405388+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-3-003",
+    "persona": "physics-skill",
+    "hook_angle": "fixed-rope-pendulum",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/AnANGRiQtKo",
+    "video_id": "AnANGRiQtKo",
+    "published_at": "2026-12-29T01:22:20.013133+00:00"
   }
 ]

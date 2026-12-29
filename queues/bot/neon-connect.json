@@ -34,7 +34,8 @@
    "persona": "calm",
    "release_asset": "bot-neon-connect-10-002.mp4",
    "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine"
+   "github_repo": "cglendenning/organic-engine",
+   "video_deleted": true
   },
   {
    "id": "bot-neon-connect-10-003",
@@ -52,7 +53,351 @@
    "persona": "brain",
    "release_asset": "bot-neon-connect-10-003.mp4",
    "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine"
+   "github_repo": "cglendenning/organic-engine",
+   "video_deleted": true
+  },
+  {
+   "id": "bot-neon-connect-67-001",
+   "language": "en",
+   "title": "Gentle brain training Stage 5-22 #Shorts",
+   "description": "Small puzzle. Satisfying finish.\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "brain",
+   "release_asset": "bot-neon-connect-67-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-002",
+   "language": "ja",
+   "title": "一筆で描けますか？ ステージ 3-47 #Shorts",
+   "description": "最初の点、見つけられますか？\n\n全300ステージの一筆書きパズル「ネオンコネクト」（無料）。\n上のチャンネル名から公式ストアリンクを開けます。App Store / Google Play で「ネオンコネクト」と検索してもダウンロードできます。\n\niPhone / iPad (App Store):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (Google Play):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#一筆書き #脳トレ #パズルゲーム #Shorts",
+   "tags": [
+    "一筆書き",
+    "脳トレ",
+    "パズルゲーム",
+    "癒し",
+    "頭の体操",
+    "ネオンコネクト"
+   ],
+   "persona": "challenge",
+   "release_asset": "bot-neon-connect-67-002.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-003",
+   "language": "en",
+   "title": "Can you draw it in one line? Stage 5-49 #Shorts",
+   "description": "Looks simple. Try it in your head.\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "challenge",
+   "release_asset": "bot-neon-connect-67-003.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-004",
+   "language": "ja",
+   "title": "ほっとひと息、一筆書き ステージ 4-21 #Shorts",
+   "description": "肩の力を抜いて、線をながめる\n\n全300ステージの一筆書きパズル「ネオンコネクト」（無料）。\n上のチャンネル名から公式ストアリンクを開けます。App Store / Google Play で「ネオンコネクト」と検索してもダウンロードできます。\n\niPhone / iPad (App Store):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (Google Play):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#一筆書き #脳トレ #パズルゲーム #Shorts",
+   "tags": [
+    "一筆書き",
+    "脳トレ",
+    "パズルゲーム",
+    "癒し",
+    "頭の体操",
+    "ネオンコネクト"
+   ],
+   "persona": "calm",
+   "release_asset": "bot-neon-connect-67-004.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-005",
+   "language": "en",
+   "title": "Gentle brain training Stage 4-39 #Shorts",
+   "description": "A puzzle for your lunch break\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "brain",
+   "release_asset": "bot-neon-connect-67-005.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-006",
+   "language": "ja",
+   "title": "ほっとひと息、一筆書き ステージ 5-28 #Shorts",
+   "description": "一本の線を引いて、今日はおしまい\n\n全300ステージの一筆書きパズル「ネオンコネクト」（無料）。\n上のチャンネル名から公式ストアリンクを開けます。App Store / Google Play で「ネオンコネクト」と検索してもダウンロードできます。\n\niPhone / iPad (App Store):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (Google Play):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#一筆書き #脳トレ #パズルゲーム #Shorts",
+   "tags": [
+    "一筆書き",
+    "脳トレ",
+    "パズルゲーム",
+    "癒し",
+    "頭の体操",
+    "ネオンコネクト"
+   ],
+   "persona": "calm",
+   "release_asset": "bot-neon-connect-67-006.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-007",
+   "language": "en",
+   "title": "A calm one-line puzzle Stage 1-48 #Shorts",
+   "description": "For the last minutes of the day\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "calm",
+   "release_asset": "bot-neon-connect-67-007.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-008",
+   "language": "ja",
+   "title": "ほっとひと息、一筆書き ステージ 5-21 #Shorts",
+   "description": "光が道を見つけるまで\n\n全300ステージの一筆書きパズル「ネオンコネクト」（無料）。\n上のチャンネル名から公式ストアリンクを開けます。App Store / Google Play で「ネオンコネクト」と検索してもダウンロードできます。\n\niPhone / iPad (App Store):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (Google Play):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#一筆書き #脳トレ #パズルゲーム #Shorts",
+   "tags": [
+    "一筆書き",
+    "脳トレ",
+    "パズルゲーム",
+    "癒し",
+    "頭の体操",
+    "ネオンコネクト"
+   ],
+   "persona": "calm",
+   "release_asset": "bot-neon-connect-67-008.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-009",
+   "language": "en",
+   "title": "A calm one-line puzzle Stage 2-32 #Shorts",
+   "description": "Tea, a blanket, one puzzle\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "calm",
+   "release_asset": "bot-neon-connect-67-009.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-010",
+   "language": "ja",
+   "title": "やさしい脳トレ、今日の一問 ステージ 2-20 #Shorts",
+   "description": "なんとなく見る時間を、一問に\n\n全300ステージの一筆書きパズル「ネオンコネクト」（無料）。\n上のチャンネル名から公式ストアリンクを開けます。App Store / Google Play で「ネオンコネクト」と検索してもダウンロードできます。\n\niPhone / iPad (App Store):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (Google Play):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#一筆書き #脳トレ #パズルゲーム #Shorts",
+   "tags": [
+    "一筆書き",
+    "脳トレ",
+    "パズルゲーム",
+    "癒し",
+    "頭の体操",
+    "ネオンコネクト"
+   ],
+   "persona": "brain",
+   "release_asset": "bot-neon-connect-67-010.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-011",
+   "language": "en",
+   "title": "A calm one-line puzzle Stage 2-17 #Shorts",
+   "description": "A soft place to land after a long day\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "calm",
+   "release_asset": "bot-neon-connect-67-011.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-012",
+   "language": "ja",
+   "title": "一筆で描けますか？ ステージ 1-45 #Shorts",
+   "description": "簡単そうで、ちょっと悩む一問\n\n全300ステージの一筆書きパズル「ネオンコネクト」（無料）。\n上のチャンネル名から公式ストアリンクを開けます。App Store / Google Play で「ネオンコネクト」と検索してもダウンロードできます。\n\niPhone / iPad (App Store):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (Google Play):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#一筆書き #脳トレ #パズルゲーム #Shorts",
+   "tags": [
+    "一筆書き",
+    "脳トレ",
+    "パズルゲーム",
+    "癒し",
+    "頭の体操",
+    "ネオンコネクト"
+   ],
+   "persona": "challenge",
+   "release_asset": "bot-neon-connect-67-012.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-013",
+   "language": "en",
+   "title": "Gentle brain training Stage 5-11 #Shorts",
+   "description": "Think two dots ahead\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "brain",
+   "release_asset": "bot-neon-connect-67-013.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-014",
+   "language": "ja",
+   "title": "一筆で描けますか？ ステージ 2-3 #Shorts",
+   "description": "一時停止して、解いてみてください\n\n全300ステージの一筆書きパズル「ネオンコネクト」（無料）。\n上のチャンネル名から公式ストアリンクを開けます。App Store / Google Play で「ネオンコネクト」と検索してもダウンロードできます。\n\niPhone / iPad (App Store):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (Google Play):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#一筆書き #脳トレ #パズルゲーム #Shorts",
+   "tags": [
+    "一筆書き",
+    "脳トレ",
+    "パズルゲーム",
+    "癒し",
+    "頭の体操",
+    "ネオンコネクト"
+   ],
+   "persona": "challenge",
+   "release_asset": "bot-neon-connect-67-014.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-015",
+   "language": "en",
+   "title": "Gentle brain training Stage 1-22 #Shorts",
+   "description": "Swap some scrolling for this\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "brain",
+   "release_asset": "bot-neon-connect-67-015.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-016",
+   "language": "ja",
+   "title": "一筆で描けますか？ ステージ 2-47 #Shorts",
+   "description": "ひとつ間違えると、最初からやり直し\n\n全300ステージの一筆書きパズル「ネオンコネクト」（無料）。\n上のチャンネル名から公式ストアリンクを開けます。App Store / Google Play で「ネオンコネクト」と検索してもダウンロードできます。\n\niPhone / iPad (App Store):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (Google Play):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#一筆書き #脳トレ #パズルゲーム #Shorts",
+   "tags": [
+    "一筆書き",
+    "脳トレ",
+    "パズルゲーム",
+    "癒し",
+    "頭の体操",
+    "ネオンコネクト"
+   ],
+   "persona": "challenge",
+   "release_asset": "bot-neon-connect-67-016.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-017",
+   "language": "en",
+   "title": "Gentle brain training Stage 5-24 #Shorts",
+   "description": "Plan the path, then draw it\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "brain",
+   "release_asset": "bot-neon-connect-67-017.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+  },
+  {
+   "id": "bot-neon-connect-67-018",
+   "language": "ja",
+   "title": "やさしい脳トレ、今日の一問 ステージ 5-22 #Shorts",
+   "description": "考える時間も、楽しみのうち\n\n全300ステージの一筆書きパズル「ネオンコネクト」（無料）。\n上のチャンネル名から公式ストアリンクを開けます。App Store / Google Play で「ネオンコネクト」と検索してもダウンロードできます。\n\niPhone / iPad (App Store):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (Google Play):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#一筆書き #脳トレ #パズルゲーム #Shorts",
+   "tags": [
+    "一筆書き",
+    "脳トレ",
+    "パズルゲーム",
+    "癒し",
+    "頭の体操",
+    "ネオンコネクト"
+   ],
+   "persona": "brain",
+   "release_asset": "bot-neon-connect-67-018.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
   }
- ]
+ ],
+ "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
 }

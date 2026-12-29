@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T05:24:22.507633+00:00",
+  "updated_at": "2026-12-29T06:24:58.800710+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -128,7 +128,7 @@
       "persona": "ragdoll-spectacle",
       "language": "en",
       "published_at": "2026-12-28T01:39:35Z",
-      "views": 103,
+      "views": 105,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

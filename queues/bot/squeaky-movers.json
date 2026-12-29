@@ -54,7 +54,8 @@
    "description": "The last block goes, and the whole room comes alive.\n\nSqueaky Movers is a cozy puzzle game for iPhone and Android.\n\n#cozygames #satisfying #puzzle #Shorts",
    "release_asset": "bot-squeaky-movers-29-002.mp4",
    "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine"
+   "github_repo": "cglendenning/organic-engine",
+   "video_deleted": true
   },
   {
    "id": "bot-squeaky-movers-29-003",
@@ -1285,6 +1286,25 @@
    "title": "From buried to beautiful - Level 27 #Shorts",
    "description": "The same room, before and after a crew of mice.\n\nSqueaky Movers is a cozy puzzle game for iPhone and Android.\n\n#cozygames #beforeandafter #tidy #Shorts",
    "release_asset": "bot-squeaky-movers-87-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "9ddde65b076a70ef18f728271804493ca72b754f"
+  },
+  {
+   "id": "bot-squeaky-movers-95-001",
+   "level": 135,
+   "language": "en",
+   "persona": "mystery",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "What's buried in this room? - Level 135 #Shorts",
+   "description": "Tiny mice, a very full room, and something cozy underneath.\n\nSqueaky Movers is a cozy puzzle game for iPhone and Android.\n\n#cozygames #satisfying #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-95-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "9ddde65b076a70ef18f728271804493ca72b754f"

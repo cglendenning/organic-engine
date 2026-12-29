@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2026-12-29T21:03:13.440890+00:00",
+  "updated_at": "2026-12-29T22:03:29.470802+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -76,15 +76,15 @@
     "en:ragdoll-spectacle": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 212.0069,
-      "uncertainty": 0.6907,
+      "expected_reward": 212.4226,
+      "uncertainty": 0.6904,
       "posterior": {
-        "mu": 5.361325,
+        "mu": 5.363274,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 4.458649
+        "beta": 4.454728
       },
-      "recent_reward": 205.0,
+      "recent_reward": 205.5,
       "older_reward": 1206.0
     }
   }

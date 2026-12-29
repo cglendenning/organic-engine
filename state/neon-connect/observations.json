@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:04:16.276870+00:00",
+  "updated_at": "2026-12-29T23:04:20.715543+00:00",
   "entries": {
     "yt:0UjPRda-IOI@48h": {
       "observation_key": "yt:0UjPRda-IOI@48h",
@@ -120,9 +120,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-27T00:56:45+00:00",
       "first_observed_at": "2026-12-28T01:40:55.841357+00:00",
-      "last_observed_at": "2026-12-29T22:04:16.276870+00:00",
-      "age_hours": 69.13,
-      "views": 72,
+      "last_observed_at": "2026-12-29T23:04:20.715543+00:00",
+      "age_hours": 70.13,
+      "views": 73,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": 10.0,
@@ -132,10 +132,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 72.0,
+      "reward_proxy": 73.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 3
+      "revisions": 4
     },
     "yt:e4oXtFQ51D0@24h": {
       "observation_key": "yt:e4oXtFQ51D0@24h",
@@ -255,9 +255,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T10:44:49+00:00",
       "first_observed_at": "2026-12-29T10:58:09.440274+00:00",
-      "last_observed_at": "2026-12-29T21:04:20.422181+00:00",
-      "age_hours": 34.33,
-      "views": 93,
+      "last_observed_at": "2026-12-29T23:04:20.715543+00:00",
+      "age_hours": 36.33,
+      "views": 92,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -267,10 +267,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 93.0,
+      "reward_proxy": 92.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 2
+      "revisions": 3
     },
     "yt:gYUNBvwS1es@24h": {
       "observation_key": "yt:gYUNBvwS1es@24h",
@@ -298,6 +298,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 1
+    },
+    "yt:J4Y-IIfESOw@24h": {
+      "observation_key": "yt:J4Y-IIfESOw@24h",
+      "publication_id": "yt:J4Y-IIfESOw",
+      "video_id": "J4Y-IIfESOw",
+      "post_id": "en-calm-03",
+      "arm_id": "en:calm",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-28T22:52:22+00:00",
+      "first_observed_at": "2026-12-29T23:04:20.715543+00:00",
+      "last_observed_at": "2026-12-29T23:04:20.715543+00:00",
+      "age_hours": 24.2,
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 4.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "neon-connect",
-  "updated_at": "2026-12-29T22:04:16.276971+00:00",
+  "updated_at": "2026-12-29T23:04:20.715543+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,10 +12,10 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 10,
+  "eligible_publication_count": 11,
   "total_youtube_publications": 14,
   "missing_observations": 0,
-  "data_completeness": 0.7143,
+  "data_completeness": 0.7857,
   "arms": {
     "en:brain": {
       "n": 2,
@@ -32,31 +32,31 @@
       "older_reward": 84.0
     },
     "en:calm": {
-      "n": 2,
-      "effective_n": 1.95,
-      "expected_reward": 75.458,
-      "uncertainty": 0.7858,
+      "n": 3,
+      "effective_n": 2.8525,
+      "expected_reward": 36.5037,
+      "uncertainty": 0.8185,
       "posterior": {
-        "mu": 4.336742,
-        "kappa": 2.95,
-        "alpha": 2.975,
-        "beta": 3.597341
+        "mu": 3.624441,
+        "kappa": 3.8525,
+        "alpha": 3.42625,
+        "beta": 6.262075
       },
-      "recent_reward": 26.0,
+      "recent_reward": 15.0,
       "older_reward": 325.0
     },
     "en:challenge": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 62.1321,
-      "uncertainty": 0.8208,
+      "expected_reward": 62.5631,
+      "uncertainty": 0.8212,
       "posterior": {
-        "mu": 4.14523,
+        "mu": 4.152033,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.021092
+        "beta": 2.023114
       },
-      "recent_reward": 72.0,
+      "recent_reward": 73.0,
       "older_reward": null
     },
     "ja:brain": {
@@ -76,15 +76,15 @@
     "ja:calm": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 104.1693,
-      "uncertainty": 0.6592,
+      "expected_reward": 103.7887,
+      "uncertainty": 0.6593,
       "posterior": {
-        "mu": 4.655571,
+        "mu": 4.651946,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 2.5315
+        "beta": 2.532739
       },
-      "recent_reward": 93.0,
+      "recent_reward": 92.0,
       "older_reward": 235.0
     },
     "ja:challenge": {

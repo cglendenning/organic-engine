@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T14:01:32.913901+00:00",
+  "updated_at": "2026-12-29T15:00:07.425781+00:00",
   "entries": {
     "yt:0UjPRda-IOI@48h": {
       "observation_key": "yt:0UjPRda-IOI@48h",
@@ -255,9 +255,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T10:44:49+00:00",
       "first_observed_at": "2026-12-29T10:58:09.440274+00:00",
-      "last_observed_at": "2026-12-29T10:58:09.440274+00:00",
-      "age_hours": 24.22,
-      "views": 101,
+      "last_observed_at": "2026-12-29T15:00:07.425781+00:00",
+      "age_hours": 28.26,
+      "views": 92,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -267,10 +267,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 101.0,
+      "reward_proxy": 92.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 0
+      "revisions": 1
     }
   }
 }

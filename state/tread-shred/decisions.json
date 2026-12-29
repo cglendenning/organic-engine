@@ -270,5 +270,38 @@
     "reason": "thompson_sample",
     "video_id": "EvVwfdPDsZE",
     "publication_id": "yt:EvVwfdPDsZE"
+  },
+  {
+    "decision_id": "51b551b7-0113-4cb8-8cab-7286f10393bd",
+    "decided_at": "2026-12-29T04:55:11.954230+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "candidate_arms": [
+      "ad-hating-buyer",
+      "arcade-nostalgia",
+      "commuter-traveler",
+      "hardcore-competitor",
+      "upgrade-grinder",
+      "visual-spectacle"
+    ],
+    "sampled_scores": {
+      "ad-hating-buyer": 3.025389,
+      "arcade-nostalgia": 4.835329,
+      "commuter-traveler": 4.761585,
+      "hardcore-competitor": 3.176651,
+      "upgrade-grinder": 5.152147,
+      "visual-spectacle": 3.580943
+    },
+    "chosen_arm": "upgrade-grinder",
+    "chosen_post_id": "beat-mission-that-wrecked-you-20s",
+    "reason": "thompson_sample",
+    "video_id": "4y70Ehq3yk8",
+    "publication_id": "yt:4y70Ehq3yk8"
   }
 ]

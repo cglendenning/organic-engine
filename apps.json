@@ -605,7 +605,8 @@
         ]
       },
       "store_links": {
-        "android": "https://play.google.com/store/apps/details?id=com.tgts.squeakymovers"
+        "android": "https://play.google.com/store/apps/details?id=com.tgts.squeakymovers",
+        "ios": "https://apps.apple.com/app/id6852663462"
       }
     },
     "cliff-roller": {

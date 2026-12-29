@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "sky-swirl",
-  "updated_at": "2026-12-29T09:27:00.020967+00:00",
+  "updated_at": "2026-12-29T10:27:26.211756+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,23 +12,23 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 6,
+  "eligible_publication_count": 7,
   "total_youtube_publications": 10,
   "missing_observations": 0,
-  "data_completeness": 0.6,
+  "data_completeness": 0.7,
   "arms": {
     "en:arcade-reflex": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 47.0392,
-      "uncertainty": 0.6256,
+      "expected_reward": 47.6351,
+      "uncertainty": 0.6227,
       "posterior": {
-        "mu": 3.872018,
+        "mu": 3.884346,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 2.279909
+        "beta": 2.259392
       },
-      "recent_reward": 26.0,
+      "recent_reward": 27.0,
       "older_reward": 76.0
     },
     "en:quick-break": {
@@ -46,17 +46,17 @@
       "older_reward": 107.0
     },
     "en:space-explorer": {
-      "n": 2,
-      "effective_n": 1.95,
-      "expected_reward": 65.3665,
-      "uncertainty": 0.6993,
+      "n": 3,
+      "effective_n": 2.8525,
+      "expected_reward": 44.3643,
+      "uncertainty": 0.6215,
       "posterior": {
-        "mu": 4.195192,
-        "kappa": 2.95,
-        "alpha": 2.975,
-        "beta": 2.849259
+        "mu": 3.814725,
+        "kappa": 3.8525,
+        "alpha": 3.42625,
+        "beta": 3.610487
       },
-      "recent_reward": 29.0,
+      "recent_reward": 22.0,
       "older_reward": 187.0
     }
   }

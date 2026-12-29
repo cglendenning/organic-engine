@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T09:27:00.020853+00:00",
+  "updated_at": "2026-12-29T10:27:26.211756+00:00",
   "entries": {
     "yt:C6O_7OuSTtA@24h": {
       "observation_key": "yt:C6O_7OuSTtA@24h",
@@ -120,9 +120,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-27T21:37:26+00:00",
       "first_observed_at": "2026-12-28T21:51:44.735494+00:00",
-      "last_observed_at": "2026-12-29T09:27:00.020853+00:00",
-      "age_hours": 35.83,
-      "views": 26,
+      "last_observed_at": "2026-12-29T10:27:26.211756+00:00",
+      "age_hours": 36.83,
+      "views": 27,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -132,10 +132,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 26.0,
+      "reward_proxy": 27.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 5
+      "revisions": 6
     },
     "yt:iiYmU8sB1gw@24h": {
       "observation_key": "yt:iiYmU8sB1gw@24h",
@@ -147,9 +147,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T03:40:44+00:00",
       "first_observed_at": "2026-12-29T04:23:54.681673+00:00",
-      "last_observed_at": "2026-12-29T05:25:02.210822+00:00",
-      "age_hours": 25.74,
-      "views": 29,
+      "last_observed_at": "2026-12-29T10:27:26.211756+00:00",
+      "age_hours": 30.78,
+      "views": 30,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -159,10 +159,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 29.0,
+      "reward_proxy": 30.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 1
+      "revisions": 2
+    },
+    "yt:7RzhxKqZNrs@24h": {
+      "observation_key": "yt:7RzhxKqZNrs@24h",
+      "publication_id": "yt:7RzhxKqZNrs",
+      "video_id": "7RzhxKqZNrs",
+      "post_id": "bot-sky-swirl-11-005",
+      "arm_id": "en:space-explorer",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-28T09:49:48+00:00",
+      "first_observed_at": "2026-12-29T10:27:26.211756+00:00",
+      "last_observed_at": "2026-12-29T10:27:26.211756+00:00",
+      "age_hours": 24.63,
+      "views": 14,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 14.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

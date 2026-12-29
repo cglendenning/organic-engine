@@ -399,6 +399,26 @@
    "release_asset": "bot-cliff-roller-59-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine"
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "never-stops",
+   "description": "Free on Google Play. Search \"Cliff Roller\".\n\nIt will not stop. Push each rooftop into line before it gets there, or it is a long way down.\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.cliffroller\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
+   "tags": [
+    "Cliff Roller",
+    "arcade game",
+    "film noir game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-cliff-roller-63-001",
+   "template_id": "hook-cube-wont-stop",
+   "title": "This little cube will not stop rolling - The Fall Guy #Shorts",
+   "release_asset": "bot-cliff-roller-63-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine"
   }
  ]
 }

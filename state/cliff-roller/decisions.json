@@ -44,5 +44,28 @@
     "reason": "cold_start_underexposed",
     "video_id": "NRyG6wuXl9A",
     "publication_id": "yt:NRyG6wuXl9A"
+  },
+  {
+    "decision_id": "ab53ece8-d1c2-4121-9c76-c2d4d0158949",
+    "decided_at": "2026-12-29T05:54:48.557670+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:film-noir",
+      "en:satisfying-path"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:satisfying-path",
+    "chosen_post_id": "bot-cliff-roller-54-007",
+    "reason": "cold_start_underexposed",
+    "video_id": "UkvGNcWIFwU",
+    "publication_id": "yt:UkvGNcWIFwU"
   }
 ]

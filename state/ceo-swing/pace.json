@@ -89,6 +89,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-29T07:25:54.759829+00:00"
+    },
+    {
+      "video_id": "aDgsUN_Z_oM",
+      "post_id": "bot-ceo-swing-71-008",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-29T13:29:24.407852+00:00"
     }
   ],
   "handled": [],

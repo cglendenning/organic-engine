@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2026-12-29T18:02:32.829955+00:00",
+  "updated_at": "2026-12-29T19:02:20.613973+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -48,43 +48,43 @@
     "en:office-comedy": {
       "n": 5,
       "effective_n": 4.5244,
-      "expected_reward": 667.4518,
+      "expected_reward": 667.2561,
       "uncertainty": 0.569,
       "posterior": {
-        "mu": 6.504964,
+        "mu": 6.504672,
         "kappa": 5.524381,
         "alpha": 4.262191,
-        "beta": 5.835052
+        "beta": 5.834222
       },
-      "recent_reward": 1129.0,
+      "recent_reward": 1128.33,
       "older_reward": 1219.0
     },
     "en:physics-skill": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 182.8376,
-      "uncertainty": 1.0761,
+      "expected_reward": 182.986,
+      "uncertainty": 1.0764,
       "posterior": {
-        "mu": 5.214053,
+        "mu": 5.21486,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 3.473924
+        "beta": 3.475884
       },
-      "recent_reward": 618.0,
+      "recent_reward": 619.0,
       "older_reward": null
     },
     "en:ragdoll-spectacle": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 194.3991,
-      "uncertainty": 0.878,
+      "expected_reward": 194.9318,
+      "uncertainty": 0.8776,
       "posterior": {
-        "mu": 5.275044,
+        "mu": 5.277767,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 4.491132
+        "beta": 4.4875
       },
-      "recent_reward": 123.0,
+      "recent_reward": 124.0,
       "older_reward": 1206.0
     }
   }

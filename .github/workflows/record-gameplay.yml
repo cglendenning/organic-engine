@@ -40,6 +40,7 @@ concurrency:
 env:
   TEST_ONLY: ${{ inputs.test_only && 'true' || 'false' }}
   ATTEMPT: ${{ inputs.attempt || '1' }}
+  RESTOCK: ${{ inputs.restock && 'true' || 'false' }}
 
 jobs:
   plan:
@@ -56,7 +57,6 @@ jobs:
         env:
           INPUT_APP: ${{ inputs.app }}
           INPUT_COUNT: ${{ inputs.count }}
-          RESTOCK: ${{ inputs.restock && 'true' || 'false' }}
         run: |
           python3 -m pip install --quiet pillow
           args=(--plan)
@@ -204,7 +204,7 @@ jobs:
           retry=$(python3 -m engine.bot_status --matrix "$MATRIX" --attempt "$ATTEMPT" --run "$GITHUB_RUN_ID")
           if [ -n "$retry" ]; then
             echo "Retrying: $retry"
-            gh workflow run record-gameplay.yml --ref main -f app="$retry" -f attempt="$((ATTEMPT + 1))"
+            gh workflow run record-gameplay.yml --ref main -f app="$retry" -f restock="$RESTOCK" -f attempt="$((ATTEMPT + 1))"
           fi
       - name: Refresh the iPhone app with the new stock
         if: always()

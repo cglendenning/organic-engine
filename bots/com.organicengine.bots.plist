@@ -8,7 +8,7 @@
     <array>
         <string>/bin/bash</string>
         <string>-c</string>
-        <string>export PATH=/opt/homebrew/bin:$PATH; cd ~/organic-engine &amp;&amp; { git pull --quiet --ff-only || echo "Using the engine as it is"; } &amp;&amp; exec python3 bots/build.py --changed >> ~/Library/Logs/organic-engine-bots.log 2>&amp;1</string>
+        <string>export PATH=/opt/homebrew/bin:$PATH; cd ~/organic-engine &amp;&amp; { git pull --quiet --ff-only || echo "Using the engine as it is"; } &amp;&amp; exec /usr/bin/python3 bots/build.py --changed >> ~/Library/Logs/organic-engine-bots.log 2>&amp;1</string>
     </array>
     <key>StartInterval</key>
     <integer>3600</integer>

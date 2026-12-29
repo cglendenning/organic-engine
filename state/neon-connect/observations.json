@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T09:57:15.980162+00:00",
+  "updated_at": "2026-12-29T10:58:09.440274+00:00",
   "entries": {
     "yt:0UjPRda-IOI@48h": {
       "observation_key": "yt:0UjPRda-IOI@48h",
@@ -241,6 +241,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 26.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:J85-N5S_ih0@24h": {
+      "observation_key": "yt:J85-N5S_ih0@24h",
+      "publication_id": "yt:J85-N5S_ih0",
+      "video_id": "J85-N5S_ih0",
+      "post_id": "ja-calm-01",
+      "arm_id": "ja:calm",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-28T10:44:49+00:00",
+      "first_observed_at": "2026-12-29T10:58:09.440274+00:00",
+      "last_observed_at": "2026-12-29T10:58:09.440274+00:00",
+      "age_hours": 24.22,
+      "views": 101,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 101.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

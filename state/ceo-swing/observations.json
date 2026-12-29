@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:22:20.013133+00:00",
+  "updated_at": "2026-12-29T02:22:54.583073+00:00",
   "entries": {
     "yt:ryXl3aebzF0@24h": {
       "observation_key": "yt:ryXl3aebzF0@24h",
@@ -174,9 +174,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-27T19:09:01+00:00",
       "first_observed_at": "2026-12-28T19:18:52.405388+00:00",
-      "last_observed_at": "2026-12-28T22:53:41.530390+00:00",
-      "age_hours": 27.74,
-      "views": 1129,
+      "last_observed_at": "2026-12-29T02:22:54.583073+00:00",
+      "age_hours": 31.23,
+      "views": 1130,
       "likes": 4,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -186,10 +186,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 1129.0,
+      "reward_proxy": 1130.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 1
+      "revisions": 2
+    },
+    "yt:zceumY-XZ7M@24h": {
+      "observation_key": "yt:zceumY-XZ7M@24h",
+      "publication_id": "yt:zceumY-XZ7M",
+      "video_id": "zceumY-XZ7M",
+      "post_id": "bot-ceo-swing-34-006",
+      "arm_id": "en:ragdoll-spectacle",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-28T01:39:35+00:00",
+      "first_observed_at": "2026-12-29T02:22:54.583073+00:00",
+      "last_observed_at": "2026-12-29T02:22:54.583073+00:00",
+      "age_hours": 24.72,
+      "views": 103,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 103.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

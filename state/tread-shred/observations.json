@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:05:43.491594+00:00",
+  "updated_at": "2026-12-29T23:06:19.831638+00:00",
   "entries": {
     "yt:-H62kA02wEs@48h": {
       "observation_key": "yt:-H62kA02wEs@48h",
@@ -66,9 +66,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-24T20:02:16+00:00",
       "first_observed_at": "2026-12-27T18:21:11.290625+00:00",
-      "last_observed_at": "2026-12-29T12:59:54.165515+00:00",
-      "age_hours": 112.96,
-      "views": 128,
+      "last_observed_at": "2026-12-29T23:06:19.831638+00:00",
+      "age_hours": 123.07,
+      "views": 130,
       "likes": 1,
       "comments": 0,
       "avg_view_duration_s": 18.0,
@@ -78,10 +78,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 128.0,
+      "reward_proxy": 130.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 14
+      "revisions": 15
     },
     "yt:1XSZ8poKnY0@24h": {
       "observation_key": "yt:1XSZ8poKnY0@24h",
@@ -93,9 +93,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-25T18:35:40+00:00",
       "first_observed_at": "2026-12-27T18:21:11.290625+00:00",
-      "last_observed_at": "2026-12-29T07:58:15.136327+00:00",
-      "age_hours": 85.38,
-      "views": 82,
+      "last_observed_at": "2026-12-29T23:06:19.831638+00:00",
+      "age_hours": 100.51,
+      "views": 83,
       "likes": 1,
       "comments": 0,
       "avg_view_duration_s": 19.0,
@@ -105,10 +105,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 82.0,
+      "reward_proxy": 83.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 3
+      "revisions": 4
     },
     "yt:xqd6ktJoPCE@24h": {
       "observation_key": "yt:xqd6ktJoPCE@24h",
@@ -379,6 +379,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 1
+    },
+    "yt:EvVwfdPDsZE@24h": {
+      "observation_key": "yt:EvVwfdPDsZE@24h",
+      "publication_id": "yt:EvVwfdPDsZE",
+      "video_id": "EvVwfdPDsZE",
+      "post_id": "high-score-no-damage-run-15s",
+      "arm_id": "hardcore-competitor",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-28T22:53:21+00:00",
+      "first_observed_at": "2026-12-29T23:06:19.831638+00:00",
+      "last_observed_at": "2026-12-29T23:06:19.831638+00:00",
+      "age_hours": 24.22,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 0.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

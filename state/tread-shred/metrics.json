@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T22:05:43.490725+00:00",
+  "updated_at": "2026-12-29T23:06:19.830821+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -9,10 +9,10 @@
       "persona": "ad-hating-buyer",
       "language": null,
       "published_at": "2026-12-24T20:02:16Z",
-      "views": 128,
+      "views": 130,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.007812,
+      "engagement_rate": 0.007692,
       "avg_view_duration_s": 18.0,
       "avg_view_pct": 114.82,
       "subscribers_gained": 0,
@@ -26,10 +26,10 @@
       "persona": "upgrade-grinder",
       "language": null,
       "published_at": "2026-12-25T18:35:40Z",
-      "views": 82,
+      "views": 83,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.012195,
+      "engagement_rate": 0.012048,
       "avg_view_duration_s": 19.0,
       "avg_view_pct": 63.8,
       "subscribers_gained": 0,
@@ -281,7 +281,7 @@
       "persona": "commuter-traveler",
       "language": null,
       "published_at": "2026-12-29T17:04:43Z",
-      "views": 23,
+      "views": 21,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -295,14 +295,14 @@
     }
   },
   "post_scores": {
-    "no-ads-offline-tank-combat-15s": 229.64,
-    "60fps-power-fantasy-30s": 85.6743,
+    "no-ads-offline-tank-combat-15s": 232.9206,
+    "60fps-power-fantasy-30s": 86.5857,
     "real-gameplay-no-fake-ads-15s": 16.1657,
     "flight-mode-arcade-tank-30s": 167.7426
   },
   "persona_scores": {
-    "ad-hating-buyer": 122.9029,
-    "upgrade-grinder": 85.6743,
+    "ad-hating-buyer": 124.5431,
+    "upgrade-grinder": 86.5857,
     "commuter-traveler": 167.7426
   }
 }

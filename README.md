@@ -82,6 +82,8 @@ The bot is a separate recording build of the game, never shipped to players. It 
 
 A bot that cannot play the new version is not published: posting goes on with the clips there are, and the iPhone app says the bot needs a fix. The file to fix is the game's bot in `bots/unity/`.
 
+For a game with several characters, `bot.characters` shares the clips evenly between them. `bot.opening_share` is the share of clips that open on their character, with captions from the hooks marked `"opening": "<character>"`. Skyline CEO uses both, and every one of its clips ends on the CEO's pose for the level.
+
 Set up the hourly run once per Mac; it logs to `~/Library/Logs/organic-engine-bots.log`:
 
 ```bash

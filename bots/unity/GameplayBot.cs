@@ -24,6 +24,9 @@ public abstract class GameplayBot : MonoBehaviour
     /// <summary>Which clip of this recording is being filmed, from 0.</summary>
     protected int ClipIndex { get; private set; }
 
+    /// <summary>Seconds of the current clip already on film.</summary>
+    protected float SecondsFilmed => (float)framesFilmed / FramesPerSecond;
+
     private int width;
     private int height;
     private int framesWanted;
@@ -42,6 +45,11 @@ public abstract class GameplayBot : MonoBehaviour
 
     /// <summary>Short name of what is being played, such as "Mission 12". Shown in the video title.</summary>
     protected abstract string Label { get; }
+
+    /// <summary>Draws over the filmed picture, in pixels from its top left. For screens the camera does not see.</summary>
+    protected virtual void DrawOver(Rect picture)
+    {
+    }
 
     public static bool Requested => Argument("-botOutput", null) != null;
 
@@ -162,6 +170,10 @@ public abstract class GameplayBot : MonoBehaviour
             return;
         view.Render();
         RenderTexture.active = target;
+        GL.PushMatrix();
+        GL.LoadPixelMatrix(0f, width, height, 0f);
+        DrawOver(new Rect(0f, 0f, width, height));
+        GL.PopMatrix();
         pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
         RenderTexture.active = null;
         var frame = pixels.GetRawTextureData();

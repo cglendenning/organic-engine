@@ -314,6 +314,7 @@
           "man",
           "woman"
         ],
+        "opening_share": 0.67,
         "sparse_paths": [
           "unity/Assets/Legacy/Fonts/",
           "unity/Assets/Resources/LegacyAudio/skyline_ceo_theme.wav"

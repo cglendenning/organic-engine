@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T01:54:11.526234+00:00",
+  "updated_at": "2026-12-29T02:54:13.638663+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -9,10 +9,10 @@
       "persona": "ad-hating-buyer",
       "language": null,
       "published_at": "2026-12-24T20:02:16Z",
-      "views": 123,
+      "views": 124,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.00813,
+      "engagement_rate": 0.008065,
       "avg_view_duration_s": 18.0,
       "avg_view_pct": 114.82,
       "subscribers_gained": 0,
@@ -196,7 +196,7 @@
       "persona": "upgrade-grinder",
       "language": null,
       "published_at": "2026-12-28T10:45:54Z",
-      "views": 29,
+      "views": 30,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -244,9 +244,9 @@
     }
   },
   "post_scores": {
-    "no-ads-offline-tank-combat-15s": 221.4386
+    "no-ads-offline-tank-combat-15s": 223.0789
   },
   "persona_scores": {
-    "ad-hating-buyer": 221.4386
+    "ad-hating-buyer": 223.0789
   }
 }

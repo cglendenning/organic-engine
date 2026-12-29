@@ -130,5 +130,17 @@
     "url": "https://youtube.com/shorts/AnANGRiQtKo",
     "video_id": "AnANGRiQtKo",
     "published_at": "2026-12-29T01:22:20.013133+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-34-010",
+    "persona": "physics-skill",
+    "hook_angle": "perfect-release-timing",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/GdIvXcAG7II",
+    "video_id": "GdIvXcAG7II",
+    "published_at": "2026-12-29T07:25:54.759829+00:00"
   }
 ]

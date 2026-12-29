@@ -287,5 +287,32 @@
     "reason": "thompson_sample",
     "video_id": "AnANGRiQtKo",
     "publication_id": "yt:AnANGRiQtKo"
+  },
+  {
+    "decision_id": "41227d06-491e-4b8e-a8a2-de08c711d1a6",
+    "decided_at": "2026-12-29T07:25:54.759829+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:commuter-arcade",
+      "en:office-comedy",
+      "en:physics-skill"
+    ],
+    "sampled_scores": {
+      "en:commuter-arcade": 5.148863,
+      "en:office-comedy": 5.117227,
+      "en:physics-skill": 5.33613
+    },
+    "chosen_arm": "en:physics-skill",
+    "chosen_post_id": "bot-ceo-swing-34-010",
+    "reason": "thompson_sample",
+    "video_id": "GdIvXcAG7II",
+    "publication_id": "yt:GdIvXcAG7II"
   }
 ]

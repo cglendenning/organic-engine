@@ -82,6 +82,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-29T01:22:20.013133+00:00"
+    },
+    {
+      "video_id": "GdIvXcAG7II",
+      "post_id": "bot-ceo-swing-34-010",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-29T07:25:54.759829+00:00"
     }
   ],
   "handled": [],

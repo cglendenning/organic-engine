@@ -815,6 +815,27 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "b50962d1619740b4fa471f290270f26125391cea"
+  },
+  {
+   "language": "en",
+   "persona": "satisfying-path",
+   "hook_angle": "last-moment",
+   "description": "Free on Google Play. Search \"Cliff Roller\".\n\nLeave it late and the building still slides home right under the cube.\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.cliffroller\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
+   "tags": [
+    "Cliff Roller",
+    "arcade game",
+    "film noir game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-cliff-roller-79-001",
+   "template_id": "hook-wait-for-it",
+   "title": "The last second fix gets me every time - The Fall Guy #Shorts",
+   "release_asset": "bot-cliff-roller-79-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "b50962d1619740b4fa471f290270f26125391cea"
   }
  ],
  "build": "b50962d1619740b4fa471f290270f26125391cea"

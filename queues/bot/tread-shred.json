@@ -898,6 +898,27 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+  },
+  {
+   "persona": "ad-hating-buyer",
+   "hook_angle": "instant-retry-zero-ad-interruption",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nDie in most mobile games and you're forced to watch a 30-second ad. In Tread Shred there are ZERO ads — tap retry and you're back in the fight in 1 second.\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #NoAds #MobileGameRant #OfflineGames #TankGame #Shorts",
+   "tags": [
+    "TreadShred",
+    "no ads mobile games",
+    "games without ads iOS",
+    "games without ads Android",
+    "offline tank game",
+    "Shorts"
+   ],
+   "end_subtitle": "ZERO ADS. EVER.",
+   "id": "bot-tread-shred-78-001",
+   "template_id": "no-ads-after-death-15s",
+   "title": "Why Do Mobile Games Show a 30s Ad Every Time You Die? Not Here. - Mission 29 #Shorts",
+   "release_asset": "bot-tread-shred-78-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
   }
  ],
  "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"

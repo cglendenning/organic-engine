@@ -142,5 +142,17 @@
     "url": "https://youtube.com/shorts/91yBdG0KWAw",
     "video_id": "91yBdG0KWAw",
     "published_at": "2026-12-29T16:30:31.132082+00:00"
+  },
+  {
+    "post_id": "bot-sky-swirl-76-008",
+    "persona": "quick-break",
+    "hook_angle": "beat-your-best",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/zgXqg7ug6rw",
+    "video_id": "zgXqg7ug6rw",
+    "published_at": "2026-12-29T22:34:04.603312+00:00"
   }
 ]

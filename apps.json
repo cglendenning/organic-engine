@@ -720,7 +720,8 @@
         "category_id": "20",
         "made_for_kids": false,
         "default_language": "en",
-        "id_tag_prefix": "organic-id:"
+        "id_tag_prefix": "organic-id:",
+        "linked_handle": "ballplunge"
       },
       "store_links": {
         "ios": "https://apps.apple.com/app/id1394927217",

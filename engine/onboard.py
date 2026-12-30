@@ -189,20 +189,22 @@ class ConnectPage:
 
     def steps(self, problem=None):
         name = html.escape(self.name)
-        handle = f"<li>Handle: <code>{self.handle}</code></li>" if self.handle else ""
+        handle = f" and the handle <code>{self.handle}</code>, or a similar one if it is taken" if self.handle else ""
         sign_in = html.escape(youtube_consent_url(self.client["client_id"], self.redirect_uri, state=self.state))
         warning = f"<p class='problem'>{html.escape(problem)}</p>" if problem else ""
         create = f"<h2>1. Create its YouTube channel</h2><p>Done. The {name} channel exists.</p>"
         if not self.channel_exists():
-            create = f"""<h2>1. Create its YouTube channel</h2>
-<p>Use the Google account that owns your other game channels. Press <b>Create a channel</b> there and enter:</p>
-<ul><li>Name: <code>{name}</code></li>{handle}</ul>
-<p><a class="button" target="_blank" href="https://www.youtube.com/channel_switcher">1. Create the channel</a></p>
+            create = f"""<h2>1. Create the channel</h2>
+<p>The button opens the list of your channels. YouTube has no link that goes straight to a new one. On that list:</p>
+<ol><li>Press <b>Create a channel</b>, just above your first channel.</li>
+<li>Enter the name <code>{name}</code>{handle}.</li>
+<li>Press the button that creates it, then come back to this tab.</li></ol>
+<p><a class="button" target="_blank" href="https://www.youtube.com/channel_switcher">1. Open my list of channels</a></p>
 <p>If YouTube's page stays blank or keeps spinning, do not create it again: it often worked anyway.
 Come back here and look at this step, or reload YouTube's page to see your channels.</p>"""
         return self.wrap(f"""{REFRESH_ON_RETURN}<h1>Connect {name}</h1>{warning}{create}
 <h2>2. Allow posting to it</h2>
-<p>Choose the same Google account, then <b>{name}</b> in the list of channels, and allow everything it asks for.
+<p>Only once the channel exists: it cannot be chosen before that. Choose the same Google account, then <b>{name}</b> in the list of channels, and allow everything it asks for.
 If Google says the app is not verified, press <b>Advanced</b>, then the link that goes on. It is your own tool,
 and Google may call it Sky Swirl Organic.</p>
 <p><a class="button" href="{sign_in}">2. Allow posting</a></p>""")

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:39:31.552407+00:00",
+  "updated_at": "2026-12-30T05:38:03.509355+00:00",
   "entries": {
     "yt:-H62kA02wEs@48h": {
       "observation_key": "yt:-H62kA02wEs@48h",
@@ -403,6 +403,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 0.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:4y70Ehq3yk8@24h": {
+      "observation_key": "yt:4y70Ehq3yk8@24h",
+      "publication_id": "yt:4y70Ehq3yk8",
+      "video_id": "4y70Ehq3yk8",
+      "post_id": "beat-mission-that-wrecked-you-20s",
+      "arm_id": "upgrade-grinder",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-29T04:56:12+00:00",
+      "first_observed_at": "2026-12-30T05:38:03.509355+00:00",
+      "last_observed_at": "2026-12-30T05:38:03.509355+00:00",
+      "age_hours": 24.7,
+      "views": 33,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 33.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

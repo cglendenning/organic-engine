@@ -282,7 +282,7 @@
       },
       "brand": {
         "title": "SKYLINE CEO",
-        "cta": "FREE ON IOS & ANDROID",
+        "cta": "{free_on}",
         "search_cta": "TAP CHANNEL FOR DOWNLOAD LINKS",
         "default_badge": "PLAY FREE NOW",
         "bg": "#0B132B",
@@ -418,7 +418,7 @@
       },
       "brand": {
         "title": "SKY SWIRL",
-        "cta": "FREE ON IOS & ANDROID",
+        "cta": "{free_on}",
         "search_cta": "TAP CHANNEL FOR DOWNLOAD LINK",
         "default_badge": "PLAY FREE NOW",
         "bg": "#05070F",
@@ -630,7 +630,7 @@
       },
       "brand": {
         "title": "CLIFF ROLLER",
-        "cta": "FREE ON GOOGLE PLAY",
+        "cta": "{free_on}",
         "search_cta": "TAP CHANNEL FOR DOWNLOAD LINK",
         "default_badge": "PLAY FREE NOW",
         "bg": "#080A10",

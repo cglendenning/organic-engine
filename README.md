@@ -29,6 +29,7 @@ cglendenning/organic-engine/
 │   ├── render.py                # Pillow RGBA overlays + ffmpeg 1080x1920 vertical renderer
 │   ├── analytics.py             # Settled scoring, history reconciliation, language-aware selection
 │   ├── onboard.py               # One command that sets up a new game
+│   ├── stores.py                # What both stores sell, and whether a clip is true of it
 │   ├── publish.py               # CLI entrypoint, OAuth helper, resilient multi-platform publisher
 │   └── dashboard.py             # Live monitoring web app (auto-loads apps.json & state/)
 └── .github/workflows/
@@ -76,9 +77,9 @@ The channel's owner does two things, both on one page the command opens: create 
 
 The bot is a separate recording build of the game, never shipped to players. It keeps up with the games by itself:
 
-1. Every hour a Mac with Unity runs `python3 bots/build.py --changed`. It compares each game's `main` in `~/games/<slug>` with the version its bot plays.
-2. A game that changed, and has been left alone for an hour, gets a new bot. The bot must film and finish one clip before it is published to the game repo's `gameplay-bot` release.
-3. The workflow then records a full stock of clips. Each clip carries the game version it shows. When the new clips are queued, waiting clips of any other version are never posted, and their videos are deleted a day later.
+1. Every hour a Mac with Unity runs `python3 bots/build.py --changed`. It looks up the version the stores sell in the game's history on `main` and compares it with the version its bot plays. Work that is not in a store yet is left alone. A game's folder in `~/games` is found by its GitHub address, so it can have any name.
+2. A game whose stores sell another version gets a new bot. The bot must film and finish one clip before it is published to the game repo's `gameplay-bot` release.
+3. The workflow then records a full stock of clips. Each clip carries the game version it shows and the stores that had the game. When the new clips are queued, waiting clips of any other version are never posted, and their videos are deleted a day later.
 
 A bot that cannot play the new version is not published: posting goes on with the clips there are, and the iPhone app says the bot needs a fix. The file to fix is the game's bot in `bots/unity/`.
 
@@ -98,6 +99,15 @@ python3 bots/build.py --app <slug> --checkout <game checkout> --work <new empty 
 ```
 
 `ORGANIC_APPS_TOKEN` needs read access to the game's repo. To record a switched-off app before launch, run the workflow with its slug.
+
+### Clips Match the Stores
+
+Before every round of posting, about every half hour, `engine/stores.py` reads the public pages of both stores and saves what they sell in `state/stores.json`. A clip is only posted when it is true of the stores:
+
+- It shows a version players can get. A clip of a version that is not out yet waits. A clip of the version before goes on being posted until its replacements are recorded.
+- It names only stores that have the game. Captions say `{free_on}`, which becomes "FREE ON IOS & ANDROID" or the one store that has it. When a store gains or loses a game, its clips are recorded again without anyone asking.
+
+A store that does not answer keeps what it last said.
 
 ## Market Report
 

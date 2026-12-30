@@ -1295,7 +1295,12 @@
    "release_asset": "bot-sky-swirl-99-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1316,7 +1321,12 @@
    "release_asset": "bot-sky-swirl-99-002.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1337,7 +1347,12 @@
    "release_asset": "bot-sky-swirl-99-003.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1358,7 +1373,12 @@
    "release_asset": "bot-sky-swirl-99-004.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1379,7 +1399,12 @@
    "release_asset": "bot-sky-swirl-99-005.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1400,7 +1425,12 @@
    "release_asset": "bot-sky-swirl-99-006.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1421,7 +1451,12 @@
    "release_asset": "bot-sky-swirl-99-007.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1442,7 +1477,12 @@
    "release_asset": "bot-sky-swirl-99-008.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1463,7 +1503,12 @@
    "release_asset": "bot-sky-swirl-99-009.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1484,7 +1529,12 @@
    "release_asset": "bot-sky-swirl-99-010.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1505,7 +1555,12 @@
    "release_asset": "bot-sky-swirl-99-011.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1526,7 +1581,12 @@
    "release_asset": "bot-sky-swirl-99-012.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1547,7 +1607,12 @@
    "release_asset": "bot-sky-swirl-99-013.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1568,7 +1633,12 @@
    "release_asset": "bot-sky-swirl-99-014.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1589,7 +1659,12 @@
    "release_asset": "bot-sky-swirl-99-015.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1610,7 +1685,12 @@
    "release_asset": "bot-sky-swirl-99-016.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1631,7 +1711,12 @@
    "release_asset": "bot-sky-swirl-99-017.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "language": "en",
@@ -1652,8 +1737,18 @@
    "release_asset": "bot-sky-swirl-99-018.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
   }
  ],
- "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea"
+ "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+ "version": "3.1.2",
+ "stores": [
+  "android",
+  "ios"
+ ]
 }

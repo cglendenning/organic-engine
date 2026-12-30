@@ -1,8 +1,8 @@
 """Build a game's recording player and publish it for the Record Gameplay workflow.
 
 Works on a disposable copy of the game, so the game's own checkout is never touched.
-With --changed it finds every game updated since its bot was built, rebuilds and tries the bot, publishes it and has
-the waiting clips replaced. bots/com.organicengine.bots.plist runs that every hour.
+With --changed it finds every game whose stores sell a newer version than its bot plays, rebuilds and tries the bot,
+publishes it and has the waiting clips replaced. bots/com.organicengine.bots.plist runs that every hour.
 """
 
 import argparse
@@ -22,18 +22,21 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from engine import bot_status, gameplay
+from engine import bot_status, gameplay, stores
 from engine.config import load_json
 from engine.gameplay import PLAYER_ASSET, PLAYER_RELEASE
+from engine.recordings import ENGINE_REPO, recording_now
 from engine.registry import list_registered_apps, load_registry
 
-ENGINE_REPO = "cglendenning/organic-engine"
 EDITORS = Path.home() / "Unity" / "Hub" / "Editor"
 FAILED_BUILDS = Path.home() / ".cache" / "organic-engine" / "failed-bots.json"
 # An evening of updates should lead to one new bot, not one for each update.
 SETTLE_SECONDS = 3600
+VERSION_NOTE = "version.txt"
 FREE_BYTES_NEEDED = 15 * 10**9
 MAX_TRIES = 3
+# Where a game keeps its version number, unless it says otherwise.
+VERSION = ("ProjectSettings/ProjectSettings.asset", r"bundleVersion: ([\d.]+)")
 GAMES = {
     "tread-shred": {
         "project": ".",
@@ -42,6 +45,7 @@ GAMES = {
         "scripts": "Assets/Script",
         "scenes": ["Assets/Scence/Start.unity"] + [f"Assets/Scence/Lv{n}.unity" for n in range(1, 41)],
         "defines": ["TREADSHRED_STORE_CAPTURE"],
+        "version": ("Assets/Editor/TankBuildAutomation.cs", r'ReleaseVersion = "([\d.]+)"'),
     },
     "ceo-swing": {
         "project": "unity",
@@ -90,11 +94,11 @@ def run(*cmd, **kwargs):
     return subprocess.run([str(part) for part in cmd], check=True, **kwargs)
 
 
-def copy_game(checkout, project, branch, work):
-    """Clone the released branch and borrow the import cache through a copy-on-write copy."""
+def copy_game(checkout, project, branch, work, commit=None):
+    """Clone `commit`, or the end of the branch, and borrow the import cache through a copy-on-write copy."""
     run("git", "-C", checkout, "fetch", "--quiet", "origin", branch)
     run("git", "clone", "--quiet", "--shared", "--no-checkout", checkout, work)
-    commit = subprocess.check_output(["git", "-C", str(checkout), "rev-parse", f"origin/{branch}"], text=True).strip()
+    commit = commit or subprocess.check_output(["git", "-C", str(checkout), "rev-parse", f"origin/{branch}"], text=True).strip()
     run("git", "-C", work, "checkout", "--quiet", "--detach", commit)
     run("cp", "-Rc", checkout / project / "Library", work / project / "Library")
     (work / project / "Library" / "EditorInstance.json").unlink(missing_ok=True)
@@ -148,9 +152,9 @@ def enabled_scenes(project):
     return scenes
 
 
-def build(slug, checkout, work):
+def build(slug, checkout, work, commit=None):
     game = GAMES[slug]
-    commit = copy_game(checkout, game["project"], game.get("branch", "main"), work)
+    commit = copy_game(checkout, game["project"], game.get("branch", "main"), work, commit)
     project = work / game["project"]
     scripts = project / game["scripts"]
     if slug == "neon-connect":
@@ -184,6 +188,7 @@ def build(slug, checkout, work):
     if result.returncode or not app.is_dir():
         errors = [ln for ln in log.read_text(errors="replace").splitlines() if "error" in ln.lower()]
         raise SystemExit(f"{slug} build failed (exit {result.returncode}). See {log}\n" + "\n".join(errors[:15]))
+    (app.parent / VERSION_NOTE).write_text(version_at(checkout, game, commit) or "", encoding="utf-8")
     return app, commit
 
 
@@ -196,7 +201,13 @@ def publish(repo, app, commit):
             "--notes", "Recording build used by the organic engine. Not for players.")
     run("gh", "release", "upload", PLAYER_RELEASE, archive, "--repo", repo, "--clobber")
     run("gh", "release", "edit", PLAYER_RELEASE, "--repo", repo, "--notes",
-        f"Recording build used by the organic engine. Not for players. Built from {commit}.")
+        f"Recording build used by the organic engine. Not for players. Built from {commit}.{version_note(app)}")
+
+
+def version_note(app):
+    """The recording workflow reads the version from here and marks every clip with it."""
+    version = (app.parent / VERSION_NOTE).read_text(encoding="utf-8")
+    return f" Version {version}" if version else ""
 
 
 def git(checkout, *args):
@@ -209,11 +220,36 @@ def game_paths(game):
     return [*folders, ":(exclude,glob)**/Tests/**", ":(exclude,glob)**/Editor/**"]
 
 
-def update_since(checkout, game, built):
-    """(commit, seconds since the last change) when the game changed after `built`, else None."""
+def version_at(checkout, game, commit):
+    """The game's version number in one commit, or None when it does not say."""
+    path, pattern = game.get("version", VERSION)
+    shown = subprocess.run(["git", "-C", str(checkout), "show", f"{commit}:{Path(game['project']) / path}"], capture_output=True)
+    found = re.search(pattern, shown.stdout.decode("utf-8", "replace"))
+    return found.group(1) if found else None
+
+
+def commit_on_sale(checkout, game, live):
+    """The last commit of the version the stores sell. Later work, even under the same number, is not in the stores yet."""
+    version = stores.version_on_sale(live)
+    until = stores.released_by(live, version)
+    limit = [f"--before={until}"] if until else []
+    commits = git(checkout, "log", "--format=%H", *limit, f"origin/{game.get('branch', 'main')}").split()
+    return next((commit for commit in commits if version_at(checkout, game, commit) == version), None)
+
+
+def update_since(checkout, game, built, live=None):
+    """(commit, seconds since the last change) when players have another game than `built`, else None.
+
+    `live` is what the stores sell. While that is not known, the end of the branch counts as the game players have.
+    """
     branch = game.get("branch", "main")
     git(checkout, "fetch", "--quiet", "origin", branch)
     commit = git(checkout, "rev-parse", f"origin/{branch}")
+    if stores.version_on_sale(live):
+        commit = commit_on_sale(checkout, game, live)
+        if not commit:
+            print(f"version {stores.version_on_sale(live)} is in the stores but not on {branch} yet: {checkout}")
+            return None
     if built and not git(checkout, "diff", "--name-only", built, commit, "--", *game_paths(game)):
         return None
     changed_at = int(git(checkout, "log", "-1", "--format=%ct", commit, "--", *game_paths(game)))
@@ -228,6 +264,15 @@ def built_from(repo):
     ).stdout
     found = re.search(r"[0-9a-f]{40}", notes)
     return found.group() if found else None
+
+
+def find_checkout(games, slug, repo):
+    """The game's folder, whatever it is called. Its address on GitHub is what tells."""
+    for folder in sorted(Path(games).glob("*/.git")):
+        address = subprocess.run(["git", "-C", str(folder.parent), "remote", "get-url", "origin"], capture_output=True, text=True)
+        if re.search(rf"[:/]{re.escape(repo)}(\.git)?$", address.stdout.strip()):
+            return folder.parent
+    return Path(games) / slug
 
 
 def in_use(checkout):
@@ -254,20 +299,10 @@ def queue_build(slug):
     return json.loads(text).get("build")
 
 
-def recording_now():
-    """True while GitHub is recording clips. Another request would record them twice."""
-    runs = subprocess.run(
-        ["gh", "run", "list", "--workflow", "record-gameplay.yml", "--repo", ENGINE_REPO, "--limit", "5",
-         "--json", "status", "--jq", ".[].status"],
-        check=True, capture_output=True, text=True,
-    ).stdout.split()
-    return any(status != "completed" for status in runs)
-
-
-def refresh(registry, slug, repo, checkout, failed, settle=SETTLE_SECONDS):
+def refresh(registry, slug, repo, checkout, failed, settle=SETTLE_SECONDS, live=None):
     """Bring one bot up to date. Returns the version its clips should show, or None while that is not decided."""
     built = built_from(repo)
-    update = update_since(checkout, GAMES[slug], built)
+    update = update_since(checkout, GAMES[slug], built, live)
     if not update:
         return built
     commit, age = update
@@ -285,7 +320,7 @@ def refresh(registry, slug, repo, checkout, failed, settle=SETTLE_SECONDS):
     with tempfile.TemporaryDirectory(prefix=f"organic-engine-{slug}-") as folder:
         work = Path(folder).resolve() / "game"
         try:
-            app, commit = build(slug, checkout, work)
+            app, commit = build(slug, checkout, work, commit)
             try_out(registry, slug, app, work)
         except (Exception, SystemExit):
             failed[slug] = {commit: tries + 1}
@@ -300,11 +335,13 @@ def refresh_changed(registry, games, settle=SETTLE_SECONDS):
     """Update every bot whose game changed and have outdated clips replaced. Returns the games that need a fix."""
     failed = load_json(FAILED_BUILDS, {})
     outdated, broken = [], {}
+    on_sale = stores.load(Path(registry).resolve().parent)
     for slug, cfg in list_registered_apps(registry):
         if slug not in GAMES:
             continue
         try:
-            version = refresh(registry, slug, cfg["bot"]["repo"], games / slug, failed, settle)
+            repo = cfg["bot"]["repo"]
+            version = refresh(registry, slug, repo, find_checkout(games, slug, repo), failed, settle, on_sale.get(slug))
             if version and queue_build(slug) != version:
                 outdated.append(slug)
         except (Exception, SystemExit) as error:

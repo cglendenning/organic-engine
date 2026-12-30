@@ -5,8 +5,10 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from engine import stores
 from engine.config import lint_pack, load_json
 from engine.pace import normalize_pace_state, posts_owed, resolve_pace_config
+from engine.store import name_stores
 from engine.youtube import parse_iso_timestamp
 
 DEFAULT_REGISTRY_FILE = "apps.json"
@@ -133,6 +135,12 @@ def without_outdated(posts, history, build):
     return [p for p in posts if p.get("build") == build or p.get("id") in posted]
 
 
+def true_of_stores(posts, history, live):
+    """Drop unposted clips that show a version nobody can get yet, or name a store without the game."""
+    posted = {e.get("post_id") for e in history if isinstance(e, dict)}
+    return [p for p in posts if p.get("id") in posted or not stores.misfit(p, live)]
+
+
 def load_registered_pack(
     registry_path,
     slug,
@@ -141,10 +149,12 @@ def load_registered_pack(
     runner=subprocess.run,
     include_bot_posts=False,
     keep_outdated=False,
+    check_stores=True,
 ):
     """Load one app. `include_bot_posts` adds the clips its gameplay bot has recorded to the queue.
 
     Unposted clips that show an older version of the game are left out, unless `keep_outdated` is set.
+    So are clips that are not true of the stores, unless `check_stores` is off.
     """
     reg = load_registry(registry_path)
     if slug not in reg["apps"]:
@@ -159,6 +169,12 @@ def load_registered_pack(
     if merged_fleet:
         app_cfg["fleet"] = merged_fleet
 
+    live = stores.load(reg["dir"]).get(slug)
+    if app_cfg.get("store_links"):
+        app_cfg["store_links"] = stores.open_links(app_cfg["store_links"], live)
+    if app_cfg.get("brand"):
+        app_cfg["brand"] = name_stores(app_cfg["brand"], app_cfg.get("store_links"))
+
     state_rel = app_cfg.get("state_dir") or f"state/{slug}"
     state_dir = Path(state_rel)
     if not state_dir.is_absolute():
@@ -172,7 +188,10 @@ def load_registered_pack(
         bot_queue = load_json(bot_queue_path(reg["dir"], slug), {"posts": []})
         posts = list(queue_data.get("posts") or []) + bot_queue["posts"]
         if not keep_outdated:
-            posts = without_outdated(posts, load_json(state_dir / "history.json", []), bot_queue.get("build"))
+            history = load_json(state_dir / "history.json", [])
+            posts = without_outdated(posts, history, bot_queue.get("build"))
+            if check_stores:
+                posts = true_of_stores(posts, history, live)
         queue_data = dict(queue_data, posts=posts)
 
     paths = {
@@ -187,6 +206,7 @@ def load_registered_pack(
         "decisions": state_dir / "decisions.json",
     }
     return {
+        "store_report": stores.report(load_json(bot_queue_path(reg["dir"], slug), {}), live),
         "root": media_root,
         "marketing_dir": state_dir,
         "state_dir": state_dir,

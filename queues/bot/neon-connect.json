@@ -73,7 +73,12 @@
    "release_asset": "bot-neon-connect-67-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-002",
@@ -130,7 +135,12 @@
    "release_asset": "bot-neon-connect-67-004.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-005",
@@ -149,7 +159,12 @@
    "release_asset": "bot-neon-connect-67-005.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-006",
@@ -168,7 +183,12 @@
    "release_asset": "bot-neon-connect-67-006.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-007",
@@ -187,7 +207,12 @@
    "release_asset": "bot-neon-connect-67-007.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-008",
@@ -206,7 +231,12 @@
    "release_asset": "bot-neon-connect-67-008.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-009",
@@ -225,7 +255,12 @@
    "release_asset": "bot-neon-connect-67-009.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-010",
@@ -244,7 +279,12 @@
    "release_asset": "bot-neon-connect-67-010.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-011",
@@ -263,7 +303,12 @@
    "release_asset": "bot-neon-connect-67-011.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-012",
@@ -301,7 +346,12 @@
    "release_asset": "bot-neon-connect-67-013.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-014",
@@ -320,7 +370,12 @@
    "release_asset": "bot-neon-connect-67-014.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-015",
@@ -339,7 +394,12 @@
    "release_asset": "bot-neon-connect-67-015.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-016",
@@ -358,7 +418,12 @@
    "release_asset": "bot-neon-connect-67-016.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-017",
@@ -377,7 +442,12 @@
    "release_asset": "bot-neon-connect-67-017.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-67-018",
@@ -396,7 +466,12 @@
    "release_asset": "bot-neon-connect-67-018.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-78-001",
@@ -415,7 +490,12 @@
    "release_asset": "bot-neon-connect-78-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-97-001",
@@ -434,7 +514,12 @@
    "release_asset": "bot-neon-connect-97-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "id": "bot-neon-connect-101-001",
@@ -453,8 +538,18 @@
    "release_asset": "bot-neon-connect-101-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+   "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+   "version": "2.1.9",
+   "stores": [
+    "android",
+    "ios"
+   ]
   }
  ],
- "build": "bb233d4274ed3b4b33e21f72d35a213152606292"
+ "build": "bb233d4274ed3b4b33e21f72d35a213152606292",
+ "version": "2.1.9",
+ "stores": [
+  "android",
+  "ios"
+ ]
 }

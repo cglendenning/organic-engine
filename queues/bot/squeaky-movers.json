@@ -193,7 +193,8 @@
    "release_asset": "bot-squeaky-movers-75-005.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "9ddde65b076a70ef18f728271804493ca72b754f"
+   "build": "9ddde65b076a70ef18f728271804493ca72b754f",
+   "video_deleted": true
   },
   {
    "id": "bot-squeaky-movers-75-006",
@@ -558,6 +559,30 @@
    "title": "Which color would you pick next? - Level 140 #Shorts",
    "description": "Send the right team, or a door gets stuck. Which color would you send?\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #puzzle #choose #Shorts",
    "release_asset": "bot-squeaky-movers-124-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "9ddde65b076a70ef18f728271804493ca72b754f",
+   "version": "1.0.1",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "id": "bot-squeaky-movers-130-001",
+   "level": 102,
+   "language": "en",
+   "persona": "satisfying",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "Tiny movers, big mess - Level 102 #Shorts",
+   "description": "Every mouse carries one block. It adds up.\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #satisfying #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-130-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "9ddde65b076a70ef18f728271804493ca72b754f",

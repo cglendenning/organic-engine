@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T16:15:13.184061+00:00",
+  "updated_at": "2026-12-30T16:53:52.907973+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -281,7 +281,7 @@
       "persona": "brain",
       "language": "ja",
       "published_at": "2026-12-30T11:11:49Z",
-      "views": 0,
+      "views": 102,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -295,9 +295,10 @@
     }
   },
   "post_scores": {
-    "en-brain-01": 93.276
+    "en-brain-01": 93.276,
+    "ja-brain-01": 133.425
   },
   "persona_scores": {
-    "brain": 93.276
+    "brain": 113.3505
   }
 }

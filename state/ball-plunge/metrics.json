@@ -1,9 +1,27 @@
 {
-  "updated_at": "2026-12-30T16:06:51.635936+00:00",
+  "updated_at": "2026-12-30T16:52:10.576260+00:00",
   "settling_days": 4,
   "retention_available": false,
   "installs_total": null,
-  "videos": {},
+  "videos": {
+    "L0Yq5CCLYMk": {
+      "post_id": "bot-ball-plunge-111-005",
+      "persona": "dancing-grandpa",
+      "language": "en",
+      "published_at": "2026-12-30T16:07:23Z",
+      "views": 236,
+      "likes": 0,
+      "comments": 0,
+      "engagement_rate": 0.0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "privacy_status": "public",
+      "upload_status": "processed"
+    }
+  },
   "post_scores": {},
   "persona_scores": {}
 }

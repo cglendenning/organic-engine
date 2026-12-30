@@ -87,6 +87,14 @@ GAMES = {
         "scenes": None,
         "defines": [],
     },
+    "mandala-rings": {
+        "project": ".",
+        "editor": "6000.3.27f2",
+        "bot": "MandalaRingsBot.cs",
+        "scripts": "Assets/Game",
+        "scenes": None,
+        "defines": [],
+    },
 }
 
 

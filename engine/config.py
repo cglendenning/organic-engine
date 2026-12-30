@@ -232,10 +232,11 @@ def lint_pack(pack, check_media=True):
             if isinstance(font_rel, str) and font_rel.strip():
                 if not _resolve_under_root(root, font_rel.strip()).is_file():
                     errors.append(f"Missing brand font file: {font_rel}")
-            music_rel = brand.get("music")
-            if isinstance(music_rel, str) and music_rel.strip():
-                if not _resolve_under_root(root, music_rel.strip()).is_file():
-                    errors.append(f"Missing brand music file: {music_rel}")
+            music = brand.get("music")
+            for music_rel in music if isinstance(music, list) else [music]:
+                if isinstance(music_rel, str) and music_rel.strip():
+                    if not _resolve_under_root(root, music_rel.strip()).is_file():
+                        errors.append(f"Missing brand music file: {music_rel}")
     elif "brand" in config and brand is not None:
         errors.append("config.brand must be a JSON object")
 

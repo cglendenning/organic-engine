@@ -16,7 +16,6 @@ public abstract class GameplayBot : MonoBehaviour
     private const int FramesPerSecond = 30;
     private const int AttemptsPerClip = 8;
     private const int PixelStep = 101;
-    private const float MovingDifference = 2f;
     private const float MovingShare = 0.8f;
 
     protected System.Random Dice { get; private set; }
@@ -46,6 +45,12 @@ public abstract class GameplayBot : MonoBehaviour
     /// <summary>Short name of what is being played, such as "Mission 12". Shown in the video title.</summary>
     protected abstract string Label { get; }
 
+    /// <summary>The size of the film in pixels. A game that fills a phone's whole screen asks for a tall one.</summary>
+    protected virtual Vector2Int PictureSize => new Vector2Int(1080, 880);
+
+    /// <summary>How much the picture must change in a second to count as movement. Fine lines on a still scene change little.</summary>
+    protected virtual float MovingDifference => 2f;
+
     /// <summary>Draws over the filmed picture, in pixels from its top left. For screens the camera does not see.</summary>
     protected virtual void DrawOver(Rect picture)
     {
@@ -73,8 +78,8 @@ public abstract class GameplayBot : MonoBehaviour
     private void Start()
     {
         Application.logMessageReceived += StopOnOwnError;
-        width = IntArgument("-botWidth", 1080);
-        height = IntArgument("-botHeight", 880);
+        width = IntArgument("-botWidth", PictureSize.x);
+        height = IntArgument("-botHeight", PictureSize.y);
         framesWanted = IntArgument("-botSeconds", 13) * FramesPerSecond;
         Dice = new System.Random(IntArgument("-botSeed", 1));
         UnityEngine.Random.InitState(Dice.Next());

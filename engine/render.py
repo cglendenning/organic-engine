@@ -44,6 +44,12 @@ def _resolve_brand_asset(root, rel_path):
     return resolved if resolved.is_file() else None
 
 
+def _resolve_music(root, music):
+    """The files that play together. A game that keeps its instruments apart names them all."""
+    paths = [_resolve_brand_asset(root, part) for part in (music if isinstance(music, list) else [music])]
+    return [path for path in paths if path]
+
+
 def _extract_brand(pack):
     root = Path(pack["root"]).resolve()
     config = pack.get("config") if isinstance(pack.get("config"), dict) else {}
@@ -57,7 +63,6 @@ def _extract_brand(pack):
             colors[key] = fallback
 
     font_path = _resolve_brand_asset(root, raw_brand.get("font"))
-    music_path = _resolve_brand_asset(root, raw_brand.get("music"))
     raw_variants = raw_brand.get("end_variants")
     end_variants = [str(v).strip() for v in raw_variants if str(v).strip()] if isinstance(raw_variants, list) else []
 
@@ -73,7 +78,7 @@ def _extract_brand(pack):
         "text": colors["text"],
         "muted": colors["muted"],
         "font": str(font_path) if font_path else None,
-        "music": music_path,
+        "music": _resolve_music(root, raw_brand.get("music")),
         "end_variants": end_variants,
     }
 
@@ -408,18 +413,22 @@ def render_short(pack, recipe, out_path, cycle=0):
         out_target = Path(out_path)
         out_target.parent.mkdir(parents=True, exist_ok=True)
 
-        music_path = brand["music"]
-        if music_path is not None and music_path.is_file():
-            music_dur = probe_duration(music_path)
+        music = brand["music"]
+        if music:
+            music_dur = min(probe_duration(path) for path in music)
             max_offset = max(1, min(38, int(music_dur)))
             digest = hashlib.sha256(f"{slug}:{post_id}:{cycle}".encode("utf-8")).hexdigest()
             music_offset = int(digest[:6], 16) % max_offset
+            inputs = [arg for path in music for arg in ("-stream_loop", "-1", "-ss", str(music_offset), "-i", str(path))]
+            together = "".join(f"[{n}:a]" for n in range(1, len(music) + 1))
+            if len(music) > 1:
+                together += f"amix=inputs={len(music)}:normalize=0,"
             subprocess.run(
                 [
                     "ffmpeg", "-loglevel", "error", "-y",
                     "-f", "concat", "-safe", "0", "-i", str(concat_file),
-                    "-stream_loop", "-1", "-ss", str(music_offset), "-i", str(music_path),
-                    "-filter_complex", f"[1:a]atrim=0:{total:.3f},afade=t=out:st={fade_st:.3f}:d=1.4,volume=0.82[a]",
+                    *inputs,
+                    "-filter_complex", f"{together}atrim=0:{total:.3f},afade=t=out:st={fade_st:.3f}:d=1.4,volume=0.82[a]",
                     "-map", "0:v", "-map", "[a]",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
                     "-shortest", "-movflags", "+faststart", str(out_target),

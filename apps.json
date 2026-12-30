@@ -708,6 +708,119 @@
           "max_footage_reuse": 3
         }
       }
+    },
+    "mandala-rings": {
+      "slug": "mandala-rings",
+      "name": "Mandala Rings",
+      "enabled": false,
+      "environment": "mandala-rings",
+      "queue": "queues/mandala-rings.json",
+      "state_dir": "state/mandala-rings",
+      "youtube": {
+        "category_id": "20",
+        "made_for_kids": false,
+        "default_language": "en",
+        "id_tag_prefix": "organic-id:",
+        "linked_handle": "mandalarings"
+      },
+      "store_links": {
+        "ios": "https://apps.apple.com/app/id6853894204",
+        "android": "https://play.google.com/store/apps/details?id=com.tgts.mandalarings"
+      },
+      "brand": {
+        "title": "MANDALA RINGS",
+        "cta": "{free_on}",
+        "search_cta": "TAP CHANNEL FOR DOWNLOAD LINK",
+        "default_badge": "PLAY FREE NOW",
+        "bg": "#1A1338",
+        "primary": "#FFD9A0",
+        "accent": "#8A4C7C",
+        "text": "#FFFFFF",
+        "muted": "#D8CDE8",
+        "font": "Assets/Game/Resources/UI/Marcellus-Regular.ttf",
+        "music": [
+          "Assets/Game/Resources/Audio/Drone.flac",
+          "Assets/Game/Resources/Audio/Tabla.flac",
+          "Assets/Game/Resources/Audio/Harmonium.flac",
+          "Assets/Game/Resources/Audio/Sitar.flac",
+          "Assets/Game/Resources/Audio/Flute.flac"
+        ],
+        "end_variants": [
+          "TWO RINGS BECOME ONE.",
+          "NO TIMER. NO WAY TO LOSE.",
+          "40 MANDALAS OF LIGHT.",
+          "TURN. LINK. BREATHE."
+        ]
+      },
+      "source_repo": {
+        "repo": "cglendenning/mandala-rings",
+        "ref": "main",
+        "local_path": "../games/mandala-rings",
+        "sparse_paths": [
+          "Assets/Game/Resources/UI/Marcellus-Regular.ttf",
+          "Assets/Game/Resources/Audio/Drone.flac",
+          "Assets/Game/Resources/Audio/Tabla.flac",
+          "Assets/Game/Resources/Audio/Harmonium.flac",
+          "Assets/Game/Resources/Audio/Sitar.flac",
+          "Assets/Game/Resources/Audio/Flute.flac"
+        ]
+      },
+      "bot": {
+        "repo": "cglendenning/mandala-rings",
+        "recorder": "recipes",
+        "templates": "queues/mandala-rings-hooks.json",
+        "sparse_paths": [
+          "Assets/Game/Resources/UI/Marcellus-Regular.ttf",
+          "Assets/Game/Resources/Audio/Drone.flac",
+          "Assets/Game/Resources/Audio/Tabla.flac",
+          "Assets/Game/Resources/Audio/Harmonium.flac",
+          "Assets/Game/Resources/Audio/Sitar.flac",
+          "Assets/Game/Resources/Audio/Flute.flac"
+        ]
+      },
+      "banned_title_terms": [
+        "no ads",
+        "ad-free",
+        "zero ads"
+      ],
+      "learning": {
+        "policy": "thompson",
+        "objective": "downloads",
+        "proxy_objective": "views",
+        "arm_granularity": "auto",
+        "checkpoints_hours": [
+          24
+        ],
+        "mature_checkpoint": "24h",
+        "cold_start_min_per_arm": 1,
+        "exploration_floor": 0.1,
+        "discount": 0.95,
+        "reuse_cooldown_hours": 168
+      },
+      "cadence": {
+        "repeat_policy": "never",
+        "settling_days": 4,
+        "low_stock_warning": 6,
+        "adaptive": {
+          "enabled": true,
+          "rates": [
+            2,
+            4
+          ],
+          "start_rate": 4,
+          "spread": true,
+          "max_posts_per_run": 8,
+          "clean_days": 4,
+          "clean_share": 0.8,
+          "stock_days": 3,
+          "reach_sample": 8,
+          "reach_settling_hours": 48,
+          "reach_floor": 50,
+          "reach_drop_ratio": 0.4,
+          "ceiling_retry_days": 7,
+          "max_footage_reuse": 3
+        }
+      }
     }
   }
 }

@@ -20,6 +20,7 @@ from engine.dashboard import count_remaining_stock
 from engine.firestore_sync import load_read_key, load_service_account, mint_service_account_token
 from engine.market import fetch
 from engine.publish import youtube_cred_path
+from engine.recordings import recording_now
 from engine.registry import list_registered_apps, load_registered_pack
 
 SETUPS = Path.home() / ".cache" / "organic-engine" / "setups.json"
@@ -46,13 +47,13 @@ def in_setup(registry, now):
 
 
 def next_step(registry, slug):
-    """Who has something to do: "build" and "finish" are for a session, "connect" is for the owner."""
+    """What is missing. A session does "build", "film" and "finish"; "connect" is for the owner."""
     app = dict(list_registered_apps(registry, enabled_only=False)).get(slug)
     if not app:
         return "build"
     pack = load_registered_pack(registry, slug, fetch_remote_queue=False, include_bot_posts=True, check_stores=False)
     if not sum(count_remaining_stock(pack["queue"], pack["history"]).values()):
-        return "build"
+        return "film"
     connected = app["youtube"].get("channel_id") or youtube_cred_path(slug).is_file()
     return "finish" if connected else "connect"
 
@@ -126,6 +127,8 @@ def advance(registry, now=None):
                     name, "waiting", "Everything else is ready. Press the two YouTube buttons on the page open on your Mac.",
                     where=bot_status.this_machine())})
             continue
+        if step == "film" and last and recording_now():
+            continue  # An earlier session asked for these clips.
         tries = last.get("tries", 0) + 1 if last.get("step") == step else 1
         if tries > MAX_TRIES:
             stuck.append(slug)

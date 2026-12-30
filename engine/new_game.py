@@ -57,11 +57,16 @@ def next_step(registry, slug):
     return "finish" if connected else "connect"
 
 
-def is_running(session):
-    """True while a session works or waits for an answer. A second one would do the same work twice."""
+def session_state(session):
+    """"working", "blocked" on a question, "done" and so on, or None for a session that is gone."""
     listed = subprocess.run([str(CLAUDE), "agents", "--json", "--all"], check=True, capture_output=True, text=True,
                             stdin=subprocess.DEVNULL, timeout=60).stdout
-    return any(s.get("id") == session and s.get("state") not in ("done", "failed", "stopped") for s in json.loads(listed))
+    return next((s.get("state") for s in json.loads(listed) if s.get("id") == session), None)
+
+
+def is_running(session):
+    """True while a session works or waits for an answer. A second one would do the same work twice."""
+    return session_state(session) not in (None, "done", "failed", "stopped")
 
 
 def start_session(folder, slug, name):
@@ -86,6 +91,16 @@ def open_connect_page(folder, slug):
         subprocess.Popen([sys.executable, "-m", "engine.onboard", "--connect", slug], cwd=folder, stdout=log, stderr=log,
                          stdin=subprocess.DEVNULL, start_new_session=True)
     return True
+
+
+def report_questions(registry, now=None):
+    """Tell the iPhone app about setups that wait for an answer, which nobody would notice otherwise."""
+    setups = load_json(SETUPS, {})
+    for slug, name in in_setup(registry, now or datetime.now(timezone.utc)).items():
+        if slug in setups and session_state(setups[slug]["session"]) == "blocked":
+            bot_status.report({slug: bot_status.status(
+                name, "waiting", f'The setup has a question for you. Open the Claude session "Add {name}".',
+                where=bot_status.this_machine())})
 
 
 def advance(registry, now=None):

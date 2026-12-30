@@ -709,6 +709,104 @@
         }
       }
     },
+    "ball-plunge": {
+      "slug": "ball-plunge",
+      "name": "Ball Plunge",
+      "enabled": false,
+      "environment": "ball-plunge",
+      "queue": "queues/ball-plunge.json",
+      "state_dir": "state/ball-plunge",
+      "youtube": {
+        "category_id": "20",
+        "made_for_kids": false,
+        "default_language": "en",
+        "id_tag_prefix": "organic-id:",
+        "linked_handle": "ballplunge"
+      },
+      "store_links": {
+        "ios": "https://apps.apple.com/app/id1394927217",
+        "android": "https://play.google.com/store/apps/details?id=com.tgts.ballplunge"
+      },
+      "brand": {
+        "title": "BALL PLUNGE",
+        "cta": "{free_on}",
+        "search_cta": "TAP CHANNEL FOR DOWNLOAD LINK",
+        "default_badge": "PLAY FREE NOW",
+        "bg": "#24105C",
+        "primary": "#FFD23F",
+        "accent": "#FF2E7E",
+        "text": "#FFFFFF",
+        "muted": "#CFC4F2",
+        "font": "Assets/Game/Resources/UI/LilitaOne-Regular.ttf",
+        "music": "Assets/Game/Resources/Audio/Music1.mp3",
+        "end_variants": [
+          "BEAT THE CEILING!",
+          "HOW DEEP CAN YOU GO?",
+          "DROP. DODGE. SMASH."
+        ]
+      },
+      "source_repo": {
+        "repo": "cglendenning/ball-plunge",
+        "ref": "main",
+        "local_path": "../games/ball-plunge",
+        "sparse_paths": [
+          "Assets/Game/Resources/UI/LilitaOne-Regular.ttf",
+          "Assets/Game/Resources/Audio/Music1.mp3"
+        ]
+      },
+      "bot": {
+        "repo": "cglendenning/ball-plunge",
+        "recorder": "recipes",
+        "templates": "queues/ball-plunge-hooks.json",
+        "sparse_paths": [
+          "Assets/Game/Resources/UI/LilitaOne-Regular.ttf",
+          "Assets/Game/Resources/Audio/Music1.mp3"
+        ]
+      },
+      "banned_title_terms": [
+        "no ads",
+        "ad-free",
+        "zero ads"
+      ],
+      "learning": {
+        "policy": "thompson",
+        "objective": "downloads",
+        "proxy_objective": "views",
+        "arm_granularity": "auto",
+        "checkpoints_hours": [
+          24
+        ],
+        "mature_checkpoint": "24h",
+        "cold_start_min_per_arm": 1,
+        "exploration_floor": 0.1,
+        "discount": 0.95,
+        "reuse_cooldown_hours": 168
+      },
+      "cadence": {
+        "repeat_policy": "never",
+        "settling_days": 4,
+        "low_stock_warning": 6,
+        "adaptive": {
+          "enabled": true,
+          "rates": [
+            2,
+            4
+          ],
+          "start_rate": 4,
+          "spread": true,
+          "max_posts_per_run": 8,
+          "clean_days": 4,
+          "clean_share": 0.8,
+          "stock_days": 3,
+          "reach_sample": 8,
+          "reach_settling_hours": 48,
+          "reach_floor": 50,
+          "reach_drop_ratio": 0.4,
+          "ceiling_retry_days": 7,
+          "max_footage_reuse": 3
+        }
+      }
+    },
     "mandala-rings": {
       "slug": "mandala-rings",
       "name": "Mandala Rings",

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2026-12-30T01:06:13.364035+00:00",
+  "updated_at": "2026-12-30T02:08:58.802786+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -20,15 +20,15 @@
     "en:arcade-reflex": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 166.5215,
-      "uncertainty": 1.0419,
+      "expected_reward": 166.6844,
+      "uncertainty": 1.0423,
       "posterior": {
-        "mu": 5.121112,
+        "mu": 5.122083,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 3.256891
+        "beta": 3.259071
       },
-      "recent_reward": 513.0,
+      "recent_reward": 514.0,
       "older_reward": null
     },
     "en:film-noir": {

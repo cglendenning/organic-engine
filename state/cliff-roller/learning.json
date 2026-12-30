@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2026-12-30T22:19:39.410893+00:00",
+  "updated_at": "2026-12-30T23:19:13.247416+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -34,15 +34,15 @@
     "en:film-noir": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 72.6532,
-      "uncertainty": 0.6112,
+      "expected_reward": 73.0538,
+      "uncertainty": 0.6109,
       "posterior": {
-        "mu": 4.299368,
+        "mu": 4.304792,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 2.1767
+        "beta": 2.174028
       },
-      "recent_reward": 61.0,
+      "recent_reward": 62.0,
       "older_reward": 120.0
     },
     "en:satisfying-path": {

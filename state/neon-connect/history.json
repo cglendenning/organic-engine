@@ -190,5 +190,17 @@
     "url": "https://youtube.com/shorts/Vz1sQfFYzdo",
     "video_id": "Vz1sQfFYzdo",
     "published_at": "2026-12-30T05:08:16.390922+00:00"
+  },
+  {
+    "post_id": "bot-neon-connect-67-010",
+    "persona": "brain",
+    "hook_angle": null,
+    "language": "ja",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/lmEtCoQ-5e4",
+    "video_id": "lmEtCoQ-5e4",
+    "published_at": "2026-12-30T11:11:08.663985+00:00"
   }
 ]

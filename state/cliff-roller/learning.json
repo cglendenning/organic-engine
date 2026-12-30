@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2026-12-30T05:09:35.808808+00:00",
+  "updated_at": "2026-12-30T06:08:17.068840+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,10 +12,10 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 2,
+  "eligible_publication_count": 3,
   "total_youtube_publications": 6,
   "missing_observations": 0,
-  "data_completeness": 0.3333,
+  "data_completeness": 0.5,
   "arms": {
     "en:arcade-reflex": {
       "n": 1,
@@ -34,29 +34,29 @@
     "en:film-noir": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 79.9431,
-      "uncertainty": 0.8476,
+      "expected_reward": 79.6051,
+      "uncertainty": 0.8469,
       "posterior": {
-        "mu": 4.393746,
+        "mu": 4.389562,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.155036
+        "beta": 2.151758
       },
-      "recent_reward": 119.0,
+      "recent_reward": 118.0,
       "older_reward": null
     },
     "en:satisfying-path": {
-      "n": 0,
-      "effective_n": 0.0,
-      "expected_reward": 53.5982,
-      "uncertainty": 1.4142,
+      "n": 1,
+      "effective_n": 1.0,
+      "expected_reward": 74.7153,
+      "uncertainty": 0.838,
       "posterior": {
-        "mu": 4.0,
-        "kappa": 1.0,
-        "alpha": 2.0,
-        "beta": 2.0
+        "mu": 4.32698,
+        "kappa": 2.0,
+        "alpha": 2.5,
+        "beta": 2.106916
       },
-      "recent_reward": null,
+      "recent_reward": 104.0,
       "older_reward": null
     }
   }

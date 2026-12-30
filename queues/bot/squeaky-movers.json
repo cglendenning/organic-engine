@@ -111,7 +111,8 @@
    "description": "Every mouse carries one block. It adds up.\n\nSqueaky Movers is a cozy puzzle game for iPhone and Android.\n\n#cozygames #satisfying #puzzle #Shorts",
    "release_asset": "bot-squeaky-movers-29-005.mp4",
    "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine"
+   "github_repo": "cglendenning/organic-engine",
+   "video_deleted": true
   },
   {
    "id": "bot-squeaky-movers-29-006",
@@ -1326,8 +1327,36 @@
    "github_repo": "cglendenning/organic-engine",
    "build": "9ddde65b076a70ef18f728271804493ca72b754f",
    "version": "1.0.1"
+  },
+  {
+   "id": "bot-squeaky-movers-108-001",
+   "level": 59,
+   "language": "en",
+   "persona": "mystery",
+   "tags": [
+    "cozy games",
+    "cozy study",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "Whose desk is this? - Level 59 #Shorts",
+   "description": "A lamp, a globe and a typewriter, all under a pile of blocks.\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #cozy #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-108-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "9ddde65b076a70ef18f728271804493ca72b754f",
+   "version": "1.0.1",
+   "stores": [
+    "android",
+    "ios"
+   ]
   }
  ],
  "build": "9ddde65b076a70ef18f728271804493ca72b754f",
- "version": "1.0.1"
+ "version": "1.0.1",
+ "stores": [
+  "android",
+  "ios"
+ ]
 }

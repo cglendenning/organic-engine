@@ -811,7 +811,7 @@
     "mandala-rings": {
       "slug": "mandala-rings",
       "name": "Mandala Rings",
-      "enabled": false,
+      "enabled": true,
       "environment": "mandala-rings",
       "queue": "queues/mandala-rings.json",
       "state_dir": "state/mandala-rings",
@@ -820,7 +820,8 @@
         "made_for_kids": false,
         "default_language": "en",
         "id_tag_prefix": "organic-id:",
-        "linked_handle": "mandalarings"
+        "linked_handle": "MandalaRingsGame",
+        "channel_id": "UCbUMoAFsI0fu03lkxqTWXeA"
       },
       "store_links": {
         "ios": "https://apps.apple.com/app/id6853894204",

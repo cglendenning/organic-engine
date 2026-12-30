@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "neon-connect",
-  "updated_at": "2026-12-30T22:20:26.347623+00:00",
+  "updated_at": "2026-12-30T23:17:27.665671+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,10 +12,10 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 14,
+  "eligible_publication_count": 15,
   "total_youtube_publications": 18,
   "missing_observations": 0,
-  "data_completeness": 0.7778,
+  "data_completeness": 0.8333,
   "arms": {
     "en:brain": {
       "n": 2,
@@ -34,29 +34,29 @@
     "en:calm": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 38.3495,
-      "uncertainty": 0.7954,
+      "expected_reward": 38.3777,
+      "uncertainty": 0.7957,
       "posterior": {
-        "mu": 3.672484,
+        "mu": 3.673199,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 5.912853
+        "beta": 5.918691
       },
       "recent_reward": 15.5,
-      "older_reward": 326.0
+      "older_reward": 327.0
     },
     "en:challenge": {
-      "n": 2,
-      "effective_n": 1.95,
-      "expected_reward": 50.2832,
-      "uncertainty": 0.6075,
+      "n": 3,
+      "effective_n": 2.8525,
+      "expected_reward": 21.1109,
+      "uncertainty": 0.804,
       "posterior": {
-        "mu": 3.937364,
-        "kappa": 2.95,
-        "alpha": 2.975,
-        "beta": 2.150297
+        "mu": 3.09607,
+        "kappa": 3.8525,
+        "alpha": 3.42625,
+        "beta": 6.041998
       },
-      "recent_reward": 33.0,
+      "recent_reward": 17.0,
       "older_reward": 73.0
     },
     "ja:brain": {

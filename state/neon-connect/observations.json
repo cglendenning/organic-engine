@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T22:20:26.347379+00:00",
+  "updated_at": "2026-12-30T23:17:27.665671+00:00",
   "entries": {
     "yt:0UjPRda-IOI@48h": {
       "observation_key": "yt:0UjPRda-IOI@48h",
@@ -93,9 +93,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-26T18:55:21+00:00",
       "first_observed_at": "2026-12-27T19:36:28.241254+00:00",
-      "last_observed_at": "2026-12-30T01:06:39.441627+00:00",
-      "age_hours": 78.19,
-      "views": 326,
+      "last_observed_at": "2026-12-30T23:17:27.665671+00:00",
+      "age_hours": 100.37,
+      "views": 327,
       "likes": 5,
       "comments": 0,
       "avg_view_duration_s": 10.0,
@@ -105,10 +105,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 326.0,
+      "reward_proxy": 327.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 11
+      "revisions": 12
     },
     "yt:q6uFd7vTc9I@24h": {
       "observation_key": "yt:q6uFd7vTc9I@24h",
@@ -406,6 +406,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 1
+    },
+    "yt:7Y0Uqg1XwHs@24h": {
+      "observation_key": "yt:7Y0Uqg1XwHs@24h",
+      "publication_id": "yt:7Y0Uqg1XwHs",
+      "video_id": "7Y0Uqg1XwHs",
+      "post_id": "bot-neon-connect-67-003",
+      "arm_id": "en:challenge",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-29T23:04:54+00:00",
+      "first_observed_at": "2026-12-30T23:17:27.665671+00:00",
+      "last_observed_at": "2026-12-30T23:17:27.665671+00:00",
+      "age_hours": 24.21,
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 1.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

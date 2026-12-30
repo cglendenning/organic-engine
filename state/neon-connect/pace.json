@@ -110,6 +110,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-29T23:04:20.715543+00:00"
+    },
+    {
+      "video_id": "Vz1sQfFYzdo",
+      "post_id": "bot-neon-connect-101-001",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-30T05:08:16.390922+00:00"
     }
   ],
   "handled": [],

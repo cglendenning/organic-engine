@@ -71,9 +71,9 @@ def is_running(session):
 
 def still_busy(setup, step):
     """Whether the setup's session has to end before `step`. One that did its part often still counts as waiting."""
-    if setup["step"] == step:
-        return is_running(setup["session"])
-    return step != "connect" and session_state(setup["session"]) == "working"
+    if not is_running(setup["session"]):
+        return False
+    return setup["step"] == step or (step != "connect" and session_state(setup["session"]) == "working")
 
 
 def start_session(folder, slug, name):

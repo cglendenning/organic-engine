@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T22:19:18.181637+00:00",
+  "updated_at": "2026-12-30T23:18:45.014555+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -26,10 +26,10 @@
       "persona": "office-comedy",
       "language": "en",
       "published_at": "2026-12-26T18:51:40Z",
-      "views": 1224,
+      "views": 1225,
       "likes": 5,
       "comments": 0,
-      "engagement_rate": 0.004085,
+      "engagement_rate": 0.004082,
       "avg_view_duration_s": 21.0,
       "avg_view_pct": 145.76,
       "subscribers_gained": 3,
@@ -60,10 +60,10 @@
       "persona": "office-comedy",
       "language": "en",
       "published_at": "2026-12-27T00:56:10Z",
-      "views": 1099,
+      "views": 1098,
       "likes": 6,
       "comments": 0,
-      "engagement_rate": 0.00546,
+      "engagement_rate": 0.005464,
       "avg_view_duration_s": 20.0,
       "avg_view_pct": 133.92,
       "subscribers_gained": 2,
@@ -282,9 +282,9 @@
       "language": "en",
       "published_at": "2026-12-30T14:13:06Z",
       "views": 96,
-      "likes": 0,
+      "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.0,
+      "engagement_rate": 0.010417,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -298,10 +298,10 @@
       "persona": "commuter-arcade",
       "language": "en",
       "published_at": "2026-12-30T20:17:06Z",
-      "views": 76,
+      "views": 86,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.013158,
+      "engagement_rate": 0.011628,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -313,10 +313,10 @@
   },
   "post_scores": {
     "office-deadline-sprint-04": 2548.0,
-    "office-deal-closed-03": 3048.0,
+    "office-deal-closed-03": 3050.0,
     "office-executive-exit-05": 2211.816
   },
   "persona_scores": {
-    "office-comedy": 2602.6053
+    "office-comedy": 2603.272
   }
 }

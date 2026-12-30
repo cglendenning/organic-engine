@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2026-12-30T17:44:36.083891+00:00",
+  "updated_at": "2026-12-30T18:45:35.312040+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 17,
-  "total_youtube_publications": 20,
+  "total_youtube_publications": 21,
   "missing_observations": 0,
-  "data_completeness": 0.85,
+  "data_completeness": 0.8095,
   "arms": {
     "ad-hating-buyer": {
       "n": 3,
@@ -34,43 +34,43 @@
     "arcade-nostalgia": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 56.7896,
-      "uncertainty": 0.5019,
+      "expected_reward": 57.1911,
+      "uncertainty": 0.5007,
       "posterior": {
-        "mu": 4.056809,
+        "mu": 4.063732,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 2.354874
+        "beta": 2.343246
       },
-      "recent_reward": 42.0,
+      "recent_reward": 42.5,
       "older_reward": 119.0
     },
     "commuter-traveler": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 83.0807,
-      "uncertainty": 0.615,
+      "expected_reward": 83.4269,
+      "uncertainty": 0.6149,
       "posterior": {
-        "mu": 4.431777,
+        "mu": 4.435886,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 2.20337
+        "beta": 2.203115
       },
-      "recent_reward": 81.0,
+      "recent_reward": 82.0,
       "older_reward": 135.0
     },
     "hardcore-competitor": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 19.8882,
-      "uncertainty": 0.9417,
+      "expected_reward": 19.7884,
+      "uncertainty": 0.9407,
       "posterior": {
-        "mu": 3.039185,
+        "mu": 3.034397,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 8.288739
+        "beta": 8.272049
       },
-      "recent_reward": 25.5,
+      "recent_reward": 25.0,
       "older_reward": 79.0
     },
     "upgrade-grinder": {

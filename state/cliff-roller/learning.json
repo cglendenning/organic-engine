@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2026-12-30T09:09:57.747318+00:00",
+  "updated_at": "2026-12-30T10:10:34.454879+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -48,15 +48,15 @@
     "en:satisfying-path": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 74.7153,
-      "uncertainty": 0.838,
+      "expected_reward": 75.075,
+      "uncertainty": 0.8387,
       "posterior": {
-        "mu": 4.32698,
+        "mu": 4.33172,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.106916
+        "beta": 2.110038
       },
-      "recent_reward": 104.0,
+      "recent_reward": 105.0,
       "older_reward": null
     }
   }

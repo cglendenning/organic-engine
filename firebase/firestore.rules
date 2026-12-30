@@ -8,6 +8,14 @@ service cloud.firestore {
       allow get: if true;
       allow list, write: if false;
     }
+    // The iPhone app's answer to "Would you like me to add it?", one per game. Only someone holding the feed's key can
+    // answer, and an answer is a yes or a no and nothing else.
+    match /organic_engine_feeds/{feedKey}/answers/{slug} {
+      allow create, update: if exists(/databases/$(database)/documents/organic_engine_feeds/$(feedKey))
+        && slug.matches('^[a-z0-9-]{1,40}$')
+        && request.resource.data.keys().hasOnly(['add'])
+        && request.resource.data.add is bool;
+    }
     // The download page reads which stores each game is in.
     match /organic_engine_links/games {
       allow get: if true;

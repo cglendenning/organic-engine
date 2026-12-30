@@ -18,6 +18,10 @@ final class MonitorStore: ObservableObject {
     @Published private(set) var postList = PostList()
     @Published private(set) var postsError: String?
     private var loadingPosts = false
+    @Published private var newAppsFound = NewApps()
+    @Published private var answers = UserDefaults.standard.dictionary(forKey: "newAppAnswers") as? [String: Bool] ?? [:]
+    @Published private(set) var answerError: String?
+    var newApps: NewApps { newAppsFound.after(answers) }
     @Published var isLoading = false
     @Published var errorMessage: String?
     /// What a refresh is doing right now, in words, and briefly how it ended.
@@ -89,6 +93,7 @@ final class MonitorStore: ObservableObject {
             let totals = FirestoreDecoder.decodeClickTotals(from: try await document("\(readKey)-clicks") ?? [:])
             let names = Dictionary(uniqueKeysWithValues: decoded.apps.map { ($0.slug, $0.name) })
             clicks = ledger.summary(names: names, now: now, totals: totals)
+            newAppsFound = FirestoreDecoder.decodeNewApps(from: try await document("\(readKey)-new-apps") ?? [:])
             earnings = FirestoreDecoder.decodeEarnings(from: try await document("\(readKey)-earnings") ?? [:])
             if recountViews || YouTubeViews.isDue(totalViews, now: now) {
                 announce("Refreshing views from YouTube")
@@ -124,6 +129,22 @@ final class MonitorStore: ObservableObject {
         }
         try FileManager.default.moveItem(at: download, to: file)
         return file
+    }
+
+    /// Saves a yes or no to a new game where the engine reads it.
+    func answer(_ app: NewApp, add: Bool) async {
+        do {
+            var req = URLRequest(url: URL(string: "https://firestore.googleapis.com/v1/\(documents)/organic_engine_feeds/\(readKey)/answers/\(app.slug)")!)
+            req.httpMethod = "PATCH"
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try JSONSerialization.data(withJSONObject: ["fields": ["add": ["booleanValue": add]]])
+            _ = try await json(req)
+            answers[app.slug] = add
+            UserDefaults.standard.set(answers, forKey: "newAppAnswers")
+            answerError = nil
+        } catch {
+            answerError = "Your answer was not saved. \(error.localizedDescription)"
+        }
     }
 
     /// One bot's page, or nil when it has not been written yet.

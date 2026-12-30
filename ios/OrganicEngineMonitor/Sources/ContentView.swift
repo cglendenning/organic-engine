@@ -64,6 +64,16 @@ struct OverviewTab: View {
                         AlertBanner(title: "Sync Error", message: err, isError: true)
                     }
 
+                    ForEach(store.newApps.questions) { NewAppCard(app: $0) }
+                    ForEach(store.newApps.adding, id: \.self) { name in
+                        Text("Adding \(name). Nothing for you to do.")
+                            .font(.subheadline)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(14)
+                            .background(cardColor)
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+
                     if let snap = store.snapshot {
                         DownloadClicksCard(clicks: store.clicks)
                         if let earnings = store.earnings {
@@ -415,6 +425,39 @@ struct AlertBanner: View {
         .background((isError ? redColor : amberColor).opacity(0.14))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke((isError ? redColor : amberColor).opacity(0.5), lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+struct NewAppCard: View {
+    @EnvironmentObject var store: MonitorStore
+    let app: NewApp
+    @State private var saving = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(app.question).font(.headline)
+            if let problem = store.answerError {
+                Text(problem).font(.caption).foregroundStyle(redColor)
+            }
+            HStack(spacing: 12) {
+                Button("Add it") { reply(true) }.buttonStyle(.borderedProminent)
+                Button("Not now") { reply(false) }.buttonStyle(.bordered)
+            }
+            .disabled(saving)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardColor)
+        .overlay(RoundedRectangle(cornerRadius: 14).stroke(accentTeal, lineWidth: 2))
+        .clipShape(RoundedRectangle(cornerRadius: 14))
+    }
+
+    private func reply(_ add: Bool) {
+        saving = true
+        Task {
+            await store.answer(app, add: add)
+            saving = false
+        }
     }
 }
 

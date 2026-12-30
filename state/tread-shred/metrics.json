@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T18:45:35.306365+00:00",
+  "updated_at": "2026-12-30T19:45:57.484450+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -367,12 +367,14 @@
     "60fps-power-fantasy-30s": 86.5857,
     "real-gameplay-no-fake-ads-15s": 16.1657,
     "flight-mode-arcade-tank-30s": 173.649,
-    "wii-tanks-nostalgia-15s": 97.1459
+    "wii-tanks-nostalgia-15s": 97.1459,
+    "elite-tier-challenge-30s": 158.0
   },
   "persona_scores": {
     "ad-hating-buyer": 127.0036,
     "upgrade-grinder": 86.5857,
     "commuter-traveler": 173.649,
-    "arcade-nostalgia": 97.1459
+    "arcade-nostalgia": 97.1459,
+    "hardcore-competitor": 158.0
   }
 }

@@ -141,15 +141,15 @@ def report(queue, live):
 
 
 def outdated_claims(registry_dir, apps, live):
-    """Games whose waiting clips were made for other stores than the ones that have the game now."""
+    """Games whose waiting clips name a store that does not have the game."""
     found = []
     for slug, app in apps:
         queue = load_json(Path(registry_dir) / "queues" / "bot" / f"{slug}.json", {})
         if not (app.get("bot") and live.get(slug) and "stores" in queue):
             continue
-        changed = sorted(queue["stores"]) != sorted(live[slug])
+        wrong = set(queue["stores"]) - set(live[slug])
         # Clips of a version that is not out yet need another bot first, which bots/build.py takes care of.
-        if changed and not misfit({"version": queue.get("version")}, live[slug]):
+        if wrong and not misfit({"version": queue.get("version")}, live[slug]):
             found.append(slug)
     return found
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2026-12-30T14:42:54.793850+00:00",
+  "updated_at": "2026-12-30T15:43:52.712626+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -20,16 +20,16 @@
     "ad-hating-buyer": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 55.5751,
-      "uncertainty": 0.5188,
+      "expected_reward": 55.6745,
+      "uncertainty": 0.5194,
       "posterior": {
-        "mu": 4.035569,
+        "mu": 4.037324,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 2.515749
+        "beta": 2.521547
       },
       "recent_reward": 38.5,
-      "older_reward": 132.0
+      "older_reward": 133.0
     },
     "arcade-nostalgia": {
       "n": 3,

@@ -564,7 +564,8 @@
    "title": "It gets faster every sector you survive - Galaxy Cluster, Run 2 #Shorts",
    "release_asset": "bot-sky-swirl-11-003.mp4",
    "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine"
+   "github_repo": "cglendenning/organic-engine",
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1786,7 +1787,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -1812,7 +1814,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -1838,7 +1841,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -1864,7 +1868,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -1890,7 +1895,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -1916,7 +1922,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -1942,7 +1949,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -1968,7 +1976,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -1994,7 +2003,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -2020,7 +2030,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -2046,7 +2057,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -2072,7 +2084,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -2098,7 +2111,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -2124,7 +2138,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -2150,7 +2165,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -2176,7 +2192,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -2202,7 +2219,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
   },
   {
    "language": "en",
@@ -2228,11 +2246,480 @@
    "stores": [
     "android",
     "ios"
+   ],
+   "retired_at": "2026-12-30T08:06:18.513543+00:00"
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "one-thumb",
+   "description": "Drag one thumb to roll your ship all the way around a neon tunnel and thread the gates.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-001",
+   "template_id": "hook-one-thumb-tunnel",
+   "title": "One thumb. One tunnel. No brakes. - Gaseous Nebula, Run 3 #Shorts",
+   "release_asset": "bot-sky-swirl-115-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "reaction-challenge",
+   "description": "Gates stop, spin and swing back and forth. Read the gap, commit and roll.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-002",
+   "template_id": "hook-could-you-react",
+   "title": "Could you react to the next gate in time? - Deep Space Conduit #Shorts",
+   "release_asset": "bot-sky-swirl-115-002.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "speed-ramp",
+   "description": "Every sector raises the speed and tightens the gates.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-003",
+   "template_id": "hook-gets-faster",
+   "title": "It gets faster every sector you survive - Solar Corona, Run 3 #Shorts",
+   "release_asset": "bot-sky-swirl-115-003.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "space-explorer",
+   "hook_angle": "ten-sectors",
+   "description": "Fly from the Deep Space Conduit through wormholes, nebulae and supernova remnants.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-004",
+   "template_id": "hook-ten-sectors",
+   "title": "10 cosmic sectors inside one endless tunnel - Solar Corona #Shorts",
+   "release_asset": "bot-sky-swirl-115-004.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "space-explorer",
+   "hook_angle": "ship-hangar",
+   "description": "Collect energy orbs mid-flight and unlock new ships in the hangar.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-005",
+   "template_id": "hook-nine-ships",
+   "title": "9 starfighters to unlock and fly - Cryogenic Ice Rift #Shorts",
+   "release_asset": "bot-sky-swirl-115-005.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "space-explorer",
+   "hook_angle": "hypnotic-tunnel",
+   "description": "A neon tunnel, a tiny ship and nothing between you and the next gate.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-006",
+   "template_id": "hook-into-the-vortex",
+   "title": "Fall into the most hypnotic tunnel on your phone - Solar Corona, Run 3 #Shorts",
+   "release_asset": "bot-sky-swirl-115-006.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "quick-break",
+   "hook_angle": "one-more-run",
+   "description": "Start in a second, fly until you crash, then go again.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-007",
+   "template_id": "hook-one-more-run",
+   "title": "The one more run game for a two minute break - Deep Space Conduit, Run 4 #Shorts",
+   "release_asset": "bot-sky-swirl-115-007.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "quick-break",
+   "hook_angle": "beat-your-best",
+   "description": "One point for every gate you clear. Chase your own best score.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-008",
+   "template_id": "hook-beat-your-best",
+   "title": "Beat your best before your coffee gets cold - Solar Corona, Run 4 #Shorts",
+   "release_asset": "bot-sky-swirl-115-008.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "one-thumb",
+   "description": "Drag one thumb to roll your ship all the way around a neon tunnel and thread the gates.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-009",
+   "template_id": "hook-one-thumb-tunnel",
+   "title": "One thumb. One tunnel. No brakes. - Cryogenic Ice Rift #Shorts",
+   "release_asset": "bot-sky-swirl-115-009.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "reaction-challenge",
+   "description": "Gates stop, spin and swing back and forth. Read the gap, commit and roll.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-010",
+   "template_id": "hook-could-you-react",
+   "title": "Could you react to the next gate in time? - Galaxy Cluster, Run 4 #Shorts",
+   "release_asset": "bot-sky-swirl-115-010.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "speed-ramp",
+   "description": "Every sector raises the speed and tightens the gates.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-011",
+   "template_id": "hook-gets-faster",
+   "title": "It gets faster every sector you survive - Galactic Wormhole, Run 2 #Shorts",
+   "release_asset": "bot-sky-swirl-115-011.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "space-explorer",
+   "hook_angle": "ten-sectors",
+   "description": "Fly from the Deep Space Conduit through wormholes, nebulae and supernova remnants.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-012",
+   "template_id": "hook-ten-sectors",
+   "title": "10 cosmic sectors inside one endless tunnel - Pulsar Magnetosphere, Run 2 #Shorts",
+   "release_asset": "bot-sky-swirl-115-012.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "space-explorer",
+   "hook_angle": "ship-hangar",
+   "description": "Collect energy orbs mid-flight and unlock new ships in the hangar.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-013",
+   "template_id": "hook-nine-ships",
+   "title": "9 starfighters to unlock and fly - Deep Space Conduit, Run 4 #Shorts",
+   "release_asset": "bot-sky-swirl-115-013.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "space-explorer",
+   "hook_angle": "hypnotic-tunnel",
+   "description": "A neon tunnel, a tiny ship and nothing between you and the next gate.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-014",
+   "template_id": "hook-into-the-vortex",
+   "title": "Fall into the most hypnotic tunnel on your phone - Galaxy Cluster, Run 2 #Shorts",
+   "release_asset": "bot-sky-swirl-115-014.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "quick-break",
+   "hook_angle": "one-more-run",
+   "description": "Start in a second, fly until you crash, then go again.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-015",
+   "template_id": "hook-one-more-run",
+   "title": "The one more run game for a two minute break - Galactic Wormhole #Shorts",
+   "release_asset": "bot-sky-swirl-115-015.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "quick-break",
+   "hook_angle": "beat-your-best",
+   "description": "One point for every gate you clear. Chase your own best score.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-016",
+   "template_id": "hook-beat-your-best",
+   "title": "Beat your best before your coffee gets cold - Solar Corona, Run 5 #Shorts",
+   "release_asset": "bot-sky-swirl-115-016.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "one-thumb",
+   "description": "Drag one thumb to roll your ship all the way around a neon tunnel and thread the gates.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-017",
+   "template_id": "hook-one-thumb-tunnel",
+   "title": "One thumb. One tunnel. No brakes. - Pulsar Magnetosphere #Shorts",
+   "release_asset": "bot-sky-swirl-115-017.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "reaction-challenge",
+   "description": "Gates stop, spin and swing back and forth. Read the gap, commit and roll.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-115-018",
+   "template_id": "hook-could-you-react",
+   "title": "Could you react to the next gate in time? - Supernova Remnant, Run 2 #Shorts",
+   "release_asset": "bot-sky-swirl-115-018.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+   "version": "3.1.2",
+   "stores": [
+    "android",
+    "ios"
    ]
   }
  ],
- "build": "db78f1aefde30f34cf37b2534a8725c49756a2e4",
- "version": "3.1.1",
+ "build": "5b48f6c6f17c5310bfe34cf2c959e5d22c9401ea",
+ "version": "3.1.2",
  "stores": [
   "android",
   "ios"

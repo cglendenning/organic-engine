@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T22:20:51.107819+00:00",
+  "updated_at": "2026-12-30T22:47:12.556511+00:00",
   "entries": {
     "yt:C6O_7OuSTtA@24h": {
       "observation_key": "yt:C6O_7OuSTtA@24h",
@@ -322,6 +322,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 38.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:zgXqg7ug6rw@24h": {
+      "observation_key": "yt:zgXqg7ug6rw@24h",
+      "publication_id": "yt:zgXqg7ug6rw",
+      "video_id": "zgXqg7ug6rw",
+      "post_id": "bot-sky-swirl-76-008",
+      "arm_id": "en:quick-break",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-29T22:34:34+00:00",
+      "first_observed_at": "2026-12-30T22:47:12.556511+00:00",
+      "last_observed_at": "2026-12-30T22:47:12.556511+00:00",
+      "age_hours": 24.21,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 0.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

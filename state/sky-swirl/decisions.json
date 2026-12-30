@@ -414,5 +414,28 @@
     "reason": "thompson_sample",
     "video_id": "wsk_GIIJraI",
     "publication_id": "yt:wsk_GIIJraI"
+  },
+  {
+    "decision_id": "acc921f7-4ce2-4244-81d9-152a3ee47b5d",
+    "decided_at": "2026-12-30T22:47:12.556511+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:quick-break",
+      "en:space-explorer"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:space-explorer",
+    "chosen_post_id": "bot-sky-swirl-115-004",
+    "reason": "exploration_floor",
+    "video_id": "IrQRZ0PFSvc",
+    "publication_id": "yt:IrQRZ0PFSvc"
   }
 ]

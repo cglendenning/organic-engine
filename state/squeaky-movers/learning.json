@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "squeaky-movers",
-  "updated_at": "2026-12-30T02:07:33.988916+00:00",
+  "updated_at": "2026-12-30T03:08:07.824531+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 8,
-  "total_youtube_publications": 11,
+  "total_youtube_publications": 12,
   "missing_observations": 0,
-  "data_completeness": 0.7273,
+  "data_completeness": 0.6667,
   "arms": {
     "en:before-after": {
       "n": 1,

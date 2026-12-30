@@ -941,6 +941,27 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+  },
+  {
+   "persona": "commuter-traveler",
+   "hook_angle": "road-trip-battery-friendly-offline",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nKeep Tread Shred on your phone for flights, road trips, and waiting rooms. Starts in seconds, works completely offline, and never interrupts you with ads.\n\nDownload free:\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #TravelGames #OfflineGames #iPhoneGames #AndroidGames #Shorts",
+   "tags": [
+    "TreadShred",
+    "flight games offline",
+    "road trip phone games",
+    "best offline iPhone games",
+    "best offline Android games",
+    "Shorts"
+   ],
+   "end_subtitle": "READY FOR AIRPLANE MODE",
+   "id": "bot-tread-shred-101-001",
+   "template_id": "road-trip-offline-game-15s",
+   "title": "Download This Before Your Next Flight or Road Trip (No Wi-Fi) - Mission 59 #Shorts",
+   "release_asset": "bot-tread-shred-101-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
   }
  ],
  "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"

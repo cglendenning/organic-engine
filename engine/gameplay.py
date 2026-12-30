@@ -296,7 +296,7 @@ def retire_outdated(posts, history, build, now, live=None):
     posted = {e.get("post_id") for e in history if isinstance(e, dict)}
     keep, stale = [], []
     for post in posts:
-        if post["id"] in posted or (post.get("build") == build and same_stores(post, live)):
+        if post["id"] in posted or (post.get("build") == build and names_open_stores(post, live)):
             keep.append(post)
         elif "retired_at" not in post:
             keep.append(dict(post, retired_at=now.isoformat()))
@@ -307,9 +307,9 @@ def retire_outdated(posts, history, build, now, live=None):
     return keep, stale
 
 
-def same_stores(post, live):
-    """False for a clip made when other stores had the game."""
-    return not live or "stores" not in post or sorted(post["stores"]) == sorted(live)
+def names_open_stores(post, live):
+    """False for a clip that names a store without the game. One that leaves out a new store is still true."""
+    return not live or set(post.get("stores") or []) <= set(live)
 
 
 def progress(work, videos, count):
@@ -329,7 +329,7 @@ def record(
     """Record, publish and queue `count` new clips. With `videos` set, only write the clips there.
 
     `build` is the game commit the player was built from and `version` the number players see for it. Queued clips of
-    any other build, or made for other stores than the ones with the game now, are retired.
+    any other build, or naming a store without the game, are retired.
     """
     now = now or datetime.now(timezone.utc)
     pack = load_registered_pack(registry_path, slug, media_root_override=media_root, include_bot_posts=True, keep_outdated=True)

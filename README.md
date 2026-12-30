@@ -107,7 +107,7 @@ python3 bots/build.py --app <slug> --checkout <game checkout> --work <new empty 
 Before every round of posting, about every half hour, `engine/stores.py` reads the public pages of both stores and saves what they sell in `state/stores.json`. A clip is only posted when it is true of the stores:
 
 - It shows a version players can get. A clip of a version that is not out yet waits. A clip of the version before goes on being posted until its replacements are recorded.
-- It names only stores that have the game. Captions say `{free_on}`, which becomes "FREE ON IOS & ANDROID" or the one store that has it. When a store gains or loses a game, its clips are recorded again without anyone asking.
+- It names only stores that have the game. Captions say `{free_on}`, which becomes "FREE ON IOS & ANDROID" or the one store that has it. When a game leaves a store, the clips that name it are recorded again without anyone asking. When a game reaches a second store, waiting clips are still true and are posted; their descriptions link both, and later clips name both.
 
 A store that does not answer keeps what it last said.
 

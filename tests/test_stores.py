@@ -137,22 +137,32 @@ class QueueTests(unittest.TestCase):
         apps = [("a", json.loads(self.registry.read_text())["apps"]["a"])]
         return stores.outdated_claims(self.root, apps, stores.load(self.root))
 
-    def test_a_new_store_brings_new_clips_and_only_once(self):
-        both = {"android": sells("1.0"), "ios": sells("1.0")}
-        self.stock("1.0", ["android"], both)
+    def test_a_second_store_keeps_the_waiting_clips(self):
+        self.stock("1.0", ["android"], {"android": sells("1.0"), "ios": sells("1.0")})
+        self.assertEqual(self.replace(), [])
+        self.assertEqual(len(self.pack()["queue"]["posts"]), 18)
+        saved = self.record_one()
+        self.assertEqual((saved["posts"][-1]["stores"], saved["posts"][-1]["version"]), (["android", "ios"], "1.0"))
+        self.assertFalse(any("retired_at" in p for p in saved["posts"]))
+
+    def test_a_store_the_game_left_brings_new_clips_and_only_once(self):
+        self.stock("1.0", ["android", "ios"], {"android": sells("1.0")})
         self.assertEqual(self.replace(), ["a"])
+        saved = self.record_one()
+        self.assertEqual(self.replace(), [])
+        self.assertEqual(saved["posts"][-1]["stores"], ["android"])
+        self.assertTrue(all("retired_at" in p for p in saved["posts"][:-1]))
+
+    def record_one(self):
         fresh = {"id": "new", "title": "new", "description": "d", "release_asset": "new.mp4"}
         with mock.patch.dict(gameplay.RECORDERS, fake=lambda *args: [dict(fresh)]), \
                 mock.patch.object(gameplay, "upload_clips"), mock.patch.object(gameplay, "delete_videos"), \
                 mock.patch.object(gameplay.bot_history, "add_run"):
             gameplay.record(self.registry, "a", "Game.app", 1, 5, "o/engine", now=NOW, build="b", version="1.0")
-        self.assertEqual(self.replace(), [])
-        saved = json.loads((self.root / "queues/bot/a.json").read_text())
-        self.assertEqual((saved["posts"][-1]["stores"], saved["posts"][-1]["version"]), (["android", "ios"], "1.0"))
-        self.assertTrue(all("retired_at" in p for p in saved["posts"][:-1]))
+        return json.loads((self.root / "queues/bot/a.json").read_text())
 
     def test_clips_of_an_unreleased_version_need_another_bot_first(self):
-        self.stock("2.0", ["android"], {"android": sells("1.0"), "ios": sells("1.0")})
+        self.stock("2.0", ["android", "ios"], {"android": sells("1.0")})
         self.assertEqual(self.replace(), [])
 
 

@@ -222,5 +222,17 @@
     "url": "https://youtube.com/shorts/j9nIqk51THY",
     "video_id": "j9nIqk51THY",
     "published_at": "2026-12-30T11:41:38.529462+00:00"
+  },
+  {
+    "post_id": "bot-tread-shred-120-001",
+    "persona": "arcade-nostalgia",
+    "hook_angle": "atari-combat-modern-evolution",
+    "language": null,
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/nZeRekPtl9c",
+    "video_id": "nZeRekPtl9c",
+    "published_at": "2026-12-30T17:44:36.083891+00:00"
   }
 ]

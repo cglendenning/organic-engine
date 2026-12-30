@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T16:55:21.450079+00:00",
+  "updated_at": "2026-12-30T17:44:36.083891+00:00",
   "entries": {
     "yt:-H62kA02wEs@48h": {
       "observation_key": "yt:-H62kA02wEs@48h",
@@ -457,6 +457,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 36.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:KGac0VjJKHU@24h": {
+      "observation_key": "yt:KGac0VjJKHU@24h",
+      "publication_id": "yt:KGac0VjJKHU",
+      "video_id": "KGac0VjJKHU",
+      "post_id": "bot-tread-shred-71-002",
+      "arm_id": "commuter-traveler",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-29T17:04:43+00:00",
+      "first_observed_at": "2026-12-30T17:44:36.083891+00:00",
+      "last_observed_at": "2026-12-30T17:44:36.083891+00:00",
+      "age_hours": 24.66,
+      "views": 81,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 81.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

@@ -166,5 +166,17 @@
     "url": "https://youtube.com/shorts/m7IRbPYMIuE",
     "video_id": "m7IRbPYMIuE",
     "published_at": "2026-12-30T14:13:33.257543+00:00"
+  },
+  {
+    "post_id": "bot-squeaky-movers-87-001",
+    "persona": "before-after",
+    "hook_angle": null,
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/ZR2KHCI88sk",
+    "video_id": "ZR2KHCI88sk",
+    "published_at": "2026-12-30T20:17:32.085614+00:00"
   }
 ]

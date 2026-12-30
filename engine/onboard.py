@@ -279,6 +279,13 @@ def progress(registry_path, slug):
     ]
 
 
+def sign_in(slug, name, apps):
+    client = load_json(SHARED_CLIENT, None)
+    if not client:
+        raise SystemExit(f"The engine's YouTube sign-in is missing: {SHARED_CLIENT}")
+    connect(slug, name, suggest_handle(name), client, apps, get=fetch)
+
+
 def set_up(registry_path, game):
     slug, name = game["slug"], game["name"]
     entry = register(registry_path, game, find_store_links(game))
@@ -289,10 +296,7 @@ def set_up(registry_path, game):
         return
     creds = load_json(youtube_cred_path(slug), None)
     if not creds:
-        client = load_json(SHARED_CLIENT, None)
-        if not client:
-            raise SystemExit(f"The engine's YouTube sign-in is missing: {SHARED_CLIENT}")
-        connect(slug, name, suggest_handle(name), client, apps, get=fetch)
+        sign_in(slug, name, apps)
         creds = load_json(youtube_cred_path(slug), None)
     if channel_id and channel_id != creds["channel_id"]:
         raise SystemExit(f"{name} is registered to another channel than the one signed in. Nothing was stored.")
@@ -319,13 +323,19 @@ def keep_clip_list(registry_path, slug):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--checkout", required=True, help="The game's folder")
+    which = parser.add_mutually_exclusive_group(required=True)
+    which.add_argument("--checkout", help="The game's folder")
+    which.add_argument("--connect", metavar="SLUG", help="Only open the page with the two YouTube steps of a registered game")
     parser.add_argument("--name", help="The game's name, if its project does not say it yet")
     parser.add_argument("--registry", default=DEFAULT_REGISTRY_FILE)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--check", action="store_true", help="Only show progress")
     action.add_argument("--enable", action="store_true", help="Start posting")
     args = parser.parse_args()
+    if args.connect:
+        apps = load_registry(args.registry)["apps"]
+        sign_in(args.connect, apps[args.connect]["name"], apps)
+        return
     game = read_game(args.checkout, args.name)
     if args.enable:
         enable(args.registry, game["slug"])

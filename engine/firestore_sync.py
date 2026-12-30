@@ -11,9 +11,10 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from engine import new_apps
 from engine.bot_history import bot_details
 from engine.clicks import (
-    WINDOW_DAYS, add_finished_days, open_store_links, read_clicks, read_totals, summarize_clicks,
+    WINDOW_DAYS, add_finished_days, open_store_links, read_clicks, read_fields, read_totals, summarize_clicks,
 )
 from engine.dashboard import collect_dashboard_data
 from engine.days import pacific_day
@@ -255,6 +256,29 @@ def sync_clicks(registry_path, project_id=None, service_account_path=None, now=N
     return clicks["this_week"]
 
 
+def sync_new_apps(registry_path, project_id=None, service_account_path=None, now=None):
+    """Have the iPhone app ask about games the engine does not know. Returns the names it asks about."""
+    try:
+        games = new_apps.find(list_registered_apps(registry_path, enabled_only=False), now or datetime.now(timezone.utc))
+    except (urllib.error.URLError, OSError, ValueError, KeyError, AttributeError) as error:
+        # The question can wait for the next round. The rest must still sync.
+        print(f"::warning::Could not look for new games: {error}", flush=True)
+        return []
+    account = load_service_account(path=service_account_path)
+    token = mint_service_account_token(account)
+    project = project_id or os.environ.get("FIREBASE_PROJECT_ID") or account["project_id"]
+    feed = f"organic_engine_feeds/{load_read_key()}"
+    answers = {}
+    for game in games:
+        answer = read_fields(project, token, f"{feed}/answers/{game['slug']}").get("add")
+        if answer:
+            answers[game["slug"]] = answer["booleanValue"]
+    questions = [{"slug": game["slug"], "name": game["name"]} for game in new_apps.unanswered(games, answers)]
+    adding = [game["name"] for game in games if answers.get(game["slug"])]
+    write_firestore_document(project, f"{feed}-new-apps", {"questions": questions, "adding": adding}, token)
+    return [question["name"] for question in questions]
+
+
 def sync_earnings(registry_path, project_id=None, service_account_path=None, now=None):
     """Tell the iPhone app what AdMob earned. True once written; the amounts stay out of the public logs."""
     credentials = load_credentials()
@@ -290,6 +314,7 @@ def main():
     result["bots_synced"] = sync_bot_details(args.registry, args.project_id, args.service_account)
     result["posts_synced"] = sync_posts(args.registry, args.project_id, args.service_account)
     result["download_clicks_this_week"] = sync_clicks(args.registry, args.project_id, args.service_account)
+    result["new_apps"] = sync_new_apps(args.registry, args.project_id, args.service_account)
     result["earnings_synced"] = sync_earnings(args.registry, args.project_id, args.service_account)
     print(json.dumps(result, indent=2))
 

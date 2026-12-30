@@ -147,6 +147,26 @@ struct Evidence: Identifiable {
 }
 
 /// A registered app that is not posting yet, and what it still needs.
+/// A game in the stores that the engine does not know yet.
+struct NewApp: Identifiable, Equatable {
+    let slug: String
+    let name: String
+
+    var id: String { slug }
+    var question: String { "I noticed a new app: \(name). Would you like me to add it?" }
+}
+
+struct NewApps {
+    var questions: [NewApp] = []
+    var adding: [String] = []
+
+    /// Takes in answers the engine has not read yet, so a question is gone as soon as it is answered.
+    func after(_ answers: [String: Bool]) -> NewApps {
+        NewApps(questions: questions.filter { answers[$0.slug] == nil },
+                adding: adding + questions.filter { answers[$0.slug] == true }.map(\.name))
+    }
+}
+
 struct AppInSetup: Identifiable {
     let slug: String
     let name: String
@@ -598,6 +618,13 @@ enum FirestoreDecoder {
             guard let name = (document["name"] as? String)?.split(separator: "/").last else { return }
             counts[String(name)] = intVal(unwrapFields(document["fields"] as? [String: Any] ?? [:]), "n")
         }
+    }
+
+    static func decodeNewApps(from document: [String: Any]) -> NewApps {
+        let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
+        let questions = (root["questions"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }
+        return NewApps(questions: questions.map { NewApp(slug: strVal($0, "slug"), name: strVal($0, "name")) },
+                       adding: (root["adding"] as? [Any] ?? []).compactMap { $0 as? String })
     }
 
     static func decodeBots(from document: [String: Any]) -> [BotStatus] {

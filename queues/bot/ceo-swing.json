@@ -402,7 +402,8 @@
    "release_asset": "bot-ceo-swing-71-008.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "9ad13e98e075c8ecfbe5e68bad93a98aaca4231d"
+   "build": "9ad13e98e075c8ecfbe5e68bad93a98aaca4231d",
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1760,6 +1761,34 @@
    "character": "woman",
    "opening": false,
    "release_asset": "bot-ceo-swing-117-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "54ae884d9ad79711def5612709c5d7c44400b60b",
+   "version": "1.1.0",
+   "stores": [
+    "android"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "commuter-arcade",
+   "hook_angle": "quick-session-runs",
+   "description": "Tap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+   "tags": [
+    "Skyline CEO",
+    "Suit and Swing",
+    "rope swing game",
+    "physics arcade",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+   "id": "bot-ceo-swing-123-001",
+   "template_id": "commuter-30sec-run-02",
+   "title": "Built for 60-second coffee break runs - Level 15 #Shorts",
+   "character": "man",
+   "opening": false,
+   "release_asset": "bot-ceo-swing-123-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "54ae884d9ad79711def5612709c5d7c44400b60b",

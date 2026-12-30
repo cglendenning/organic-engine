@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T05:09:13.002966+00:00",
+  "updated_at": "2026-12-30T06:09:13.083962+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -128,10 +128,10 @@
       "persona": "ragdoll-spectacle",
       "language": "en",
       "published_at": "2026-12-28T01:39:35Z",
-      "views": 130,
+      "views": 129,
       "likes": 2,
       "comments": 0,
-      "engagement_rate": 0.015385,
+      "engagement_rate": 0.015504,
       "avg_view_duration_s": 13.0,
       "avg_view_pct": 92.28,
       "subscribers_gained": 0,
@@ -260,6 +260,10 @@
       "upload_status": "processed"
     }
   },
-  "post_scores": {},
-  "persona_scores": {}
+  "post_scores": {
+    "office-deadline-sprint-04": 2548.0
+  },
+  "persona_scores": {
+    "office-comedy": 2548.0
+  }
 }

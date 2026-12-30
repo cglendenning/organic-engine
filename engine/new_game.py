@@ -69,6 +69,13 @@ def is_running(session):
     return session_state(session) not in (None, "done", "failed", "stopped")
 
 
+def still_busy(setup, step):
+    """Whether the setup's session has to end before `step`. One that did its part often still counts as waiting."""
+    if not is_running(setup["session"]):
+        return False
+    return setup["step"] == step or (step != "connect" and session_state(setup["session"]) == "working")
+
+
 def start_session(folder, slug, name):
     """Start Claude in the background, where it can be followed from the phone like any other session."""
     prompt = f'Craig tapped "Add it" for {name} ({slug}) in the iPhone app. Read bots/new-game.md and set the game up.'
@@ -97,7 +104,9 @@ def report_questions(registry, now=None):
     """Tell the iPhone app about setups that wait for an answer, which nobody would notice otherwise."""
     setups = load_json(SETUPS, {})
     for slug, name in in_setup(registry, now or datetime.now(timezone.utc)).items():
-        if slug in setups and session_state(setups[slug]["session"]) == "blocked":
+        if slug not in setups or setups[slug]["step"] != next_step(registry, slug):
+            continue
+        if session_state(setups[slug]["session"]) == "blocked":
             bot_status.report({slug: bot_status.status(
                 name, "waiting", f'The setup has a question for you. Open the Claude session "Add {name}".',
                 where=bot_status.this_machine())})
@@ -109,7 +118,7 @@ def advance(registry, now=None):
     setups, stuck = load_json(SETUPS, {}), []
     for slug, name in in_setup(registry, now or datetime.now(timezone.utc)).items():
         step, last = next_step(registry, slug), setups.get(slug, {})
-        if last.get("session") and is_running(last["session"]):
+        if last.get("session") and still_busy(last, step):
             continue
         if step == "connect":
             if open_connect_page(folder, slug):

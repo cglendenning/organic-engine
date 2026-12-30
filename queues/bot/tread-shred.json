@@ -66,7 +66,8 @@
    "release_asset": "bot-tread-shred-71-002.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "video_deleted": true
   },
   {
    "persona": "arcade-nostalgia",
@@ -603,6 +604,32 @@
    "template_id": "classic-atari-combat-evolved-15s",
    "title": "Remember Classic Tank Combat? Here's the Modern 3D Version - Mission 73 #Shorts",
    "release_asset": "bot-tread-shred-120-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "persona": "arcade-nostalgia",
+   "hook_angle": "hidden-gem-offline-mobile-game",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nLooking for a clean offline action game that doesn't bombard you with ads? Tread Shred delivers 120 tank missions, snow-capped arenas, permanent upgrades, and Game Center / Google Play leaderboards.\n\nGrab it free:\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #HiddenGem #BestMobileGames #OfflineGames #NoAds #Shorts",
+   "tags": [
+    "TreadShred",
+    "hidden gem mobile games",
+    "underrated mobile games",
+    "offline games 2026",
+    "no ads",
+    "Shorts"
+   ],
+   "end_subtitle": "NO ADS. JUST COMBAT.",
+   "id": "bot-tread-shred-127-001",
+   "template_id": "pocket-arcade-weekend-pick-15s",
+   "title": "Hidden Gem Offline Mobile Game — 60 FPS Tank Battles (No Ads) - Mission 28 #Shorts",
+   "release_asset": "bot-tread-shred-127-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",

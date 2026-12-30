@@ -22,7 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from engine import bot_status, gameplay, stores
+from engine import bot_status, gameplay, new_game, stores
 from engine.config import load_json
 from engine.gameplay import PLAYER_ASSET, PLAYER_RELEASE
 from engine.recordings import ENGINE_REPO, recording_now
@@ -378,6 +378,11 @@ def main():
     if args.changed:
         print(f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC: checking the games for changes", flush=True)
         broken = refresh_changed(args.registry, args.games.expanduser().resolve(), args.settle)
+        try:
+            broken += new_game.advance(args.registry)
+        except (OSError, subprocess.SubprocessError, ValueError, KeyError, AttributeError) as error:
+            traceback.print_exc()
+            broken.append(f"new games ({error})")
         raise SystemExit(f"needs a fix: {', '.join(broken)}" if broken else 0)
     if not (args.app and args.checkout and args.work):
         parser.error("building one bot needs --app, --checkout and --work")

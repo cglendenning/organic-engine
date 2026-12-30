@@ -51,7 +51,9 @@ Nothing runs locally. After every scheduled publish (`hub-publish.yml`) and hour
 
 ## Registering a New App
 
-One command does it, and is safe to run again at any time:
+A new game in the App Store or on Google Play is noticed by itself (`engine/new_apps.py`), and the iPhone app asks whether to add it. After "Add it", the hourly Mac job starts a Claude session that follows [`bots/new-game.md`](bots/new-game.md): it registers the game, writes and tests its bot and has the first clips filmed. The Mac then opens the page with the two YouTube steps, and posting starts once they are done (`engine/new_game.py`). Every game has its own channel.
+
+The same can be done by hand. One command does it, and is safe to run again at any time:
 
 ```bash
 python3 -m engine.onboard --checkout ~/games/<game>            # set up everything possible

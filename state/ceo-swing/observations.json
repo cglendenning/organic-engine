@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:05:48.435738+00:00",
+  "updated_at": "2026-12-30T02:06:38.043464+00:00",
   "entries": {
     "yt:ryXl3aebzF0@24h": {
       "observation_key": "yt:ryXl3aebzF0@24h",
@@ -201,9 +201,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T01:39:35+00:00",
       "first_observed_at": "2026-12-29T02:22:54.583073+00:00",
-      "last_observed_at": "2026-12-29T22:03:29.470656+00:00",
-      "age_hours": 44.4,
-      "views": 126,
+      "last_observed_at": "2026-12-30T02:06:38.043464+00:00",
+      "age_hours": 48.45,
+      "views": 129,
       "likes": 2,
       "comments": 0,
       "avg_view_duration_s": 13.0,
@@ -213,10 +213,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 126.0,
+      "reward_proxy": 129.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 15
+      "revisions": 16
     },
     "yt:9Gyr2EyRUCc@24h": {
       "observation_key": "yt:9Gyr2EyRUCc@24h",
@@ -268,6 +268,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 285.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:AnANGRiQtKo@24h": {
+      "observation_key": "yt:AnANGRiQtKo@24h",
+      "publication_id": "yt:AnANGRiQtKo",
+      "video_id": "AnANGRiQtKo",
+      "post_id": "bot-ceo-swing-3-003",
+      "arm_id": "en:physics-skill",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-29T01:22:53+00:00",
+      "first_observed_at": "2026-12-30T02:06:38.043464+00:00",
+      "last_observed_at": "2026-12-30T02:06:38.043464+00:00",
+      "age_hours": 24.73,
+      "views": 38,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 38.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

@@ -103,6 +103,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-29T19:37:38.940148+00:00"
+    },
+    {
+      "video_id": "dytParZ3GKc",
+      "post_id": "bot-ceo-swing-900101-001",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-30T02:06:38.043464+00:00"
     }
   ],
   "handled": [],

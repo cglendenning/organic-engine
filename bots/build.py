@@ -87,6 +87,14 @@ GAMES = {
         "scenes": None,
         "defines": [],
     },
+    "ball-plunge": {
+        "project": ".",
+        "editor": "6000.3.27f2",
+        "bot": "BallPlungeBot.cs",
+        "scripts": "Assets/Game",
+        "scenes": None,
+        "defines": [],
+    },
 }
 
 

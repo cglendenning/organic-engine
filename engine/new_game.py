@@ -7,9 +7,9 @@ Only the two YouTube buttons are left to the owner, on the page `engine.onboard 
 import json
 import os
 import re
-import socket
 import subprocess
 import sys
+import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -18,6 +18,7 @@ from engine.clicks import read_fields
 from engine.config import load_json, save_json
 from engine.dashboard import count_remaining_stock
 from engine.firestore_sync import load_read_key, load_service_account, mint_service_account_token
+from engine.market import fetch
 from engine.publish import youtube_cred_path
 from engine.registry import list_registered_apps, load_registered_pack
 
@@ -73,9 +74,14 @@ def start_session(folder, slug, name):
 
 def open_connect_page(folder, slug):
     """Leave the page with the two YouTube buttons open. False when one is open already."""
-    with socket.socket() as probe:
-        if probe.connect_ex(("127.0.0.1", onboard.PORT)) == 0:
+    try:
+        if "<title>Connect " in fetch(f"http://127.0.0.1:{onboard.PORT}/"):
             return False
+        raise RuntimeError(f"another program is using port {onboard.PORT}, which the YouTube page needs")
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(f"another program is using port {onboard.PORT}, which the YouTube page needs") from error
+    except urllib.error.URLError:
+        pass  # Nothing is there, so the port is free.
     with open(LOGS / "organic-engine-connect.log", "a", encoding="utf-8") as log:
         subprocess.Popen([sys.executable, "-m", "engine.onboard", "--connect", slug], cwd=folder, stdout=log, stderr=log,
                          stdin=subprocess.DEVNULL, start_new_session=True)

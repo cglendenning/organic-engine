@@ -380,7 +380,7 @@ def main():
         broken = refresh_changed(args.registry, args.games.expanduser().resolve(), args.settle)
         try:
             broken += new_game.advance(args.registry)
-        except (OSError, subprocess.SubprocessError, ValueError, KeyError, AttributeError) as error:
+        except (OSError, subprocess.SubprocessError, ValueError, KeyError, AttributeError, RuntimeError) as error:
             traceback.print_exc()
             broken.append(f"new games ({error})")
         raise SystemExit(f"needs a fix: {', '.join(broken)}" if broken else 0)

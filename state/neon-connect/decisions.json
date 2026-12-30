@@ -389,5 +389,32 @@
     "reason": "thompson_sample",
     "video_id": "lmEtCoQ-5e4",
     "publication_id": "yt:lmEtCoQ-5e4"
+  },
+  {
+    "decision_id": "0b4a312e-4e5e-4f3e-a3dd-78842f0ad79a",
+    "decided_at": "2026-12-30T17:14:04.028683+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "ja",
+    "candidate_arms": [
+      "ja:brain",
+      "ja:calm",
+      "ja:challenge"
+    ],
+    "sampled_scores": {
+      "ja:brain": 4.48781,
+      "ja:calm": 3.92417,
+      "ja:challenge": 5.830272
+    },
+    "chosen_arm": "ja:challenge",
+    "chosen_post_id": "bot-neon-connect-67-014",
+    "reason": "thompson_sample",
+    "video_id": "I5iSHheHUh0",
+    "publication_id": "yt:I5iSHheHUh0"
   }
 ]

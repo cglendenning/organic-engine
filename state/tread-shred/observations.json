@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T22:48:10.533187+00:00",
+  "updated_at": "2026-12-30T23:50:44.848656+00:00",
   "entries": {
     "yt:-H62kA02wEs@48h": {
       "observation_key": "yt:-H62kA02wEs@48h",
@@ -487,6 +487,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 1
+    },
+    "yt:rh4bRery0BE@24h": {
+      "observation_key": "yt:rh4bRery0BE@24h",
+      "publication_id": "yt:rh4bRery0BE",
+      "video_id": "rh4bRery0BE",
+      "post_id": "bot-tread-shred-71-008",
+      "arm_id": "arcade-nostalgia",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-29T23:35:57+00:00",
+      "first_observed_at": "2026-12-30T23:50:44.848656+00:00",
+      "last_observed_at": "2026-12-30T23:50:44.848656+00:00",
+      "age_hours": 24.25,
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 5.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

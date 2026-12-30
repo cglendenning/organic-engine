@@ -178,5 +178,17 @@
     "url": "https://youtube.com/shorts/dytParZ3GKc",
     "video_id": "dytParZ3GKc",
     "published_at": "2026-12-30T02:06:38.043464+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-900101-008",
+    "persona": "commuter-arcade",
+    "hook_angle": "simple-one-tap-controls",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/liDKsySnBac",
+    "video_id": "liDKsySnBac",
+    "published_at": "2026-12-30T08:09:12.626092+00:00"
   }
 ]

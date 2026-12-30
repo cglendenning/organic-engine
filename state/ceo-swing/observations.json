@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:08:54.809220+00:00",
+  "updated_at": "2026-12-30T08:09:12.626092+00:00",
   "entries": {
     "yt:ryXl3aebzF0@24h": {
       "observation_key": "yt:ryXl3aebzF0@24h",
@@ -228,9 +228,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T07:43:31+00:00",
       "first_observed_at": "2026-12-29T08:26:08.869160+00:00",
-      "last_observed_at": "2026-12-30T07:08:54.809220+00:00",
-      "age_hours": 47.42,
-      "views": 1251,
+      "last_observed_at": "2026-12-30T08:09:12.626092+00:00",
+      "age_hours": 48.43,
+      "views": 1214,
       "likes": 4,
       "comments": 0,
       "avg_view_duration_s": 0.0,
@@ -240,10 +240,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 1251.0,
+      "reward_proxy": 1214.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 3
+      "revisions": 4
     },
     "yt:ubB2kXkXx2U@24h": {
       "observation_key": "yt:ubB2kXkXx2U@24h",
@@ -282,9 +282,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-29T01:22:53+00:00",
       "first_observed_at": "2026-12-30T02:06:38.043464+00:00",
-      "last_observed_at": "2026-12-30T05:09:13.007740+00:00",
-      "age_hours": 27.77,
-      "views": 39,
+      "last_observed_at": "2026-12-30T08:09:12.626092+00:00",
+      "age_hours": 30.77,
+      "views": 40,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -294,10 +294,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 39.0,
+      "reward_proxy": 40.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 1
+      "revisions": 2
+    },
+    "yt:GdIvXcAG7II@24h": {
+      "observation_key": "yt:GdIvXcAG7II@24h",
+      "publication_id": "yt:GdIvXcAG7II",
+      "video_id": "GdIvXcAG7II",
+      "post_id": "bot-ceo-swing-34-010",
+      "arm_id": "en:physics-skill",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-29T07:26:22+00:00",
+      "first_observed_at": "2026-12-30T08:09:12.626092+00:00",
+      "last_observed_at": "2026-12-30T08:09:12.626092+00:00",
+      "age_hours": 24.71,
+      "views": 708,
+      "likes": 1,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 708.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

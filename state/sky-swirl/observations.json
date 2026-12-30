@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:19:18.702198+00:00",
+  "updated_at": "2026-12-30T22:20:51.107819+00:00",
   "entries": {
     "yt:C6O_7OuSTtA@24h": {
       "observation_key": "yt:C6O_7OuSTtA@24h",
@@ -12,9 +12,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-26T21:03:25+00:00",
       "first_observed_at": "2026-12-27T21:36:54.953735+00:00",
-      "last_observed_at": "2026-12-29T21:04:44.791745+00:00",
-      "age_hours": 72.02,
-      "views": 187,
+      "last_observed_at": "2026-12-30T22:20:51.107819+00:00",
+      "age_hours": 97.29,
+      "views": 186,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": 12.0,
@@ -24,10 +24,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 187.0,
+      "reward_proxy": 186.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 2
+      "revisions": 3
     },
     "yt:E_Uhnatk_OI@24h": {
       "observation_key": "yt:E_Uhnatk_OI@24h",

@@ -202,5 +202,17 @@
     "url": "https://youtube.com/shorts/WKZz-Yd0MkM",
     "video_id": "WKZz-Yd0MkM",
     "published_at": "2026-12-30T14:12:33.206780+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-117-001",
+    "persona": "commuter-arcade",
+    "hook_angle": "clean-landscape-hud",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/HjWU_2tBxiI",
+    "video_id": "HjWU_2tBxiI",
+    "published_at": "2026-12-30T20:16:30.168634+00:00"
   }
 ]

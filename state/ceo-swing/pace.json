@@ -124,6 +124,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-30T14:12:33.206780+00:00"
+    },
+    {
+      "video_id": "HjWU_2tBxiI",
+      "post_id": "bot-ceo-swing-117-001",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-30T20:16:30.168634+00:00"
     }
   ],
   "handled": [],

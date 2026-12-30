@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T10:41:21.766962+00:00",
+  "updated_at": "2026-12-30T11:41:38.529462+00:00",
   "entries": {
     "yt:-H62kA02wEs@48h": {
       "observation_key": "yt:-H62kA02wEs@48h",
@@ -336,9 +336,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T10:45:54+00:00",
       "first_observed_at": "2026-12-29T10:59:14.262641+00:00",
-      "last_observed_at": "2026-12-30T08:39:52.604041+00:00",
-      "age_hours": 45.9,
-      "views": 33,
+      "last_observed_at": "2026-12-30T11:41:38.529462+00:00",
+      "age_hours": 48.93,
+      "views": 34,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -348,10 +348,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 33.0,
+      "reward_proxy": 34.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 9
+      "revisions": 10
     },
     "yt:Xx1RTw_d9vU@24h": {
       "observation_key": "yt:Xx1RTw_d9vU@24h",
@@ -433,6 +433,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 1
+    },
+    "yt:cKCr4RyAJRg@24h": {
+      "observation_key": "yt:cKCr4RyAJRg@24h",
+      "publication_id": "yt:cKCr4RyAJRg",
+      "video_id": "cKCr4RyAJRg",
+      "post_id": "bot-tread-shred-71-003",
+      "arm_id": "arcade-nostalgia",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-29T10:59:48+00:00",
+      "first_observed_at": "2026-12-30T11:41:38.529462+00:00",
+      "last_observed_at": "2026-12-30T11:41:38.529462+00:00",
+      "age_hours": 24.7,
+      "views": 36,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 36.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

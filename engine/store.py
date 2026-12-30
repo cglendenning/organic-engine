@@ -1,5 +1,7 @@
 """What a game's store pages let its videos say. Until a game has a page, nothing is claimed."""
 
+import json
+
 PLACES = {"ios": "the App Store", "android": "Google Play"}
 
 # The one route to a store that can be tapped from a Short, in the order a viewer meets it on screen.
@@ -42,6 +44,18 @@ def availability(links):
     """Where the game can be had now, such as "Free on Google Play", or None before launch."""
     places = [name for store, name in PLACES.items() if (links or {}).get(store)]
     return f"Free on {' and '.join(places)}" if places else None
+
+
+def free_on(links):
+    """The same, short enough for a caption."""
+    if all((links or {}).get(store) for store in PLACES):
+        return "Free on iOS & Android"
+    return availability(links) or "Play free"
+
+
+def name_stores(words, links):
+    """Fill {free_on} in captions, so that no clip names a store that does not have the game."""
+    return json.loads(json.dumps(words).replace("{free_on}", free_on(links).upper()))
 
 
 def with_store_pages(description, name, links, linked_handle=None):

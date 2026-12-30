@@ -534,7 +534,12 @@
    "release_asset": "bot-tread-shred-71-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "commuter-traveler",
@@ -597,7 +602,12 @@
    "release_asset": "bot-tread-shred-71-004.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "ad-hating-buyer",
@@ -619,7 +629,12 @@
    "release_asset": "bot-tread-shred-71-005.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "commuter-traveler",
@@ -640,7 +655,12 @@
    "release_asset": "bot-tread-shred-71-006.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "commuter-traveler",
@@ -661,7 +681,12 @@
    "release_asset": "bot-tread-shred-71-007.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "arcade-nostalgia",
@@ -703,7 +728,12 @@
    "release_asset": "bot-tread-shred-71-009.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "ad-hating-buyer",
@@ -724,7 +754,12 @@
    "release_asset": "bot-tread-shred-71-010.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "ad-hating-buyer",
@@ -745,7 +780,12 @@
    "release_asset": "bot-tread-shred-71-011.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "ad-hating-buyer",
@@ -766,7 +806,12 @@
    "release_asset": "bot-tread-shred-71-012.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "ad-hating-buyer",
@@ -790,7 +835,12 @@
    "release_asset": "bot-tread-shred-71-013.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "commuter-traveler",
@@ -812,7 +862,12 @@
    "release_asset": "bot-tread-shred-71-014.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "arcade-nostalgia",
@@ -834,7 +889,12 @@
    "release_asset": "bot-tread-shred-71-015.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "ad-hating-buyer",
@@ -855,7 +915,12 @@
    "release_asset": "bot-tread-shred-71-016.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "commuter-traveler",
@@ -876,7 +941,12 @@
    "release_asset": "bot-tread-shred-71-017.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "arcade-nostalgia",
@@ -897,7 +967,12 @@
    "release_asset": "bot-tread-shred-71-018.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "ad-hating-buyer",
@@ -918,7 +993,12 @@
    "release_asset": "bot-tread-shred-78-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "ad-hating-buyer",
@@ -940,7 +1020,12 @@
    "release_asset": "bot-tread-shred-87-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   },
   {
    "persona": "commuter-traveler",
@@ -961,8 +1046,18 @@
    "release_asset": "bot-tread-shred-101-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
-   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
   }
  ],
- "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8"
+ "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+ "version": "2.1.0",
+ "stores": [
+  "android",
+  "ios"
+ ]
 }

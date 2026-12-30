@@ -78,6 +78,7 @@ def bot_details(pack):
         "name": pack["config"].get("name") or pack["config"]["slug"],
         "enabled": pack["config"].get("enabled", True),
         "schedule": SCHEDULE,
+        "stores": pack.get("store_report"),
         "ready_to_post": sum(count_remaining_stock(pack["queue"], pack["history"]).values()),
         "clips_recorded": len(clips),
         "clips_posted": sum(1 for c in clips if c["posted_at"]),

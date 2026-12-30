@@ -16,7 +16,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from engine import bot_history, bot_status, rooms
+from engine import bot_history, bot_status, rooms, stores
 from engine.clip_store import CLIP_RELEASE, delete_videos, upload_clips
 from engine.analytics import count_remaining_stock
 from engine.clips import build_posts, titled
@@ -24,6 +24,7 @@ from engine.config import load_json
 from engine.pace import normalize_pace_state, resolve_pace_config
 from engine.registry import DEFAULT_REGISTRY_FILE, bot_queue_path, list_registered_apps, load_registered_pack
 from engine.render import render_short
+from engine.store import name_stores
 from engine.volume import footage_hold
 from engine.youtube import parse_iso_timestamp
 
@@ -62,6 +63,11 @@ def recording_plan(registry_path, now, app_slug=None, count=None, restock=False)
     for slug, cfg in list_registered_apps(registry_path, enabled_only=not named):
         bot = cfg.get("bot")
         if not bot or (named and slug not in named):
+            continue
+        queue = load_json(bot_queue_path(Path(registry_path).resolve().parent, slug), {})
+        live = stores.load(Path(registry_path).resolve().parent).get(slug)
+        if not (restock or count) and stores.misfit({"version": queue.get("version")}, live):
+            # The bot plays a version that is not in the stores, so more of its clips could not be posted either.
             continue
         pack = load_registered_pack(registry_path, slug, fetch_remote_queue=False, include_bot_posts=True)
         wanted = count or clips_wanted(pack, now, restock)
@@ -149,6 +155,7 @@ def record_recipes(pack, player, count, seed, work, videos):
     templates = []
     if config["bot"].get("templates"):
         templates = load_json(Path(pack["registry_dir"]) / config["bot"]["templates"], {"posts": []})["posts"]
+        templates = name_stores(templates, config.get("store_links"))
     # A hook with an `opening` speaks about that character, so it only fits clips that open on them.
     hook_ids = set(config.get("footage_hooks") or []) | {t["id"] for t in templates if not t.get("opening")}
     known = pack["queue"]["posts"] + templates
@@ -284,12 +291,12 @@ def tidy_posted(posts, history, now):
     return keep, stale
 
 
-def retire_outdated(posts, history, build, now):
+def retire_outdated(posts, history, build, now, live=None):
     """Split bot posts into the ones to keep listing and the videos of outdated clips nobody can still be posting."""
     posted = {e.get("post_id") for e in history if isinstance(e, dict)}
     keep, stale = [], []
     for post in posts:
-        if post.get("build") == build or post["id"] in posted:
+        if post["id"] in posted or (post.get("build") == build and same_stores(post, live)):
             keep.append(post)
         elif "retired_at" not in post:
             keep.append(dict(post, retired_at=now.isoformat()))
@@ -298,6 +305,11 @@ def retire_outdated(posts, history, build, now):
         else:
             stale.append(post["release_asset"])
     return keep, stale
+
+
+def same_stores(post, live):
+    """False for a clip made when other stores had the game."""
+    return not live or "stores" not in post or sorted(post["stores"]) == sorted(live)
 
 
 def progress(work, videos, count):
@@ -312,11 +324,12 @@ def progress(work, videos, count):
 
 def record(
     registry_path, slug, player, count, seed, clip_repo, media_root=None, videos=None, now=None, live_status=False,
-    build=None,
+    build=None, version=None,
 ):
     """Record, publish and queue `count` new clips. With `videos` set, only write the clips there.
 
-    `build` is the game version the player was built from. Queued clips of any other version are retired.
+    `build` is the game commit the player was built from and `version` the number players see for it. Queued clips of
+    any other build, or made for other stores than the ones with the game now, are retired.
     """
     now = now or datetime.now(timezone.utc)
     pack = load_registered_pack(registry_path, slug, media_root_override=media_root, include_bot_posts=True, keep_outdated=True)
@@ -336,10 +349,12 @@ def record(
     queue = load_json(path, {"posts": []})
     keep, stale = tidy_posted(queue["posts"], pack["history"], now)
     if build:
-        posts = [dict(p, build=build) for p in posts]
-        keep, retired = retire_outdated(keep, pack["history"], build, now)
+        live = stores.load(pack["registry_dir"]).get(slug)
+        shows = {"build": build, **({"version": version} if version else {}), **({"stores": sorted(live)} if live else {})}
+        posts = [dict(p, **shows) for p in posts]
+        keep, retired = retire_outdated(keep, pack["history"], build, now, live)
         stale += retired
-        queue["build"] = build
+        queue = {**{k: v for k, v in queue.items() if k not in ("version", "stores")}, **shows}
     queue["posts"] = keep + posts
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(queue, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -357,6 +372,7 @@ def main():
     parser.add_argument("--count", type=int)
     parser.add_argument("--player", type=Path, help="Path of the bot's .app")
     parser.add_argument("--build", help="Commit of the game the bot was built from")
+    parser.add_argument("--version", help="The game's version number in that commit")
     parser.add_argument("--media-root")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--videos", type=Path, help="Only write clips to this folder; upload and queue nothing")
@@ -371,6 +387,7 @@ def main():
     posts = record(
         args.registry, args.app, args.player, args.count, args.seed, args.clip_repo,
         media_root=args.media_root, videos=args.videos, live_status=args.live_status, build=args.build,
+        version=args.version,
     )
     print(json.dumps({"app": args.app, "recorded": [p["title"] for p in posts]}, indent=2, ensure_ascii=False))
 

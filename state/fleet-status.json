@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:13:33.257543+00:00",
+  "updated_at": "2026-12-30T16:06:51.635936+00:00",
   "pause_all": false,
   "pause_reason": null,
   "pause_source": null,
@@ -57,6 +57,15 @@
       "rate": 4,
       "paused": null,
       "last_checked_at": "2026-12-30T12:11:40.053729+00:00",
+      "last_incident": null
+    },
+    "ball-plunge": {
+      "slug": "ball-plunge",
+      "channel_id": "UCcgwxY38uVtuCYnwzJZiUKg",
+      "status": "healthy",
+      "rate": 4,
+      "paused": null,
+      "last_checked_at": "2026-12-30T16:06:51.635936+00:00",
       "last_incident": null
     }
   }

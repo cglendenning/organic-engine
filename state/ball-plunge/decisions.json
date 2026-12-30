@@ -1,0 +1,25 @@
+[
+  {
+    "decision_id": "f9315d37-4f52-4e4f-a75a-f798cac381cf",
+    "decided_at": "2026-12-30T16:06:51.635936+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:dancing-grandpa",
+      "en:satisfying-drop"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:dancing-grandpa",
+    "chosen_post_id": "bot-ball-plunge-111-005",
+    "reason": "cold_start_underexposed",
+    "video_id": "L0Yq5CCLYMk",
+    "publication_id": "yt:L0Yq5CCLYMk"
+  }
+]

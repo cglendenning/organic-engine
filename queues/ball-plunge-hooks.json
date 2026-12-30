@@ -1,0 +1,264 @@
+{
+  "posts": [
+    {
+      "id": "hook-ceiling-is-coming",
+      "language": "en",
+      "persona": "arcade-reflex",
+      "hook_angle": "falling-ceiling",
+      "title": "The ceiling is coming down and it has spikes #Shorts",
+      "description": "The spiked ceiling never stops. Steer the ball through the gaps and stay below it.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "THE CEILING IS COMING DOWN",
+          "bottom": "STAY AHEAD OF THE SPIKES",
+          "badge": "RUN FROM THE CEILING"
+        }
+      ]
+    },
+    {
+      "id": "hook-dont-touch-red",
+      "language": "en",
+      "persona": "arcade-reflex",
+      "hook_angle": "one-rule",
+      "title": "One rule: never touch the red spikes #Shorts",
+      "description": "Drag left and right, drop through the gaps and keep away from everything red.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "DO NOT TOUCH THE RED SPIKES",
+          "bottom": "DRAG LEFT AND RIGHT TO STEER",
+          "badge": "ONE SIMPLE RULE"
+        }
+      ]
+    },
+    {
+      "id": "hook-how-deep",
+      "language": "en",
+      "persona": "arcade-reflex",
+      "hook_angle": "depth-challenge",
+      "title": "How deep could you plunge? #Shorts",
+      "description": "Every floor takes you deeper, and the ceiling is right behind you.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "HOW DEEP COULD YOU GO?",
+          "bottom": "DROP THROUGH EVERY GAP",
+          "badge": "TRY TO BEAT THIS"
+        }
+      ]
+    },
+    {
+      "id": "hook-pick-the-gap",
+      "language": "en",
+      "persona": "arcade-reflex",
+      "hook_angle": "split-second",
+      "title": "Left or right? You get half a second #Shorts",
+      "description": "The next floor is already there. Pick the gap before the ceiling catches up.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "LEFT OR RIGHT? QUICK!",
+          "bottom": "PICK THE GAP IN TIME",
+          "badge": "REACTION TEST"
+        }
+      ]
+    },
+    {
+      "id": "hook-old-man-dances",
+      "language": "en",
+      "persona": "dancing-grandpa",
+      "hook_angle": "dancer",
+      "title": "This old man dances while you fall #Shorts",
+      "description": "He has a beard, a propeller cap and all the moves, and he never stops dancing.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "HE NEVER STOPS DANCING",
+          "bottom": "YOU JUST KEEP FALLING",
+          "badge": "WATCH THE OLD MAN"
+        }
+      ]
+    },
+    {
+      "id": "hook-grandpa-moves",
+      "language": "en",
+      "persona": "dancing-grandpa",
+      "hook_angle": "dance-moves",
+      "title": "Which of his dance moves is the best? #Shorts",
+      "description": "A very happy old man dances on his cloud while the ball drops past him.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "GRANDPA HAS THE MOVES",
+          "bottom": "WHICH DANCE IS THE BEST?",
+          "badge": "DANCING GRANDPA"
+        }
+      ]
+    },
+    {
+      "id": "hook-play-or-watch",
+      "language": "en",
+      "persona": "dancing-grandpa",
+      "hook_angle": "split-attention",
+      "title": "I keep losing because I watch the old man #Shorts",
+      "description": "Eyes on the ball. He makes that very hard.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "TRY NOT TO WATCH HIM",
+          "bottom": "EYES ON THE BALL",
+          "badge": "HARDER THAN IT LOOKS"
+        }
+      ]
+    },
+    {
+      "id": "hook-smash-through",
+      "language": "en",
+      "persona": "satisfying-drop",
+      "hook_angle": "fire-smash",
+      "title": "Fall three floors and the ball catches fire #Shorts",
+      "description": "Drop past three floors in one go and the ball burns straight through the next one.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "3 FLOORS AND IT CATCHES FIRE",
+          "bottom": "THEN IT SMASHES THE NEXT",
+          "badge": "SO SATISFYING"
+        }
+      ]
+    },
+    {
+      "id": "hook-wait-for-confetti",
+      "language": "en",
+      "persona": "satisfying-drop",
+      "hook_angle": "confetti-finish",
+      "title": "Wait for the confetti at the bottom #Shorts",
+      "description": "All the way down to the golden floor, with the ceiling close behind.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "WAIT FOR THE CONFETTI",
+          "bottom": "ALL THE WAY TO THE BOTTOM",
+          "badge": "SO SATISFYING"
+        }
+      ]
+    },
+    {
+      "id": "hook-one-drop",
+      "language": "en",
+      "persona": "satisfying-drop",
+      "hook_angle": "smooth-run",
+      "title": "The smoothest drop you will see today #Shorts",
+      "description": "Gap after gap after gap, all the way to the finish.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Ball Plunge",
+        "ball game",
+        "falling ball",
+        "arcade game",
+        "casual mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "fill_vertical",
+          "top": "THE SMOOTHEST DROP TODAY",
+          "bottom": "GAP AFTER GAP AFTER GAP",
+          "badge": "ODDLY SATISFYING"
+        }
+      ]
+    }
+  ]
+}

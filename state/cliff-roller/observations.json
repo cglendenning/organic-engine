@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:12:20.951644+00:00",
+  "updated_at": "2026-12-30T12:11:40.053729+00:00",
   "entries": {
     "yt:uhsttC7x8Ms@24h": {
       "observation_key": "yt:uhsttC7x8Ms@24h",
@@ -39,9 +39,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T23:52:28+00:00",
       "first_observed_at": "2026-12-30T00:04:41.853128+00:00",
-      "last_observed_at": "2026-12-30T11:12:20.951644+00:00",
-      "age_hours": 35.33,
-      "views": 515,
+      "last_observed_at": "2026-12-30T12:11:40.053729+00:00",
+      "age_hours": 36.32,
+      "views": 519,
       "likes": 1,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -51,10 +51,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 515.0,
+      "reward_proxy": 519.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 4
+      "revisions": 5
     },
     "yt:UkvGNcWIFwU@24h": {
       "observation_key": "yt:UkvGNcWIFwU@24h",
@@ -66,9 +66,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-29T05:55:16+00:00",
       "first_observed_at": "2026-12-30T06:08:17.068840+00:00",
-      "last_observed_at": "2026-12-30T10:10:34.454800+00:00",
-      "age_hours": 28.26,
-      "views": 105,
+      "last_observed_at": "2026-12-30T12:11:40.053729+00:00",
+      "age_hours": 30.27,
+      "views": 106,
       "likes": 1,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -78,10 +78,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 105.0,
+      "reward_proxy": 106.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 1
+      "revisions": 2
+    },
+    "yt:cnVxWCA1w7I@24h": {
+      "observation_key": "yt:cnVxWCA1w7I@24h",
+      "publication_id": "yt:cnVxWCA1w7I",
+      "video_id": "cnVxWCA1w7I",
+      "post_id": "bot-cliff-roller-67-001",
+      "arm_id": "en:arcade-reflex",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-29T11:59:04+00:00",
+      "first_observed_at": "2026-12-30T12:11:40.053729+00:00",
+      "last_observed_at": "2026-12-30T12:11:40.053729+00:00",
+      "age_hours": 24.21,
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 1.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

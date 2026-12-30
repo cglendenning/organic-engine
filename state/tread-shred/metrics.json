@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T20:46:27.662763+00:00",
+  "updated_at": "2026-12-30T21:46:48.933856+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -60,10 +60,10 @@
       "persona": "commuter-traveler",
       "language": null,
       "published_at": "2026-12-25T19:20:25Z",
-      "views": 136,
+      "views": 135,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.007353,
+      "engagement_rate": 0.007407,
       "avg_view_duration_s": 11.0,
       "avg_view_pct": 76.22,
       "subscribers_gained": 0,
@@ -349,7 +349,7 @@
       "persona": "arcade-nostalgia",
       "language": null,
       "published_at": "2026-12-30T17:45:11Z",
-      "views": 13,
+      "views": 8,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -366,14 +366,14 @@
     "no-ads-offline-tank-combat-15s": 212.7357,
     "60fps-power-fantasy-30s": 86.5857,
     "real-gameplay-no-fake-ads-15s": 16.1657,
-    "flight-mode-arcade-tank-30s": 161.1509,
+    "flight-mode-arcade-tank-30s": 160.062,
     "wii-tanks-nostalgia-15s": 97.1459,
     "elite-tier-challenge-30s": 158.0
   },
   "persona_scores": {
     "ad-hating-buyer": 114.4507,
     "upgrade-grinder": 86.5857,
-    "commuter-traveler": 161.1509,
+    "commuter-traveler": 160.062,
     "arcade-nostalgia": 97.1459,
     "hardcore-competitor": 158.0
   }

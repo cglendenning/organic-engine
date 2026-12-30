@@ -270,7 +270,8 @@
    "title": "It rolls faster the further you get - The Stakeout #Shorts",
    "release_asset": "bot-cliff-roller-54-001.mp4",
    "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine"
+   "github_repo": "cglendenning/organic-engine",
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -483,7 +484,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -508,7 +510,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -575,7 +578,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -600,7 +604,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -625,7 +630,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -650,7 +656,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -675,7 +682,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -700,7 +708,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -725,7 +734,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -750,7 +760,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -775,7 +786,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -800,7 +812,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -825,7 +838,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -850,7 +864,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -875,7 +890,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -900,7 +916,8 @@
    "version": "3.1",
    "stores": [
     "android"
-   ]
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
   },
   {
    "language": "en",
@@ -925,11 +942,37 @@
    "version": "3.1",
    "stores": [
     "android"
+   ],
+   "retired_at": "2026-12-30T02:06:22.548649+00:00"
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "reaction-challenge",
+   "description": "The path is broken and the cube is already on its way. One swipe puts a building back in line.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
+   "tags": [
+    "Cliff Roller",
+    "arcade game",
+    "film noir game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-cliff-roller-106-001",
+   "template_id": "hook-could-you-react",
+   "title": "Could you fix the rooftop in time? - The Fall Guy, Run 2 #Shorts",
+   "release_asset": "bot-cliff-roller-106-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "e847d9967c147a84965060976b4585c4143e6841",
+   "version": "3.2",
+   "stores": [
+    "android"
    ]
   }
  ],
- "build": "b50962d1619740b4fa471f290270f26125391cea",
- "version": "3.1",
+ "build": "e847d9967c147a84965060976b4585c4143e6841",
+ "version": "3.2",
  "stores": [
   "android"
  ]

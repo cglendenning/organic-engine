@@ -40,6 +40,13 @@
       "rate": 4,
       "expected_privacy": "public",
       "published_at": "2026-12-29T18:01:40.417281+00:00"
+    },
+    {
+      "video_id": "XL6zUcuH2Cc",
+      "post_id": "bot-cliff-roller-67-005",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2026-12-30T00:04:41.853128+00:00"
     }
   ],
   "handled": [],

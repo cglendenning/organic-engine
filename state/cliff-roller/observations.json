@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T23:05:35.390954+00:00",
+  "updated_at": "2026-12-30T00:04:41.853128+00:00",
   "entries": {
     "yt:uhsttC7x8Ms@24h": {
       "observation_key": "yt:uhsttC7x8Ms@24h",
@@ -12,9 +12,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T17:26:09+00:00",
       "first_observed_at": "2026-12-29T18:01:40.417281+00:00",
-      "last_observed_at": "2026-12-29T23:05:35.390954+00:00",
-      "age_hours": 29.66,
-      "views": 116,
+      "last_observed_at": "2026-12-30T00:04:41.853128+00:00",
+      "age_hours": 30.64,
+      "views": 118,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -24,10 +24,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 116.0,
+      "reward_proxy": 118.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 3
+      "revisions": 4
+    },
+    "yt:NRyG6wuXl9A@24h": {
+      "observation_key": "yt:NRyG6wuXl9A@24h",
+      "publication_id": "yt:NRyG6wuXl9A",
+      "video_id": "NRyG6wuXl9A",
+      "post_id": "bot-cliff-roller-54-001",
+      "arm_id": "en:arcade-reflex",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-28T23:52:28+00:00",
+      "first_observed_at": "2026-12-30T00:04:41.853128+00:00",
+      "last_observed_at": "2026-12-30T00:04:41.853128+00:00",
+      "age_hours": 24.2,
+      "views": 513,
+      "likes": 1,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 513.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

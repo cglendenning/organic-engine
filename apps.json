@@ -712,7 +712,7 @@
     "ball-plunge": {
       "slug": "ball-plunge",
       "name": "Ball Plunge",
-      "enabled": false,
+      "enabled": true,
       "environment": "ball-plunge",
       "queue": "queues/ball-plunge.json",
       "state_dir": "state/ball-plunge",
@@ -721,7 +721,8 @@
         "made_for_kids": false,
         "default_language": "en",
         "id_tag_prefix": "organic-id:",
-        "linked_handle": "ballplunge"
+        "linked_handle": "BallPlungeGame",
+        "channel_id": "UCcgwxY38uVtuCYnwzJZiUKg"
       },
       "store_links": {
         "ios": "https://apps.apple.com/app/id1394927217",

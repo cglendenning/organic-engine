@@ -56,9 +56,9 @@ A new game in the App Store or on Google Play is noticed by itself (`engine/new_
 The same can be done by hand. One command does it, and is safe to run again at any time:
 
 ```bash
-python3 -m engine.onboard --checkout ~/games/<game>            # set up everything possible
-python3 -m engine.onboard --checkout ~/games/<game> --check    # show what is done and what is left
-python3 -m engine.onboard --checkout ~/games/<game> --enable   # start posting, once everything is ready
+python3 -m engine.onboard --checkout ~/apps/games/<game>            # set up everything possible
+python3 -m engine.onboard --checkout ~/apps/games/<game> --check    # show what is done and what is left
+python3 -m engine.onboard --checkout ~/apps/games/<game> --enable   # start posting, once everything is ready
 ```
 
 It reads the game's name, app identifiers and repo from its folder, finds its store pages, adds it to `apps.json` switched off, creates its GitHub Environment and stores its secrets there.
@@ -79,7 +79,7 @@ The channel's owner does two things, both on one page the command opens: create 
 
 The bot is a separate recording build of the game, never shipped to players. It keeps up with the games by itself:
 
-1. Every hour a Mac with Unity runs `python3 bots/build.py --changed`. It looks up the version the stores sell in the game's history on `main` and compares it with the version its bot plays. Work that is not in a store yet is left alone. A game's folder in `~/games` is found by its GitHub address, so it can have any name.
+1. Every hour a Mac with Unity runs `python3 bots/build.py --changed`. It looks up the version the stores sell in the game's history on `main` and compares it with the version its bot plays. Work that is not in a store yet is left alone. A game's folder in `~/apps/games` is found by its GitHub address, so it can have any name.
 2. A game whose stores sell another version gets a new bot. The bot must film and finish one clip before it is published to the game repo's `gameplay-bot` release.
 3. The workflow then records a full stock of clips. Each clip carries the game version it shows and the stores that had the game. When the new clips are queued, waiting clips of any other version are never posted, and their videos are deleted a day later.
 

@@ -383,7 +383,7 @@ def refresh_changed(registry, games, settle=SETTLE_SECONDS):
 def main():
     parser = argparse.ArgumentParser(description="Build a game's recording player")
     parser.add_argument("--changed", action="store_true", help="Update every bot whose game has changed")
-    parser.add_argument("--games", type=Path, default=Path.home() / "games", help="With --changed: folder of the games")
+    parser.add_argument("--games", type=Path, default=Path.home() / "apps" / "games", help="With --changed: folder of the games")
     parser.add_argument("--settle", type=int, default=SETTLE_SECONDS, help="With --changed: seconds a game must be unchanged")
     parser.add_argument("--registry", default=str(HERE.parent / "apps.json"))
     parser.add_argument("--app", choices=sorted(GAMES))

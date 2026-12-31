@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T04:51:06.410218+00:00",
+  "updated_at": "2026-12-31T05:51:08.775868+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -77,10 +77,10 @@
       "persona": "arcade-nostalgia",
       "language": null,
       "published_at": "2026-12-26T16:34:12Z",
-      "views": 119,
+      "views": 121,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.008403,
+      "engagement_rate": 0.008264,
       "avg_view_duration_s": 6.0,
       "avg_view_pct": 51.91,
       "subscribers_gained": 0,
@@ -366,7 +366,7 @@
       "persona": "commuter-traveler",
       "language": null,
       "published_at": "2026-12-30T23:51:19Z",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -384,7 +384,7 @@
     "60fps-power-fantasy-30s": 86.5857,
     "real-gameplay-no-fake-ads-15s": 16.1657,
     "flight-mode-arcade-tank-30s": 161.1509,
-    "wii-tanks-nostalgia-15s": 97.1459,
+    "wii-tanks-nostalgia-15s": 98.629,
     "elite-tier-challenge-30s": 158.0,
     "snow-capped-peaks-horizon-15s": 36.2607
   },
@@ -392,7 +392,7 @@
     "ad-hating-buyer": 114.4507,
     "upgrade-grinder": 86.5857,
     "commuter-traveler": 161.1509,
-    "arcade-nostalgia": 97.1459,
+    "arcade-nostalgia": 98.629,
     "hardcore-competitor": 158.0,
     "visual-spectacle": 36.2607
   }

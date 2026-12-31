@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "mandala-rings",
-  "updated_at": "2026-12-31T09:52:40.600445+00:00",
+  "updated_at": "2026-12-31T10:24:14.811353+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",

@@ -67,5 +67,32 @@
     "reason": "cold_start_underexposed",
     "video_id": "hTuJYeOQlbU",
     "publication_id": "yt:hTuJYeOQlbU"
+  },
+  {
+    "decision_id": "6e2d7913-f7bc-49f3-944b-841a21bc7ad6",
+    "decided_at": "2026-12-31T10:24:14.811353+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:calm-minute",
+      "en:find-the-fit",
+      "en:satisfying-bloom"
+    ],
+    "sampled_scores": {
+      "en:calm-minute": 4.181487,
+      "en:find-the-fit": 4.269352,
+      "en:satisfying-bloom": 5.50928
+    },
+    "chosen_arm": "en:satisfying-bloom",
+    "chosen_post_id": "bot-mandala-rings-112-006",
+    "reason": "thompson_sample",
+    "video_id": "IE_X5fDeppg",
+    "publication_id": "yt:IE_X5fDeppg"
   }
 ]

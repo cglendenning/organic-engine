@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ball-plunge",
-  "updated_at": "2026-12-30T23:18:19.367907+00:00",
+  "updated_at": "2026-12-31T00:19:15.164869+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",

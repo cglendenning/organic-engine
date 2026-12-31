@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T01:49:06.929586+00:00",
+  "updated_at": "2026-12-31T02:49:29.725611+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -349,7 +349,7 @@
       "persona": "arcade-nostalgia",
       "language": null,
       "published_at": "2026-12-30T17:45:11Z",
-      "views": 20,
+      "views": 24,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

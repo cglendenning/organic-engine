@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:25:06.285033+00:00",
+  "updated_at": "2026-12-31T14:25:12.066024+00:00",
   "entries": {
     "yt:ryXl3aebzF0@24h": {
       "observation_key": "yt:ryXl3aebzF0@24h",
@@ -430,6 +430,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 263.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:WKZz-Yd0MkM@24h": {
+      "observation_key": "yt:WKZz-Yd0MkM@24h",
+      "publication_id": "yt:WKZz-Yd0MkM",
+      "video_id": "WKZz-Yd0MkM",
+      "post_id": "bot-ceo-swing-900101-009",
+      "arm_id": "en:commuter-arcade",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-30T14:13:06+00:00",
+      "first_observed_at": "2026-12-31T14:25:12.066024+00:00",
+      "last_observed_at": "2026-12-31T14:25:12.066024+00:00",
+      "age_hours": 24.2,
+      "views": 115,
+      "likes": 1,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 115.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

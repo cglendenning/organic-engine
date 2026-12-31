@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2026-12-31T13:25:06.285180+00:00",
+  "updated_at": "2026-12-31T14:25:12.066024+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,24 +12,24 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 16,
+  "eligible_publication_count": 17,
   "total_youtube_publications": 20,
   "missing_observations": 0,
-  "data_completeness": 0.8,
+  "data_completeness": 0.85,
   "arms": {
     "en:commuter-arcade": {
-      "n": 3,
-      "effective_n": 2.8525,
-      "expected_reward": 347.3943,
-      "uncertainty": 0.7301,
+      "n": 4,
+      "effective_n": 3.7099,
+      "expected_reward": 269.4703,
+      "uncertainty": 0.6321,
       "posterior": {
-        "mu": 5.853335,
-        "kappa": 3.8525,
-        "alpha": 3.42625,
-        "beta": 4.981796
+        "mu": 5.600162,
+        "kappa": 4.709875,
+        "alpha": 3.854938,
+        "beta": 5.372354
       },
-      "recent_reward": 668.5,
-      "older_reward": 1127.0
+      "recent_reward": 189.0,
+      "older_reward": 1100.5
     },
     "en:meet-the-ceo": {
       "n": 2,

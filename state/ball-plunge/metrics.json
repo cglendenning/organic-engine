@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T14:27:22.936134+00:00",
+  "updated_at": "2026-12-31T15:25:39.460631+00:00",
   "settling_days": 4,
   "retention_available": false,
   "installs_total": null,
@@ -43,7 +43,7 @@
       "persona": "satisfying-drop",
       "language": "en",
       "published_at": "2026-12-31T04:20:24Z",
-      "views": 884,
+      "views": 919,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

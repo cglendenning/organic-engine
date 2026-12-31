@@ -614,7 +614,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "persona": "arcade-nostalgia",
@@ -714,6 +715,33 @@
    "template_id": "no-ads-offline-tank-combat-15s",
    "title": "Zero Ads. Pure Offline Tank Combat on Mobile - Mission 20 #Shorts",
    "release_asset": "bot-tread-shred-142-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "persona": "commuter-traveler",
+   "hook_angle": "offline-commute-flight-play",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nAirplane mode ready. No Wi-Fi needed. No sign-up. No video ads interrupting your run. 40 battlefields across 8 climates, snow-capped mountains, and 3 difficulty tiers.\n\nGrab it free:\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #NoWifiGames #OfflineGames #TankGame #MobileGaming #Shorts",
+   "tags": [
+    "TreadShred",
+    "no wifi games",
+    "offline games iOS",
+    "offline games Android",
+    "best offline mobile games",
+    "tank combat",
+    "Shorts"
+   ],
+   "end_subtitle": "AIRPLANE MODE READY",
+   "id": "bot-tread-shred-150-001",
+   "template_id": "flight-mode-arcade-tank-30s",
+   "title": "Best Offline Tank Game for Flights & No Wi-Fi (Zero Ads) - Mission 74 #Shorts",
+   "release_asset": "bot-tread-shred-150-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",

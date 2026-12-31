@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T14:55:39.568977+00:00",
+  "updated_at": "2026-12-31T15:55:39.446798+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -264,7 +264,7 @@
       "persona": "quick-break",
       "language": "en",
       "published_at": "2026-12-30T16:44:29Z",
-      "views": 22,
+      "views": 20,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -331,11 +331,12 @@
   "post_scores": {
     "bot-sky-swirl-6-004": 224.9006,
     "bot-sky-swirl-11-007": 107.0764,
-    "bot-sky-swirl-11-001": 71.3423
+    "bot-sky-swirl-11-001": 71.3423,
+    "bot-sky-swirl-11-008": 98.02
   },
   "persona_scores": {
     "space-explorer": 224.9006,
-    "quick-break": 107.0764,
+    "quick-break": 102.5482,
     "arcade-reflex": 71.3423
   }
 }

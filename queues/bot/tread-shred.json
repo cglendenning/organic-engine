@@ -587,7 +587,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "persona": "arcade-nostalgia",
@@ -684,6 +685,35 @@
    "template_id": "no-tracking-privacy-game-15s",
    "title": "A Mobile Game With Zero Ad SDKs and Zero Account Login - Mission 89 #Shorts",
    "release_asset": "bot-tread-shred-138-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "persona": "ad-hating-buyer",
+   "hook_angle": "anti-ad-fatigue-offline-buyer",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nTired of 30-second ads after every level? Tread Shred is 60 FPS offline tank combat — snow-capped alpine peaks, real 3D treads, multi-stage explosions, permanent upgrades, and ZERO ads.\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #OfflineGames #MobileGaming #TankGame #NoAds #Shorts",
+   "tags": [
+    "TreadShred",
+    "offline mobile games",
+    "no ads mobile game",
+    "tank game",
+    "mobile gaming",
+    "arcade action",
+    "iOS games",
+    "Android games",
+    "Shorts"
+   ],
+   "end_subtitle": "NO ADS. JUST COMBAT.",
+   "id": "bot-tread-shred-142-001",
+   "template_id": "no-ads-offline-tank-combat-15s",
+   "title": "Zero Ads. Pure Offline Tank Combat on Mobile - Mission 20 #Shorts",
+   "release_asset": "bot-tread-shred-142-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",

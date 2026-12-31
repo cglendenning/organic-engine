@@ -114,7 +114,8 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "9ddde65b076a70ef18f728271804493ca72b754f",
-   "version": "1.0.1"
+   "version": "1.0.1",
+   "video_deleted": true
   },
   {
    "id": "bot-squeaky-movers-75-002",
@@ -583,6 +584,30 @@
    "title": "Tiny movers, big mess - Level 102 #Shorts",
    "description": "Every mouse carries one block. It adds up.\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #satisfying #puzzle #Shorts",
    "release_asset": "bot-squeaky-movers-130-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "9ddde65b076a70ef18f728271804493ca72b754f",
+   "version": "1.0.1",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "id": "bot-squeaky-movers-135-001",
+   "level": 47,
+   "language": "en",
+   "persona": "mystery",
+   "tags": [
+    "cozy games",
+    "cozy study",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "Whose desk is this? - Level 47 #Shorts",
+   "description": "A lamp, a globe and a typewriter, all under a pile of blocks.\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #cozy #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-135-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "9ddde65b076a70ef18f728271804493ca72b754f",

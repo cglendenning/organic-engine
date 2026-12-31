@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:55:39.448069+00:00",
+  "updated_at": "2026-12-31T16:56:38.874230+00:00",
   "entries": {
     "yt:C6O_7OuSTtA@24h": {
       "observation_key": "yt:C6O_7OuSTtA@24h",
@@ -66,9 +66,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-27T09:31:28+00:00",
       "first_observed_at": "2026-12-28T09:49:01.875900+00:00",
-      "last_observed_at": "2026-12-30T20:20:22.286768+00:00",
-      "age_hours": 82.82,
-      "views": 76,
+      "last_observed_at": "2026-12-31T16:56:38.874230+00:00",
+      "age_hours": 103.42,
+      "views": 77,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": 9.0,
@@ -78,10 +78,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 76.0,
+      "reward_proxy": 77.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 5
+      "revisions": 6
     },
     "yt:W1zZsE7ZT7Y@24h": {
       "observation_key": "yt:W1zZsE7ZT7Y@24h",
@@ -390,9 +390,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-30T10:40:58+00:00",
       "first_observed_at": "2026-12-31T10:53:18.113040+00:00",
-      "last_observed_at": "2026-12-31T13:54:51.783230+00:00",
-      "age_hours": 27.23,
-      "views": 72,
+      "last_observed_at": "2026-12-31T16:56:38.874230+00:00",
+      "age_hours": 30.26,
+      "views": 69,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -402,10 +402,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 72.0,
+      "reward_proxy": 69.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 1
+      "revisions": 2
+    },
+    "yt:wsk_GIIJraI@24h": {
+      "observation_key": "yt:wsk_GIIJraI@24h",
+      "publication_id": "yt:wsk_GIIJraI",
+      "video_id": "wsk_GIIJraI",
+      "post_id": "bot-sky-swirl-115-007",
+      "arm_id": "en:quick-break",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-30T16:44:29+00:00",
+      "first_observed_at": "2026-12-31T16:56:38.874230+00:00",
+      "last_observed_at": "2026-12-31T16:56:38.874230+00:00",
+      "age_hours": 24.2,
+      "views": 20,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 20.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

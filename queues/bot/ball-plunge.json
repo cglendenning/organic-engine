@@ -20,7 +20,8 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "05f5dfd4d104c1c04a863e9e1b2b04b921799e7a",
-   "version": "2.1"
+   "version": "2.1",
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -518,6 +519,32 @@
    "template_id": "hook-how-deep",
    "title": "How deep could you plunge? - Level 60 #Shorts",
    "release_asset": "bot-ball-plunge-147-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "05f5dfd4d104c1c04a863e9e1b2b04b921799e7a",
+   "version": "2.1",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "split-second",
+   "description": "The next floor is already there. Pick the gap before the ceiling catches up.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+   "tags": [
+    "Ball Plunge",
+    "ball game",
+    "falling ball",
+    "arcade game",
+    "casual mobile game",
+    "Shorts"
+   ],
+   "id": "bot-ball-plunge-152-001",
+   "template_id": "hook-pick-the-gap",
+   "title": "Left or right? You get half a second - Level 21 #Shorts",
+   "release_asset": "bot-ball-plunge-152-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "05f5dfd4d104c1c04a863e9e1b2b04b921799e7a",

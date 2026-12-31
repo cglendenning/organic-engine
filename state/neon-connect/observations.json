@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:31:54.519678+00:00",
+  "updated_at": "2026-12-31T23:29:34.037725+00:00",
   "entries": {
     "yt:0UjPRda-IOI@48h": {
       "observation_key": "yt:0UjPRda-IOI@48h",
@@ -282,9 +282,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T16:48:13+00:00",
       "first_observed_at": "2026-12-29T17:00:36.331376+00:00",
-      "last_observed_at": "2026-12-30T20:19:54.000780+00:00",
-      "age_hours": 51.53,
-      "views": 94,
+      "last_observed_at": "2026-12-31T23:29:34.037725+00:00",
+      "age_hours": 78.69,
+      "views": 92,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": 16.0,
@@ -294,10 +294,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 94.0,
+      "reward_proxy": 92.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 3
+      "revisions": 4
     },
     "yt:J4Y-IIfESOw@24h": {
       "observation_key": "yt:J4Y-IIfESOw@24h",
@@ -511,6 +511,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 79.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:QOi47mSg8oA@24h": {
+      "observation_key": "yt:QOi47mSg8oA@24h",
+      "publication_id": "yt:QOi47mSg8oA",
+      "video_id": "QOi47mSg8oA",
+      "post_id": "bot-neon-connect-113-001",
+      "arm_id": "en:brain",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-30T23:18:01+00:00",
+      "first_observed_at": "2026-12-31T23:29:34.037725+00:00",
+      "last_observed_at": "2026-12-31T23:29:34.037725+00:00",
+      "age_hours": 24.19,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 0.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

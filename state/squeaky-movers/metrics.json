@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T10:26:11.779719+00:00",
+  "updated_at": "2026-12-31T11:27:07.890008+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -264,7 +264,7 @@
       "persona": "choice",
       "language": "en",
       "published_at": "2026-12-31T02:21:03Z",
-      "views": 29,
+      "views": 42,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

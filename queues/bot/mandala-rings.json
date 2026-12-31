@@ -474,6 +474,31 @@
    "stores": [
     "android"
    ]
+  },
+  {
+   "language": "en",
+   "persona": "calm-minute",
+   "hook_angle": "pause",
+   "description": "Look at the water, listen to the sitar and watch a mandala come together.\n\nMusic with recordings by sankalp (freesound.org/s/179695, freesound.org/s/179696, CC BY 4.0) and chinpen (freesound.org/s/42268, CC BY 3.0), cut, tuned and arranged.\nhttps://creativecommons.org/licenses/by/4.0/\nhttps://creativecommons.org/licenses/by/3.0/\n\n#MandalaRings #Mandala #RelaxingGames #PuzzleGame #Shorts",
+   "tags": [
+    "Mandala Rings",
+    "mandala",
+    "relaxing puzzle game",
+    "calm game",
+    "satisfying",
+    "Shorts"
+   ],
+   "id": "bot-mandala-rings-131-001",
+   "template_id": "hook-stop-scrolling",
+   "title": "You can stop scrolling for ten seconds - Gold 14 #Shorts",
+   "release_asset": "bot-mandala-rings-131-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "c3331eb5ada655f2bbc8d0b2a707db18b8bc9df8",
+   "version": "1.0",
+   "stores": [
+    "android"
+   ]
   }
  ],
  "build": "c3331eb5ada655f2bbc8d0b2a707db18b8bc9df8",

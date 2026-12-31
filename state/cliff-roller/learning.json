@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2026-12-31T18:26:44.652877+00:00",
+  "updated_at": "2026-12-31T19:27:03.956227+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 9,
-  "total_youtube_publications": 12,
+  "total_youtube_publications": 13,
   "missing_observations": 0,
-  "data_completeness": 0.75,
+  "data_completeness": 0.6923,
   "arms": {
     "en:arcade-reflex": {
       "n": 3,

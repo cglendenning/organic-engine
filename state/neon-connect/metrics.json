@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T00:20:37.653390+00:00",
+  "updated_at": "2026-12-31T01:20:52.469637+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -331,10 +331,12 @@
   "post_scores": {
     "en-brain-01": 93.276,
     "ja-brain-01": 133.425,
-    "en-calm-01": 315.4603
+    "en-calm-01": 315.4603,
+    "en-challenge-01": 57.9099
   },
   "persona_scores": {
     "brain": 113.3505,
-    "calm": 315.4603
+    "calm": 315.4603,
+    "challenge": 57.9099
   }
 }

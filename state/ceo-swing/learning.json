@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2026-12-31T21:28:04.812625+00:00",
+  "updated_at": "2026-12-31T22:30:55.756055+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -20,13 +20,13 @@
     "en:commuter-arcade": {
       "n": 5,
       "effective_n": 4.5244,
-      "expected_reward": 251.9796,
-      "uncertainty": 0.5412,
+      "expected_reward": 252.1562,
+      "uncertainty": 0.5409,
       "posterior": {
-        "mu": 5.533309,
+        "mu": 5.534007,
         "kappa": 5.524381,
         "alpha": 4.262191,
-        "beta": 5.279155
+        "beta": 5.272659
       },
       "recent_reward": 190.67,
       "older_reward": 1108.0

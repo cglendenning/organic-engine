@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T06:23:24.263837+00:00",
+  "updated_at": "2026-12-31T07:21:54.826628+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -281,10 +281,10 @@
       "persona": "commuter-arcade",
       "language": "en",
       "published_at": "2026-12-30T14:13:06Z",
-      "views": 108,
+      "views": 109,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.009259,
+      "engagement_rate": 0.009174,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -298,10 +298,10 @@
       "persona": "commuter-arcade",
       "language": "en",
       "published_at": "2026-12-30T20:17:06Z",
-      "views": 182,
+      "views": 183,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.005495,
+      "engagement_rate": 0.005464,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -332,9 +332,11 @@
     "office-deadline-sprint-04": 2548.0,
     "office-deal-closed-03": 3050.0,
     "office-executive-exit-05": 2208.048,
-    "bot-ceo-swing-3-001": 2544.48
+    "bot-ceo-swing-3-001": 2544.48,
+    "bot-ceo-swing-3-010": 1202.4743
   },
   "persona_scores": {
-    "office-comedy": 2587.632
+    "office-comedy": 2587.632,
+    "ragdoll-spectacle": 1202.4743
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "mandala-rings",
-  "updated_at": "2026-12-31T18:28:59.228512+00:00",
+  "updated_at": "2026-12-31T19:27:25.229906+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -34,15 +34,15 @@
     "en:find-the-fit": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 31.2081,
-      "uncertainty": 0.8715,
+      "expected_reward": 29.4659,
+      "uncertainty": 0.8832,
       "posterior": {
-        "mu": 3.472219,
+        "mu": 3.416607,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 2.278552
+        "beta": 2.340348
       },
-      "recent_reward": 18.0,
+      "recent_reward": 16.0,
       "older_reward": null
     },
     "en:satisfying-bloom": {

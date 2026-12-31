@@ -551,5 +551,30 @@
     "reason": "thompson_sample",
     "video_id": "n34aqv3eAj0",
     "publication_id": "yt:n34aqv3eAj0"
+  },
+  {
+    "decision_id": "a2922494-329c-4f19-baf1-3f3f34e10965",
+    "decided_at": "2026-12-31T20:27:40.195653+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:meet-the-ceo",
+      "en:physics-skill"
+    ],
+    "sampled_scores": {
+      "en:meet-the-ceo": 5.575285,
+      "en:physics-skill": 4.712096
+    },
+    "chosen_arm": "en:meet-the-ceo",
+    "chosen_post_id": "bot-ceo-swing-135-001",
+    "reason": "thompson_sample",
+    "video_id": "cYiva6jhshI",
+    "publication_id": "yt:cYiva6jhshI"
   }
 ]

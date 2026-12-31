@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T23:19:13.247278+00:00",
+  "updated_at": "2026-12-31T00:18:12.374269+00:00",
   "entries": {
     "yt:uhsttC7x8Ms@24h": {
       "observation_key": "yt:uhsttC7x8Ms@24h",
@@ -136,6 +136,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 2
+    },
+    "yt:XL6zUcuH2Cc@24h": {
+      "observation_key": "yt:XL6zUcuH2Cc@24h",
+      "publication_id": "yt:XL6zUcuH2Cc",
+      "video_id": "XL6zUcuH2Cc",
+      "post_id": "bot-cliff-roller-67-005",
+      "arm_id": "en:film-noir",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-30T00:05:15+00:00",
+      "first_observed_at": "2026-12-31T00:18:12.374269+00:00",
+      "last_observed_at": "2026-12-31T00:18:12.374269+00:00",
+      "age_hours": 24.22,
+      "views": 79,
+      "likes": 1,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 79.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

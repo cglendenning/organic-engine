@@ -142,5 +142,17 @@
     "url": "https://youtube.com/shorts/VJwWuv3zER0",
     "video_id": "VJwWuv3zER0",
     "published_at": "2026-12-31T12:24:05.342027+00:00"
+  },
+  {
+    "post_id": "bot-cliff-roller-110-007",
+    "persona": "satisfying-path",
+    "hook_angle": "clicks-into-place",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/JmzV0sqAWg0",
+    "video_id": "JmzV0sqAWg0",
+    "published_at": "2026-12-31T18:26:44.652877+00:00"
   }
 ]

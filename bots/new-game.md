@@ -8,7 +8,7 @@ Look at what is already done first (`python3 -m engine.onboard --checkout <folde
 
 ## Before the channel is connected
 
-1. Find the game's folder in `~/games` by the app identifiers in its project. If there is none, look for its repo with `gh repo list` and clone it there.
+1. Find the game's folder in `~/apps/games` by the app identifiers in its project. If there is none, look for its repo with `gh repo list` and clone it there.
 2. Work in a worktree. Commit 4434a58 added Cliff Roller and is the pattern for all of this.
 3. Register the game with `engine.onboard.register`: switched off, with its store links, and with the slug the iPhone app uses. Leave `youtube.channel_id` out, and set `youtube.linked_handle` to the handle planned for its channel, from `engine.onboard.suggest_handle`: the tests expect one for every game.
 4. Write its bot in `bots/unity/`, add it to `GAMES` in `bots/build.py`, and write its opening lines in `queues/<slug>-hooks.json`. Read how the bots before it film their games. Captions name stores with `{free_on}` only, and descriptions name none. The game must be clearly recognizable, its characters must share the clips evenly, and no footage may be older than the version in the stores.

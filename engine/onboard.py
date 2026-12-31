@@ -1,8 +1,8 @@
 """Set up a new game for posting, leaving only the two steps YouTube reserves for the channel's owner.
 
-python3 -m engine.onboard --checkout ~/games/<game> --check    show what is done and what is left
-python3 -m engine.onboard --checkout ~/games/<game>            do everything that can be done now
-python3 -m engine.onboard --checkout ~/games/<game> --enable   start posting, once everything is ready
+python3 -m engine.onboard --checkout ~/apps/games/<game> --check    show what is done and what is left
+python3 -m engine.onboard --checkout ~/apps/games/<game>            do everything that can be done now
+python3 -m engine.onboard --checkout ~/apps/games/<game> --enable   start posting, once everything is ready
 
 Safe to run again at any time: finished steps are left alone.
 """

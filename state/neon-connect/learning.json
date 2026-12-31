@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "neon-connect",
-  "updated_at": "2026-12-31T10:25:40.534653+00:00",
+  "updated_at": "2026-12-31T11:23:55.110267+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,10 +12,10 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 16,
+  "eligible_publication_count": 17,
   "total_youtube_publications": 20,
   "missing_observations": 0,
-  "data_completeness": 0.8,
+  "data_completeness": 0.85,
   "arms": {
     "en:brain": {
       "n": 2,
@@ -60,17 +60,17 @@
       "older_reward": 53.0
     },
     "ja:brain": {
-      "n": 2,
-      "effective_n": 1.95,
-      "expected_reward": 95.0329,
-      "uncertainty": 0.6329,
+      "n": 3,
+      "effective_n": 2.8525,
+      "expected_reward": 96.0806,
+      "uncertainty": 0.499,
       "posterior": {
-        "mu": 4.56469,
-        "kappa": 2.95,
-        "alpha": 2.975,
-        "beta": 2.333814
+        "mu": 4.575542,
+        "kappa": 3.8525,
+        "alpha": 3.42625,
+        "beta": 2.327321
       },
-      "recent_reward": 94.0,
+      "recent_reward": 98.0,
       "older_reward": 175.0
     },
     "ja:calm": {

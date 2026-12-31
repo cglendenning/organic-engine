@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-31T03:20:46.297989+00:00",
+  "updated_at": "2026-12-31T04:21:33.428492+00:00",
   "settling_days": 4,
   "retention_available": false,
   "installs_total": null,
   "videos": {
-    "He_knT3jDLQ": {
-      "post_id": "bot-mandala-rings-112-001",
-      "persona": "find-the-fit",
+    "cGixNAHgqZ0": {
+      "post_id": "bot-mandala-rings-112-005",
+      "persona": "satisfying-bloom",
       "language": "en",
-      "published_at": "2026-12-30T16:14:01Z",
-      "views": 16,
+      "published_at": "2026-12-30T22:18:44Z",
+      "views": 20,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -21,12 +21,12 @@
       "privacy_status": "public",
       "upload_status": "processed"
     },
-    "cGixNAHgqZ0": {
-      "post_id": "bot-mandala-rings-112-005",
-      "persona": "satisfying-bloom",
+    "He_knT3jDLQ": {
+      "post_id": "bot-mandala-rings-112-001",
+      "persona": "find-the-fit",
       "language": "en",
-      "published_at": "2026-12-30T22:18:44Z",
-      "views": 20,
+      "published_at": "2026-12-30T16:14:01Z",
+      "views": 16,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

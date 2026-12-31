@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "sky-swirl",
-  "updated_at": "2026-12-31T10:53:18.113040+00:00",
+  "updated_at": "2026-12-31T11:53:33.177235+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 15,
-  "total_youtube_publications": 18,
+  "total_youtube_publications": 19,
   "missing_observations": 0,
-  "data_completeness": 0.8333,
+  "data_completeness": 0.7895,
   "arms": {
     "en:arcade-reflex": {
       "n": 5,

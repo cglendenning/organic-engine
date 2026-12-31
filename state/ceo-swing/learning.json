@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2026-12-31T01:19:15.706569+00:00",
+  "updated_at": "2026-12-31T02:19:32.713039+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,10 +12,10 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 14,
+  "eligible_publication_count": 15,
   "total_youtube_publications": 18,
   "missing_observations": 0,
-  "data_completeness": 0.7778,
+  "data_completeness": 0.8333,
   "arms": {
     "en:commuter-arcade": {
       "n": 2,
@@ -32,59 +32,59 @@
       "older_reward": 1127.0
     },
     "en:meet-the-ceo": {
-      "n": 1,
-      "effective_n": 1.0,
-      "expected_reward": 68.7082,
-      "uncertainty": 0.8286,
+      "n": 2,
+      "effective_n": 1.95,
+      "expected_reward": 72.0445,
+      "uncertainty": 0.5955,
       "posterior": {
-        "mu": 4.244318,
-        "kappa": 2.0,
-        "alpha": 2.5,
-        "beta": 2.059691
+        "mu": 4.291069,
+        "kappa": 2.95,
+        "alpha": 2.975,
+        "beta": 2.066245
       },
-      "recent_reward": 88.0,
-      "older_reward": null
+      "recent_reward": 80.0,
+      "older_reward": 88.0
     },
     "en:office-comedy": {
       "n": 5,
       "effective_n": 4.5244,
-      "expected_reward": 675.2646,
-      "uncertainty": 0.5709,
+      "expected_reward": 675.0663,
+      "uncertainty": 0.5708,
       "posterior": {
-        "mu": 6.516584,
+        "mu": 6.516291,
         "kappa": 5.524381,
         "alpha": 4.262191,
-        "beta": 5.873122
+        "beta": 5.872313
       },
-      "recent_reward": 1154.67,
+      "recent_reward": 1154.0,
       "older_reward": 1219.5
     },
     "en:physics-skill": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 192.5785,
-      "uncertainty": 0.7217,
+      "expected_reward": 192.432,
+      "uncertainty": 0.7215,
       "posterior": {
-        "mu": 5.265683,
+        "mu": 5.264926,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 4.868946
+        "beta": 4.865555
       },
       "recent_reward": 384.0,
-      "older_reward": 619.0
+      "older_reward": 617.0
     },
     "en:ragdoll-spectacle": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 214.9078,
-      "uncertainty": 0.6887,
+      "expected_reward": 214.5063,
+      "uncertainty": 0.689,
       "posterior": {
-        "mu": 5.374851,
+        "mu": 5.37299,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 4.434013
+        "beta": 4.437507
       },
-      "recent_reward": 208.5,
+      "recent_reward": 208.0,
       "older_reward": 1207.0
     }
   }

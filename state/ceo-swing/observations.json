@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T01:19:15.706396+00:00",
+  "updated_at": "2026-12-31T02:19:32.713039+00:00",
   "entries": {
     "yt:ryXl3aebzF0@24h": {
       "observation_key": "yt:ryXl3aebzF0@24h",
@@ -66,9 +66,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-26T18:55:04+00:00",
       "first_observed_at": "2026-12-27T19:05:32.020932+00:00",
-      "last_observed_at": "2026-12-30T20:16:30.168634+00:00",
-      "age_hours": 97.36,
-      "views": 1114,
+      "last_observed_at": "2026-12-31T02:19:32.713039+00:00",
+      "age_hours": 103.41,
+      "views": 1112,
       "likes": 5,
       "comments": 0,
       "avg_view_duration_s": 19.0,
@@ -78,10 +78,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 1114.0,
+      "reward_proxy": 1112.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 16
+      "revisions": 17
     },
     "yt:XXS2rZNHwjA@24h": {
       "observation_key": "yt:XXS2rZNHwjA@24h",
@@ -147,9 +147,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-27T19:06:01+00:00",
       "first_observed_at": "2026-12-28T19:18:52.405388+00:00",
-      "last_observed_at": "2026-12-30T20:16:30.168634+00:00",
-      "age_hours": 73.17,
-      "views": 619,
+      "last_observed_at": "2026-12-31T02:19:32.713039+00:00",
+      "age_hours": 79.23,
+      "views": 617,
       "likes": 1,
       "comments": 0,
       "avg_view_duration_s": 20.0,
@@ -159,10 +159,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 619.0,
+      "reward_proxy": 617.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 4
+      "revisions": 5
     },
     "yt:CI06bv3Rmuo@24h": {
       "observation_key": "yt:CI06bv3Rmuo@24h",
@@ -201,9 +201,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T01:39:35+00:00",
       "first_observed_at": "2026-12-29T02:22:54.583073+00:00",
-      "last_observed_at": "2026-12-31T00:19:35.907597+00:00",
-      "age_hours": 70.67,
-      "views": 132,
+      "last_observed_at": "2026-12-31T02:19:32.713039+00:00",
+      "age_hours": 72.67,
+      "views": 131,
       "likes": 2,
       "comments": 0,
       "avg_view_duration_s": 15.0,
@@ -213,10 +213,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 132.0,
+      "reward_proxy": 131.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 22
+      "revisions": 23
     },
     "yt:9Gyr2EyRUCc@24h": {
       "observation_key": "yt:9Gyr2EyRUCc@24h",
@@ -379,6 +379,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 1
+    },
+    "yt:dytParZ3GKc@24h": {
+      "observation_key": "yt:dytParZ3GKc@24h",
+      "publication_id": "yt:dytParZ3GKc",
+      "video_id": "dytParZ3GKc",
+      "post_id": "bot-ceo-swing-900101-001",
+      "arm_id": "en:meet-the-ceo",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-30T02:07:07+00:00",
+      "first_observed_at": "2026-12-31T02:19:32.713039+00:00",
+      "last_observed_at": "2026-12-31T02:19:32.713039+00:00",
+      "age_hours": 24.21,
+      "views": 80,
+      "likes": 1,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 80.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

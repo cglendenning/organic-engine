@@ -499,6 +499,31 @@
    "stores": [
     "android"
    ]
+  },
+  {
+   "language": "en",
+   "persona": "find-the-fit",
+   "hook_angle": "one-position",
+   "description": "Every ring fits its neighbor in exactly one position. Turn it until the blossoms are whole.\n\nMusic with recordings by sankalp (freesound.org/s/179695, freesound.org/s/179696, CC BY 4.0) and chinpen (freesound.org/s/42268, CC BY 3.0), cut, tuned and arranged.\nhttps://creativecommons.org/licenses/by/4.0/\nhttps://creativecommons.org/licenses/by/3.0/\n\n#MandalaRings #Mandala #RelaxingGames #PuzzleGame #Shorts",
+   "tags": [
+    "Mandala Rings",
+    "mandala",
+    "relaxing puzzle game",
+    "calm game",
+    "satisfying",
+    "Shorts"
+   ],
+   "id": "bot-mandala-rings-136-001",
+   "template_id": "hook-almost-fits",
+   "title": "Only one position makes these rings fit - Dusk 30 #Shorts",
+   "release_asset": "bot-mandala-rings-136-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "c3331eb5ada655f2bbc8d0b2a707db18b8bc9df8",
+   "version": "1.0",
+   "stores": [
+    "android"
+   ]
   }
  ],
  "build": "c3331eb5ada655f2bbc8d0b2a707db18b8bc9df8",

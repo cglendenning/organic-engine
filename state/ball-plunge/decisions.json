@@ -44,5 +44,28 @@
     "reason": "cold_start_underexposed",
     "video_id": "oro76cc6fvg",
     "publication_id": "yt:oro76cc6fvg"
+  },
+  {
+    "decision_id": "bd547b79-c2be-4cbe-9598-325645fe69ed",
+    "decided_at": "2026-12-31T04:19:54.171872+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:dancing-grandpa",
+      "en:satisfying-drop"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:satisfying-drop",
+    "chosen_post_id": "bot-ball-plunge-111-008",
+    "reason": "cold_start_underexposed",
+    "video_id": "8jsyFt4TNjI",
+    "publication_id": "yt:8jsyFt4TNjI"
   }
 ]

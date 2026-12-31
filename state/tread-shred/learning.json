@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2026-12-31T20:31:34.333182+00:00",
+  "updated_at": "2026-12-31T21:30:37.264657+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -20,43 +20,43 @@
     "ad-hating-buyer": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 56.6737,
-      "uncertainty": 0.5191,
+      "expected_reward": 56.5734,
+      "uncertainty": 0.5185,
       "posterior": {
-        "mu": 4.054802,
+        "mu": 4.05306,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 2.518524
+        "beta": 2.512837
       },
       "recent_reward": 40.0,
-      "older_reward": 134.0
+      "older_reward": 133.0
     },
     "arcade-nostalgia": {
       "n": 5,
       "effective_n": 4.5244,
-      "expected_reward": 42.9917,
-      "uncertainty": 0.5096,
+      "expected_reward": 43.0718,
+      "uncertainty": 0.51,
       "posterior": {
-        "mu": 3.784,
+        "mu": 3.785819,
         "kappa": 5.524381,
         "alpha": 4.262191,
-        "beta": 4.679831
+        "beta": 4.688024
       },
-      "recent_reward": 47.0,
+      "recent_reward": 47.33,
       "older_reward": 86.0
     },
     "commuter-traveler": {
       "n": 4,
       "effective_n": 3.7099,
-      "expected_reward": 62.8685,
-      "uncertainty": 0.4468,
+      "expected_reward": 63.3565,
+      "uncertainty": 0.4441,
       "posterior": {
-        "mu": 4.156826,
+        "mu": 4.164438,
         "kappa": 4.709875,
         "alpha": 3.854938,
-        "beta": 2.683791
+        "beta": 2.652109
       },
-      "recent_reward": 48.0,
+      "recent_reward": 48.5,
       "older_reward": 109.0
     },
     "hardcore-competitor": {
@@ -76,15 +76,15 @@
     "upgrade-grinder": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 47.5602,
-      "uncertainty": 0.4894,
+      "expected_reward": 49.4416,
+      "uncertainty": 0.4855,
       "posterior": {
-        "mu": 3.882804,
+        "mu": 3.920817,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 2.238546
+        "beta": 2.203222
       },
-      "recent_reward": 34.5,
+      "recent_reward": 37.5,
       "older_reward": 83.0
     },
     "visual-spectacle": {

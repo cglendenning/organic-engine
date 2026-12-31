@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T22:33:04.274550+00:00",
+  "updated_at": "2026-12-31T23:32:21.668333+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -439,7 +439,8 @@
     "elite-tier-challenge-30s": 158.0,
     "snow-capped-peaks-horizon-15s": 36.2607,
     "bot-tread-shred-2-004": 44.0,
-    "arc-shot-over-walls-15s": 130.1374
+    "arc-shot-over-walls-15s": 130.1374,
+    "desert-alpine-biomes-15s": 3.5897
   },
   "persona_scores": {
     "ad-hating-buyer": 90.9671,
@@ -447,6 +448,6 @@
     "commuter-traveler": 159.248,
     "arcade-nostalgia": 98.629,
     "hardcore-competitor": 158.0,
-    "visual-spectacle": 83.1991
+    "visual-spectacle": 56.6626
   }
 }

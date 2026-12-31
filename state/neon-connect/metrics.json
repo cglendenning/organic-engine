@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T13:26:24.945127+00:00",
+  "updated_at": "2026-12-31T14:28:34.878660+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -349,7 +349,7 @@
       "persona": "brain",
       "language": "ja",
       "published_at": "2026-12-31T11:24:26Z",
-      "views": 3,
+      "views": 62,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

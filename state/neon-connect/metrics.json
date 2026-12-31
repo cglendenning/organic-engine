@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T16:28:51.674025+00:00",
+  "updated_at": "2026-12-31T17:02:29.136630+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -367,11 +367,12 @@
     "ja-brain-01": 133.425,
     "en-calm-01": 315.4603,
     "en-challenge-01": 57.9099,
-    "bot-neon-connect-10-002": 326.3143
+    "bot-neon-connect-10-002": 326.3143,
+    "ja-challenge-01": 139.131
   },
   "persona_scores": {
     "brain": 113.3505,
     "calm": 320.8873,
-    "challenge": 57.9099
+    "challenge": 98.5204
   }
 }

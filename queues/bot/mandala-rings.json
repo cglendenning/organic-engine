@@ -124,7 +124,8 @@
    "version": "1.0",
    "stores": [
     "android"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -568,6 +569,31 @@
    "template_id": "hook-broken-petals",
    "title": "These petals stay broken until the rings turn - Stars 36 #Shorts",
    "release_asset": "bot-mandala-rings-147-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "c3331eb5ada655f2bbc8d0b2a707db18b8bc9df8",
+   "version": "1.0",
+   "stores": [
+    "android"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "find-the-fit",
+   "hook_angle": "three-places",
+   "description": "Three edges do not fit yet. Every ring that finds its place joins its neighbor, and they move as one.\n\nMusic with recordings by sankalp (freesound.org/s/179695, freesound.org/s/179696, CC BY 4.0) and chinpen (freesound.org/s/42268, CC BY 3.0), cut, tuned and arranged.\nhttps://creativecommons.org/licenses/by/4.0/\nhttps://creativecommons.org/licenses/by/3.0/\n\n#MandalaRings #Mandala #RelaxingGames #PuzzleGame #Shorts",
+   "tags": [
+    "Mandala Rings",
+    "mandala",
+    "relaxing puzzle game",
+    "calm game",
+    "satisfying",
+    "Shorts"
+   ],
+   "id": "bot-mandala-rings-152-001",
+   "template_id": "hook-three-places",
+   "title": "This mandala is broken in three places - Gold 11 #Shorts",
+   "release_asset": "bot-mandala-rings-152-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "c3331eb5ada655f2bbc8d0b2a707db18b8bc9df8",

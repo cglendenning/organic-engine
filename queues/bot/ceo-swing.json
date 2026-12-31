@@ -823,7 +823,8 @@
    "version": "1.1.0",
    "stores": [
     "android"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -957,6 +958,34 @@
    "character": "man",
    "opening": true,
    "release_asset": "bot-ceo-swing-145-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "54ae884d9ad79711def5612709c5d7c44400b60b",
+   "version": "1.1.0",
+   "stores": [
+    "android"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "office-comedy",
+   "hook_angle": "corporate-commute-chaos",
+   "description": "Or search \"Skyline CEO\" on the App Store / Google Play.\n\nTap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\niOS App Store:\nhttps://apps.apple.com/us/app/id986807910\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.mallow.superheroswing\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+   "tags": [
+    "Skyline CEO",
+    "Suit and Swing",
+    "rope swing game",
+    "physics arcade",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+   "id": "bot-ceo-swing-151-001",
+   "template_id": "office-executive-exit-05",
+   "title": "Normal commute vs. Skyline CEO commute - Level 7 #Shorts",
+   "character": "woman",
+   "opening": false,
+   "release_asset": "bot-ceo-swing-151-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "54ae884d9ad79711def5612709c5d7c44400b60b",

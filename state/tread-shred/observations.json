@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:03:51.216448+00:00",
+  "updated_at": "2026-12-31T18:27:59.682299+00:00",
   "entries": {
     "yt:-H62kA02wEs@48h": {
       "observation_key": "yt:-H62kA02wEs@48h",
@@ -552,9 +552,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-30T11:42:17+00:00",
       "first_observed_at": "2026-12-31T12:25:11.703990+00:00",
-      "last_observed_at": "2026-12-31T17:03:51.216448+00:00",
-      "age_hours": 29.36,
-      "views": 70,
+      "last_observed_at": "2026-12-31T18:27:59.682299+00:00",
+      "age_hours": 30.76,
+      "views": 71,
       "likes": 1,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -564,10 +564,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 70.0,
+      "reward_proxy": 71.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 3
+      "revisions": 4
+    },
+    "yt:nZeRekPtl9c@24h": {
+      "observation_key": "yt:nZeRekPtl9c@24h",
+      "publication_id": "yt:nZeRekPtl9c",
+      "video_id": "nZeRekPtl9c",
+      "post_id": "bot-tread-shred-120-001",
+      "arm_id": "arcade-nostalgia",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-30T17:45:11+00:00",
+      "first_observed_at": "2026-12-31T18:27:59.682299+00:00",
+      "last_observed_at": "2026-12-31T18:27:59.682299+00:00",
+      "age_hours": 24.71,
+      "views": 98,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 98.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

@@ -270,5 +270,17 @@
     "url": "https://youtube.com/shorts/2r7zX18fg4o",
     "video_id": "2r7zX18fg4o",
     "published_at": "2026-12-31T12:25:11.703990+00:00"
+  },
+  {
+    "post_id": "bot-tread-shred-138-001",
+    "persona": "ad-hating-buyer",
+    "hook_angle": "zero-ad-network-privacy",
+    "language": null,
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/xpfuGnViLkI",
+    "video_id": "xpfuGnViLkI",
+    "published_at": "2026-12-31T18:27:59.682299+00:00"
   }
 ]

@@ -476,7 +476,8 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "9ddde65b076a70ef18f728271804493ca72b754f",
-   "version": "1.0.1"
+   "version": "1.0.1",
+   "video_deleted": true
   },
   {
    "id": "bot-squeaky-movers-95-001",
@@ -658,6 +659,30 @@
    "title": "Wait for the fairy lights - Level 78 #Shorts",
    "description": "An attic full of blocks, with a gramophone and fairy lights behind them.\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #cozy #puzzle #Shorts",
    "release_asset": "bot-squeaky-movers-144-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "9ddde65b076a70ef18f728271804493ca72b754f",
+   "version": "1.0.1",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "id": "bot-squeaky-movers-151-001",
+   "level": 76,
+   "language": "en",
+   "persona": "before-after",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "From buried to beautiful - Level 76 #Shorts",
+   "description": "The same room, before and after a crew of mice.\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #beforeandafter #tidy #Shorts",
+   "release_asset": "bot-squeaky-movers-151-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "9ddde65b076a70ef18f728271804493ca72b754f",

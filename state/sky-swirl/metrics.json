@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T01:48:39.609808+00:00",
+  "updated_at": "2026-12-31T02:49:02.155529+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -281,7 +281,7 @@
       "persona": "space-explorer",
       "language": "en",
       "published_at": "2026-12-30T22:47:50Z",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

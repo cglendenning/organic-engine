@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T08:22:19.676308+00:00",
+  "updated_at": "2026-12-31T08:23:43.132510+00:00",
   "pause_all": false,
   "pause_reason": null,
   "pause_source": null,
@@ -47,7 +47,7 @@
       "status": "healthy",
       "rate": 4,
       "paused": null,
-      "last_checked_at": "2026-12-31T02:20:26.163214+00:00",
+      "last_checked_at": "2026-12-31T08:23:43.132510+00:00",
       "last_incident": null
     },
     "cliff-roller": {

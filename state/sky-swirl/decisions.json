@@ -460,5 +460,32 @@
     "reason": "exploration_floor",
     "video_id": "mhf-GHt5xzo",
     "publication_id": "yt:mhf-GHt5xzo"
+  },
+  {
+    "decision_id": "73d474ab-f43f-4f85-a94e-98c6ba4c7fbd",
+    "decided_at": "2026-12-31T10:53:18.113040+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:quick-break",
+      "en:space-explorer"
+    ],
+    "sampled_scores": {
+      "en:arcade-reflex": 3.945459,
+      "en:quick-break": 4.005192,
+      "en:space-explorer": 2.870752
+    },
+    "chosen_arm": "en:quick-break",
+    "chosen_post_id": "bot-sky-swirl-115-008",
+    "reason": "thompson_sample",
+    "video_id": "pZAXcw6o_3w",
+    "publication_id": "yt:pZAXcw6o_3w"
   }
 ]

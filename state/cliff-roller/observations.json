@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T05:22:30.457464+00:00",
+  "updated_at": "2026-12-31T06:20:56.751252+00:00",
   "entries": {
     "yt:uhsttC7x8Ms@24h": {
       "observation_key": "yt:uhsttC7x8Ms@24h",
@@ -160,6 +160,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 79.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:sFArxIfwx2w@24h": {
+      "observation_key": "yt:sFArxIfwx2w@24h",
+      "publication_id": "yt:sFArxIfwx2w",
+      "video_id": "sFArxIfwx2w",
+      "post_id": "bot-cliff-roller-106-001",
+      "arm_id": "en:arcade-reflex",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-30T06:08:47+00:00",
+      "first_observed_at": "2026-12-31T06:20:56.751252+00:00",
+      "last_observed_at": "2026-12-31T06:20:56.751252+00:00",
+      "age_hours": 24.2,
+      "views": 261,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 261.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

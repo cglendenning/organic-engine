@@ -118,5 +118,17 @@
     "url": "https://youtube.com/shorts/Y4-6y1nlhMU",
     "video_id": "Y4-6y1nlhMU",
     "published_at": "2026-12-31T00:18:12.374269+00:00"
+  },
+  {
+    "post_id": "bot-cliff-roller-110-001",
+    "persona": "arcade-reflex",
+    "hook_angle": "speed-ramp",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/gVPS_2IaoEg",
+    "video_id": "gVPS_2IaoEg",
+    "published_at": "2026-12-31T06:20:56.751252+00:00"
   }
 ]

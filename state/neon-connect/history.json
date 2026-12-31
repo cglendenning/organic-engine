@@ -250,5 +250,17 @@
     "url": "https://youtube.com/shorts/7pcBsJxpyxE",
     "video_id": "7pcBsJxpyxE",
     "published_at": "2026-12-31T11:23:55.110267+00:00"
+  },
+  {
+    "post_id": "bot-neon-connect-67-016",
+    "persona": "challenge",
+    "hook_angle": null,
+    "language": "ja",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/F-nZhTBcKaA",
+    "video_id": "F-nZhTBcKaA",
+    "published_at": "2026-12-31T17:27:01.163374+00:00"
   }
 ]

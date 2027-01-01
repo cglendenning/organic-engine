@@ -430,7 +430,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1240,6 +1241,32 @@
    "template_id": "hook-ten-sectors",
    "title": "10 cosmic sectors inside one endless tunnel - Solar Corona, Run 2 #Shorts",
    "release_asset": "bot-sky-swirl-156-018.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "8a95072a660b54d02b9bda3046789bbfa0602134",
+   "version": "3.1.3",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "space-explorer",
+   "hook_angle": "ship-hangar",
+   "description": "Collect energy orbs mid-flight and unlock new ships in the hangar.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-161-001",
+   "template_id": "hook-nine-ships",
+   "title": "9 starfighters to unlock and fly - Quasar Accretion, Run 2 #Shorts",
+   "release_asset": "bot-sky-swirl-161-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "8a95072a660b54d02b9bda3046789bbfa0602134",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:38:35.473254+00:00",
+  "updated_at": "2027-01-01T14:39:20.829958+00:00",
   "entries": {
     "yt:aQKmRY4T-ns@24h": {
       "observation_key": "yt:aQKmRY4T-ns@24h",
@@ -457,6 +457,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 188.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:bo9aebvyJEg@24h": {
+      "observation_key": "yt:bo9aebvyJEg@24h",
+      "publication_id": "yt:bo9aebvyJEg",
+      "video_id": "bo9aebvyJEg",
+      "post_id": "bot-squeaky-movers-130-001",
+      "arm_id": "en:satisfying",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-31T14:26:54+00:00",
+      "first_observed_at": "2027-01-01T14:39:20.829958+00:00",
+      "last_observed_at": "2027-01-01T14:39:20.829958+00:00",
+      "age_hours": 24.21,
+      "views": 970,
+      "likes": 10,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 970.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

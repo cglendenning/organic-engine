@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T21:43:33.734170+00:00",
+  "updated_at": "2027-01-01T22:43:53.803608+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -43,7 +43,7 @@
       "persona": "ad-hating-buyer",
       "language": null,
       "published_at": "2026-12-25T19:05:41Z",
-      "views": 30,
+      "views": 31,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -128,7 +128,7 @@
       "persona": "ad-hating-buyer",
       "language": null,
       "published_at": "2026-12-27T07:06:09Z",
-      "views": 50,
+      "views": 51,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -501,12 +501,12 @@
   "post_scores": {
     "no-ads-offline-tank-combat-15s": 209.2509,
     "60fps-power-fantasy-30s": 86.5857,
-    "real-gameplay-no-fake-ads-15s": 16.1657,
+    "real-gameplay-no-fake-ads-15s": 16.7046,
     "flight-mode-arcade-tank-30s": 160.324,
     "wii-tanks-nostalgia-15s": 89.9293,
     "elite-tier-challenge-30s": 158.0,
     "snow-capped-peaks-horizon-15s": 36.2607,
-    "bot-tread-shred-2-004": 44.0,
+    "bot-tread-shred-2-004": 44.88,
     "arc-shot-over-walls-15s": 130.1374,
     "desert-alpine-biomes-15s": 3.5897,
     "boss-squadron-wipeout-20s": 28.4429,
@@ -514,7 +514,7 @@
     "arcade-twin-stick-mastery-20s": 35.9643
   },
   "persona_scores": {
-    "ad-hating-buyer": 89.8055,
+    "ad-hating-buyer": 90.2785,
     "upgrade-grinder": 51.6929,
     "commuter-traveler": 160.324,
     "arcade-nostalgia": 62.9468,

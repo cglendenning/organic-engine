@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T15:17:48.360446+00:00",
+  "updated_at": "2027-01-01T16:17:02.125302+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -468,7 +468,7 @@
       "persona": "ad-hating-buyer",
       "language": null,
       "published_at": "2027-01-01T13:06:29Z",
-      "views": 5,
+      "views": 8,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

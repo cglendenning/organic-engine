@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:36:46.745425+00:00",
+  "updated_at": "2027-01-01T16:36:23.124146+00:00",
   "entries": {
     "yt:L0Yq5CCLYMk@24h": {
       "observation_key": "yt:L0Yq5CCLYMk@24h",
@@ -106,6 +106,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 1084.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:ESoQRZzDz5U@24h": {
+      "observation_key": "yt:ESoQRZzDz5U@24h",
+      "publication_id": "yt:ESoQRZzDz5U",
+      "video_id": "ESoQRZzDz5U",
+      "post_id": "bot-ball-plunge-111-007",
+      "arm_id": "en:dancing-grandpa",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-31T16:26:26+00:00",
+      "first_observed_at": "2027-01-01T16:36:23.124146+00:00",
+      "last_observed_at": "2027-01-01T16:36:23.124146+00:00",
+      "age_hours": 24.17,
+      "views": 994,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 994.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

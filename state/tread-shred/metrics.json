@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T22:43:53.803608+00:00",
+  "updated_at": "2027-01-01T23:44:58.524109+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -434,10 +434,10 @@
       "persona": "arcade-nostalgia",
       "language": null,
       "published_at": "2027-01-01T00:32:34Z",
-      "views": 180,
+      "views": 183,
       "likes": 2,
       "comments": 0,
-      "engagement_rate": 0.011111,
+      "engagement_rate": 0.010929,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -511,14 +511,15 @@
     "desert-alpine-biomes-15s": 3.5897,
     "boss-squadron-wipeout-20s": 28.4429,
     "armor-speed-firepower-build-20s": 16.8,
-    "arcade-twin-stick-mastery-20s": 35.9643
+    "arcade-twin-stick-mastery-20s": 35.9643,
+    "high-score-no-damage-run-15s": 0.0
   },
   "persona_scores": {
     "ad-hating-buyer": 90.2785,
     "upgrade-grinder": 51.6929,
     "commuter-traveler": 160.324,
     "arcade-nostalgia": 62.9468,
-    "hardcore-competitor": 93.2214,
+    "hardcore-competitor": 62.1476,
     "visual-spectacle": 56.6626
   }
 }

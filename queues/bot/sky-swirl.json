@@ -350,7 +350,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1321,6 +1322,32 @@
    "template_id": "hook-could-you-react",
    "title": "Could you react to the next gate in time? - Supernova Remnant #Shorts",
    "release_asset": "bot-sky-swirl-172-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "8a95072a660b54d02b9bda3046789bbfa0602134",
+   "version": "3.1.3",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "speed-ramp",
+   "description": "Every sector raises the speed and tightens the gates.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-176-001",
+   "template_id": "hook-gets-faster",
+   "title": "It gets faster every sector you survive - Pulsar Magnetosphere #Shorts",
+   "release_asset": "bot-sky-swirl-176-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "8a95072a660b54d02b9bda3046789bbfa0602134",

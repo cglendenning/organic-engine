@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "bike-jump",
-  "updated_at": "2027-01-01T16:38:11.556938+00:00",
+  "updated_at": "2027-01-01T17:21:06.420781+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",

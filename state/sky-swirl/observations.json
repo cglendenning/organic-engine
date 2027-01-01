@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:15:56.634540+00:00",
+  "updated_at": "2027-01-01T17:18:56.783266+00:00",
   "entries": {
     "yt:C6O_7OuSTtA@24h": {
       "observation_key": "yt:C6O_7OuSTtA@24h",
@@ -498,9 +498,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-31T10:54:05+00:00",
       "first_observed_at": "2027-01-01T11:06:38.708763+00:00",
-      "last_observed_at": "2027-01-01T16:15:56.634540+00:00",
-      "age_hours": 29.36,
-      "views": 70,
+      "last_observed_at": "2027-01-01T17:18:56.783266+00:00",
+      "age_hours": 30.41,
+      "views": 67,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -510,10 +510,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 70.0,
+      "reward_proxy": 67.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 1
+      "revisions": 2
+    },
+    "yt:6pRLe66k61o@24h": {
+      "observation_key": "yt:6pRLe66k61o@24h",
+      "publication_id": "yt:6pRLe66k61o",
+      "video_id": "6pRLe66k61o",
+      "post_id": "bot-sky-swirl-115-015",
+      "arm_id": "en:quick-break",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-31T16:57:14+00:00",
+      "first_observed_at": "2027-01-01T17:18:56.783266+00:00",
+      "last_observed_at": "2027-01-01T17:18:56.783266+00:00",
+      "age_hours": 24.36,
+      "views": 41,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 41.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

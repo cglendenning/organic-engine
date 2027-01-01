@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T09:04:14.779588+00:00",
+  "updated_at": "2027-01-01T10:04:03.831429+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -264,7 +264,7 @@
       "persona": "quick-break",
       "language": "en",
       "published_at": "2026-12-30T16:44:29Z",
-      "views": 20,
+      "views": 21,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -332,7 +332,7 @@
       "persona": "quick-break",
       "language": "en",
       "published_at": "2026-12-31T16:57:14Z",
-      "views": 39,
+      "views": 40,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -349,7 +349,7 @@
       "persona": "arcade-reflex",
       "language": "en",
       "published_at": "2026-12-31T22:59:55Z",
-      "views": 6,
+      "views": 12,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -385,10 +385,11 @@
     "bot-sky-swirl-11-001": 71.3423,
     "bot-sky-swirl-11-008": 98.02,
     "bot-sky-swirl-11-002": 26.2859,
-    "bot-sky-swirl-11-004": 19.9337
+    "bot-sky-swirl-11-004": 19.9337,
+    "bot-sky-swirl-11-005": 26.0
   },
   "persona_scores": {
-    "space-explorer": 122.4171,
+    "space-explorer": 90.2781,
     "quick-break": 102.5482,
     "arcade-reflex": 48.8141
   }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T10:04:35.151102+00:00",
+  "updated_at": "2027-01-01T11:08:04.876408+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -383,10 +383,10 @@
       "persona": "commuter-traveler",
       "language": null,
       "published_at": "2026-12-31T06:22:35Z",
-      "views": 9,
+      "views": 12,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.111111,
+      "engagement_rate": 0.083333,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -434,7 +434,7 @@
       "persona": "arcade-nostalgia",
       "language": null,
       "published_at": "2027-01-01T00:32:34Z",
-      "views": 4,
+      "views": 12,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -475,11 +475,12 @@
     "bot-tread-shred-2-004": 44.0,
     "arc-shot-over-walls-15s": 130.1374,
     "desert-alpine-biomes-15s": 3.5897,
-    "boss-squadron-wipeout-20s": 28.4429
+    "boss-squadron-wipeout-20s": 28.4429,
+    "armor-speed-firepower-build-20s": 16.8
   },
   "persona_scores": {
     "ad-hating-buyer": 90.9671,
-    "upgrade-grinder": 86.5857,
+    "upgrade-grinder": 51.6929,
     "commuter-traveler": 159.248,
     "arcade-nostalgia": 92.6514,
     "hardcore-competitor": 93.2214,

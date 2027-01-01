@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:15:31.521450+00:00",
+  "updated_at": "2027-01-01T17:17:44.671311+00:00",
   "entries": {
     "yt:He_knT3jDLQ@24h": {
       "observation_key": "yt:He_knT3jDLQ@24h",
@@ -106,6 +106,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 71.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:Myjl_EdCBN4@24h": {
+      "observation_key": "yt:Myjl_EdCBN4@24h",
+      "publication_id": "yt:Myjl_EdCBN4",
+      "video_id": "Myjl_EdCBN4",
+      "post_id": "bot-mandala-rings-112-007",
+      "arm_id": "en:satisfying-bloom",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-31T16:27:57+00:00",
+      "first_observed_at": "2027-01-01T17:17:44.671311+00:00",
+      "last_observed_at": "2027-01-01T17:17:44.671311+00:00",
+      "age_hours": 24.83,
+      "views": 34,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 34.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

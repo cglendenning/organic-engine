@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "mandala-rings",
-  "updated_at": "2027-01-01T04:34:03.780433+00:00",
+  "updated_at": "2027-01-01T05:38:16.970035+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 3,
-  "total_youtube_publications": 6,
+  "total_youtube_publications": 7,
   "missing_observations": 0,
-  "data_completeness": 0.5,
+  "data_completeness": 0.4286,
   "arms": {
     "en:calm-minute": {
       "n": 1,

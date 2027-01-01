@@ -927,12 +927,7 @@
       "name": "Bike Jump",
       "enabled": false,
       "environment": "bike-jump",
-      "queue": {
-        "github_repo": "cglendenning/bike-jump",
-        "github_release": "shorts-library",
-        "asset": "queue.json",
-        "fallback_path": "queues/bike-jump.json"
-      },
+      "queue": "queues/bike-jump.json",
       "state_dir": "state/bike-jump",
       "youtube": {
         "category_id": "20",
@@ -941,19 +936,45 @@
         "id_tag_prefix": "organic-id:",
         "linked_handle": "bikejumpgame"
       },
-      "media": {
-        "github_repo": "cglendenning/bike-jump",
-        "github_release": "shorts-library",
-        "asset_pattern": "{id}.mp4"
-      },
       "store_links": {
         "ios": "https://apps.apple.com/app/id1397257154"
+      },
+      "brand": {
+        "title": "BIKE JUMP",
+        "cta": "{free_on}",
+        "search_cta": "TAP CHANNEL FOR DOWNLOAD LINK",
+        "default_badge": "PLAY FREE NOW",
+        "bg": "#0C0908",
+        "primary": "#FFD23F",
+        "accent": "#FF5A1F",
+        "text": "#FFFFFF",
+        "muted": "#D8C8B8",
+        "font": "Assets/Game/Resources/UI/LilitaOne-Regular.ttf",
+        "music": "Assets/Game/Resources/Audio/Metal1.wav",
+        "end_variants": [
+          "100 MOTOS. 5 WORLDS.",
+          "FLIP. NITRO. STOMP.",
+          "HOLD RIGHT TO RIP. LEFT TO FLIP.",
+          "8 BIKES TO UNLOCK."
+        ]
       },
       "source_repo": {
         "repo": "cglendenning/bike-jump",
         "ref": "main",
         "local_path": "../games/bike-jump",
-        "sparse_paths": []
+        "sparse_paths": [
+          "Assets/Game/Resources/UI/LilitaOne-Regular.ttf",
+          "Assets/Game/Resources/Audio/Metal1.wav"
+        ]
+      },
+      "bot": {
+        "repo": "cglendenning/bike-jump",
+        "recorder": "recipes",
+        "templates": "queues/bike-jump-hooks.json",
+        "sparse_paths": [
+          "Assets/Game/Resources/UI/LilitaOne-Regular.ttf",
+          "Assets/Game/Resources/Audio/Metal1.wav"
+        ]
       },
       "banned_title_terms": [
         "no ads",

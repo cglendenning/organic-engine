@@ -103,6 +103,14 @@ GAMES = {
         "scenes": None,
         "defines": [],
     },
+    "bike-jump": {
+        "project": ".",
+        "editor": "6000.3.27f2",
+        "bot": "BikeJumpBot.cs",
+        "scripts": "Assets/Game",
+        "scenes": None,
+        "defines": [],
+    },
 }
 
 

@@ -1,0 +1,264 @@
+{
+  "posts": [
+    {
+      "id": "hook-stomp-the-backflip",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "backflip-landing",
+      "title": "Pull a 360 backflip and stomp the landing #Shorts",
+      "description": "Launch off the desert dunes, spin a clean 360 backflip in mid-air, and level both wheels before touchdown.\n\n#BikeJump #MotocrossGame #DirtBike #StuntGame #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "motocross game",
+        "dirt bike game",
+        "bike flip game",
+        "stunt racing",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "PULL THE BACKFLIP",
+          "bottom": "STOMP BOTH WHEELS CLEAN",
+          "badge": "3D MOTOCROSS"
+        }
+      ]
+    },
+    {
+      "id": "hook-nitro-sky-rings",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "nitro-rings",
+      "title": "Flip to charge nitro, then blast through sky rings #Shorts",
+      "description": "Every clean flip charges your nitro meter. Fire it on the uphill ramp and fly straight through the sky rings.\n\n#BikeJump #MotocrossGame #DirtBike #StuntGame #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "motocross game",
+        "dirt bike game",
+        "nitro boost",
+        "stunt racing",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "FLIP TO CHARGE NITRO",
+          "bottom": "BLAST THROUGH SKY RINGS",
+          "badge": "NITRO BOOST"
+        }
+      ]
+    },
+    {
+      "id": "hook-100-motos",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "hundred-motos",
+      "title": "100 motocross tracks across 5 wild worlds #Shorts",
+      "description": "Ride from Mojave Badlands and Red Rock Canyon to Midnight Mesa, Scorched Caldera, and Alpine Ridge.\n\n#BikeJump #MotocrossGame #DirtBike #StuntGame #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "motocross game",
+        "dirt bike game",
+        "100 levels",
+        "mobile racing",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "100 MOTOS. 5 WORLDS.",
+          "bottom": "HOW MANY CAN YOU CLEAR?",
+          "badge": "CAREER TOUR"
+        }
+      ]
+    },
+    {
+      "id": "hook-upside-down-wipeout",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "wipeout-risk",
+      "title": "One bad landing and your rider goes flying #Shorts",
+      "description": "Go for the extra flip or play it safe? Over-rotate by half a second and it is a full ragdoll wipeout.\n\n#BikeJump #MotocrossGame #DirtBike #PhysicsGame #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "motocross game",
+        "ragdoll wipeout",
+        "dirt bike stunts",
+        "physics game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "ONE BAD LANDING HURTS",
+          "bottom": "LEVEL YOUR WHEELS FAST",
+          "badge": "HIGH RISK"
+        }
+      ]
+    },
+    {
+      "id": "hook-smash-barrels",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "barrel-smash",
+      "title": "Full throttle straight through every barrel #Shorts",
+      "description": "Hit the turbo ramp, fire your nitro boost, and plow straight through crates and explosive barrels for bonus points.\n\n#BikeJump #MotocrossGame #DirtBike #ArcadeGame #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "motocross game",
+        "dirt bike game",
+        "arcade racing",
+        "stunt game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "SMASH EVERY BARREL",
+          "bottom": "FULL THROTTLE OVER THE DUNES",
+          "badge": "TURBO RAMP"
+        }
+      ]
+    },
+    {
+      "id": "hook-two-thumb-stunts",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "simple-controls",
+      "title": "Two thumbs: gas on the right, backflip on the left #Shorts",
+      "description": "Simple two-thumb controls, wild 3D dirt bike physics. Hold right to rip, hold left to spin.\n\n#BikeJump #MotocrossGame #DirtBike #CasualGame #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "motocross game",
+        "dirt bike game",
+        "two thumb game",
+        "mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "TWO THUMBS. BIG AIR.",
+          "bottom": "HOLD RIGHT TO RIP. LEFT TO FLIP.",
+          "badge": "EASY TO LEARN"
+        }
+      ]
+    },
+    {
+      "id": "hook-eight-bikes",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "garage-bikes",
+      "title": "From factory dirt bike to turbo pizza scooter #Shorts",
+      "description": "Earn moto cash on the track to unlock 8 rides, from Pro #2 and Red Viper to Pizza Dash and Gold Legend.\n\n#BikeJump #MotocrossGame #DirtBike #Garage #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "motocross game",
+        "unlock bikes",
+        "dirt bike stunts",
+        "mobile racing",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "8 BIKES TO UNLOCK",
+          "bottom": "EVEN A TURBO PIZZA SCOOTER",
+          "badge": "GARAGE RIDES"
+        }
+      ]
+    },
+    {
+      "id": "hook-double-backflip",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "double-flip",
+      "title": "Would you risk the double backflip off this dune? #Shorts",
+      "description": "Big air means big multipliers, if you stick the landing. Stack flips and perfect stomps for Gold trophies.\n\n#BikeJump #MotocrossGame #Backflip #StuntGame #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "double backflip",
+        "motocross game",
+        "dirt bike game",
+        "stunt challenge",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "RISK THE DOUBLE FLIP?",
+          "bottom": "CHAIN STOMPS FOR GOLD TROPHIES",
+          "badge": "STUNT CHALLENGE"
+        }
+      ]
+    },
+    {
+      "id": "hook-midnight-run",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "night-dunes",
+      "title": "Night-time motocross under the Milky Way #Shorts",
+      "description": "Take your dirt bike across moonlit canyons, volcanic calderas, and snowy alpine peaks.\n\n#BikeJump #MotocrossGame #DirtBike #IndieGame #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "motocross game",
+        "night racing",
+        "dirt bike game",
+        "indie mobile game",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "SHRED FIVE WILD BIOMES",
+          "bottom": "DESERT SUNSET TO MIDNIGHT MESA",
+          "badge": "5 3D WORLDS"
+        }
+      ]
+    },
+    {
+      "id": "hook-clean-stomp-streak",
+      "language": "en",
+      "persona": "arcade-stunt",
+      "hook_angle": "streak-multiplier",
+      "title": "Every clean landing stacks your score multiplier #Shorts",
+      "description": "Match the angle of the hill when you touch down to keep your speed and build a huge stomp streak.\n\n#BikeJump #MotocrossGame #DirtBike #ArcadeRacing #MobileGaming #Shorts",
+      "tags": [
+        "Bike Jump",
+        "motocross game",
+        "score multiplier",
+        "dirt bike stunts",
+        "mobile racing",
+        "Shorts"
+      ],
+      "segments": [
+        {
+          "start": 0.0,
+          "dur": 4.0,
+          "mode": "zoom_center",
+          "top": "MATCH THE SLOPE TO LAND",
+          "bottom": "STACK YOUR STOMP MULTIPLIER",
+          "badge": "CLEAN STOMP"
+        }
+      ]
+    }
+  ]
+}

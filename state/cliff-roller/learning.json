@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2027-01-01T21:41:29.708917+00:00",
+  "updated_at": "2027-01-01T22:41:26.836017+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -20,44 +20,44 @@
     "en:arcade-reflex": {
       "n": 5,
       "effective_n": 4.5244,
-      "expected_reward": 173.1619,
-      "uncertainty": 0.8453,
+      "expected_reward": 173.2798,
+      "uncertainty": 0.8455,
       "posterior": {
-        "mu": 5.159986,
+        "mu": 5.160662,
         "kappa": 5.524381,
         "alpha": 4.262191,
-        "beta": 12.878379
+        "beta": 12.882302
       },
-      "recent_reward": 685.67,
+      "recent_reward": 686.33,
       "older_reward": 261.0
     },
     "en:film-noir": {
       "n": 6,
       "effective_n": 5.2982,
-      "expected_reward": 41.3174,
-      "uncertainty": 0.6611,
+      "expected_reward": 41.8284,
+      "uncertainty": 0.663,
       "posterior": {
-        "mu": 3.745198,
+        "mu": 3.757201,
         "kappa": 6.298162,
         "alpha": 4.649081,
-        "beta": 10.045389
+        "beta": 10.100952
       },
-      "recent_reward": 62.0,
-      "older_reward": 91.0
+      "recent_reward": 63.67,
+      "older_reward": 91.67
     },
     "en:satisfying-path": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 21.3656,
-      "uncertainty": 1.0588,
+      "expected_reward": 24.809,
+      "uncertainty": 0.9832,
       "posterior": {
-        "mu": 3.107526,
+        "mu": 3.250722,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 6.531916
+        "beta": 5.632254
       },
-      "recent_reward": 1.0,
-      "older_reward": 110.0
+      "recent_reward": 2.0,
+      "older_reward": 112.0
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T07:04:35.412863+00:00",
+  "updated_at": "2027-01-01T08:04:25.903327+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -298,10 +298,10 @@
       "persona": "satisfying",
       "language": "en",
       "published_at": "2026-12-31T14:26:54Z",
-      "views": 967,
+      "views": 968,
       "likes": 10,
       "comments": 0,
-      "engagement_rate": 0.010341,
+      "engagement_rate": 0.010331,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -332,10 +332,10 @@
       "persona": "before-after",
       "language": "en",
       "published_at": "2027-01-01T02:33:07Z",
-      "views": 602,
-      "likes": 4,
+      "views": 713,
+      "likes": 7,
       "comments": 0,
-      "engagement_rate": 0.006645,
+      "engagement_rate": 0.009818,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -349,12 +349,14 @@
     "bedroom-336-blocks-05": 1958.9286,
     "bot-squeaky-movers-20-005": 1670.1497,
     "bedroom-light-03": 916.0,
-    "bedroom-before-after-09": 731.5286
+    "bedroom-before-after-09": 731.5286,
+    "living-room-mistake-07": 563.5204
   },
   "persona_scores": {
     "satisfying": 1958.9286,
     "choice": 1670.1497,
     "mystery": 916.0,
-    "before-after": 731.5286
+    "before-after": 731.5286,
+    "mistake": 563.5204
   }
 }

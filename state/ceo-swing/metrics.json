@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T18:39:38.730294+00:00",
+  "updated_at": "2027-01-01T19:39:02.767832+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -383,7 +383,7 @@
       "persona": "physics-skill",
       "language": "en",
       "published_at": "2027-01-01T02:32:04Z",
-      "views": 9,
+      "views": 10,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -417,7 +417,7 @@
       "persona": "commuter-arcade",
       "language": "en",
       "published_at": "2027-01-01T14:36:46Z",
-      "views": 36,
+      "views": 44,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -439,11 +439,12 @@
     "bot-ceo-swing-34-009": 1240.1184,
     "bot-ceo-swing-34-001": 1620.4929,
     "bot-ceo-swing-34-006": 209.9314,
-    "bot-ceo-swing-34-007": 1508.7883
+    "bot-ceo-swing-34-007": 1508.7883,
+    "bot-ceo-swing-36-002": 289.009
   },
   "persona_scores": {
     "office-comedy": 2374.9782,
-    "ragdoll-spectacle": 706.2029,
+    "ragdoll-spectacle": 567.1382,
     "physics-skill": 1240.1184,
     "commuter-arcade": 1620.4929
   }

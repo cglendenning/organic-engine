@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "mandala-rings",
-  "updated_at": "2027-01-01T03:32:37.534231+00:00",
+  "updated_at": "2027-01-01T04:34:03.780433+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,23 +12,23 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 2,
+  "eligible_publication_count": 3,
   "total_youtube_publications": 6,
   "missing_observations": 0,
-  "data_completeness": 0.3333,
+  "data_completeness": 0.5,
   "arms": {
     "en:calm-minute": {
-      "n": 0,
-      "effective_n": 0.0,
-      "expected_reward": 53.5982,
-      "uncertainty": 1.4142,
+      "n": 1,
+      "effective_n": 1.0,
+      "expected_reward": 29.4659,
+      "uncertainty": 0.8832,
       "posterior": {
-        "mu": 4.0,
-        "kappa": 1.0,
-        "alpha": 2.0,
-        "beta": 2.0
+        "mu": 3.416607,
+        "kappa": 2.0,
+        "alpha": 2.5,
+        "beta": 2.340348
       },
-      "recent_reward": null,
+      "recent_reward": 16.0,
       "older_reward": null
     },
     "en:find-the-fit": {

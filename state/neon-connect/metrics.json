@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T07:39:02.668900+00:00",
+  "updated_at": "2027-01-01T08:38:14.947422+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -111,7 +111,7 @@
       "persona": "brain",
       "language": "en",
       "published_at": "2026-12-27T22:38:14Z",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -400,7 +400,7 @@
       "persona": "challenge",
       "language": "en",
       "published_at": "2027-01-01T05:34:02Z",
-      "views": 0,
+      "views": 20,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -420,11 +420,11 @@
     "en-challenge-01": 57.9099,
     "bot-neon-connect-10-002": 326.3143,
     "ja-challenge-01": 139.131,
-    "bot-neon-connect-10-003": 1.0,
+    "bot-neon-connect-10-003": 2.0,
     "en-calm-02": 10.4
   },
   "persona_scores": {
-    "brain": 75.9003,
+    "brain": 76.2337,
     "calm": 216.9861,
     "challenge": 98.5204
   }

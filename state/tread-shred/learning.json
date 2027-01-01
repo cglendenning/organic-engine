@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2027-01-01T19:08:15.175488+00:00",
+  "updated_at": "2027-01-01T20:18:42.900972+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 25,
-  "total_youtube_publications": 28,
+  "total_youtube_publications": 29,
   "missing_observations": 0,
-  "data_completeness": 0.8929,
+  "data_completeness": 0.8621,
   "arms": {
     "ad-hating-buyer": {
       "n": 5,

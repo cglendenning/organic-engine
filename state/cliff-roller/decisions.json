@@ -329,5 +329,32 @@
     "reason": "exploration_floor",
     "video_id": "JmzV0sqAWg0",
     "publication_id": "yt:JmzV0sqAWg0"
+  },
+  {
+    "decision_id": "278ea35c-bc2c-4776-a429-5d29c57e1951",
+    "decided_at": "2027-01-01T00:30:50.056231+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:film-noir",
+      "en:satisfying-path"
+    ],
+    "sampled_scores": {
+      "en:arcade-reflex": 5.357415,
+      "en:film-noir": 3.498475,
+      "en:satisfying-path": 6.537456
+    },
+    "chosen_arm": "en:satisfying-path",
+    "chosen_post_id": "bot-cliff-roller-110-008",
+    "reason": "thompson_sample",
+    "video_id": "Hd8cUJxJNAs",
+    "publication_id": "yt:Hd8cUJxJNAs"
   }
 ]

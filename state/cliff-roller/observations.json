@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T23:31:20.588748+00:00",
+  "updated_at": "2027-01-01T00:30:50.056231+00:00",
   "entries": {
     "yt:uhsttC7x8Ms@24h": {
       "observation_key": "yt:uhsttC7x8Ms@24h",
@@ -39,9 +39,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-28T23:52:28+00:00",
       "first_observed_at": "2026-12-30T00:04:41.853128+00:00",
-      "last_observed_at": "2026-12-31T20:29:31.140632+00:00",
-      "age_hours": 68.62,
-      "views": 519,
+      "last_observed_at": "2027-01-01T00:30:50.056231+00:00",
+      "age_hours": 72.64,
+      "views": 520,
       "likes": 1,
       "comments": 0,
       "avg_view_duration_s": 9.0,
@@ -51,10 +51,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 519.0,
+      "reward_proxy": 520.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 9
+      "revisions": 10
     },
     "yt:UkvGNcWIFwU@24h": {
       "observation_key": "yt:UkvGNcWIFwU@24h",
@@ -174,9 +174,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-30T06:08:47+00:00",
       "first_observed_at": "2026-12-31T06:20:56.751252+00:00",
-      "last_observed_at": "2026-12-31T23:31:20.588748+00:00",
-      "age_hours": 41.38,
-      "views": 408,
+      "last_observed_at": "2027-01-01T00:30:50.056231+00:00",
+      "age_hours": 42.37,
+      "views": 409,
       "likes": 2,
       "comments": 0,
       "avg_view_duration_s": 9.0,
@@ -186,10 +186,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 408.0,
+      "reward_proxy": 409.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 13
+      "revisions": 14
     },
     "yt:o5v5rfZeok4@24h": {
       "observation_key": "yt:o5v5rfZeok4@24h",
@@ -241,6 +241,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 1.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:Y4-6y1nlhMU@24h": {
+      "observation_key": "yt:Y4-6y1nlhMU@24h",
+      "publication_id": "yt:Y4-6y1nlhMU",
+      "video_id": "Y4-6y1nlhMU",
+      "post_id": "bot-cliff-roller-110-005",
+      "arm_id": "en:film-noir",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-31T00:18:46+00:00",
+      "first_observed_at": "2027-01-01T00:30:50.056231+00:00",
+      "last_observed_at": "2027-01-01T00:30:50.056231+00:00",
+      "age_hours": 24.2,
+      "views": 53,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 53.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

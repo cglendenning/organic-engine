@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2027-01-01T17:22:00.049569+00:00",
+  "updated_at": "2027-01-01T18:37:48.506772+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,52 +12,52 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 12,
+  "eligible_publication_count": 13,
   "total_youtube_publications": 16,
   "missing_observations": 0,
-  "data_completeness": 0.75,
+  "data_completeness": 0.8125,
   "arms": {
     "en:arcade-reflex": {
       "n": 5,
       "effective_n": 4.5244,
-      "expected_reward": 173.0726,
+      "expected_reward": 173.1222,
       "uncertainty": 0.8453,
       "posterior": {
-        "mu": 5.159472,
+        "mu": 5.159758,
         "kappa": 5.524381,
         "alpha": 4.262191,
-        "beta": 12.875577
+        "beta": 12.877615
       },
-      "recent_reward": 685.33,
+      "recent_reward": 685.67,
       "older_reward": 261.0
     },
     "en:film-noir": {
       "n": 6,
       "effective_n": 5.2982,
-      "expected_reward": 39.9391,
-      "uncertainty": 0.6569,
+      "expected_reward": 40.572,
+      "uncertainty": 0.6587,
       "posterior": {
-        "mu": 3.712086,
+        "mu": 3.727428,
         "kappa": 6.298162,
         "alpha": 4.649081,
-        "beta": 9.918232
+        "beta": 9.9726
       },
-      "recent_reward": 56.67,
+      "recent_reward": 59.0,
       "older_reward": 91.0
     },
     "en:satisfying-path": {
-      "n": 1,
-      "effective_n": 1.0,
-      "expected_reward": 76.8485,
-      "uncertainty": 0.8418,
+      "n": 2,
+      "effective_n": 1.95,
+      "expected_reward": 21.3656,
+      "uncertainty": 1.0588,
       "posterior": {
-        "mu": 4.354765,
-        "kappa": 2.0,
-        "alpha": 2.5,
-        "beta": 2.125858
+        "mu": 3.107526,
+        "kappa": 2.95,
+        "alpha": 2.975,
+        "beta": 6.531916
       },
-      "recent_reward": 110.0,
-      "older_reward": null
+      "recent_reward": 1.0,
+      "older_reward": 110.0
     }
   }
 }

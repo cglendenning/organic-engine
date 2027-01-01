@@ -669,7 +669,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "persona": "ad-hating-buyer",
@@ -797,6 +798,32 @@
    "template_id": "five-minute-break-game-15s",
    "title": "Got 2 Minutes? Shred a Tank Squadron With Zero Ads - Mission 89 #Shorts",
    "release_asset": "bot-tread-shred-162-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "persona": "arcade-nostalgia",
+   "hook_angle": "atari-combat-modern-evolution",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nFrom retro tank duels to 60 FPS 3D arenas with snow-capped mountains, homing seekers, and permanent upgrades — with zero ads and full offline play.\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #ClassicGaming #TankCombat #MobileGames #NoAds #Shorts",
+   "tags": [
+    "TreadShred",
+    "classic tank combat",
+    "retro tank game mobile",
+    "offline arcade",
+    "no ads",
+    "Shorts"
+   ],
+   "end_subtitle": "OLD-SCHOOL SOUL. 60 FPS.",
+   "id": "bot-tread-shred-168-001",
+   "template_id": "classic-atari-combat-evolved-15s",
+   "title": "Remember Classic Tank Combat? Here's the Modern 3D Version - Mission 78 #Shorts",
+   "release_asset": "bot-tread-shred-168-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",

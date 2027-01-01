@@ -286,5 +286,17 @@
     "url": "https://youtube.com/shorts/Cbv9KcvG-Mc",
     "video_id": "Cbv9KcvG-Mc",
     "published_at": "2027-01-01T08:34:05.182813+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-160-006",
+    "persona": "commuter-arcade",
+    "hook_angle": "zero-tutorial-bloat",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/lJROO9wDwWM",
+    "video_id": "lJROO9wDwWM",
+    "published_at": "2027-01-01T14:36:14.381212+00:00"
   }
 ]

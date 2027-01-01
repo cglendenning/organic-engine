@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "tread-shred",
-  "updated_at": "2027-01-01T00:32:01.669854+00:00",
+  "updated_at": "2027-01-01T01:32:57.105812+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 22,
-  "total_youtube_publications": 25,
+  "total_youtube_publications": 26,
   "missing_observations": 0,
-  "data_completeness": 0.88,
+  "data_completeness": 0.8462,
   "arms": {
     "ad-hating-buyer": {
       "n": 3,
@@ -34,29 +34,29 @@
     "arcade-nostalgia": {
       "n": 5,
       "effective_n": 4.5244,
-      "expected_reward": 43.1512,
-      "uncertainty": 0.5105,
+      "expected_reward": 43.4106,
+      "uncertainty": 0.5108,
       "posterior": {
-        "mu": 3.78762,
+        "mu": 3.793478,
         "kappa": 5.524381,
         "alpha": 4.262191,
-        "beta": 4.696218
+        "beta": 4.702028
       },
       "recent_reward": 47.67,
-      "older_reward": 86.0
+      "older_reward": 87.0
     },
     "commuter-traveler": {
       "n": 5,
       "effective_n": 4.5244,
-      "expected_reward": 42.0069,
-      "uncertainty": 0.507,
+      "expected_reward": 43.0591,
+      "uncertainty": 0.494,
       "posterior": {
-        "mu": 3.761361,
+        "mu": 3.785533,
         "kappa": 5.524381,
         "alpha": 4.262191,
-        "beta": 4.632337
+        "beta": 4.397219
       },
-      "recent_reward": 34.33,
+      "recent_reward": 34.67,
       "older_reward": 109.0
     },
     "hardcore-competitor": {
@@ -76,13 +76,13 @@
     "upgrade-grinder": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 49.4416,
-      "uncertainty": 0.4855,
+      "expected_reward": 49.3548,
+      "uncertainty": 0.4863,
       "posterior": {
-        "mu": 3.920817,
+        "mu": 3.919095,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 2.203222
+        "beta": 2.210399
       },
       "recent_reward": 37.5,
       "older_reward": 83.0

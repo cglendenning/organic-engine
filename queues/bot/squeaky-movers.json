@@ -636,7 +636,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "id": "bot-squeaky-movers-138-001",
@@ -1183,6 +1184,30 @@
    "title": "Which color would you pick next? - Level 56 #Shorts",
    "description": "Send the right team, or a door gets stuck. Which color would you send?\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #puzzle #choose #Shorts",
    "release_asset": "bot-squeaky-movers-170-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "a1aa8ee4fa65145e3dc90f52800bce59c2b737c3",
+   "version": "1.0.2",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "id": "bot-squeaky-movers-175-001",
+   "level": 113,
+   "language": "en",
+   "persona": "mystery",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "What's buried in this room? - Level 113 #Shorts",
+   "description": "Tiny mice, a very full room, and something cozy underneath.\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #satisfying #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-175-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "a1aa8ee4fa65145e3dc90f52800bce59c2b737c3",

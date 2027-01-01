@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2027-01-01T06:35:24.732649+00:00",
+  "updated_at": "2027-01-01T07:36:17.701132+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -34,16 +34,16 @@
     "en:meet-the-ceo": {
       "n": 2,
       "effective_n": 1.95,
-      "expected_reward": 72.349,
-      "uncertainty": 0.5957,
+      "expected_reward": 72.6134,
+      "uncertainty": 0.596,
       "posterior": {
-        "mu": 4.295228,
+        "mu": 4.298827,
         "kappa": 2.95,
         "alpha": 2.975,
-        "beta": 2.067563
+        "beta": 2.069656
       },
       "recent_reward": 81.0,
-      "older_reward": 88.0
+      "older_reward": 89.0
     },
     "en:office-comedy": {
       "n": 5,

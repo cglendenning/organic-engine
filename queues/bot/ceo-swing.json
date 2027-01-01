@@ -664,7 +664,8 @@
    "version": "1.1.0",
    "stores": [
     "android"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1537,6 +1538,34 @@
    "character": "man",
    "opening": false,
    "release_asset": "bot-ceo-swing-160-018.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "8cb562f771572680e61dc2bdcbeab9ab9a2cad2d",
+   "version": "1.1.1",
+   "stores": [
+    "android"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "meet-the-ceo",
+   "hook_angle": "meet-ms-ceo",
+   "description": "Tap a skyscraper to latch your rope. Tap again to launch your momentum across the skyline.\n\nReach the 820-foot deal milestone before the meeting clock runs out in Skyline CEO: Suit & Swing.\n\n#SkylineCEO #ArcadeGame #MobileGaming #IndieGame #Shorts",
+   "tags": [
+    "Skyline CEO",
+    "Suit and Swing",
+    "rope swing game",
+    "physics arcade",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "end_subtitle": "TAP. SWING. CLOSE THE DEAL.",
+   "id": "bot-ceo-swing-164-001",
+   "template_id": "meet-ms-ceo-01",
+   "title": "Meet Ms. CEO. She swings to every meeting - Level 9 #Shorts",
+   "character": "woman",
+   "opening": true,
+   "release_asset": "bot-ceo-swing-164-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "8cb562f771572680e61dc2bdcbeab9ab9a2cad2d",

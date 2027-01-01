@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:38:09.506981+00:00",
+  "updated_at": "2027-01-01T15:38:04.719025+00:00",
   "entries": {
     "yt:uhsttC7x8Ms@24h": {
       "observation_key": "yt:uhsttC7x8Ms@24h",
@@ -255,9 +255,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-31T00:18:46+00:00",
       "first_observed_at": "2027-01-01T00:30:50.056231+00:00",
-      "last_observed_at": "2027-01-01T11:38:00.532077+00:00",
-      "age_hours": 35.32,
-      "views": 58,
+      "last_observed_at": "2027-01-01T15:38:04.719025+00:00",
+      "age_hours": 39.32,
+      "views": 63,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -267,10 +267,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 58.0,
+      "reward_proxy": 63.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 5
+      "revisions": 6
     },
     "yt:gVPS_2IaoEg@24h": {
       "observation_key": "yt:gVPS_2IaoEg@24h",

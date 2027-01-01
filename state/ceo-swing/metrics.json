@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T04:36:38.204507+00:00",
+  "updated_at": "2027-01-01T05:36:23.186603+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -383,7 +383,7 @@
       "persona": "physics-skill",
       "language": "en",
       "published_at": "2027-01-01T02:32:04Z",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

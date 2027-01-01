@@ -168,7 +168,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "persona": "commuter-traveler",
@@ -742,6 +743,33 @@
    "template_id": "flight-mode-arcade-tank-30s",
    "title": "Best Offline Tank Game for Flights & No Wi-Fi (Zero Ads) - Mission 74 #Shorts",
    "release_asset": "bot-tread-shred-150-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "persona": "arcade-nostalgia",
+   "hook_angle": "wii-tanks-modern-successor",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nIf you miss classic walled-arena tank duels like Wii Play Tanks, Tread Shred brings tactical ricochet cover, permanent upgrades, and 120 offline missions to iOS and Android — with zero ads.\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #WiiTanks #ArcadeGames #TankGame #OfflineGames #Shorts",
+   "tags": [
+    "TreadShred",
+    "Wii Tanks mobile",
+    "classic tank game",
+    "arcade tank battle",
+    "offline mobile games",
+    "no ads",
+    "Shorts"
+   ],
+   "end_subtitle": "CLASSIC ARENA. MODERN FIRE.",
+   "id": "bot-tread-shred-154-001",
+   "template_id": "wii-tanks-nostalgia-15s",
+   "title": "Loved Wii Play Tanks? This 60 FPS Mobile Tank Game Has Zero Ads - Mission 49 #Shorts",
+   "release_asset": "bot-tread-shred-154-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",

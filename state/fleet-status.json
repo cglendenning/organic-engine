@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:32:01.669854+00:00",
+  "updated_at": "2027-01-01T02:31:34.093495+00:00",
   "pause_all": false,
   "pause_reason": null,
   "pause_source": null,
@@ -29,7 +29,7 @@
       "status": "healthy",
       "rate": 4,
       "paused": null,
-      "last_checked_at": "2026-12-31T20:27:40.195653+00:00",
+      "last_checked_at": "2027-01-01T02:31:34.093495+00:00",
       "last_incident": null
     },
     "sky-swirl": {

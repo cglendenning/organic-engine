@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:30:45.766757+00:00",
+  "updated_at": "2027-01-01T02:31:34.093495+00:00",
   "entries": {
     "yt:ryXl3aebzF0@24h": {
       "observation_key": "yt:ryXl3aebzF0@24h",
@@ -12,13 +12,13 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-26T05:44:23+00:00",
       "first_observed_at": "2026-12-27T18:19:44.499561+00:00",
-      "last_observed_at": "2026-12-29T21:03:13.440742+00:00",
-      "age_hours": 87.31,
+      "last_observed_at": "2027-01-01T02:31:34.093495+00:00",
+      "age_hours": 140.79,
       "views": 1214,
       "likes": 5,
       "comments": 0,
       "avg_view_duration_s": 22.0,
-      "avg_view_pct": 151.69,
+      "avg_view_pct": 152.3,
       "subscribers_gained": 0,
       "attributed_installs": null,
       "attribution_status": "unknown",
@@ -27,7 +27,7 @@
       "reward_proxy": 1214.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 7
+      "revisions": 8
     },
     "yt:--phMC71MhQ@24h": {
       "observation_key": "yt:--phMC71MhQ@24h",
@@ -66,13 +66,13 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-26T18:55:04+00:00",
       "first_observed_at": "2026-12-27T19:05:32.020932+00:00",
-      "last_observed_at": "2026-12-31T15:26:15.094288+00:00",
-      "age_hours": 116.52,
+      "last_observed_at": "2027-01-01T02:31:34.093495+00:00",
+      "age_hours": 127.61,
       "views": 1113,
       "likes": 5,
       "comments": 0,
       "avg_view_duration_s": 19.0,
-      "avg_view_pct": 131.88,
+      "avg_view_pct": 132.55,
       "subscribers_gained": 0,
       "attributed_installs": null,
       "attribution_status": "unknown",
@@ -81,7 +81,7 @@
       "reward_proxy": 1113.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 18
+      "revisions": 19
     },
     "yt:XXS2rZNHwjA@24h": {
       "observation_key": "yt:XXS2rZNHwjA@24h",
@@ -93,13 +93,13 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-27T00:56:10+00:00",
       "first_observed_at": "2026-12-28T01:38:59.821102+00:00",
-      "last_observed_at": "2026-12-30T23:18:45.015427+00:00",
-      "age_hours": 94.38,
+      "last_observed_at": "2027-01-01T02:31:34.093495+00:00",
+      "age_hours": 121.59,
       "views": 1098,
       "likes": 6,
       "comments": 0,
       "avg_view_duration_s": 20.0,
-      "avg_view_pct": 133.92,
+      "avg_view_pct": 133.95,
       "subscribers_gained": 2,
       "attributed_installs": null,
       "attribution_status": "unknown",
@@ -108,7 +108,7 @@
       "reward_proxy": 1098.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 7
+      "revisions": 8
     },
     "yt:LzwdZFv6n9Y@24h": {
       "observation_key": "yt:LzwdZFv6n9Y@24h",
@@ -487,6 +487,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 4
+    },
+    "yt:Gggchj3Oa4k@24h": {
+      "observation_key": "yt:Gggchj3Oa4k@24h",
+      "publication_id": "yt:Gggchj3Oa4k",
+      "video_id": "Gggchj3Oa4k",
+      "post_id": "bot-ceo-swing-123-001",
+      "arm_id": "en:commuter-arcade",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2026-12-31T02:20:01+00:00",
+      "first_observed_at": "2027-01-01T02:31:34.093495+00:00",
+      "last_observed_at": "2027-01-01T02:31:34.093495+00:00",
+      "age_hours": 24.19,
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 1.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

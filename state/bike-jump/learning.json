@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "slug": "bike-jump",
+  "updated_at": "2027-01-01T04:35:22.067052+00:00",
+  "policy": "thompson",
+  "policy_version": "v1-thompson-2026-12:thompson",
+  "arm_granularity": "archetype",
+  "configured_objective": "downloads",
+  "active_objective": "views",
+  "using_proxy": true,
+  "attribution_level": "none",
+  "model_type": "log_nig",
+  "mature_checkpoint": "24h",
+  "discount": 0.95,
+  "eligible_publication_count": 0,
+  "total_youtube_publications": 0,
+  "missing_observations": 0,
+  "data_completeness": 0.0,
+  "arms": {}
+}

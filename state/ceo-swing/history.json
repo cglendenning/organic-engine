@@ -298,5 +298,17 @@
     "url": "https://youtube.com/shorts/lJROO9wDwWM",
     "video_id": "lJROO9wDwWM",
     "published_at": "2027-01-01T14:36:14.381212+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-160-001",
+    "persona": "meet-the-ceo",
+    "hook_angle": "meet-ms-ceo",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/ZxvUYGjHoTY",
+    "video_id": "ZxvUYGjHoTY",
+    "published_at": "2027-01-01T20:38:33.997954+00:00"
   }
 ]

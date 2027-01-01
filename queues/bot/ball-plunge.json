@@ -178,7 +178,8 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "05f5dfd4d104c1c04a863e9e1b2b04b921799e7a",
-   "version": "2.1"
+   "version": "2.1",
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1031,6 +1032,32 @@
    "template_id": "hook-dont-touch-red",
    "title": "One rule: never touch the red spikes - Level 26 #Shorts",
    "release_asset": "bot-ball-plunge-156-018.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "f61e74238c243da6a5dc4b7172ddbcf6e375352a",
+   "version": "2.1.1",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "depth-challenge",
+   "description": "Every floor takes you deeper, and the ceiling is right behind you.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+   "tags": [
+    "Ball Plunge",
+    "ball game",
+    "falling ball",
+    "arcade game",
+    "casual mobile game",
+    "Shorts"
+   ],
+   "id": "bot-ball-plunge-161-001",
+   "template_id": "hook-how-deep",
+   "title": "How deep could you plunge? - Level 10 #Shorts",
+   "release_asset": "bot-ball-plunge-161-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "f61e74238c243da6a5dc4b7172ddbcf6e375352a",

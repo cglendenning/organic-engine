@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ball-plunge",
-  "updated_at": "2027-01-01T22:38:47.749797+00:00",
+  "updated_at": "2027-01-01T23:42:33.228780+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 6,
-  "total_youtube_publications": 9,
+  "total_youtube_publications": 10,
   "missing_observations": 0,
-  "data_completeness": 0.6667,
+  "data_completeness": 0.6,
   "arms": {
     "en:arcade-reflex": {
       "n": 2,

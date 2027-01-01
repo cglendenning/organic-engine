@@ -221,5 +221,32 @@
     "reason": "exploration_floor",
     "video_id": "dyPFUU2wnPc",
     "publication_id": "yt:dyPFUU2wnPc"
+  },
+  {
+    "decision_id": "d1891fe2-7eee-4f93-b9fe-84ddc521e71a",
+    "decided_at": "2027-01-01T22:38:47.749797+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:dancing-grandpa",
+      "en:satisfying-drop"
+    ],
+    "sampled_scores": {
+      "en:arcade-reflex": 3.956866,
+      "en:dancing-grandpa": 5.982135,
+      "en:satisfying-drop": 6.343368
+    },
+    "chosen_arm": "en:satisfying-drop",
+    "chosen_post_id": "bot-ball-plunge-156-005",
+    "reason": "thompson_sample",
+    "video_id": "dYmE-59GG2U",
+    "publication_id": "yt:dYmE-59GG2U"
   }
 ]

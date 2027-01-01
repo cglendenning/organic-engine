@@ -700,7 +700,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1294,6 +1295,32 @@
    "template_id": "hook-into-the-vortex",
    "title": "Fall into the most hypnotic tunnel on your phone - Cryogenic Ice Rift #Shorts",
    "release_asset": "bot-sky-swirl-166-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "8a95072a660b54d02b9bda3046789bbfa0602134",
+   "version": "3.1.3",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "reaction-challenge",
+   "description": "Gates stop, spin and swing back and forth. Read the gap, commit and roll.\n\n#SkySwirl #ArcadeGame #SpaceGame #MobileGaming #Shorts",
+   "tags": [
+    "Sky Swirl",
+    "tunnel game",
+    "space arcade game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-sky-swirl-172-001",
+   "template_id": "hook-could-you-react",
+   "title": "Could you react to the next gate in time? - Supernova Remnant #Shorts",
+   "release_asset": "bot-sky-swirl-172-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "8a95072a660b54d02b9bda3046789bbfa0602134",

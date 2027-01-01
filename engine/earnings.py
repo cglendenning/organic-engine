@@ -1,87 +1,147 @@
-"""AdMob earnings by game, read with a sign-in that can only look.
+"""Unity LevelPlay ad earnings by game, read with the publisher reporting API.
 
-python3 -m engine.earnings --connect    sign in once and store the permission in GitHub
+python3 -m engine.earnings --connect    verify local LevelPlay keys and store them in GitHub
 
 This repository and its workflow logs are public, so amounts are only ever written to the iPhone app's private feed.
 A game that does not live from ads says `"ads": false` in apps.json and is left out.
 """
 import argparse
-import http.server
 import json
 import os
 import re
-import secrets
-import urllib.error
 import urllib.parse
 import urllib.request
-import webbrowser
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import date, timedelta
+from pathlib import Path
 
 from engine.clicks import WINDOW_DAYS
 from engine.config import load_json, save_json
+from engine.new_apps import slug_of
 from engine.onboard import HUB_REPO, SHARED_CLIENT, run
-from engine.publish import request_youtube_grant, youtube_consent_url
-from engine.youtube import request_access_token
 
-API = "https://admob.googleapis.com/v1"
-SCOPE = "https://www.googleapis.com/auth/admob.readonly"
-SECRET = "ADMOB_OAUTH_JSON"
-CREDENTIALS = SHARED_CLIENT.with_name("admob-oauth.json")
-PORT = 8766
-OTHER = ""  # Every other app in the AdMob account, shown together.
-
-
-def call(token, path, body=None, urlopen=urllib.request.urlopen):
-    request = urllib.request.Request(
-        f"{API}/{path}", data=json.dumps(body).encode("utf-8") if body else None,
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
-    with urlopen(request, timeout=30) as reply:
-        return json.loads(reply.read().decode("utf-8"))
+BASE = "https://platform.ironsrc.com"
+SECRET = "LEVELPLAY_CREDENTIALS_JSON"
+CREDENTIALS = SHARED_CLIENT.with_name("levelplay-credentials.json")
+LEVELPLAY_DIR = Path.home() / ".config" / "levelplay"
+OTHER = ""  # Every other app in the LevelPlay account, shown together.
+PAGE_SIZE = 1000
+MAX_PAGES = 20
 
 
-def account_of(token, urlopen=urllib.request.urlopen):
-    """The one AdMob account a Google sign-in has, such as accounts/pub-123, or None."""
-    accounts = call(token, "accounts", urlopen=urlopen).get("account", [])
-    return accounts[0]["name"] if accounts else None
+def _read_text(path):
+    return path.read_text(encoding="utf-8").strip() if path.is_file() else ""
 
 
 def load_credentials():
-    """The stored permission, or None where AdMob was never connected."""
+    """Stored LevelPlay reporting credentials, or None where LevelPlay is not configured."""
     raw = os.environ.get(SECRET)
-    return json.loads(raw) if raw else load_json(CREDENTIALS, None)
+    if raw and raw.strip():
+        return json.loads(raw)
+    saved = load_json(CREDENTIALS, None)
+    if saved and saved.get("secret_key") and saved.get("refresh_token"):
+        return saved
+    secret_key = _read_text(LEVELPLAY_DIR / "secret-key.txt")
+    refresh_token = _read_text(LEVELPLAY_DIR / "refresh-token.txt")
+    if secret_key and refresh_token:
+        return {"secret_key": secret_key, "refresh_token": refresh_token}
+    return None
 
 
-def read_daily(token, account, first, last, urlopen=urllib.request.urlopen):
-    """[(day, AdMob app ID, millionths of a dollar)] in Pacific days, which is how the account counts them."""
-    first, last = ({"year": day.year, "month": day.month, "day": day.day} for day in (first, last))
-    report = call(token, f"{account}/networkReport:generate", {"reportSpec": {
-        "dateRange": {"startDate": first, "endDate": last}, "localizationSettings": {"currencyCode": "USD"},
-        "dimensions": ["DATE", "APP"], "metrics": ["ESTIMATED_EARNINGS"],
-    }}, urlopen)
-    rows = [part["row"] for part in report if "row" in part]
-    return [(
-        datetime.strptime(row["dimensionValues"]["DATE"]["value"], "%Y%m%d").date(),
-        row["dimensionValues"]["APP"]["value"],
-        int(row["metricValues"].get("ESTIMATED_EARNINGS", {}).get("microsValue", 0)),
-    ) for row in rows]
+def request_token(secret_key, refresh_token, urlopen=urllib.request.urlopen):
+    """Exchange LevelPlay secret key and refresh token for a short-lived Bearer JWT."""
+    request = urllib.request.Request(
+        f"{BASE}/partners/publisher/auth",
+        headers={"secretkey": secret_key, "refreshToken": refresh_token},
+    )
+    with urlopen(request, timeout=30) as reply:
+        token = reply.read().decode("utf-8").strip().strip('"')
+    if not token:
+        raise ValueError("Unity LevelPlay returned an empty bearer token.")
+    return token
 
 
-def games_by_app(admob_apps, games):
-    """{AdMob app ID: game}, by store page, or by name while AdMob does not know the app's page yet."""
-    by_page, by_name = {}, {}
+def _get_json(token, path, urlopen=urllib.request.urlopen):
+    request = urllib.request.Request(
+        f"{BASE}{path}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    with urlopen(request, timeout=30) as reply:
+        raw = reply.read().decode("utf-8").strip()
+        return json.loads(raw) if raw else None
+
+
+def list_apps(token, urlopen=urllib.request.urlopen):
+    """Every app configured in the LevelPlay publisher account."""
+    data = _get_json(token, "/partners/publisher/applications/v6", urlopen=urlopen)
+    return data if isinstance(data, list) else []
+
+
+def read_daily(token, first, last, urlopen=urllib.request.urlopen):
+    """[(day, LevelPlay appKey, millionths of a dollar)] from LevelPlay Reporting API v1."""
+    rows = []
+    for page in range(1, MAX_PAGES + 1):
+        query = urllib.parse.urlencode({
+            "startDate": first.isoformat(),
+            "endDate": last.isoformat(),
+            "breakdowns": "date,app",
+            "metrics": "revenue",
+            "pageSize": PAGE_SIZE,
+            "page": page,
+        })
+        payload = _get_json(token, f"/levelPlay/reporting/v1?{query}", urlopen=urlopen)
+        if not payload:
+            break
+        batch = payload.get("data") or []
+        for item in batch:
+            day_str = item.get("date")
+            app_key = item.get("appKey")
+            if not day_str or not app_key:
+                continue
+            micros = round(float(item.get("revenue") or 0) * 1_000_000)
+            rows.append((date.fromisoformat(day_str[:10]), app_key, micros))
+        total = int(payload.get("totalResults") or 0)
+        if not batch or len(rows) >= total or len(batch) < PAGE_SIZE:
+            break
+    return rows
+
+
+def _clean_name(name):
+    return re.sub(r"\s*\((?:iOS|Android)\)\s*$", "", (name or "").strip(), flags=re.I)
+
+
+def games_by_app(levelplay_apps, games):
+    """{LevelPlay appKey: game}, matched by App Store ID, Google Play package, or game name."""
+    by_page, by_name, by_slug = {}, {}, {}
     for slug, game in games:
         by_name[game["name"].casefold()] = slug
+        by_slug[slug] = slug
+        by_slug[slug_of(game["name"])] = slug
         links = game.get("store_links") or {}
         for link, pattern in ((links.get("ios"), r"/id(\d+)"), (links.get("android"), r"[?&]id=([\w.]+)")):
             page = re.search(pattern, link or "")
             if page:
                 by_page[page.group(1)] = slug
     found = {}
-    for app in admob_apps:
-        linked = app.get("linkedAppInfo")
-        name = (app.get("manualAppInfo") or {}).get("displayName", "").casefold()
-        found[app["appId"]] = by_page.get(linked["appStoreId"], OTHER) if linked else by_name.get(name, OTHER)
+    for app in levelplay_apps:
+        app_key = app.get("appKey")
+        if not app_key:
+            continue
+        track_id = str(app.get("trackId") or "").strip()
+        bundle_id = str(app.get("bundleId") or "").strip()
+        cleaned = _clean_name(app.get("appName"))
+        if track_id and track_id in by_page:
+            found[app_key] = by_page[track_id]
+        elif bundle_id and bundle_id in by_page:
+            found[app_key] = by_page[bundle_id]
+        elif track_id:
+            found[app_key] = OTHER
+        elif cleaned.casefold() in by_name:
+            found[app_key] = by_name[cleaned.casefold()]
+        elif slug_of(cleaned) in by_slug:
+            found[app_key] = by_slug[slug_of(cleaned)]
+        else:
+            found[app_key] = OTHER
     return found
 
 
@@ -107,73 +167,30 @@ def summarize_earnings(daily, game_of, games, today):
     }
 
 
-def read_earnings(credentials, games, today):
-    token = request_access_token(credentials["client_id"], credentials["client_secret"], credentials["refresh_token"])
-    account = account_of(token)
-    apps = call(token, f"{account}/apps?pageSize=1000").get("apps", [])
-    daily = read_daily(token, account, today - timedelta(days=2 * WINDOW_DAYS - 1), today)
+def read_earnings(credentials, games, today, urlopen=urllib.request.urlopen):
+    token = request_token(credentials["secret_key"], credentials["refresh_token"], urlopen=urlopen)
+    apps = list_apps(token, urlopen=urlopen)
+    daily = read_daily(token, today - timedelta(days=2 * WINDOW_DAYS - 1), today, urlopen=urlopen)
     return summarize_earnings(daily, games_by_app(apps, games), games, today)
 
 
-def sign_in(client, port=PORT, open_page=webbrowser.open, account=account_of):
-    """Wait until the owner has allowed reading AdMob, and return the lasting permission."""
-    state, found = secrets.token_urlsafe(16), {}
-
-    class Handler(http.server.BaseHTTPRequestHandler):
-        timeout = 5  # A browser may open a spare connection and never use it, which must not block the next one.
-
-        def do_GET(self):
-            query = {key: values[0] for key, values in urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).items()}
-            body = f"<!doctype html><meta charset='utf-8'><title>AdMob</title><h1>{answer(query)}</h1>".encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Referrer-Policy", "strict-origin")
-            self.end_headers()
-            self.wfile.write(body)
-
-        def log_message(self, format, *args):
-            """Requests carry Google's sign-in code, which must not be printed."""
-
-    def answer(query):
-        again = f"<a href='{address}'>Try again</a>"
-        if query.get("state") != state or "code" not in query:
-            return f"AdMob is not connected yet. {again}"
-        try:
-            refresh_token, _ = request_youtube_grant(client["client_id"], client["client_secret"], query["code"], redirect)
-            publisher = account(request_access_token(client["client_id"], client["client_secret"], refresh_token))
-        except urllib.error.HTTPError as error:
-            print(f"::warning::Google refused the AdMob sign-in: {error} {error.read().decode('utf-8', 'replace')[:500]}", flush=True)
-            return f"Google refused that sign-in. {again}"
-        if not publisher:
-            return f"That Google account has no AdMob. Choose the one that owns your games. {again}"
-        found.update(client_id=client["client_id"], client_secret=client["client_secret"], refresh_token=refresh_token)
-        return "AdMob is connected. You can close this tab."
-
-    with http.server.HTTPServer(("127.0.0.1", port), Handler) as server:
-        redirect = f"http://127.0.0.1:{server.server_address[1]}"
-        address = youtube_consent_url(client["client_id"], redirect, scope=SCOPE, state=state).replace("&", "&amp;")
-        print(f"Waiting for the AdMob sign-in on port {server.server_address[1]}", flush=True)
-        open_page(address.replace("&amp;", "&"))
-        while not found:
-            server.handle_request()
-    return found
-
-
 def connect():
-    client = load_json(SHARED_CLIENT, None)
-    if not client:
-        raise SystemExit(f"The engine's Google sign-in is missing: {SHARED_CLIENT}")
-    credentials = sign_in(client)
+    credentials = load_credentials()
+    if not credentials:
+        raise SystemExit(
+            f"Unity LevelPlay credentials not found. Save secret-key.txt and refresh-token.txt in {LEVELPLAY_DIR} "
+            f"or {CREDENTIALS}."
+        )
+    request_token(credentials["secret_key"], credentials["refresh_token"])
     save_json(CREDENTIALS, credentials)
     os.chmod(CREDENTIALS, 0o600)
     run("gh", "secret", "set", SECRET, "--repo", HUB_REPO, stdin=json.dumps(credentials))
-    print("AdMob is connected and the permission is stored in GitHub.")
+    print("Unity LevelPlay is connected and the credentials are stored in GitHub.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--connect", action="store_true", required=True, help="Sign in to AdMob")
+    parser.add_argument("--connect", action="store_true", required=True, help="Verify LevelPlay keys and store them in GitHub")
     parser.parse_args()
     connect()
 

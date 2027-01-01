@@ -318,11 +318,11 @@ struct EarningsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("AdMob earnings").font(.caption.bold()).foregroundStyle(.secondary)
+            Text("Unity ad earnings").font(.caption.bold()).foregroundStyle(.secondary)
             Text(Earnings.dollars(earnings.thisWeek)).font(.title.bold())
             Text("Last 7 days. \(Earnings.dollars(earnings.weekBefore)) in the 7 before.").font(.subheadline).foregroundStyle(.secondary)
             ForEach(earnings.games) { DetailRow(label: $0.name, value: Earnings.text($0, clicks: clicks)) }
-            Text("Estimated by AdMob, from all players. Read \(shortDate(earnings.measuredAt)).")
+            Text("Estimated by Unity LevelPlay, from all players. Read \(shortDate(earnings.measuredAt)).")
                 .font(.caption).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

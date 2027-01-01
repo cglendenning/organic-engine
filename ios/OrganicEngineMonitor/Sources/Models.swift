@@ -48,7 +48,7 @@ struct DownloadClicks {
     let checkedAt: Date
 }
 
-/// What AdMob estimates the ads earned in the last seven days, and in the seven before, in millionths of a dollar.
+/// What Unity LevelPlay estimates the ads earned in the last seven days, and in the seven before, in millionths of a dollar.
 struct Earnings {
     let thisWeek: Int
     let weekBefore: Int
@@ -602,7 +602,7 @@ enum FirestoreDecoder {
         return ClickTotals(through: strVal(root, "through"), games: root["totals"] as? [String: Int] ?? [:])
     }
 
-    /// Nil until the engine has read AdMob once.
+    /// Nil until the engine has read Unity LevelPlay once.
     static func decodeEarnings(from document: [String: Any]) -> Earnings? {
         let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
         guard let games = root["apps"] as? [[String: Any]] else { return nil }

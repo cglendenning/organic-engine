@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2027-01-01T20:40:15.740014+00:00",
+  "updated_at": "2027-01-01T21:41:29.708917+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",

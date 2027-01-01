@@ -178,7 +178,8 @@
    "version": "3.2",
    "stores": [
     "android"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1243,6 +1244,31 @@
    "template_id": "hook-wait-for-it",
    "title": "The last second fix gets me every time - The Stakeout, Run 2 #Shorts",
    "release_asset": "bot-cliff-roller-156-018.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "1c5af0b9bc42466fe83c3f2ef9f3f585a76fb636",
+   "version": "3.2.1",
+   "stores": [
+    "android"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "never-stops",
+   "description": "It will not stop. Push each rooftop into line before it gets there, or it is a long way down.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
+   "tags": [
+    "Cliff Roller",
+    "arcade game",
+    "film noir game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-cliff-roller-162-001",
+   "template_id": "hook-cube-wont-stop",
+   "title": "This little cube will not stop rolling - The Setup, Run 2 #Shorts",
+   "release_asset": "bot-cliff-roller-162-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "1c5af0b9bc42466fe83c3f2ef9f3f585a76fb636",

@@ -17,20 +17,20 @@
  },
  "cliff-roller": {
   "android": {
-   "released": "2026-12-30T08:00:00Z",
-   "version": "3.2"
+   "released": "2027-01-01T08:00:00Z",
+   "version": "3.2.1"
   }
  },
  "mandala-rings": {
   "android": {
-   "released": "2026-12-30T08:00:00Z",
-   "version": "1.0"
+   "released": "2027-01-01T08:00:00Z",
+   "version": "1.0.1"
   }
  },
  "neon-connect": {
   "android": {
-   "released": "2026-12-30T08:00:00Z",
-   "version": "2.1.9"
+   "released": "2027-01-01T08:00:00Z",
+   "version": "2.1.10"
   },
   "ios": {
    "released": "2026-12-29T18:05:14Z",
@@ -49,8 +49,8 @@
  },
  "squeaky-movers": {
   "android": {
-   "released": "2026-12-30T08:00:00Z",
-   "version": "1.0.1"
+   "released": "2027-01-01T08:00:00Z",
+   "version": "1.0.2"
   },
   "ios": {
    "released": "2026-12-29T23:33:10Z",
@@ -59,7 +59,7 @@
  },
  "tread-shred": {
   "android": {
-   "released": "2026-12-30T08:00:00Z",
+   "released": "2026-12-29T08:00:00Z",
    "version": "2.1.0"
   },
   "ios": {

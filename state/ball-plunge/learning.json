@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ball-plunge",
-  "updated_at": "2027-01-01T14:37:08.088338+00:00",
+  "updated_at": "2027-01-01T15:36:46.745545+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -20,15 +20,15 @@
     "en:arcade-reflex": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 236.8312,
-      "uncertainty": 1.1783,
+      "expected_reward": 241.1537,
+      "uncertainty": 1.1859,
       "posterior": {
-        "mu": 5.471561,
+        "mu": 5.489573,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 4.165492
+        "beta": 4.218827
       },
-      "recent_reward": 1035.0,
+      "recent_reward": 1073.0,
       "older_reward": null
     },
     "en:dancing-grandpa": {
@@ -48,15 +48,15 @@
     "en:satisfying-drop": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 252.3918,
-      "uncertainty": 1.205,
+      "expected_reward": 251.6366,
+      "uncertainty": 1.2037,
       "posterior": {
-        "mu": 5.534937,
+        "mu": 5.531952,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 4.356032
+        "beta": 4.346877
       },
-      "recent_reward": 1175.0,
+      "recent_reward": 1168.0,
       "older_reward": null
     }
   }

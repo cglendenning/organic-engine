@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T08:38:14.947422+00:00",
+  "updated_at": "2027-01-01T09:36:30.126185+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -400,7 +400,7 @@
       "persona": "challenge",
       "language": "en",
       "published_at": "2027-01-01T05:34:02Z",
-      "views": 20,
+      "views": 24,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

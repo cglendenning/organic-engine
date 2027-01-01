@@ -286,5 +286,17 @@
     "url": "https://youtube.com/shorts/4MlGgQSBr8M",
     "video_id": "4MlGgQSBr8M",
     "published_at": "2027-01-01T05:33:18.141447+00:00"
+  },
+  {
+    "post_id": "bot-neon-connect-156-006",
+    "persona": "calm",
+    "hook_angle": null,
+    "language": "ja",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/xKbnFVbklyM",
+    "video_id": "xKbnFVbklyM",
+    "published_at": "2027-01-01T11:35:47.981926+00:00"
   }
 ]

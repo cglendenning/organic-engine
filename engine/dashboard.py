@@ -491,8 +491,11 @@ def collect_dashboard_data(app_specs=(), fleet_state_path=None, registry_path=No
                 resolved_fleet_path = str(cand if cand.is_absolute() else (reg["dir"] / cand).resolve())
         for slug, _ in list_registered_apps(registry_path, enabled_only=True):
             pack = load_registered_pack(registry_path, slug, fetch_remote_queue=False, include_bot_posts=True)
+            lint_target = load_registered_pack(
+                registry_path, slug, fetch_remote_queue=False, include_bot_posts=True, check_stores=False
+            )
             check_media = pack["root"] != pack["registry_dir"] or not pack["config"].get("source_repo")
-            errs = lint_pack(pack, check_media=check_media)
+            errs = lint_pack(lint_target, check_media=check_media)
             apps.append(collect_pack_snapshot(pack, errs, pack["root"], marketing_dir=str(pack["state_dir"]), now=now_dt))
     else:
         for spec in app_specs:

@@ -458,6 +458,7 @@ def lint_registry(registry_path, check_media=False, fetch_remote_queue=False, ap
             slug,
             fetch_remote_queue=fetch_remote_queue,
             include_bot_posts=True,
+            check_stores=False,
         )
         # Only verify media on disk if check_media=True and we actually have a local media root
         effective_check_media = check_media

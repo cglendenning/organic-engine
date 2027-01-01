@@ -925,7 +925,7 @@
     "bike-jump": {
       "slug": "bike-jump",
       "name": "Bike Jump",
-      "enabled": false,
+      "enabled": true,
       "environment": "bike-jump",
       "queue": "queues/bike-jump.json",
       "state_dir": "state/bike-jump",

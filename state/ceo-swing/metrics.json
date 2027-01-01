@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T15:37:37.719022+00:00",
+  "updated_at": "2027-01-01T16:38:37.174252+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -417,7 +417,7 @@
       "persona": "commuter-arcade",
       "language": "en",
       "published_at": "2027-01-01T14:36:46Z",
-      "views": 0,
+      "views": 31,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

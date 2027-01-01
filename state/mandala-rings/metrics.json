@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T20:40:44.192185+00:00",
+  "updated_at": "2027-01-01T21:41:50.642792+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -145,7 +145,7 @@
       "persona": "satisfying-bloom",
       "language": "en",
       "published_at": "2027-01-01T17:18:19Z",
-      "views": 5,
+      "views": 74,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

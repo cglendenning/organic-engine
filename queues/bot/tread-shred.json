@@ -195,7 +195,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "persona": "arcade-nostalgia",
@@ -770,6 +771,32 @@
    "template_id": "wii-tanks-nostalgia-15s",
    "title": "Loved Wii Play Tanks? This 60 FPS Mobile Tank Game Has Zero Ads - Mission 49 #Shorts",
    "release_asset": "bot-tread-shred-154-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "persona": "commuter-traveler",
+   "hook_angle": "quick-5-minute-break-action",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nNo 10-minute tutorials. No forced ads eating your break. Open Tread Shred and start blasting enemy tanks in seconds — works completely offline.\n\nDownload free:\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #QuickGames #MobileGaming #OfflineGames #NoAds #Shorts",
+   "tags": [
+    "TreadShred",
+    "quick mobile games",
+    "2 minute mobile games",
+    "offline games",
+    "tank game",
+    "Shorts"
+   ],
+   "end_subtitle": "INSTANT TANK ACTION",
+   "id": "bot-tread-shred-162-001",
+   "template_id": "five-minute-break-game-15s",
+   "title": "Got 2 Minutes? Shred a Tank Squadron With Zero Ads - Mission 89 #Shorts",
+   "release_asset": "bot-tread-shred-162-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",

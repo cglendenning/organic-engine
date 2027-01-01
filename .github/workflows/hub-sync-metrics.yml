@@ -82,7 +82,7 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           FIREBASE_READ_KEY: ${{ secrets.FIREBASE_READ_KEY }}
-          ADMOB_OAUTH_JSON: ${{ secrets.ADMOB_OAUTH_JSON }}
+          LEVELPLAY_CREDENTIALS_JSON: ${{ secrets.LEVELPLAY_CREDENTIALS_JSON }}
         run: |
           if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
             python3 -m engine.firestore_sync --registry apps.json

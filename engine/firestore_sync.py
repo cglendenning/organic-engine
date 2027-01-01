@@ -280,16 +280,16 @@ def sync_new_apps(registry_path, project_id=None, service_account_path=None, now
 
 
 def sync_earnings(registry_path, project_id=None, service_account_path=None, now=None):
-    """Tell the iPhone app what AdMob earned. True once written; the amounts stay out of the public logs."""
+    """Tell the iPhone app what Unity LevelPlay earned. True once written; the amounts stay out of the public logs."""
     credentials = load_credentials()
     if not credentials:
         return False
     now = now or datetime.now(timezone.utc)
     try:
         earnings = read_earnings(credentials, list_registered_apps(registry_path, enabled_only=False), pacific_day(now))
-    except (urllib.error.URLError, YouTubeError) as error:
+    except (urllib.error.URLError, OSError, ValueError, KeyError, YouTubeError) as error:
         # The app shows when the amounts were read, so an old answer is plain to see. The rest must still sync.
-        print(f"::warning::Could not read AdMob: {error}", flush=True)
+        print(f"::warning::Could not read Unity LevelPlay: {error}", flush=True)
         return False
     account = load_service_account(path=service_account_path)
     token = mint_service_account_token(account)

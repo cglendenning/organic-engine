@@ -727,7 +727,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "persona": "commuter-traveler",
@@ -878,6 +879,32 @@
    "template_id": "no-gacha-no-lootbox-15s",
    "title": "Zero Loot Boxes. Zero Gacha. Zero Ads. Just Tanks. - Mission 50 #Shorts",
    "release_asset": "bot-tread-shred-180-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "persona": "ad-hating-buyer",
+   "hook_angle": "no-monthly-subscription-trap",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nTired of mobile games pushing $9.99/week subscriptions just to remove ads? Tread Shred has ZERO ads and ZERO subscriptions from second one.\n\nDownload free:\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #NoSubscription #NoAds #OfflineGames #IndieGame #Shorts",
+   "tags": [
+    "TreadShred",
+    "no subscription mobile games",
+    "no ads iOS games",
+    "no ads Android games",
+    "offline tank game",
+    "Shorts"
+   ],
+   "end_subtitle": "NO SUBS. NO ADS.",
+   "id": "bot-tread-shred-185-001",
+   "template_id": "no-subscription-needed-15s",
+   "title": "No $9.99/Week Subscription Trap — Just a Clean Offline Game - Mission 75 #Shorts",
+   "release_asset": "bot-tread-shred-185-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",

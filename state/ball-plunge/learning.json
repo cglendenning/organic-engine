@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ball-plunge",
-  "updated_at": "2027-01-02T12:20:23.289181+00:00",
+  "updated_at": "2027-01-02T13:15:43.340289+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -48,15 +48,15 @@
     "en:satisfying-drop": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 259.0906,
-      "uncertainty": 1.2161,
+      "expected_reward": 259.1955,
+      "uncertainty": 1.2163,
       "posterior": {
-        "mu": 5.56103,
+        "mu": 5.561433,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 4.436814
+        "beta": 4.438074
       },
-      "recent_reward": 1238.0,
+      "recent_reward": 1239.0,
       "older_reward": null
     }
   }

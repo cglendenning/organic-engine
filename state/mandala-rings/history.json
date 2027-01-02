@@ -118,5 +118,17 @@
     "url": "https://youtube.com/shorts/TQQwenWj3UI",
     "video_id": "TQQwenWj3UI",
     "published_at": "2027-01-01T23:39:28.052238+00:00"
+  },
+  {
+    "post_id": "bot-mandala-rings-156-007",
+    "persona": "find-the-fit",
+    "hook_angle": "one-position",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/DbFzDtaofqQ",
+    "video_id": "DbFzDtaofqQ",
+    "published_at": "2027-01-02T05:42:43.473086+00:00"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T05:13:12.598311+00:00",
+  "updated_at": "2027-01-02T06:14:25.277148+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -313,10 +313,12 @@
   },
   "post_scores": {
     "bot-cliff-roller-900001-005": 131.1137,
-    "bot-cliff-roller-54-001": 474.848
+    "bot-cliff-roller-54-001": 474.848,
+    "bot-cliff-roller-54-007": 246.0
   },
   "persona_scores": {
     "film-noir": 131.1137,
-    "arcade-reflex": 474.848
+    "arcade-reflex": 474.848,
+    "satisfying-path": 246.0
   }
 }

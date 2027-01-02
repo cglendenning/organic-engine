@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:48:19.837814+00:00",
+  "updated_at": "2027-01-02T12:22:53.798210+00:00",
   "entries": {
     "yt:C6O_7OuSTtA@24h": {
       "observation_key": "yt:C6O_7OuSTtA@24h",
@@ -525,9 +525,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-31T16:57:14+00:00",
       "first_observed_at": "2027-01-01T17:18:56.783266+00:00",
-      "last_observed_at": "2027-01-02T04:14:59.617579+00:00",
-      "age_hours": 35.3,
-      "views": 40,
+      "last_observed_at": "2027-01-02T12:22:53.798210+00:00",
+      "age_hours": 43.43,
+      "views": 41,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -537,10 +537,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 40.0,
+      "reward_proxy": 41.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 3
+      "revisions": 4
     },
     "yt:yt_j5_1_RLM@24h": {
       "observation_key": "yt:yt_j5_1_RLM@24h",
@@ -552,9 +552,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-31T22:59:55+00:00",
       "first_observed_at": "2027-01-01T23:41:39.696542+00:00",
-      "last_observed_at": "2027-01-02T10:48:19.837814+00:00",
-      "age_hours": 35.81,
-      "views": 23,
+      "last_observed_at": "2027-01-02T12:22:53.798210+00:00",
+      "age_hours": 37.38,
+      "views": 22,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -564,10 +564,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 23.0,
+      "reward_proxy": 22.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 4
+      "revisions": 5
     },
     "yt:mnvRS0MA-04@24h": {
       "observation_key": "yt:mnvRS0MA-04@24h",
@@ -592,6 +592,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 34.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:MHwa2v9kcYw@24h": {
+      "observation_key": "yt:MHwa2v9kcYw@24h",
+      "publication_id": "yt:MHwa2v9kcYw",
+      "video_id": "MHwa2v9kcYw",
+      "post_id": "bot-sky-swirl-156-007",
+      "arm_id": "en:arcade-reflex",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2027-01-01T11:07:20+00:00",
+      "first_observed_at": "2027-01-02T12:22:53.798210+00:00",
+      "last_observed_at": "2027-01-02T12:22:53.798210+00:00",
+      "age_hours": 25.26,
+      "views": 225,
+      "likes": 1,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 225.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

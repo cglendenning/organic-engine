@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:23:51.673368+00:00",
+  "updated_at": "2027-01-02T13:46:05.469672+00:00",
   "entries": {
     "yt:-H62kA02wEs@48h": {
       "observation_key": "yt:-H62kA02wEs@48h",
@@ -714,9 +714,9 @@
       "checkpoint_hours": 24,
       "published_at": "2027-01-01T00:32:34+00:00",
       "first_observed_at": "2027-01-02T00:44:16.736445+00:00",
-      "last_observed_at": "2027-01-02T12:23:51.673368+00:00",
-      "age_hours": 35.85,
-      "views": 187,
+      "last_observed_at": "2027-01-02T13:46:05.469672+00:00",
+      "age_hours": 37.23,
+      "views": 190,
       "likes": 2,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -726,10 +726,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 187.0,
+      "reward_proxy": 190.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 2
+      "revisions": 3
     },
     "yt:XFt6jq2SFPk@24h": {
       "observation_key": "yt:XFt6jq2SFPk@24h",
@@ -741,9 +741,9 @@
       "checkpoint_hours": 24,
       "published_at": "2027-01-01T07:03:46+00:00",
       "first_observed_at": "2027-01-02T07:19:03.719699+00:00",
-      "last_observed_at": "2027-01-02T12:23:51.673368+00:00",
-      "age_hours": 29.33,
-      "views": 17,
+      "last_observed_at": "2027-01-02T13:46:05.469672+00:00",
+      "age_hours": 30.71,
+      "views": 26,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -753,10 +753,37 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 17.0,
+      "reward_proxy": 26.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 2
+      "revisions": 3
+    },
+    "yt:IhbLSkT30IY@24h": {
+      "observation_key": "yt:IhbLSkT30IY@24h",
+      "publication_id": "yt:IhbLSkT30IY",
+      "video_id": "IhbLSkT30IY",
+      "post_id": "bot-tread-shred-71-001",
+      "arm_id": "ad-hating-buyer",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2027-01-01T13:06:29+00:00",
+      "first_observed_at": "2027-01-02T13:46:05.469672+00:00",
+      "last_observed_at": "2027-01-02T13:46:05.469672+00:00",
+      "age_hours": 24.66,
+      "views": 31,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 31.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

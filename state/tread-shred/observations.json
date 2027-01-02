@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:14:53.508597+00:00",
+  "updated_at": "2027-01-02T07:19:03.719699+00:00",
   "entries": {
     "yt:-H62kA02wEs@48h": {
       "observation_key": "yt:-H62kA02wEs@48h",
@@ -66,9 +66,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-24T20:02:16+00:00",
       "first_observed_at": "2026-12-27T18:21:11.290625+00:00",
-      "last_observed_at": "2027-01-01T21:43:33.735342+00:00",
-      "age_hours": 193.69,
-      "views": 136,
+      "last_observed_at": "2027-01-02T07:19:03.719699+00:00",
+      "age_hours": 203.28,
+      "views": 137,
       "likes": 1,
       "comments": 0,
       "avg_view_duration_s": 15.0,
@@ -78,10 +78,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 136.0,
+      "reward_proxy": 137.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 28
+      "revisions": 29
     },
     "yt:1XSZ8poKnY0@24h": {
       "observation_key": "yt:1XSZ8poKnY0@24h",
@@ -727,6 +727,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 183.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:XFt6jq2SFPk@24h": {
+      "observation_key": "yt:XFt6jq2SFPk@24h",
+      "publication_id": "yt:XFt6jq2SFPk",
+      "video_id": "XFt6jq2SFPk",
+      "post_id": "bot-tread-shred-142-001",
+      "arm_id": "ad-hating-buyer",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2027-01-01T07:03:46+00:00",
+      "first_observed_at": "2027-01-02T07:19:03.719699+00:00",
+      "last_observed_at": "2027-01-02T07:19:03.719699+00:00",
+      "age_hours": 24.25,
+      "views": 17,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 17.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

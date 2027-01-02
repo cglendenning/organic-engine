@@ -704,5 +704,32 @@
     "reason": "thompson_sample",
     "video_id": "ZrzAI2HF20A",
     "publication_id": "yt:ZrzAI2HF20A"
+  },
+  {
+    "decision_id": "054e2e1c-09d0-4764-8ff3-e98ff48d5685",
+    "decided_at": "2027-01-02T07:19:03.719699+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": null,
+    "candidate_arms": [
+      "ad-hating-buyer",
+      "arcade-nostalgia",
+      "commuter-traveler"
+    ],
+    "sampled_scores": {
+      "ad-hating-buyer": 3.631155,
+      "arcade-nostalgia": 4.587506,
+      "commuter-traveler": 3.540124
+    },
+    "chosen_arm": "arcade-nostalgia",
+    "chosen_post_id": "bot-tread-shred-168-001",
+    "reason": "thompson_sample",
+    "video_id": "AN8n2UFfKTY",
+    "publication_id": "yt:AN8n2UFfKTY"
   }
 ]

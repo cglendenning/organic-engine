@@ -491,5 +491,32 @@
     "reason": "thompson_sample",
     "video_id": "E-He_rezzwg",
     "publication_id": "yt:E-He_rezzwg"
+  },
+  {
+    "decision_id": "2fa272f5-bbe5-4eca-8a75-e72962fdf10b",
+    "decided_at": "2027-01-02T12:45:53.757016+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:film-noir",
+      "en:satisfying-path"
+    ],
+    "sampled_scores": {
+      "en:arcade-reflex": 5.046276,
+      "en:film-noir": 4.523128,
+      "en:satisfying-path": 3.355077
+    },
+    "chosen_arm": "en:arcade-reflex",
+    "chosen_post_id": "bot-cliff-roller-156-009",
+    "reason": "thompson_sample",
+    "video_id": "YgpxmoD_6-Y",
+    "publication_id": "yt:YgpxmoD_6-Y"
   }
 ]

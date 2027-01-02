@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T07:44:58.736579+00:00",
+  "updated_at": "2027-01-02T08:47:35.963033+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -332,10 +332,10 @@
       "persona": "before-after",
       "language": "en",
       "published_at": "2027-01-01T02:33:07Z",
-      "views": 937,
+      "views": 936,
       "likes": 7,
       "comments": 0,
-      "engagement_rate": 0.007471,
+      "engagement_rate": 0.007479,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -421,13 +421,14 @@
     "living-room-mistake-07": 563.5204,
     "bot-squeaky-movers-29-001": 1196.91,
     "bot-squeaky-movers-29-002": 5.0,
-    "bot-squeaky-movers-29-005": 148.5536
+    "bot-squeaky-movers-29-005": 148.5536,
+    "bot-squeaky-movers-64-001": 1457.358
   },
   "persona_scores": {
     "satisfying": 707.0179,
     "choice": 1433.5299,
     "mystery": 916.0,
-    "before-after": 731.5286,
+    "before-after": 1094.4433,
     "mistake": 563.5204
   }
 }

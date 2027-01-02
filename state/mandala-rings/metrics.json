@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T00:42:21.823604+00:00",
+  "updated_at": "2027-01-02T01:42:33.983452+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -111,7 +111,7 @@
       "persona": "calm-minute",
       "language": "en",
       "published_at": "2027-01-01T04:34:25Z",
-      "views": 14,
+      "views": 15,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

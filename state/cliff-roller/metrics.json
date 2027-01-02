@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T04:13:00.948421+00:00",
+  "updated_at": "2027-01-02T05:13:12.598311+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -213,7 +213,7 @@
       "persona": "satisfying-path",
       "language": "en",
       "published_at": "2026-12-31T18:27:20Z",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

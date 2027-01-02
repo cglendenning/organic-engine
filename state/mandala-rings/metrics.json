@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T06:44:29.886610+00:00",
+  "updated_at": "2027-01-02T07:44:05.286381+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -179,7 +179,7 @@
       "persona": "find-the-fit",
       "language": "en",
       "published_at": "2027-01-02T05:43:11Z",
-      "views": 8,
+      "views": 19,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,

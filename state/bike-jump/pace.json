@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "rate": 4,
+  "since": "2027-01-02T14:45:14.001526+00:00",
+  "ceiling": 4,
+  "paused": null,
+  "long_uploads": "eligible",
+  "posts": [
+    {
+      "video_id": "m68O5-HwORk",
+      "post_id": "bot-bike-jump-158-001",
+      "rate": 4,
+      "expected_privacy": "public",
+      "published_at": "2027-01-02T14:45:14.001526+00:00"
+    }
+  ],
+  "handled": [],
+  "events": []
+}

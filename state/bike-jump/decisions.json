@@ -1,0 +1,23 @@
+[
+  {
+    "decision_id": "0d5b324c-8286-4732-abab-6b2bee9307a6",
+    "decided_at": "2027-01-02T14:45:14.001526+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-stunt"
+    ],
+    "sampled_scores": {},
+    "chosen_arm": "en:arcade-stunt",
+    "chosen_post_id": "bot-bike-jump-158-001",
+    "reason": "cold_start_underexposed",
+    "video_id": "m68O5-HwORk",
+    "publication_id": "yt:m68O5-HwORk"
+  }
+]

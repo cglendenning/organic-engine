@@ -20,6 +20,9 @@ struct ContentView: View {
 
             PostsTab()
                 .tabItem { Label("Posts", systemImage: "play.rectangle.on.rectangle.fill") }
+
+            StoreDownloadsTab()
+                .tabItem { Label("Stores", systemImage: "arrow.down.circle.fill") }
         }
         .tint(accentTeal)
     }
@@ -312,6 +315,157 @@ private struct PostRow: View {
             }
         }
         .padding(.vertical, 2)
+    }
+}
+
+// MARK: - Stores Tab (Apple App Store + Google Play Actual Downloads)
+
+struct StoreDownloadsTab: View {
+    @EnvironmentObject var store: MonitorStore
+    @State private var window: StoreDownloads.Window = .week
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 16) {
+                    if let err = store.storeDownloadsError {
+                        AlertBanner(title: "Refresh Error", message: err, isError: store.storeDownloads == nil)
+                    }
+
+                    if let downloads = store.storeDownloads {
+                        Picker("Window", selection: $window) {
+                            ForEach(StoreDownloads.Window.allCases) { option in
+                                Text(option.rawValue).tag(option)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+
+                        StoreDownloadsSummaryCard(downloads: downloads, window: window)
+
+                        if let iosError = downloads.iosError {
+                            AlertBanner(title: "App Store Refresh Delayed", message: iosError, isError: false)
+                        }
+                        if let androidError = downloads.androidError {
+                            AlertBanner(title: "Google Play Refresh Delayed", message: androidError, isError: false)
+                        }
+
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text("BY APP")
+                                .font(.caption.bold())
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal, 4)
+
+                            ForEach(downloads.sortedApps(for: window)) { app in
+                                AppStoreDownloadsRow(app: app, window: window)
+                            }
+                        }
+                    } else if !store.hasLoadedStoreDownloads {
+                        ProgressView("Loading store downloads...")
+                            .padding(.top, 60)
+                    } else {
+                        VStack(spacing: 8) {
+                            Text("No store download reports yet.")
+                                .font(.headline)
+                            Text("Pull down to refresh once App Store Connect and Google Play have synced.")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                        .padding(.top, 60)
+                    }
+                }
+                .padding()
+            }
+            .background(bgColor.ignoresSafeArea())
+            .navigationTitle("Store Downloads")
+            .pullToRefresh(store)
+        }
+    }
+}
+
+private struct StoreDownloadsSummaryCard: View {
+    let downloads: StoreDownloads
+    let window: StoreDownloads.Window
+
+    private var subtitle: String {
+        if window == .week {
+            return "Last 7 reported days. \(downloads.weekBefore.formatted()) in the 7 before."
+        }
+        return "Last 30 reported days across both stores."
+    }
+
+    private func storeLabel(_ name: String, through: String?) -> String {
+        guard let through else { return name }
+        return "\(name) (through \(MarketCard.readable(through)))"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Actual store downloads")
+                .font(.caption.bold())
+                .foregroundStyle(.secondary)
+            Text(downloads.total(for: window).formatted())
+                .font(.system(size: 48, weight: .bold))
+            Text(subtitle)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Divider()
+            DetailRow(
+                label: storeLabel("App Store", through: downloads.iosThrough),
+                value: StoreDownloads.countText(downloads.iosTotal(for: window))
+            )
+            DetailRow(
+                label: storeLabel("Google Play", through: downloads.androidThrough),
+                value: StoreDownloads.countText(downloads.androidTotal(for: window))
+            )
+            Text("First-time downloads from all sources (organic + any ads). Read \(shortDate(downloads.measuredAt)).")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .padding(.top, 2)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(cardColor)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+private struct AppStoreDownloadsRow: View {
+    let app: AppStoreDownloads
+    let window: StoreDownloads.Window
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(app.name)
+                    .font(.headline)
+                Spacer()
+                Text(app.total(for: window).formatted())
+                    .font(.title3.bold().monospacedDigit())
+                    .foregroundStyle(accentTeal)
+            }
+            HStack {
+                Label("App Store", systemImage: "apple.logo")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(StoreDownloads.countText(app.ios(for: window)))
+                    .font(.caption.bold().monospacedDigit())
+                Spacer()
+                Label("Google Play", systemImage: "play.fill")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(StoreDownloads.countText(app.android(for: window)))
+                    .font(.caption.bold().monospacedDigit())
+            }
+            if window == .week {
+                Text("Prior 7 reported days: \(app.weekBefore.formatted())")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(14)
+        .background(cardColor)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }
 

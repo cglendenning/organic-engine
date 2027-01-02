@@ -12,8 +12,20 @@ final class MonitorStore: ObservableObject {
     @Published var bots: [BotStatus] = []
     @Published var clicks: DownloadClicks?
     @Published var earnings: Earnings?
+    @Published var storeDownloads: StoreDownloads?
+    @Published private(set) var storeDownloadsError: String?
+    @Published private(set) var hasLoadedStoreDownloads = false
     @Published private(set) var totalViews: TotalViews?
     @Published private(set) var viewsError: String?
+    private static let cachedDownloadsKey = "cachedStoreDownloadsDoc"
+
+    init() {
+        if let raw = UserDefaults.standard.data(forKey: Self.cachedDownloadsKey),
+           let doc = (try? JSONSerialization.jsonObject(with: raw)) as? [String: Any],
+           let decoded = FirestoreDecoder.decodeStoreDownloads(from: doc) {
+            storeDownloads = decoded
+        }
+    }
     private var ledger = ClickLedger()
     @Published private(set) var postList = PostList()
     @Published private(set) var postsError: String?
@@ -82,6 +94,8 @@ final class MonitorStore: ObservableObject {
             guard !readKey.isEmpty else {
                 throw NSError(domain: "OrganicEngine", code: 1, userInfo: [NSLocalizedDescriptionKey: "Missing FirebaseReadKey in app bundle"])
             }
+            // Load store downloads independently so a hiccup in clicks/YouTube never blocks the Stores tab.
+            await refreshStoreDownloads()
             announce("Refreshing download clicks and posts")
             guard let decoded = FirestoreDecoder.decodeSnapshot(from: try await document(readKey) ?? [:]) else {
                 errorMessage = "Could not decode Firestore snapshot."
@@ -105,6 +119,22 @@ final class MonitorStore: ObservableObject {
         } catch {
             self.errorMessage = error.localizedDescription
         }
+    }
+
+    private func refreshStoreDownloads() async {
+        do {
+            let doc = try await document("\(readKey)-downloads")
+            if let doc, let decoded = FirestoreDecoder.decodeStoreDownloads(from: doc) {
+                storeDownloads = decoded
+                if let raw = try? JSONSerialization.data(withJSONObject: doc) {
+                    UserDefaults.standard.set(raw, forKey: Self.cachedDownloadsKey)
+                }
+            }
+            storeDownloadsError = nil
+        } catch {
+            storeDownloadsError = error.localizedDescription
+        }
+        hasLoadedStoreDownloads = true
     }
 
     private func countViews() async {

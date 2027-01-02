@@ -72,6 +72,87 @@ struct GameEarnings: Identifiable {
     let micros: Int
 }
 
+/// Actual first-time downloads reported by Apple App Store Connect and Google Play (all traffic, organic + paid).
+struct StoreDownloads {
+    enum Window: String, CaseIterable, Identifiable {
+        case week = "7 days"
+        case month = "30 days"
+
+        var id: String { rawValue }
+    }
+
+    let thisWeek: Int
+    let weekBefore: Int
+    let total30d: Int
+    let iosThisWeek: Int?
+    let iosWeekBefore: Int?
+    let ios30d: Int?
+    let androidThisWeek: Int?
+    let androidWeekBefore: Int?
+    let android30d: Int?
+    let iosThrough: String?
+    let androidThrough: String?
+    let iosError: String?
+    let androidError: String?
+    let measuredAt: String
+    let apps: [AppStoreDownloads]
+
+    func total(for window: Window) -> Int {
+        window == .week ? thisWeek : total30d
+    }
+
+    func iosTotal(for window: Window) -> Int? {
+        window == .week ? iosThisWeek : ios30d
+    }
+
+    func androidTotal(for window: Window) -> Int? {
+        window == .week ? androidThisWeek : android30d
+    }
+
+    func sortedApps(for window: Window) -> [AppStoreDownloads] {
+        apps.sorted {
+            let left = $0.total(for: window)
+            let right = $1.total(for: window)
+            return left == right ? $0.name < $1.name : left > right
+        }
+    }
+
+    static func countText(_ count: Int?) -> String {
+        count.map { $0.formatted() } ?? "—"
+    }
+
+    static func breakdownText(_ app: AppStoreDownloads, window: Window) -> String {
+        "App Store \(countText(app.ios(for: window))) • Google Play \(countText(app.android(for: window)))"
+    }
+}
+
+struct AppStoreDownloads: Identifiable {
+    var id: String { slug }
+    let slug: String
+    let name: String
+    let total7d: Int
+    let weekBefore: Int
+    let total30d: Int
+    let ios7d: Int?
+    let iosWeekBefore: Int?
+    let ios30d: Int?
+    let android7d: Int?
+    let androidWeekBefore: Int?
+    let android30d: Int?
+
+    func total(for window: StoreDownloads.Window) -> Int {
+        window == .week ? total7d : total30d
+    }
+
+    func ios(for window: StoreDownloads.Window) -> Int? {
+        window == .week ? ios7d : ios30d
+    }
+
+    func android(for window: StoreDownloads.Window) -> Int? {
+        window == .week ? android7d : android30d
+    }
+}
+
 /// Each game's clicks from YouTube up to the end of a day, added up by the engine.
 struct ClickTotals {
     var through = ""
@@ -612,6 +693,43 @@ enum FirestoreDecoder {
             thisWeek: intVal(root, "this_week"), weekBefore: intVal(root, "week_before"),
             games: games.map { GameEarnings(name: strVal($0, "name"), micros: intVal($0, "micros")) },
             measuredAt: strVal(root, "measured_at"))
+    }
+
+    /// Nil until the engine has read Apple App Store Connect or Google Play once.
+    static func decodeStoreDownloads(from document: [String: Any]) -> StoreDownloads? {
+        let root = unwrapFields(document["fields"] as? [String: Any] ?? [:])
+        guard let rawApps = root["apps"] as? [[String: Any]] else { return nil }
+        return StoreDownloads(
+            thisWeek: intVal(root, "this_week"),
+            weekBefore: intVal(root, "week_before"),
+            total30d: intVal(root, "total_30d"),
+            iosThisWeek: optInt(root, "ios_this_week"),
+            iosWeekBefore: optInt(root, "ios_week_before"),
+            ios30d: optInt(root, "ios_30d"),
+            androidThisWeek: optInt(root, "android_this_week"),
+            androidWeekBefore: optInt(root, "android_week_before"),
+            android30d: optInt(root, "android_30d"),
+            iosThrough: optStr(root, "ios_through"),
+            androidThrough: optStr(root, "android_through"),
+            iosError: optStr(root, "ios_error"),
+            androidError: optStr(root, "android_error"),
+            measuredAt: strVal(root, "measured_at"),
+            apps: rawApps.map {
+                AppStoreDownloads(
+                    slug: strVal($0, "slug"),
+                    name: strVal($0, "name"),
+                    total7d: intVal($0, "total"),
+                    weekBefore: intVal($0, "week_before"),
+                    total30d: intVal($0, "total_30d"),
+                    ios7d: optInt($0, "ios"),
+                    iosWeekBefore: optInt($0, "ios_week_before"),
+                    ios30d: optInt($0, "ios_30d"),
+                    android7d: optInt($0, "android"),
+                    androidWeekBefore: optInt($0, "android_week_before"),
+                    android30d: optInt($0, "android_30d")
+                )
+            }
+        )
     }
 
     /// A database query's reply: each count by its document name, such as "2026-12-27__tread-shred__youtube__ios".

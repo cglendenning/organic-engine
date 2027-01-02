@@ -18,6 +18,13 @@ from engine.clicks import (
 )
 from engine.dashboard import collect_dashboard_data
 from engine.days import pacific_day
+from engine.downloads import (
+    decode_saved_downloads,
+    is_fresh as downloads_are_fresh,
+    load_credentials as load_download_credentials,
+    merge_with_previous,
+    read_downloads,
+)
 from engine.earnings import load_credentials, read_earnings
 from engine.post_list import post_pages, published_posts
 from engine.registry import DEFAULT_REGISTRY_FILE, list_registered_apps, load_registered_pack
@@ -299,6 +306,31 @@ def sync_earnings(registry_path, project_id=None, service_account_path=None, now
     return True
 
 
+def sync_downloads(registry_path, project_id=None, service_account_path=None, now=None, force=False):
+    """Tell the iPhone app what Apple and Google Play reported. True once written; counts stay out of public logs."""
+    credentials = load_download_credentials()
+    if not credentials:
+        return False
+    now = now or datetime.now(timezone.utc)
+    games = list_registered_apps(registry_path, enabled_only=False)
+    account = load_service_account(path=service_account_path)
+    token = mint_service_account_token(account)
+    project = project_id or os.environ.get("FIREBASE_PROJECT_ID") or account["project_id"]
+    path = f"organic_engine_feeds/{load_read_key()}-downloads"
+    previous = decode_saved_downloads(read_fields(project, token, path))
+    if not force and downloads_are_fresh(previous, games, now):
+        return True
+    try:
+        downloads = read_downloads(credentials, games, pacific_day(now), fallback_google_sa=account)
+    except (urllib.error.URLError, OSError, ValueError, KeyError, RuntimeError) as error:
+        # The app shows when counts were read, so an old answer is plain to see. The rest must still sync.
+        print(f"::warning::Could not read store downloads: {error}", flush=True)
+        return False
+    merged = merge_with_previous(downloads, previous)
+    write_firestore_document(project, path, {**merged, "measured_at": now.isoformat()}, token)
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sync Organic Engine registry state into Cloud Firestore")
     parser.add_argument("--registry", default=DEFAULT_REGISTRY_FILE)
@@ -316,6 +348,7 @@ def main():
     result["download_clicks_this_week"] = sync_clicks(args.registry, args.project_id, args.service_account)
     result["new_apps"] = sync_new_apps(args.registry, args.project_id, args.service_account)
     result["earnings_synced"] = sync_earnings(args.registry, args.project_id, args.service_account)
+    result["downloads_synced"] = sync_downloads(args.registry, args.project_id, args.service_account)
     print(json.dumps(result, indent=2))
 
 

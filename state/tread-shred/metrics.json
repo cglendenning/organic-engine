@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T04:15:18.707735+00:00",
+  "updated_at": "2027-01-02T05:15:13.915155+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -502,7 +502,7 @@
       "persona": "arcade-nostalgia",
       "language": null,
       "published_at": "2027-01-02T01:10:56Z",
-      "views": 4,
+      "views": 8,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -529,11 +529,12 @@
     "boss-squadron-wipeout-20s": 28.4429,
     "armor-speed-firepower-build-20s": 16.8,
     "arcade-twin-stick-mastery-20s": 35.9643,
-    "high-score-no-damage-run-15s": 0.0
+    "high-score-no-damage-run-15s": 0.0,
+    "beat-mission-that-wrecked-you-20s": 19.4841
   },
   "persona_scores": {
     "ad-hating-buyer": 90.2785,
-    "upgrade-grinder": 51.6929,
+    "upgrade-grinder": 40.9566,
     "commuter-traveler": 160.324,
     "arcade-nostalgia": 63.2799,
     "hardcore-competitor": 62.1476,

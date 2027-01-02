@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "cliff-roller",
-  "updated_at": "2027-01-02T14:46:40.075225+00:00",
+  "updated_at": "2027-01-02T15:47:05.681190+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -20,15 +20,15 @@
     "en:arcade-reflex": {
       "n": 6,
       "effective_n": 5.2982,
-      "expected_reward": 217.0203,
-      "uncertainty": 0.7604,
+      "expected_reward": 217.1141,
+      "uncertainty": 0.7605,
       "posterior": {
-        "mu": 5.384588,
+        "mu": 5.385018,
         "kappa": 6.298162,
         "alpha": 4.649081,
-        "beta": 13.288204
+        "beta": 13.291508
       },
-      "recent_reward": 799.0,
+      "recent_reward": 799.67,
       "older_reward": 312.67
     },
     "en:film-noir": {
@@ -48,15 +48,15 @@
     "en:satisfying-path": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 44.729,
-      "uncertainty": 0.8768,
+      "expected_reward": 44.9883,
+      "uncertainty": 0.879,
       "posterior": {
-        "mu": 3.822732,
+        "mu": 3.828388,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 7.186239
+        "beta": 7.221323
       },
-      "recent_reward": 114.0,
+      "recent_reward": 116.5,
       "older_reward": 111.0
     }
   }

@@ -248,5 +248,32 @@
     "reason": "thompson_sample",
     "video_id": "dYmE-59GG2U",
     "publication_id": "yt:dYmE-59GG2U"
+  },
+  {
+    "decision_id": "8c5a5205-c177-49d6-b992-08e835f7f35e",
+    "decided_at": "2027-01-02T04:40:51.778709+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:arcade-reflex",
+      "en:dancing-grandpa",
+      "en:satisfying-drop"
+    ],
+    "sampled_scores": {
+      "en:arcade-reflex": 1.305038,
+      "en:dancing-grandpa": 6.603295,
+      "en:satisfying-drop": 5.587294
+    },
+    "chosen_arm": "en:dancing-grandpa",
+    "chosen_post_id": "bot-ball-plunge-156-003",
+    "reason": "thompson_sample",
+    "video_id": "pSQ7UPzg_sE",
+    "publication_id": "yt:pSQ7UPzg_sE"
   }
 ]

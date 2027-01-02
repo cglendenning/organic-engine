@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ball-plunge",
-  "updated_at": "2027-01-02T04:11:35.167156+00:00",
+  "updated_at": "2027-01-02T04:40:51.778709+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -12,10 +12,10 @@
   "model_type": "log_nig",
   "mature_checkpoint": "24h",
   "discount": 0.95,
-  "eligible_publication_count": 6,
+  "eligible_publication_count": 7,
   "total_youtube_publications": 10,
   "missing_observations": 0,
-  "data_completeness": 0.6,
+  "data_completeness": 0.7,
   "arms": {
     "en:arcade-reflex": {
       "n": 2,
@@ -32,31 +32,31 @@
       "older_reward": 1295.0
     },
     "en:dancing-grandpa": {
-      "n": 3,
-      "effective_n": 2.8525,
-      "expected_reward": 494.0276,
-      "uncertainty": 0.7525,
+      "n": 4,
+      "effective_n": 3.7099,
+      "expected_reward": 458.1584,
+      "uncertainty": 0.6377,
       "posterior": {
-        "mu": 6.204614,
-        "kappa": 3.8525,
-        "alpha": 3.42625,
-        "beta": 5.292456
+        "mu": 6.129395,
+        "kappa": 4.709875,
+        "alpha": 3.854938,
+        "beta": 5.468343
       },
-      "recent_reward": 1018.0,
-      "older_reward": 1201.0
+      "recent_reward": 650.5,
+      "older_reward": 1241.5
     },
     "en:satisfying-drop": {
       "n": 1,
       "effective_n": 1.0,
-      "expected_reward": 251.8526,
-      "uncertainty": 1.2041,
+      "expected_reward": 251.7446,
+      "uncertainty": 1.2039,
       "posterior": {
-        "mu": 5.532807,
+        "mu": 5.53238,
         "kappa": 2.0,
         "alpha": 2.5,
-        "beta": 4.349496
+        "beta": 4.348187
       },
-      "recent_reward": 1170.0,
+      "recent_reward": 1169.0,
       "older_reward": null
     }
   }

@@ -45,7 +45,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "persona": "commuter-traveler",
@@ -905,6 +906,32 @@
    "template_id": "no-subscription-needed-15s",
    "title": "No $9.99/Week Subscription Trap — Just a Clean Offline Game - Mission 75 #Shorts",
    "release_asset": "bot-tread-shred-185-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "persona": "ad-hating-buyer",
+   "hook_angle": "zero-ad-network-privacy",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nZero ad networks, zero forced logins, zero tracking pop-ups. Launch straight into Mission 1 in seconds and play all 120 tank missions offline.\n\nDownload free:\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #Privacy #NoAds #OfflineGames #MobileGaming #Shorts",
+   "tags": [
+    "TreadShred",
+    "mobile games no login",
+    "no ad SDK mobile game",
+    "offline iPhone games",
+    "offline Android games",
+    "Shorts"
+   ],
+   "end_subtitle": "NO LOGIN. NO ADS.",
+   "id": "bot-tread-shred-188-001",
+   "template_id": "no-tracking-privacy-game-15s",
+   "title": "A Mobile Game With Zero Ad SDKs and Zero Account Login - Mission 40 #Shorts",
+   "release_asset": "bot-tread-shred-188-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",

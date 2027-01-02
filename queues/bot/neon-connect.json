@@ -664,7 +664,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "id": "bot-neon-connect-136-001",
@@ -1261,6 +1262,30 @@
    ],
    "persona": "calm",
    "release_asset": "bot-neon-connect-172-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "b489baa1671e8250a66663491caeb38711fa93e8",
+   "version": "2.1.10",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "id": "bot-neon-connect-176-001",
+   "language": "en",
+   "title": "Gentle brain training Stage 3-50 #Shorts",
+   "description": "Coffee, then one good puzzle\n\n300 calm one-line puzzles, free to play.\nTap our channel name above for clickable download links, or search \"One Line Connect\" (iOS) / \"neon connect\" (Android).\n\niPhone & iPad (One Line Connect):\nhttps://apps.apple.com/app/id1398082362\n\nAndroid (neon connect):\nhttps://play.google.com/store/apps/details?id=com.tgts.oneline\n\n#puzzle #relaxing #braintraining #Shorts",
+   "tags": [
+    "one line puzzle",
+    "relaxing games",
+    "brain training",
+    "puzzle game",
+    "calm",
+    "neon connect"
+   ],
+   "persona": "brain",
+   "release_asset": "bot-neon-connect-176-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "b489baa1671e8250a66663491caeb38711fa93e8",

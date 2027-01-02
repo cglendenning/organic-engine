@@ -39,8 +39,8 @@
    "version": "2.1.10"
   },
   "ios": {
-   "released": "2026-12-29T18:05:14Z",
-   "version": "2.1.9"
+   "released": "2027-01-02T03:04:24Z",
+   "version": "2.1.10"
   }
  },
  "sky-swirl": {
@@ -65,7 +65,7 @@
  },
  "tread-shred": {
   "android": {
-   "released": "2026-12-30T08:00:00Z",
+   "released": "2026-12-29T08:00:00Z",
    "version": "2.1.0"
   },
   "ios": {

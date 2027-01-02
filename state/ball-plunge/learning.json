@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ball-plunge",
-  "updated_at": "2027-01-02T08:44:16.450278+00:00",
+  "updated_at": "2027-01-02T09:45:22.534008+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -34,15 +34,15 @@
     "en:dancing-grandpa": {
       "n": 4,
       "effective_n": 3.7099,
-      "expected_reward": 472.9385,
-      "uncertainty": 0.6448,
+      "expected_reward": 476.3224,
+      "uncertainty": 0.6465,
       "posterior": {
-        "mu": 6.161078,
+        "mu": 6.168192,
         "kappa": 4.709875,
         "alpha": 3.854938,
-        "beta": 5.59022
+        "beta": 5.620161
       },
-      "recent_reward": 733.5,
+      "recent_reward": 754.0,
       "older_reward": 1241.5
     },
     "en:satisfying-drop": {

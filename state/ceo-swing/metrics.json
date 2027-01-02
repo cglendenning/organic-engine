@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T12:21:57.761984+00:00",
+  "updated_at": "2027-01-02T13:47:31.324142+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -451,7 +451,7 @@
       "persona": "office-comedy",
       "language": "en",
       "published_at": "2027-01-02T02:55:26Z",
-      "views": 34,
+      "views": 30,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -493,12 +493,13 @@
     "bot-ceo-swing-34-007": 1507.6731,
     "bot-ceo-swing-36-002": 291.715,
     "bot-ceo-swing-3-003": 95.0119,
-    "bot-ceo-swing-34-010": 894.7543
+    "bot-ceo-swing-34-010": 894.7543,
+    "bot-ceo-swing-71-008": 1466.04
   },
   "persona_scores": {
     "office-comedy": 2374.0173,
     "ragdoll-spectacle": 568.9374,
     "physics-skill": 743.2949,
-    "commuter-arcade": 1625.025
+    "commuter-arcade": 1545.5325
   }
 }

@@ -643,7 +643,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "persona": "ad-hating-buyer",
@@ -851,6 +852,32 @@
    "template_id": "pocket-arcade-weekend-pick-15s",
    "title": "Hidden Gem Offline Mobile Game — 60 FPS Tank Battles (No Ads) - Mission 75 #Shorts",
    "release_asset": "bot-tread-shred-174-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",
+   "version": "2.1.0",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "persona": "ad-hating-buyer",
+   "hook_angle": "zero-gacha-zero-lootboxes",
+   "description": "Or search \"Tread Shred\" on the App Store / Google Play.\n\nNo slot-machine pulls, no 0.5% drop rates, no forced video ads. Every mission in Tread Shred earns coins for guaranteed permanent Armor, Firepower, and Speed upgrades. Plays offline.\n\niOS App Store:\nhttps://apps.apple.com/app/id1403763343\n\nGoogle Play:\nhttps://play.google.com/store/apps/details?id=com.tgts.tankkvstank\n\n#TreadShred #NoGacha #NoAds #OfflineGames #TankGame #Shorts",
+   "tags": [
+    "TreadShred",
+    "no gacha mobile game",
+    "no loot box game",
+    "no ads mobile game",
+    "offline tank game",
+    "Shorts"
+   ],
+   "end_subtitle": "FAIR PLAY. ZERO ADS.",
+   "id": "bot-tread-shred-180-001",
+   "template_id": "no-gacha-no-lootbox-15s",
+   "title": "Zero Loot Boxes. Zero Gacha. Zero Ads. Just Tanks. - Mission 50 #Shorts",
+   "release_asset": "bot-tread-shred-180-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "d179936bb9dbcee3f83f6ccc4da2f23e07f023d8",

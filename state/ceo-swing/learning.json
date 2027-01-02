@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2027-01-02T09:14:08.028730+00:00",
+  "updated_at": "2027-01-02T10:14:45.811370+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,36 +13,36 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 24,
-  "total_youtube_publications": 27,
+  "total_youtube_publications": 28,
   "missing_observations": 0,
-  "data_completeness": 0.8889,
+  "data_completeness": 0.8571,
   "arms": {
     "en:commuter-arcade": {
       "n": 8,
       "effective_n": 6.7316,
-      "expected_reward": 165.852,
-      "uncertainty": 0.6215,
+      "expected_reward": 166.0025,
+      "uncertainty": 0.6218,
       "posterior": {
-        "mu": 5.117107,
+        "mu": 5.118009,
         "kappa": 7.731591,
         "alpha": 5.365796,
-        "beta": 13.038319
+        "beta": 13.050467
       },
-      "recent_reward": 318.75,
+      "recent_reward": 320.5,
       "older_reward": 655.25
     },
     "en:meet-the-ceo": {
       "n": 3,
       "effective_n": 2.8525,
-      "expected_reward": 82.1902,
+      "expected_reward": 82.4363,
       "uncertainty": 0.4794,
       "posterior": {
-        "mu": 4.42113,
+        "mu": 4.424083,
         "kappa": 3.8525,
         "alpha": 3.42625,
-        "beta": 2.148515
+        "beta": 2.14854
       },
-      "recent_reward": 98.5,
+      "recent_reward": 99.0,
       "older_reward": 91.0
     },
     "en:office-comedy": {
@@ -62,15 +62,15 @@
     "en:physics-skill": {
       "n": 4,
       "effective_n": 3.7099,
-      "expected_reward": 112.9183,
-      "uncertainty": 0.7246,
+      "expected_reward": 114.3092,
+      "uncertainty": 0.7191,
       "posterior": {
-        "mu": 4.735481,
+        "mu": 4.747617,
         "kappa": 4.709875,
         "alpha": 3.854938,
-        "beta": 7.060516
+        "beta": 6.953072
       },
-      "recent_reward": 362.0,
+      "recent_reward": 362.5,
       "older_reward": 339.0
     },
     "en:ragdoll-spectacle": {

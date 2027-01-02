@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:44:00.301698+00:00",
+  "updated_at": "2027-01-02T00:39:41.807161+00:00",
   "entries": {
     "yt:uhsttC7x8Ms@24h": {
       "observation_key": "yt:uhsttC7x8Ms@24h",
@@ -309,9 +309,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-31T12:24:43+00:00",
       "first_observed_at": "2027-01-01T12:35:58.977042+00:00",
-      "last_observed_at": "2027-01-01T23:44:00.301698+00:00",
-      "age_hours": 35.32,
-      "views": 636,
+      "last_observed_at": "2027-01-02T00:39:41.807161+00:00",
+      "age_hours": 36.25,
+      "views": 641,
       "likes": 0,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -321,10 +321,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 636.0,
+      "reward_proxy": 641.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 6
+      "revisions": 7
     },
     "yt:JmzV0sqAWg0@24h": {
       "observation_key": "yt:JmzV0sqAWg0@24h",
@@ -352,6 +352,33 @@
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 1
+    },
+    "yt:Hd8cUJxJNAs@24h": {
+      "observation_key": "yt:Hd8cUJxJNAs@24h",
+      "publication_id": "yt:Hd8cUJxJNAs",
+      "video_id": "Hd8cUJxJNAs",
+      "post_id": "bot-cliff-roller-110-008",
+      "arm_id": "en:satisfying-path",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2027-01-01T00:31:29+00:00",
+      "first_observed_at": "2027-01-02T00:39:41.807161+00:00",
+      "last_observed_at": "2027-01-02T00:39:41.807161+00:00",
+      "age_hours": 24.14,
+      "views": 215,
+      "likes": 1,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 215.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
     }
   }
 }

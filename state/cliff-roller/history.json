@@ -202,5 +202,17 @@
     "url": "https://youtube.com/shorts/xPqXiCdkpX4",
     "video_id": "xPqXiCdkpX4",
     "published_at": "2027-01-01T18:37:48.506772+00:00"
+  },
+  {
+    "post_id": "bot-cliff-roller-156-003",
+    "persona": "arcade-reflex",
+    "hook_angle": "one-move",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/ufl3wYjcXxw",
+    "video_id": "ufl3wYjcXxw",
+    "published_at": "2027-01-02T00:39:41.807161+00:00"
   }
 ]

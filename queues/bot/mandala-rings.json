@@ -280,7 +280,8 @@
    "version": "1.0.1",
    "stores": [
     "android"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -724,6 +725,31 @@
    "template_id": "hook-last-ring",
    "title": "The last ring changes everything - First Light 10 #Shorts",
    "release_asset": "bot-mandala-rings-182-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "b2879f062ecb5d5784cd2f33d19f4d6c0752ffa0",
+   "version": "1.0.1",
+   "stores": [
+    "android"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "find-the-fit",
+   "hook_angle": "spot-it",
+   "description": "Watch the blossoms on the edge of each ring. When they are whole, the two rings link.\n\nMusic with recordings by sankalp (freesound.org/s/179695, freesound.org/s/179696, CC BY 4.0) and chinpen (freesound.org/s/42268, CC BY 3.0), cut, tuned and arranged.\nhttps://creativecommons.org/licenses/by/4.0/\nhttps://creativecommons.org/licenses/by/3.0/\n\n#MandalaRings #Mandala #RelaxingGames #PuzzleGame #Shorts",
+   "tags": [
+    "Mandala Rings",
+    "mandala",
+    "relaxing puzzle game",
+    "calm game",
+    "satisfying",
+    "Shorts"
+   ],
+   "id": "bot-mandala-rings-187-001",
+   "template_id": "hook-spot-it-first",
+   "title": "Can you see where the ring fits before I do? - Dusk 25 #Shorts",
+   "release_asset": "bot-mandala-rings-187-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "b2879f062ecb5d5784cd2f33d19f4d6c0752ffa0",

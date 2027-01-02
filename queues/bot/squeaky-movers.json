@@ -445,7 +445,8 @@
    "stores": [
     "android",
     "ios"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "id": "bot-squeaky-movers-156-005",
@@ -1318,6 +1319,30 @@
    "title": "241 blocks, one tidy room - Level 142 #Shorts",
    "description": "241 blocks, carried home by very small movers.\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #satisfying #puzzle #Shorts",
    "release_asset": "bot-squeaky-movers-181-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "75ba253c326c2056be2425a31d0ec3c53698738b",
+   "version": "1.0.3",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "id": "bot-squeaky-movers-186-001",
+   "level": 10,
+   "language": "en",
+   "persona": "mystery",
+   "tags": [
+    "cozy games",
+    "satisfying",
+    "puzzle game",
+    "tidy",
+    "mice"
+   ],
+   "title": "What's buried in this room? - Level 10 #Shorts",
+   "description": "Tiny mice, a very full room, and something cozy underneath.\n\nSqueaky Movers is a cozy puzzle game.\n\n#cozygames #satisfying #puzzle #Shorts",
+   "release_asset": "bot-squeaky-movers-186-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "75ba253c326c2056be2425a31d0ec3c53698738b",

@@ -287,32 +287,6 @@
   },
   {
    "language": "en",
-   "persona": "film-noir",
-   "hook_angle": "red-cube",
-   "description": "The rain is falling and the city is asleep. Get the little red cube along the rooftops.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-006",
-   "template_id": "hook-red-cube-home",
-   "title": "One red cube. One sleeping city. No way to stop. - The Double Cross, Run 2 #Shorts",
-   "release_asset": "bot-cliff-roller-110-006.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
    "persona": "satisfying-path",
    "hook_angle": "clicks-into-place",
    "description": "Push a building, watch it lock into line, and the cube rolls straight over it.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
@@ -362,448 +336,6 @@
     "android"
    ],
    "video_deleted": true
-  },
-  {
-   "language": "en",
-   "persona": "arcade-reflex",
-   "hook_angle": "never-stops",
-   "description": "It will not stop. Push each rooftop into line before it gets there, or it is a long way down.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-009",
-   "template_id": "hook-cube-wont-stop",
-   "title": "This little cube will not stop rolling - The Setup #Shorts",
-   "release_asset": "bot-cliff-roller-110-009.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "arcade-reflex",
-   "hook_angle": "reaction-challenge",
-   "description": "The path is broken and the cube is already on its way. One swipe puts a building back in line.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-010",
-   "template_id": "hook-could-you-react",
-   "title": "Could you fix the rooftop in time? - The Stakeout, Run 3 #Shorts",
-   "release_asset": "bot-cliff-roller-110-010.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "arcade-reflex",
-   "hook_angle": "speed-ramp",
-   "description": "Every block makes the cube a little faster and the gaps a little closer together.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-011",
-   "template_id": "hook-gets-faster",
-   "title": "It rolls faster the further you get - The Fall Guy #Shorts",
-   "release_asset": "bot-cliff-roller-110-011.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "arcade-reflex",
-   "hook_angle": "one-move",
-   "description": "One simple move: swipe to push a building into line before the cube reaches it.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-012",
-   "template_id": "hook-one-swipe",
-   "title": "One swipe is all that keeps it from falling - The Setup #Shorts",
-   "release_asset": "bot-cliff-roller-110-012.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "film-noir",
-   "hook_angle": "noir-mood",
-   "description": "Rain, searchlights and moody music. A little red cube rolls home along the rooftops.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-013",
-   "template_id": "hook-noir-city",
-   "title": "A film noir game where the city wants you to fall - The Fall Guy #Shorts",
-   "release_asset": "bot-cliff-roller-110-013.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "film-noir",
-   "hook_angle": "mystery",
-   "description": "A detective in a trench coat and a lady with a martini pull buildings out of line just as you reach them.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-014",
-   "template_id": "hook-who-moves-them",
-   "title": "Someone keeps moving the rooftops - The Fall Guy, Run 4 #Shorts",
-   "release_asset": "bot-cliff-roller-110-014.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "film-noir",
-   "hook_angle": "two-schemers",
-   "description": "He waits in the shadows until the cube is close. Then the building moves.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-015",
-   "template_id": "hook-trust-nobody",
-   "title": "Never trust a man in a trench coat - The Double Cross, Run 4 #Shorts",
-   "release_asset": "bot-cliff-roller-110-015.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "film-noir",
-   "hook_angle": "red-cube",
-   "description": "The rain is falling and the city is asleep. Get the little red cube along the rooftops.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-016",
-   "template_id": "hook-red-cube-home",
-   "title": "One red cube. One sleeping city. No way to stop. - The Double Cross, Run 3 #Shorts",
-   "release_asset": "bot-cliff-roller-110-016.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "satisfying-path",
-   "hook_angle": "clicks-into-place",
-   "description": "Push a building, watch it lock into line, and the cube rolls straight over it.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-110-017",
-   "template_id": "hook-satisfying-line",
-   "title": "Every rooftop clicks into place just in time - The Stakeout, Run 2 #Shorts",
-   "release_asset": "bot-cliff-roller-110-017.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "satisfying-path",
-   "hook_angle": "last-moment",
-   "description": "Leave it late and the building still slides home right under the cube.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-116-001",
-   "template_id": "hook-wait-for-it",
-   "title": "The last second fix gets me every time - The Fall Guy, Run 3 #Shorts",
-   "release_asset": "bot-cliff-roller-116-001.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "arcade-reflex",
-   "hook_angle": "never-stops",
-   "description": "It will not stop. Push each rooftop into line before it gets there, or it is a long way down.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-121-001",
-   "template_id": "hook-cube-wont-stop",
-   "title": "This little cube will not stop rolling - The Double Cross #Shorts",
-   "release_asset": "bot-cliff-roller-121-001.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "arcade-reflex",
-   "hook_angle": "never-stops",
-   "description": "It will not stop. Push each rooftop into line before it gets there, or it is a long way down.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-126-001",
-   "template_id": "hook-cube-wont-stop",
-   "title": "This little cube will not stop rolling - The Fall Guy #Shorts",
-   "release_asset": "bot-cliff-roller-126-001.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "arcade-reflex",
-   "hook_angle": "reaction-challenge",
-   "description": "The path is broken and the cube is already on its way. One swipe puts a building back in line.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-132-001",
-   "template_id": "hook-could-you-react",
-   "title": "Could you fix the rooftop in time? - The Setup #Shorts",
-   "release_asset": "bot-cliff-roller-132-001.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "arcade-reflex",
-   "hook_angle": "one-move",
-   "description": "One simple move: swipe to push a building into line before the cube reaches it.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-138-001",
-   "template_id": "hook-one-swipe",
-   "title": "One swipe is all that keeps it from falling - The Double Cross #Shorts",
-   "release_asset": "bot-cliff-roller-138-001.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "film-noir",
-   "hook_angle": "two-schemers",
-   "description": "He waits in the shadows until the cube is close. Then the building moves.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-142-001",
-   "template_id": "hook-trust-nobody",
-   "title": "Never trust a man in a trench coat - The Setup #Shorts",
-   "release_asset": "bot-cliff-roller-142-001.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "film-noir",
-   "hook_angle": "red-cube",
-   "description": "The rain is falling and the city is asleep. Get the little red cube along the rooftops.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-149-001",
-   "template_id": "hook-red-cube-home",
-   "title": "One red cube. One sleeping city. No way to stop. - The Fall Guy #Shorts",
-   "release_asset": "bot-cliff-roller-149-001.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
-  },
-  {
-   "language": "en",
-   "persona": "satisfying-path",
-   "hook_angle": "last-moment",
-   "description": "Leave it late and the building still slides home right under the cube.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
-   "tags": [
-    "Cliff Roller",
-    "arcade game",
-    "film noir game",
-    "reflex game",
-    "indie mobile game",
-    "Shorts"
-   ],
-   "id": "bot-cliff-roller-154-001",
-   "template_id": "hook-wait-for-it",
-   "title": "The last second fix gets me every time - The Stakeout #Shorts",
-   "release_asset": "bot-cliff-roller-154-001.mp4",
-   "release_tag": "gameplay-clips",
-   "github_repo": "cglendenning/organic-engine",
-   "build": "e847d9967c147a84965060976b4585c4143e6841",
-   "version": "3.2",
-   "stores": [
-    "android"
-   ],
-   "retired_at": "2027-01-01T03:05:31.459095+00:00"
   },
   {
    "language": "en",
@@ -903,7 +435,8 @@
    "version": "3.2.1",
    "stores": [
     "android"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1347,6 +880,31 @@
    "template_id": "hook-one-swipe",
    "title": "One swipe is all that keeps it from falling - The Stakeout #Shorts",
    "release_asset": "bot-cliff-roller-180-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "1c5af0b9bc42466fe83c3f2ef9f3f585a76fb636",
+   "version": "3.2.1",
+   "stores": [
+    "android"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "film-noir",
+   "hook_angle": "noir-mood",
+   "description": "Rain, searchlights and moody music. A little red cube rolls home along the rooftops.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
+   "tags": [
+    "Cliff Roller",
+    "arcade game",
+    "film noir game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-cliff-roller-183-001",
+   "template_id": "hook-noir-city",
+   "title": "A film noir game where the city wants you to fall - The Stakeout, Run 2 #Shorts",
+   "release_asset": "bot-cliff-roller-183-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "1c5af0b9bc42466fe83c3f2ef9f3f585a76fb636",

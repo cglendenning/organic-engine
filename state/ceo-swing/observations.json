@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:41:14.542388+00:00",
+  "updated_at": "2027-01-02T02:54:52.702726+00:00",
   "entries": {
     "yt:ryXl3aebzF0@24h": {
       "observation_key": "yt:ryXl3aebzF0@24h",
@@ -592,6 +592,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 115.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:IgdW1yMlPFg@24h": {
+      "observation_key": "yt:IgdW1yMlPFg@24h",
+      "publication_id": "yt:IgdW1yMlPFg",
+      "video_id": "IgdW1yMlPFg",
+      "post_id": "bot-ceo-swing-900101-003",
+      "arm_id": "en:physics-skill",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2027-01-01T02:32:04+00:00",
+      "first_observed_at": "2027-01-02T02:54:52.702726+00:00",
+      "last_observed_at": "2027-01-02T02:54:52.702726+00:00",
+      "age_hours": 24.38,
+      "views": 13,
+      "likes": 0,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 13.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

@@ -310,5 +310,17 @@
     "url": "https://youtube.com/shorts/ZxvUYGjHoTY",
     "video_id": "ZxvUYGjHoTY",
     "published_at": "2027-01-01T20:38:33.997954+00:00"
+  },
+  {
+    "post_id": "bot-ceo-swing-160-012",
+    "persona": "office-comedy",
+    "hook_angle": "corporate-commute-chaos",
+    "language": "en",
+    "cycle": 0,
+    "target": "youtube",
+    "privacy": "public",
+    "url": "https://youtube.com/shorts/ZTUbXmZ9KZA",
+    "video_id": "ZTUbXmZ9KZA",
+    "published_at": "2027-01-02T02:54:52.702726+00:00"
   }
 ]

@@ -682,5 +682,32 @@
     "reason": "thompson_sample",
     "video_id": "ZxvUYGjHoTY",
     "publication_id": "yt:ZxvUYGjHoTY"
+  },
+  {
+    "decision_id": "e5f029bd-5df5-4233-8b09-d4ca739a4d81",
+    "decided_at": "2027-01-02T02:54:52.702726+00:00",
+    "policy": "thompson",
+    "policy_version": "v1-thompson-2026-12:thompson",
+    "configured_objective": "downloads",
+    "active_objective": "views",
+    "using_proxy": true,
+    "model_type": "log_nig",
+    "arm_granularity": "archetype",
+    "language": "en",
+    "candidate_arms": [
+      "en:meet-the-ceo",
+      "en:office-comedy",
+      "en:physics-skill"
+    ],
+    "sampled_scores": {
+      "en:meet-the-ceo": 5.039935,
+      "en:office-comedy": 6.485522,
+      "en:physics-skill": 4.59612
+    },
+    "chosen_arm": "en:office-comedy",
+    "chosen_post_id": "bot-ceo-swing-160-012",
+    "reason": "thompson_sample",
+    "video_id": "ZTUbXmZ9KZA",
+    "publication_id": "yt:ZTUbXmZ9KZA"
   }
 ]

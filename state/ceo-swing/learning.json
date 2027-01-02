@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "ceo-swing",
-  "updated_at": "2027-01-02T04:12:36.737015+00:00",
+  "updated_at": "2027-01-02T05:12:45.172538+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -62,15 +62,15 @@
     "en:physics-skill": {
       "n": 4,
       "effective_n": 3.7099,
-      "expected_reward": 108.3177,
-      "uncertainty": 0.7441,
+      "expected_reward": 109.9308,
+      "uncertainty": 0.7371,
       "posterior": {
-        "mu": 4.694258,
+        "mu": 4.708907,
         "kappa": 4.709875,
         "alpha": 3.854938,
-        "beta": 7.444699
+        "beta": 7.30478
       },
-      "recent_reward": 360.5,
+      "recent_reward": 361.0,
       "older_reward": 339.0
     },
     "en:ragdoll-spectacle": {

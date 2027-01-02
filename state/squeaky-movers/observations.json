@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:44:34.212434+00:00",
+  "updated_at": "2027-01-02T02:59:11.253838+00:00",
   "entries": {
     "yt:aQKmRY4T-ns@24h": {
       "observation_key": "yt:aQKmRY4T-ns@24h",
@@ -471,9 +471,9 @@
       "checkpoint_hours": 24,
       "published_at": "2026-12-31T14:26:54+00:00",
       "first_observed_at": "2027-01-01T14:39:20.829958+00:00",
-      "last_observed_at": "2027-01-02T00:43:50.693680+00:00",
-      "age_hours": 34.28,
-      "views": 966,
+      "last_observed_at": "2027-01-02T02:59:11.253838+00:00",
+      "age_hours": 36.54,
+      "views": 967,
       "likes": 10,
       "comments": 0,
       "avg_view_duration_s": null,
@@ -483,10 +483,10 @@
       "attribution_status": "unknown",
       "attribution_level": "none",
       "reward_objective": null,
-      "reward_proxy": 966.0,
+      "reward_proxy": 967.0,
       "proxy_name": "views",
       "measurement_status": "mature",
-      "revisions": 4
+      "revisions": 5
     },
     "yt:qCIiyFPvckI@24h": {
       "observation_key": "yt:qCIiyFPvckI@24h",
@@ -511,6 +511,33 @@
       "attribution_level": "none",
       "reward_objective": null,
       "reward_proxy": 0.0,
+      "proxy_name": "views",
+      "measurement_status": "mature",
+      "revisions": 0
+    },
+    "yt:FFqZJbTBjiI@24h": {
+      "observation_key": "yt:FFqZJbTBjiI@24h",
+      "publication_id": "yt:FFqZJbTBjiI",
+      "video_id": "FFqZJbTBjiI",
+      "post_id": "bot-squeaky-movers-151-001",
+      "arm_id": "en:before-after",
+      "checkpoint": "24h",
+      "checkpoint_hours": 24,
+      "published_at": "2027-01-01T02:33:07+00:00",
+      "first_observed_at": "2027-01-02T02:59:11.253838+00:00",
+      "last_observed_at": "2027-01-02T02:59:11.253838+00:00",
+      "age_hours": 24.43,
+      "views": 921,
+      "likes": 7,
+      "comments": 0,
+      "avg_view_duration_s": null,
+      "avg_view_pct": null,
+      "subscribers_gained": 0,
+      "attributed_installs": null,
+      "attribution_status": "unknown",
+      "attribution_level": "none",
+      "reward_objective": null,
+      "reward_proxy": 921.0,
       "proxy_name": "views",
       "measurement_status": "mature",
       "revisions": 0

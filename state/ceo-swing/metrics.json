@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T07:20:17.336111+00:00",
+  "updated_at": "2027-01-02T08:45:18.671904+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -247,10 +247,10 @@
       "persona": "meet-the-ceo",
       "language": "en",
       "published_at": "2026-12-30T02:07:07Z",
-      "views": 81,
+      "views": 82,
       "likes": 1,
       "comments": 0,
-      "engagement_rate": 0.012346,
+      "engagement_rate": 0.012195,
       "avg_view_duration_s": 38.0,
       "avg_view_pct": 254.62,
       "subscribers_gained": 0,
@@ -332,10 +332,10 @@
       "persona": "commuter-arcade",
       "language": "en",
       "published_at": "2026-12-31T08:22:53Z",
-      "views": 950,
+      "views": 952,
       "likes": 5,
       "comments": 0,
-      "engagement_rate": 0.005263,
+      "engagement_rate": 0.005252,
       "avg_view_duration_s": null,
       "avg_view_pct": null,
       "subscribers_gained": 0,
@@ -400,7 +400,7 @@
       "persona": "office-comedy",
       "language": "en",
       "published_at": "2027-01-01T08:34:33Z",
-      "views": 211,
+      "views": 212,
       "likes": 0,
       "comments": 0,
       "engagement_rate": 0.0,
@@ -475,12 +475,13 @@
     "bot-ceo-swing-34-006": 212.6229,
     "bot-ceo-swing-34-007": 1507.6731,
     "bot-ceo-swing-36-002": 291.715,
-    "bot-ceo-swing-3-003": 95.0119
+    "bot-ceo-swing-3-003": 95.0119,
+    "bot-ceo-swing-34-010": 894.7543
   },
   "persona_scores": {
     "office-comedy": 2374.0173,
     "ragdoll-spectacle": 568.9374,
-    "physics-skill": 667.5651,
+    "physics-skill": 743.2949,
     "commuter-arcade": 1625.025
   }
 }

@@ -43,7 +43,8 @@
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "05f5dfd4d104c1c04a863e9e1b2b04b921799e7a",
-   "version": "2.1"
+   "version": "2.1",
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1112,6 +1113,32 @@
    "template_id": "hook-old-man-dances",
    "title": "This old man dances while you fall - Level 51 #Shorts",
    "release_asset": "bot-ball-plunge-171-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "f61e74238c243da6a5dc4b7172ddbcf6e375352a",
+   "version": "2.1.1",
+   "stores": [
+    "android",
+    "ios"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "dancing-grandpa",
+   "hook_angle": "dance-moves",
+   "description": "A very happy old man dances on his cloud while the ball drops past him.\n\nMusic:\n\"Digital Lemonade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#BallPlunge #ArcadeGame #CasualGame #MobileGaming #Shorts",
+   "tags": [
+    "Ball Plunge",
+    "ball game",
+    "falling ball",
+    "arcade game",
+    "casual mobile game",
+    "Shorts"
+   ],
+   "id": "bot-ball-plunge-176-001",
+   "template_id": "hook-grandpa-moves",
+   "title": "Which of his dance moves is the best? - Level 27 #Shorts",
+   "release_asset": "bot-ball-plunge-176-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "f61e74238c243da6a5dc4b7172ddbcf6e375352a",

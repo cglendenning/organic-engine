@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "slug": "neon-connect",
-  "updated_at": "2027-01-01T23:40:28.999365+00:00",
+  "updated_at": "2027-01-02T00:43:05.614046+00:00",
   "policy": "thompson",
   "policy_version": "v1-thompson-2026-12:thompson",
   "arm_granularity": "archetype",
@@ -13,9 +13,9 @@
   "mature_checkpoint": "24h",
   "discount": 0.95,
   "eligible_publication_count": 23,
-  "total_youtube_publications": 26,
+  "total_youtube_publications": 27,
   "missing_observations": 0,
-  "data_completeness": 0.8846,
+  "data_completeness": 0.8519,
   "arms": {
     "en:brain": {
       "n": 4,

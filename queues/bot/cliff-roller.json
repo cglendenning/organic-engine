@@ -360,7 +360,8 @@
    "version": "3.2",
    "stores": [
     "android"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -1321,6 +1322,31 @@
    "template_id": "hook-gets-faster",
    "title": "It rolls faster the further you get - The Stakeout, Run 3 #Shorts",
    "release_asset": "bot-cliff-roller-174-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "1c5af0b9bc42466fe83c3f2ef9f3f585a76fb636",
+   "version": "3.2.1",
+   "stores": [
+    "android"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "arcade-reflex",
+   "hook_angle": "one-move",
+   "description": "One simple move: swipe to push a building into line before the cube reaches it.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
+   "tags": [
+    "Cliff Roller",
+    "arcade game",
+    "film noir game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-cliff-roller-180-001",
+   "template_id": "hook-one-swipe",
+   "title": "One swipe is all that keeps it from falling - The Stakeout #Shorts",
+   "release_asset": "bot-cliff-roller-180-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "1c5af0b9bc42466fe83c3f2ef9f3f585a76fb636",

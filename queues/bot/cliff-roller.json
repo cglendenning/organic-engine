@@ -360,7 +360,8 @@
    "version": "3.2.1",
    "stores": [
     "android"
-   ]
+   ],
+   "video_deleted": true
   },
   {
    "language": "en",
@@ -905,6 +906,31 @@
    "template_id": "hook-noir-city",
    "title": "A film noir game where the city wants you to fall - The Stakeout, Run 2 #Shorts",
    "release_asset": "bot-cliff-roller-183-001.mp4",
+   "release_tag": "gameplay-clips",
+   "github_repo": "cglendenning/organic-engine",
+   "build": "1c5af0b9bc42466fe83c3f2ef9f3f585a76fb636",
+   "version": "3.2.1",
+   "stores": [
+    "android"
+   ]
+  },
+  {
+   "language": "en",
+   "persona": "film-noir",
+   "hook_angle": "red-cube",
+   "description": "The rain is falling and the city is asleep. Get the little red cube along the rooftops.\n\nMusic:\n\"Sweeter Vermouth\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0\nhttps://creativecommons.org/licenses/by/4.0/\n\n#CliffRoller #ArcadeGame #FilmNoir #MobileGaming #Shorts",
+   "tags": [
+    "Cliff Roller",
+    "arcade game",
+    "film noir game",
+    "reflex game",
+    "indie mobile game",
+    "Shorts"
+   ],
+   "id": "bot-cliff-roller-188-001",
+   "template_id": "hook-red-cube-home",
+   "title": "One red cube. One sleeping city. No way to stop. - The Double Cross, Run 2 #Shorts",
+   "release_asset": "bot-cliff-roller-188-001.mp4",
    "release_tag": "gameplay-clips",
    "github_repo": "cglendenning/organic-engine",
    "build": "1c5af0b9bc42466fe83c3f2ef9f3f585a76fb636",

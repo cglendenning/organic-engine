@@ -287,6 +287,52 @@ class DiagnosisTests(unittest.TestCase):
         self.assertEqual((paused["kind"], paused["posts_per_day"]), ("paused", 0))
         self.assertIsNone(diagnose_fleet([]))
 
+    def test_store_hold_is_not_out_of_clips_and_top_pace_answers_volume(self):
+        cfg = resolve_pace_config(cadence(rates=[2, 4], start_rate=4))
+        pace = init_pace_state(cfg, now=NOW)
+        hold = {
+            "kind": "waiting_for_version",
+            "clips_ready": 18,
+            "clip_version": "2.0",
+            "store_version": "1.2",
+            "stores": ["the App Store"],
+            "reason": "Waiting for v2.0 on the App Store (v1.2 is live)",
+        }
+        held = diagnose_app(
+            {"slug": "bike-jump", "name": "Bike Jump", "bot": {"repo": "o/b"}},
+            {"posts": []}, [], [], [], pace, cfg, [], NOW, store_hold=hold,
+        )
+        self.assertEqual(held["kind"], "store_hold")
+        self.assertFalse(held["needs_you"])
+        self.assertEqual(held["posts_per_day"], 0)
+        self.assertEqual(held["max_posts_per_day"], 4)
+
+        active_times = hours_ago(1, 7, 13, 19)
+        active = diagnose_app(
+            {"slug": "ball-plunge", "name": "Ball Plunge", "bot": {"repo": "o/a"}},
+            {"posts": self._fresh(18)}, [], [{"published_dt": t} for t in active_times], active_times,
+            pace, cfg, [], NOW, clips_recorded=12,
+        )
+        self.assertEqual(active["kind"], "top_pace")
+        self.assertFalse(active["needs_you"])
+
+        fleet = diagnose_fleet([active, held])
+        self.assertEqual(fleet["kind"], "top_pace")
+        self.assertFalse(fleet["needs_you"])
+        self.assertEqual((fleet["posts_per_day"], fleet["max_posts_per_day"]), (4, 8))
+        self.assertIn("4/day", fleet["title"])
+        evidence = " ".join(item["text"] for item in fleet["evidence"])
+        self.assertIn("4 clips went out in the last 24 hours", evidence)
+        self.assertIn("Clip stock is healthy", evidence)
+        self.assertIn("Bots recorded 12 clips", evidence)
+        self.assertIn("Bike Jump has 18 clips ready", evidence)
+        self.assertIn("v2.0", evidence)
+
+        only_held = diagnose_fleet([held])
+        self.assertEqual(only_held["kind"], "store_hold")
+        self.assertFalse(only_held["needs_you"])
+        self.assertIn("Bike Jump has 18 clips ready", only_held["evidence"][0]["text"])
+
 
 class LiveRegistryTests(unittest.TestCase):
     def test_every_app_uses_the_volume_ramp(self):

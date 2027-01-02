@@ -107,8 +107,8 @@ class QueueTests(unittest.TestCase):
         path.write_text(json.dumps(data), encoding="utf-8")
 
     def stock(self, version, names, live, sent=()):
-        clips = [{"id": f"c{n}", "title": f"c{n}", "description": "d", "release_asset": f"c{n}.mp4", "build": "b",
-                  "version": version, "stores": names} for n in range(18)]
+        clips = [{"id": f"c{n}", "title": f"c{n}", "description": "d", "release_asset": f"c{n}.mp4",
+                  "release_tag": "gameplay-clips", "build": "b", "version": version, "stores": names} for n in range(18)]
         self.save("queues/bot/a.json", {"build": "b", "version": version, "stores": names, "posts": clips})
         self.save("state/a/history.json", [{"post_id": i, "target": "youtube", "published_at": NOW.isoformat()} for i in sent])
         self.save("state/stores.json", {"a": live})
@@ -164,6 +164,33 @@ class QueueTests(unittest.TestCase):
     def test_clips_of_an_unreleased_version_need_another_bot_first(self):
         self.stock("2.0", ["android", "ios"], {"android": sells("1.0")})
         self.assertEqual(self.replace(), [])
+
+    def test_store_held_app_shows_waiting_status_not_warning(self):
+        from engine.dashboard import collect_dashboard_data
+
+        self.stock("2.0", ["ios"], {"ios": sells("1.2")})
+        data = collect_dashboard_data(registry_path=str(self.registry), now=NOW)
+        app = data["apps"][0]
+        self.assertEqual(app["status"], "waiting")
+        self.assertIn("18 clips ready", app["status_reason"])
+        self.assertIn("v2.0", app["status_reason"])
+        self.assertFalse(app["stock"]["low_stock"])
+        self.assertEqual(app["stock"]["held_for_store"], 18)
+        self.assertEqual(data["summary"]["attention_apps"], 0)
+        self.assertEqual(data["volume"]["kind"], "store_hold")
+        self.assertFalse(data["volume"]["needs_you"])
+
+    def test_real_low_stock_warning_explains_why(self):
+        from engine.dashboard import collect_dashboard_data
+
+        clips = [{"id": f"c{n}", "title": f"c{n}", "description": "d", "release_asset": f"c{n}.mp4",
+                  "release_tag": "gameplay-clips", "build": "b", "version": "1.2", "stores": ["ios"]} for n in range(3)]
+        self.save("queues/bot/a.json", {"build": "b", "version": "1.2", "stores": ["ios"], "posts": clips})
+        self.save("state/stores.json", {"a": {"ios": sells("1.2")}})
+        data = collect_dashboard_data(registry_path=str(self.registry), now=NOW)
+        app = data["apps"][0]
+        self.assertEqual(app["status"], "warning")
+        self.assertEqual(app["status_reason"], "Low stock: 3 clips left")
 
 
 class ReleaseTests(unittest.TestCase):

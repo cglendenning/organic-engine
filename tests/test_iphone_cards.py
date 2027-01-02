@@ -16,16 +16,21 @@ func list(_ values: [[String: Any]]) -> [String: Any] { ["arrayValue": ["values"
 func style(_ name: String, _ language: String, _ posted: Int, _ views: Int) -> [String: Any] {
     map(["persona": text(name), "language": text(language), "videos": number(posted), "clips_left": number(5), "views": number(views)])
 }
-func app(_ slug: String, _ styles: [[String: Any]], scored: Int = 0) -> [String: Any] {
-    map(["slug": text(slug), "personas": list(styles),
-         "learning": map(["policy": text("thompson"), "eligible_publication_count": number(scored)]),
-         "top_posts": list([map(["title": text("low"), "views": number(2)]), map(["title": text("high"), "views": number(9)])])])
+func app(_ slug: String, _ styles: [[String: Any]], scored: Int = 0, status: String = "healthy", reason: String? = nil, held: Int = 0) -> [String: Any] {
+    var obj: [String: Any] = [
+        "slug": text(slug), "status": text(status), "personas": list(styles),
+        "stock": map(["held_for_store": number(held)]),
+        "learning": map(["policy": text("thompson"), "eligible_publication_count": number(scored)]),
+        "top_posts": list([map(["title": text("low"), "views": number(2)]), map(["title": text("high"), "views": number(9)])]),
+    ]
+    if let reason { obj["status_reason"] = text(reason) }
+    return map(obj)
 }
 let snapshot = FirestoreDecoder.decodeSnapshot(from: ["fields": [
     "apps": list([
         app("one", [style("quick-break", "en", 2, 100), style("space-explorer", "en", 4, 900), style("new-idea", "en", 0, 0)], scored: 3),
         app("two", [style("calm", "ja", 1, 30), style("calm", "en", 0, 0)]),
-        app("none", [style("calm", "en", 0, 0)]),
+        app("none", [style("calm", "en", 0, 0)], status: "waiting", reason: "18 clips ready • Waiting for v2.0 on the App Store (v1.2 is live)", held: 18),
     ]),
     "volume": map(["apps": list([text("A"), text("B"), text("C")]), "evidence": list([
         map(["text": text("dated"), "at": text("2026-12-30T18:50:56+00:00")]), map(["text": text("plain")]),
@@ -41,6 +46,7 @@ print(apps["one"]!.learning.explanation)
 print(apps["two"]!.learning.explanation)
 print(snapshot.volume!.who)
 print(snapshot.volume!.evidence.map { "\\($0.text) \\($0.at ?? "-")" }.joined(separator: "|"))
+print("\\(apps["none"]!.status)|\\(apps["none"]!.statusReason ?? "-")|\\(apps["none"]!.stockHeldForStore)")
 """
 
 
@@ -71,6 +77,18 @@ class CardTests(unittest.TestCase):
     def test_the_volume_card_carries_its_evidence(self):
         self.assertEqual(self.lines[7], "3 games")
         self.assertEqual(self.lines[8], "dated 2026-12-30T18:50:56+00:00|plain -")
+
+    def test_app_status_reason_and_held_clips_decode(self):
+        self.assertEqual(
+            self.lines[9],
+            "waiting|18 clips ready • Waiting for v2.0 on the App Store (v1.2 is live)|18",
+        )
+
+    def test_ios_app_references_unity_levelplay_not_admob(self):
+        sources = (Path(__file__).resolve().parents[1] / "ios" / "OrganicEngineMonitor" / "Sources").glob("*.swift")
+        combined = "\n".join(p.read_text(encoding="utf-8") for p in sources)
+        self.assertNotIn("admob", combined.lower())
+        self.assertIn("Unity LevelPlay", combined)
 
 
 if __name__ == "__main__":

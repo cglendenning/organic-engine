@@ -336,6 +336,7 @@ struct AppSnapshot: Identifiable {
     let slug: String
     let name: String
     let status: String
+    let statusReason: String?
     let mediaMode: String
     let lintOk: Bool
     let lintErrors: [String]
@@ -351,6 +352,7 @@ struct AppSnapshot: Identifiable {
     let stockTotal: Int
     let stockPublished: Int
     let stockRemaining: Int
+    let stockHeldForStore: Int
     let stockRunwayDays: Double
     let stockByLanguage: [(String, Int)]
     let views: Int
@@ -807,6 +809,7 @@ enum FirestoreDecoder {
                 slug: slug,
                 name: name,
                 status: strVal(a, "status", default: "unknown"),
+                statusReason: optStr(a, "status_reason"),
                 mediaMode: strVal(a, "media_mode", default: "unknown"),
                 lintOk: boolVal(lint, "ok", default: true),
                 lintErrors: (lint["errors"] as? [Any])?.compactMap { $0 as? String } ?? [],
@@ -822,6 +825,7 @@ enum FirestoreDecoder {
                 stockTotal: intVal(stock, "total"),
                 stockPublished: intVal(stock, "published"),
                 stockRemaining: intVal(stock, "remaining_total"),
+                stockHeldForStore: intVal(stock, "held_for_store"),
                 stockRunwayDays: dblVal(stock, "runway_days"),
                 stockByLanguage: stockByLang,
                 views: intVal(perf, "views"),

@@ -317,17 +317,35 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
     except Exception:
         expected_ch = yt_cfg.get("channel_id")
 
-    low_stock = pace_cfg["repeat_policy"] == "never" and remaining_total <= pace_cfg["low_stock_warning"]
+    store_hold = pack.get("store_hold")
+    low_stock = (not store_hold) and pace_cfg["repeat_policy"] == "never" and remaining_total <= pace_cfg["low_stock_warning"]
     incidents = list(pace_state.get("events") or [])
 
     if pace_state.get("paused"):
         status = "paused"
+        status_reason = f"Posting paused: {pace_state['paused']}"
     elif lint_errors:
         status = "lint_error"
-    elif low_stock or (pace_cfg["enabled"] and pace_state["ceiling"] < pace_cfg["rates"][-1]):
-        status = "warning"
+        status_reason = f"Setup error: {lint_errors[0]}"
+    elif store_hold:
+        status = "waiting"
+        status_reason = f"{store_hold['clips_ready']} clips ready • {store_hold['reason']}"
     else:
-        status = "healthy"
+        reasons = []
+        if pace_cfg["enabled"] and pace_state["ceiling"] < pace_cfg["rates"][-1]:
+            reasons.append(f"Pace capped at {pace_state['ceiling']}/day (below {pace_cfg['rates'][-1]}/day) after an incident")
+        if low_stock:
+            if remaining_total == 0:
+                reasons.append("Out of clips — nothing ready to post")
+            else:
+                clip_word = "clip" if remaining_total == 1 else "clips"
+                reasons.append(f"Low stock: {remaining_total} {clip_word} left")
+        if reasons:
+            status = "warning"
+            status_reason = " • ".join(reasons)
+        else:
+            status = "healthy"
+            status_reason = None
 
     media_mode = "mixed"
     kinds = set()
@@ -376,6 +394,7 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
         now_dt,
         metrics=metrics,
         clips_recorded=clips_recorded_since(pack, now_dt - timedelta(hours=24)),
+        store_hold=store_hold,
     )
     score_due = next_score_at(publish_times, learning_cfg, now_dt)
 
@@ -385,6 +404,8 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
         "app_root": str(root),
         "marketing_dir": marketing_dir,
         "status": status,
+        "status_reason": status_reason,
+        "store_hold": store_hold,
         "volume": volume,
         "migrated": True,
         "media_mode": media_mode,
@@ -433,6 +454,7 @@ def collect_pack_snapshot(pack, lint_errors, label_root, marketing_dir="marketin
             "total": len(posts),
             "published": len(history),
             "remaining_total": remaining_total,
+            "held_for_store": store_hold["clips_ready"] if store_hold else 0,
             "by_language": remaining_by_lang,
             "runway_days": runway_days,
             "low_stock": low_stock,
@@ -671,6 +693,7 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
       letter-spacing: 0.4px;
     }
     .pill.healthy { background: rgba(104, 211, 145, 0.16); color: var(--green); border: 1px solid rgba(104, 211, 145, 0.4); }
+    .pill.waiting { background: rgba(79, 209, 197, 0.16); color: var(--accent); border: 1px solid rgba(79, 209, 197, 0.4); }
     .pill.warning { background: rgba(246, 173, 85, 0.16); color: var(--amber); border: 1px solid rgba(246, 173, 85, 0.4); }
     .pill.paused, .pill.lint_error { background: rgba(252, 129, 129, 0.16); color: var(--red); border: 1px solid rgba(252, 129, 129, 0.4); }
     .pill.legacy, .pill.unconfigured { background: rgba(183, 148, 244, 0.16); color: var(--purple); border: 1px solid rgba(183, 148, 244, 0.4); }
@@ -772,11 +795,11 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
 
       const v = data.volume;
       document.getElementById('volume-constraint').innerHTML = v ? `<div class="constraint ${v.needs_you ? '' : 'clear'}">
-        <div class="question">Can we do more volume? Now ${v.posts_per_day} posts a day, built for ${v.max_posts_per_day}. The one constraint:</div>
+        <div class="question">Can we do more volume? Now ${v.posts_per_day} posts a day, built for ${v.max_posts_per_day}.</div>
         <h2>${esc(v.title)}</h2>
         <div>${esc(v.apps.join(', '))}: ${esc(v.detail)}</div>
         <ul>${v.evidence.map(e => `<li>${esc(e.text)}${e.at ? ' ' + fmtDate(e.at) + '.' : ''}</li>`).join('')}</ul>
-        <div class="fix">Fix: ${esc(v.fix)}</div>
+        <div class="fix">${v.needs_you ? 'Fix: ' : ''}${esc(v.fix)}</div>
       </div>` : '';
 
       const alertsEl = document.getElementById('fleet-alerts');
@@ -851,7 +874,8 @@ DASHBOARD_HTML_TEMPLATE = """<!DOCTYPE html>
       const lintHtml = a.lint.errors.length
         ? `<ul class="error-list">${a.lint.errors.slice(0, 5).map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
       const pauseHtml = a.pace.paused
-        ? `<div class="alert-banner" style="margin:10px 0 0;padding:8px 10px;font-size:12px;">Paused: ${esc(a.pace.paused)}</div>` : '';
+        ? `<div class="alert-banner" style="margin:10px 0 0;padding:8px 10px;font-size:12px;">Paused: ${esc(a.pace.paused)}</div>`
+        : (a.status_reason ? `<div class="muted" style="margin:6px 0 0;font-size:12px;">${esc(a.status_reason)}</div>` : '');
       return `<div class="card">
         <div class="card-header">
           <div>

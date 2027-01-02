@@ -21,6 +21,7 @@ CONSTRAINT_ORDER = (
     "content_incident",
     "proving",
     "top_pace",
+    "store_hold",
 )
 
 
@@ -107,7 +108,7 @@ def _constraint(kind, title, detail, fix, needs_you=True):
     return {"kind": kind, "title": title, "detail": detail, "fix": fix, "needs_you": needs_you}
 
 
-def _find_constraint(config, queue, history, posted_items, publish_times, pace_state, pace_cfg, lint_errors, now):
+def _find_constraint(config, queue, history, posted_items, publish_times, pace_state, pace_cfg, lint_errors, now, store_hold=None):
     slug = config.get("slug")
     rate = int(pace_state["rate"])
     if pace_state.get("paused"):
@@ -121,6 +122,22 @@ def _find_constraint(config, queue, history, posted_items, publish_times, pace_s
     remaining = count_remaining_stock(queue, history)
     left = sum(remaining.values())
     if left == 0 and pace_cfg["repeat_policy"] == "never":
+        if store_hold:
+            if store_hold.get("kind") == "re_recording_stores":
+                return _constraint(
+                    "store_hold", "Not yet — updating clips for stores",
+                    f"{store_hold['reason']}.",
+                    "Nothing to do. The gameplay bot records updated clips by itself.",
+                    needs_you=False,
+                )
+            ready = int(store_hold.get("clips_ready") or 0)
+            ver = f"v{store_hold['clip_version']}" if store_hold.get("clip_version") else "the release"
+            return _constraint(
+                "store_hold", "Not yet — waiting for store release",
+                f"{ready} clips are ready. {store_hold['reason']}.",
+                f"Nothing to do. Posting starts automatically at {rate}/day once {ver} is live.",
+                needs_you=False,
+            )
         if config.get("bot"):
             return _constraint(
                 "out_of_clips", "Out of clips", "Every clip has been posted and the gameplay bot has not added more.",
@@ -149,10 +166,11 @@ def _find_constraint(config, queue, history, posted_items, publish_times, pace_s
     top = pace_cfg["rates"][-1]
     if rate >= top:
         return _constraint(
-            "top_pace", "This channel is at its top pace",
-            f"It posts {rate} a day. YouTube bans high volumes of similar clips made with automated tools, and losing one "
+            "top_pace", f"No — at the {rate}/day YouTube cap",
+            f"Each active channel posts {rate} a day. YouTube bans high volumes of similar automated clips, and losing one "
             "channel can cost all of them.",
-            "Add a second platform for this app.",
+            "To do more volume, add another platform or game, or raise the cap on a game that brings clicks.",
+            needs_you=False,
         )
 
     _, note = advance_pace(pace_state, posted_items, remaining, pace_cfg, now=now)
@@ -201,7 +219,7 @@ def _clips_showing(history, metrics, since):
     return len(showing), len(posted)
 
 
-def _evidence_facts(queue, history, publish_times, pace_state, pace_cfg, metrics, clips_recorded, now):
+def _evidence_facts(queue, history, publish_times, pace_state, pace_cfg, metrics, clips_recorded, now, store_hold=None):
     """The numbers behind an app's diagnosis, measured fresh every time."""
     rate = int(pace_state["rate"])
     since, ready_at = parse_iso_timestamp(pace_state.get("since")), raise_ready_at(pace_state, pace_cfg)
@@ -217,33 +235,75 @@ def _evidence_facts(queue, history, publish_times, pace_state, pace_cfg, metrics
         "clips_left": sum(count_remaining_stock(queue, history).values()),
         "clips_needed": pace_cfg["stock_days"] * next_rate if next_rate else None,
         "clips_recorded_24h": clips_recorded,
+        "store_hold_clips": int(store_hold.get("clips_ready") or 0) if store_hold else 0,
+        "store_hold_reason": store_hold.get("reason") if store_hold else None,
     }
 
 
 def diagnose_app(
     config, queue, history, posted_items, publish_times, pace_state, pace_cfg, lint_errors, now,
-    metrics=None, clips_recorded=0,
+    metrics=None, clips_recorded=0, store_hold=None,
 ):
     found = _find_constraint(
-        config, queue, history, posted_items, publish_times, pace_state, pace_cfg, lint_errors, now
+        config, queue, history, posted_items, publish_times, pace_state, pace_cfg, lint_errors, now,
+        store_hold=store_hold,
     )
     return dict(
         found,
         slug=config.get("slug"),
         app_name=config.get("name") or config.get("slug"),
-        posts_per_day=0 if found["kind"] in ("paused", "setup", "out_of_clips") else int(pace_state["rate"]),
+        posts_per_day=0 if found["kind"] in ("paused", "setup", "out_of_clips", "store_hold") else int(pace_state["rate"]),
         max_posts_per_day=int(pace_cfg["rates"][-1]),
-        facts=_evidence_facts(queue, history, publish_times, pace_state, pace_cfg, metrics, clips_recorded, now),
+        facts=_evidence_facts(
+            queue, history, publish_times, pace_state, pace_cfg, metrics, clips_recorded, now, store_hold=store_hold
+        ),
     )
 
 
-def _evidence(held, kind):
+def _store_hold_line(d):
+    reason = d["facts"].get("store_hold_reason") or "waiting for store release"
+    reason_lc = reason[0].lower() + reason[1:]
+    ready = d["facts"].get("store_hold_clips") or 0
+    return f"{d['app_name']} has {ready} clips ready, {reason_lc} — adds {d['max_posts_per_day']}/day automatically when live."
+
+
+def _evidence(held, kind, all_diagnoses=None):
     """Say in plain words what was measured across the apps held back by one constraint."""
     def add(text, at=None):
         lines.append({"text": text, "at": at})
 
     lines = []
+    all_apps = all_diagnoses or held
     facts = [d["facts"] for d in held]
+    waiting_store = [d for d in all_apps if d["kind"] == "store_hold"]
+
+    if kind == "top_pace":
+        active_count = len(held)
+        games_word = "game" if active_count == 1 else "games"
+        posted_24h = sum(f["posted_24h"] for f in facts)
+        active_cap = sum(d["posts_per_day"] for d in held)
+        add(f"{posted_24h} clips went out in the last 24 hours across {active_count} active {games_word} ({active_cap}/day cap).")
+        total_left = sum(f["clips_left"] for f in facts)
+        low = min(held, key=lambda d: d["facts"]["clips_left"] / max(1, d["posts_per_day"]))
+        low_left = low["facts"]["clips_left"]
+        runway = low_left / max(1, low["posts_per_day"])
+        stock_note = "Clip stock is healthy" if runway >= 2.0 else "Clip stock is tight"
+        add(
+            f"{stock_note}: {total_left} ready across {active_count} active {games_word} "
+            f"(lowest: {low['app_name']} with {low_left}, {runway:.1f} days of runway)."
+        )
+        recorded_24h = sum(d["facts"]["clips_recorded_24h"] for d in all_apps)
+        add(f"Bots recorded {recorded_24h} clips in the last 24 hours (active channels use {active_cap}/day).")
+        for d in waiting_store:
+            add(_store_hold_line(d))
+        return lines
+
+    if kind == "store_hold":
+        for d in held:
+            add(_store_hold_line(d))
+        add(f"{sum(d['facts']['posted_24h'] for d in all_apps)} clips went out in the last 24 hours.")
+        return lines
+
     if kind == "proving":
         checked = [f for f in facts if f["clips_checked"]]
         if checked:
@@ -276,6 +336,8 @@ def _evidence(held, kind):
         )
         if last is not first:
             add(f"{last['app_name']} is the last, on", last["facts"]["ready_at"])
+    for d in waiting_store:
+        add(_store_hold_line(d))
     return lines
 
 
@@ -305,5 +367,5 @@ def diagnose_fleet(app_diagnoses, fleet_state=None):
         apps=[d["app_name"] for d in held],
         posts_per_day=per_day,
         max_posts_per_day=top,
-        evidence=_evidence(held, chosen["kind"]),
+        evidence=_evidence(held, chosen["kind"], all_diagnoses=app_diagnoses),
     )

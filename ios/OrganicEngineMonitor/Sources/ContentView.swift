@@ -151,9 +151,15 @@ struct AppsTab: View {
                                     Text("\(app.views) views • \(app.conversionText(clicks: store.clicks?.allTime[app.slug] ?? 0))")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
-                                    Text("\(app.stockRemaining) clips left • \(app.paceRate)/day")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                    if let reason = app.statusReason {
+                                        Text(reason)
+                                            .font(.caption)
+                                            .foregroundStyle(app.status == "waiting" ? accentTeal : (app.status == "warning" ? amberColor : redColor))
+                                    } else {
+                                        Text("\(app.stockRemaining) clips left • \(app.paceRate)/day")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
                                 Spacer()
                                 StatusPill(status: app.status)
@@ -194,6 +200,24 @@ struct AppDetailView: View {
 
                 if let paused = app.pacePaused {
                     AlertBanner(title: "Posting Paused", message: paused, isError: true)
+                } else if app.status == "waiting", let reason = app.statusReason {
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: "clock.fill").foregroundStyle(accentTeal)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Waiting for store release").font(.subheadline.bold())
+                            Text("\(reason). Posting starts automatically at \(app.paceRate)/day once it is live.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                    }
+                    .padding(12)
+                    .background(accentTeal.opacity(0.14))
+                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(accentTeal.opacity(0.45), lineWidth: 1))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                } else if app.status == "warning", let reason = app.statusReason {
+                    AlertBanner(title: "Warning", message: reason, isError: false)
+                } else if app.status == "lint_error", !app.lintErrors.isEmpty {
+                    AlertBanner(title: "Setup Error", message: app.lintErrors.joined(separator: " • "), isError: true)
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
@@ -203,7 +227,12 @@ struct AppDetailView: View {
                     DetailRow(label: "Repeat Policy", value: app.repeatPolicy)
                     DetailRow(label: "Daily Pace", value: app.adaptivePace ? "Adaptive \(app.paceRate)/\(app.paceCeiling) per day" : "Fixed \(app.youtubeDailyCap)/day")
                     DetailRow(label: "Today (Pacific)", value: "\(app.youtubeToday) / \(app.youtubeDailyCap)")
-                    DetailRow(label: "Queue Runway", value: "\(app.stockRunwayDays) days (\(app.stockRemaining)/\(app.stockTotal))")
+                    DetailRow(
+                        label: "Queue Runway",
+                        value: app.stockHeldForStore > 0 && app.stockRemaining == 0
+                            ? "\(app.stockHeldForStore) clips ready (waiting for store)"
+                            : "\(app.stockRunwayDays) days (\(app.stockRemaining)/\(app.stockTotal))"
+                    )
                 }
                 .padding()
                 .background(cardColor)
@@ -375,7 +404,7 @@ struct VolumeConstraintPanel: View {
             ForEach(volume.evidence) { fact in
                 Text(fact.at.map { "\(fact.text) \(shortDate($0))." } ?? fact.text).font(.subheadline)
             }
-            Text("Fix: \(volume.fix)").font(.subheadline.bold())
+            Text(volume.needsYou ? "Fix: \(volume.fix)" : volume.fix).font(.subheadline.bold())
             Text("Now \(volume.postsPerDay) posts a day, built for \(volume.maxPostsPerDay). Measured \(shortDate(measuredAt)).")
                 .font(.caption).foregroundStyle(.secondary)
         }
@@ -482,6 +511,7 @@ struct StatusPill: View {
     private var color: Color {
         switch status.lowercased() {
         case "healthy": return greenColor
+        case "waiting": return accentTeal
         case "warning": return amberColor
         case "paused", "lint_error": return redColor
         default: return .secondary

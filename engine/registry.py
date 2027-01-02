@@ -184,6 +184,7 @@ def load_registered_pack(
     queue_data, queue_path = _load_queue_for_app(
         reg, app_cfg, fetch_remote_queue=fetch_remote_queue, runner=runner
     )
+    store_hold = None
     if include_bot_posts:
         bot_queue = load_json(bot_queue_path(reg["dir"], slug), {"posts": []})
         posts = list(queue_data.get("posts") or []) + bot_queue["posts"]
@@ -191,6 +192,7 @@ def load_registered_pack(
             history = load_json(state_dir / "history.json", [])
             posts = without_outdated(posts, history, bot_queue.get("build"))
             if check_stores:
+                store_hold = stores.describe_hold(posts, history, live)
                 posts = true_of_stores(posts, history, live)
         queue_data = dict(queue_data, posts=posts)
 
@@ -207,6 +209,7 @@ def load_registered_pack(
     }
     return {
         "store_report": stores.report(load_json(bot_queue_path(reg["dir"], slug), {}), live),
+        "store_hold": store_hold,
         "root": media_root,
         "marketing_dir": state_dir,
         "state_dir": state_dir,

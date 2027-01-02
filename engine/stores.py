@@ -107,19 +107,62 @@ def released_by(live, version):
     return min((f["released"] for f in live.values() if f["version"] == version and f["released"]), default=None)
 
 
-def misfit(clip, live):
-    """Why a clip is not true of the stores, or None when it is. `live` is None for a game never checked."""
+def _misfit_kind(clip, live):
+    """Return (kind, reason) when a clip is not true of the stores, or (None, None) when it is."""
     if live is None:
-        return None
+        return None, None
     if not live:
-        return "no store has the game"
+        return "waiting_for_store", "no store has the game"
     wrong = [PLACES[store] for store in clip.get("stores") or [] if store not in live]
     if wrong:
-        return f"it says the game is on {' and '.join(wrong)}"
+        return "re_recording_stores", f"it says the game is on {' and '.join(wrong)}"
     newest = version_on_sale(live)
     if newest and number(clip.get("version")) > number(newest):
-        return f"it shows version {clip['version']} and the stores have {newest}"
-    return None
+        return "waiting_for_version", f"it shows version {clip['version']} and the stores have {newest}"
+    return None, None
+
+
+def misfit(clip, live):
+    """Why a clip is not true of the stores, or None when it is. `live` is None for a game never checked."""
+    return _misfit_kind(clip, live)[1]
+
+
+def describe_hold(posts, history, live):
+    """When every unposted clip is intentionally held for the stores, explain why and how many are ready."""
+    if live is None:
+        return None
+    posted = {e.get("post_id") for e in history or [] if isinstance(e, dict)}
+    unposted = [p for p in posts or [] if isinstance(p, dict) and p.get("id") not in posted]
+    if not unposted:
+        return None
+    held = [(p, *_misfit_kind(p, live)) for p in unposted]
+    # If at least one clip can go out right now, the app is not on hold.
+    if any(kind is None for _, kind, _ in held):
+        return None
+    sample, kind, _ = held[0]
+    store_names = [PLACES[s] for s in sorted(live)] if live else []
+    where = " and ".join(store_names) if store_names else "the stores"
+    if kind == "waiting_for_version":
+        clip_ver = str(sample.get("version") or "")
+        store_ver = version_on_sale(live)
+        reason = f"Waiting for v{clip_ver} on {where} (v{store_ver} is live)"
+    elif kind == "waiting_for_store":
+        clip_ver = str(sample.get("version") or "")
+        store_ver = None
+        reason = "Waiting for the game to go live in the stores"
+    else:
+        clip_ver = str(sample.get("version") or "")
+        store_ver = version_on_sale(live)
+        wrong = [PLACES[store] for store in sample.get("stores") or [] if store not in live]
+        reason = f"Updating clips that name {' and '.join(wrong)}"
+    return {
+        "kind": kind,
+        "clips_ready": len(held),
+        "clip_version": clip_ver or None,
+        "store_version": store_ver,
+        "stores": store_names,
+        "reason": reason,
+    }
 
 
 def open_links(links, live):
@@ -133,9 +176,10 @@ def report(queue, live):
     """One line for the iPhone app about a game's waiting clips."""
     if live is None or not queue.get("version"):
         return None
-    problem = misfit(queue, live)
+    kind, problem = _misfit_kind(queue, live)
     if problem:
-        return f"On hold: {problem}. New clips are on the way."
+        tail = "New clips are on the way." if kind == "re_recording_stores" else "Posting starts automatically once it is live."
+        return f"On hold: {problem}. {tail}"
     where = " and ".join(f"{PLACES[store]} ({found['version'] or 'version not shown yet'})" for store, found in live.items())
     return f"Clips show {queue['version']}. On sale: {where}."
 

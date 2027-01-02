@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T00:41:52.767835+00:00",
+  "updated_at": "2027-01-02T01:41:14.541106+00:00",
   "settling_days": 4,
   "retention_available": true,
   "installs_total": null,
@@ -48,7 +48,7 @@
       "comments": 0,
       "engagement_rate": 0.004488,
       "avg_view_duration_s": 19.0,
-      "avg_view_pct": 132.55,
+      "avg_view_pct": 132.33,
       "subscribers_gained": 0,
       "attributed_installs": null,
       "attribution_status": "unknown",
@@ -116,7 +116,7 @@
       "comments": 0,
       "engagement_rate": 0.003549,
       "avg_view_duration_s": 14.0,
-      "avg_view_pct": 96.54,
+      "avg_view_pct": 96.81,
       "subscribers_gained": 0,
       "attributed_installs": null,
       "attribution_status": "unknown",
@@ -167,7 +167,7 @@
       "comments": 0,
       "engagement_rate": 0.0,
       "avg_view_duration_s": 10.0,
-      "avg_view_pct": 70.49,
+      "avg_view_pct": 71.15,
       "subscribers_gained": 0,
       "attributed_installs": null,
       "attribution_status": "unknown",
@@ -450,19 +450,20 @@
   "post_scores": {
     "office-deadline-sprint-04": 2548.0,
     "office-deal-closed-03": 3050.0,
-    "office-executive-exit-05": 2223.0529,
+    "office-executive-exit-05": 2219.3631,
     "bot-ceo-swing-3-001": 2545.05,
     "bot-ceo-swing-3-010": 1202.4743,
     "bot-ceo-swing-34-009": 1240.1184,
-    "bot-ceo-swing-34-001": 1620.4929,
+    "bot-ceo-swing-34-001": 1625.025,
     "bot-ceo-swing-34-006": 212.6229,
     "bot-ceo-swing-34-007": 1507.6731,
-    "bot-ceo-swing-36-002": 289.009
+    "bot-ceo-swing-36-002": 291.715,
+    "bot-ceo-swing-3-003": 95.0119
   },
   "persona_scores": {
-    "office-comedy": 2374.7552,
-    "ragdoll-spectacle": 568.0354,
-    "physics-skill": 1240.1184,
-    "commuter-arcade": 1620.4929
+    "office-comedy": 2374.0173,
+    "ragdoll-spectacle": 568.9374,
+    "physics-skill": 667.5651,
+    "commuter-arcade": 1625.025
   }
 }

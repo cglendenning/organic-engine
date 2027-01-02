@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:44:51.854087+00:00",
+  "updated_at": "2027-01-02T12:01:06.530960+00:00",
   "pause_all": false,
   "pause_reason": null,
   "pause_source": null,
@@ -74,7 +74,7 @@
       "status": "healthy",
       "rate": 4,
       "paused": null,
-      "last_checked_at": "2027-01-02T05:42:43.473086+00:00",
+      "last_checked_at": "2027-01-02T12:01:06.530960+00:00",
       "last_incident": null
     }
   }
